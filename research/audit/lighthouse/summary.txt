@@ -1,0 +1,26 @@
+https://realoneinvest.com/ {'performance': 35, 'accessibility': 81, 'best-practices': 73, 'seo': 92, 'agentic-browsing': 67} LCP 7.7 s CLS 0.005 TBT 1,140 ms
+https://realoneinvest.com/ {'performance': 70, 'accessibility': 86, 'best-practices': 73, 'seo': 92, 'agentic-browsing': 67} LCP 2.7 s CLS 0.01 TBT 60 ms
+https://realoneinvest.com/for-investment/platinum-ranch/ {'performance': 47, 'accessibility': 87, 'best-practices': 69, 'seo': 100, 'agentic-browsing': 67} LCP 5.3 s CLS 0.005 TBT 750 ms
+https://realoneinvest.com/for-investment/platinum-ranch/ {'performance': 85, 'accessibility': 91, 'best-practices': 69, 'seo': 100, 'agentic-browsing': 67} LCP 1.5 s CLS 0.004 TBT 20 ms
+https://realoneinvest.com/eb5/ {'performance': 43, 'accessibility': 77, 'best-practices': 73, 'seo': 92, 'agentic-browsing': 67} LCP 5.4 s CLS 0.005 TBT 1,030 ms
+https://realoneinvest.com/eb5/ {'performance': 82, 'accessibility': 81, 'best-practices': 73, 'seo': 92, 'agentic-browsing': 67} LCP 1.6 s CLS 0.019 TBT 130 ms
+https://realoneinvest.com/fixed-income-fund/ {'performance': 38, 'accessibility': 83, 'best-practices': 73, 'seo': 92, 'agentic-browsing': 67} LCP 5.2 s CLS 0.005 TBT 3,560 ms
+https://realoneinvest.com/fixed-income-fund/ {'performance': 69, 'accessibility': 87, 'best-practices': 73, 'seo': 92, 'agentic-browsing': 67} LCP 1.2 s CLS 0.023 TBT 410 ms
+https://realoneinvest.com/contact-us/ {'performance': 42, 'accessibility': 85, 'best-practices': 73, 'seo': 92, 'agentic-browsing': 67} LCP 4.0 s CLS 0.005 TBT 4,730 ms
+https://realoneinvest.com/contact-us/ {'performance': 88, 'accessibility': 90, 'best-practices': 73, 'seo': 92, 'agentic-browsing': 67} LCP 1.0 s CLS 0.005 TBT 150 ms
+https://crowdstreet.com/ {'performance': 61, 'accessibility': 100, 'best-practices': 77, 'seo': 100, 'agentic-browsing': 67} LCP 3.2 s CLS 0 TBT 2,590 ms
+https://fundrise.com/ {'performance': 30, 'accessibility': 82, 'best-practices': 73, 'seo': 83, 'agentic-browsing': 37} LCP 6.6 s CLS 0.16 TBT 5,750 ms
+https://www.realtymogul.com/ {'performance': 39, 'accessibility': 84, 'best-practices': 77, 'seo': 85, 'agentic-browsing': 50} LCP 4.7 s CLS 0 TBT 4,910 ms
+https://equitymultiple.com/ {'performance': 38, 'accessibility': 92, 'best-practices': 54, 'seo': 100, 'agentic-browsing': 67} LCP 10.7 s CLS 0 TBT 9,080 ms
+https://www.hines.com/ {'performance': 73, 'accessibility': 93, 'best-practices': 92, 'seo': 50, 'agentic-browsing': 100} LCP 1.0 s CLS 0 TBT 1,680 ms
+https://www.blackstone.com/our-businesses/real-estate/ {'performance': 33, 'accessibility': 91, 'best-practices': 54, 'seo': 83, 'agentic-browsing': 50} LCP 8.5 s CLS 0 TBT 7,350 ms
+https://www.trammellcrow.com/ {'performance': 39, 'accessibility': 88, 'best-practices': 85, 'seo': 92, 'agentic-browsing': 50} LCP 11.9 s CLS 0.007 TBT 2,230 ms
+https://www.cbre.com/ {'performance': 42, 'accessibility': 96, 'best-practices': 73, 'seo': 92, 'agentic-browsing': 100} LCP 12.9 s CLS 0.013 TBT 2,620 ms
+https://www.lcrcapital.com/ {'performance': 99, 'accessibility': 89, 'best-practices': 100, 'seo': 100, 'agentic-browsing': 50} LCP 1.8 s CLS 0 TBT 0 ms
+https://www.eb5united.com/ {'performance': 48, 'accessibility': 83, 'best-practices': 77, 'seo': 92, 'agentic-browsing': 67} LCP 4.0 s CLS 0 TBT 7,910 ms
+https://fourcorners-co.com/ {'performance': 84, 'accessibility': 100, 'best-practices': 100, 'seo': 100, 'agentic-browsing': 100} LCP 2.7 s CLS 0 TBT 420 ms
+https://bvcapitaltx.com/ {'performance': 37, 'accessibility': 91, 'best-practices': 77, 'seo': 92, 'agentic-browsing': 50} LCP 9.6 s CLS 0 TBT 1,430 ms
+https://raveum.com/ {'performance': 70, 'accessibility': 100, 'best-practices': 100, 'seo': 100, 'agentic-browsing': 100} LCP 2.7 s CLS 0 TBT 1,040 ms
+https://www.crexi.com/ {'performance': 73, 'accessibility': 93, 'best-practices': 96, 'seo': 50, 'agentic-browsing': 100} LCP 1.0 s CLS 0 TBT 1,880 ms
+https://www.loopnet.com/ {'performance': 89, 'accessibility': 73, 'best-practices': 88, 'seo': 80, 'agentic-browsing': 100} LCP 2.2 s CLS 0 TBT 330 ms
+ALLDONE

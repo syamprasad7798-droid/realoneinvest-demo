@@ -1,0 +1,744 @@
+{
+ "https://realoneinvest.com/@1440": [
+  {
+   "id": "aria-required-children",
+   "impact": "critical",
+   "help": "Certain ARIA roles must contain particular children",
+   "count": 3,
+   "examples": [
+    ".elementor-tabs-content-wrapper :: <div class=\"elementor-tabs-content-wrapper\" role=\"tablist\" aria-orientation=\"vertical\">",
+    ".elementor-element-a7990bd > .elementor-widget-container > .elementor-loop-container.elementor-grid[role=\"list\"] :: <div class=\"elementor-loop-container elementor-grid\" role=\"list\">",
+    ".elementor-element-de161f9 > .elementor-widget-container > .elementor-loop-container.elementor-grid[role=\"list\"] :: <div class=\"elementor-loop-container elementor-grid\" role=\"list\">"
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 13,
+   "examples": [
+    ".elementor-element-86ec26d > .elementor-widget-container > .ova-contact-info > .contact > .info > .item > a[href=\"tel:+1 (469)-649-1614 \"][title=\"address\"] :: <a href=\"tel:+1 (469)-649-1614 \" title=\"address\">\n+1 (469)-649-1614\t\t\t\t\t\t\t\t\t\t\t\t</a>",
+    ".elementor-element-a50388a > .elementor-widget-container > .ova-contact-info > .contact > .info > .item > a[href=\"mailto:info@realoneinvest.com \"][title=\"address\"] :: <a href=\"mailto:info@realoneinvest.com \" title=\"address\">\ninfo@realoneinvest.com\t\t\t\t\t\t\t\t\t\t\t\t</a>",
+    ".elementor-element-34f47da > .elementor-widget-container > .ova-contact-info > .contact > .info > .item :: <li class=\"item\">10030 Coit Rd, Suite 200, Frisco, TX 75035</li>"
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "count": 1,
+   "examples": [
+    ".elementor-element-9ce16a9 > .elementor-widget-container > .ova-heading > .invert-color.top-heading > .sub-title-wrapper > .sub-title :: <h3 class=\"sub-title\">Our testimonials</h3>"
+   ]
+  },
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "help": "Document should have one main landmark",
+   "count": 2,
+   "examples": [
+    "html :: <html lang=\"en-US\" class=\"plt-desktop md\" mode=\"md\">",
+    "#inline-Hc3yxusjWOPRIC3zR6Pw html :: <html>"
+   ]
+  },
+  {
+   "id": "landmark-unique",
+   "impact": "moderate",
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "count": 1,
+   "examples": [
+    ".elementor-element-8ea1ed3 > .e-n-carousel.swiper.swiper-initialized :: <div class=\"e-n-carousel swiper swiper-initialized swiper-horizontal swiper-pointer-events\" role=\"region\" aria-roledescription=\"carousel\" aria-label=\"Carousel\" "
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "count": 1,
+   "examples": [
+    ".elementor-element-8ea077a > a[href$=\"realoneinvest.com\"] :: <a href=\"https://realoneinvest.com\">"
+   ]
+  },
+  {
+   "id": "nested-interactive",
+   "impact": "serious",
+   "help": "Interactive controls must not be nested",
+   "count": 3,
+   "examples": [
+    "#elementor-tab-title-4941 :: <div id=\"elementor-tab-title-4941\" class=\"elementor-tab-title elementor-tab-desktop-title elementor-active\" aria-selected=\"true\" data-tab=\"1\" role=\"tab\" tabinde",
+    "#elementor-tab-title-4942 :: <div id=\"elementor-tab-title-4942\" class=\"elementor-tab-title elementor-tab-desktop-title\" aria-selected=\"false\" data-tab=\"2\" role=\"tab\" tabindex=\"-1\" aria-cont",
+    "#elementor-tab-title-4943 :: <div id=\"elementor-tab-title-4943\" class=\"elementor-tab-title elementor-tab-desktop-title\" aria-selected=\"false\" data-tab=\"3\" role=\"tab\" tabindex=\"-1\" aria-cont"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "help": "All page content should be contained by landmarks",
+   "count": 63,
+   "examples": [
+    ".elementor-element-18b661d :: <div class=\"elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-18b661d\" data-id=\"18b661d\" data-element_type=\"column\" dat",
+    ".elementor-element-f6bc69b > .elementor-social-icons-wrapper.elementor-grid[role=\"list\"] > .elementor-grid-item[role=\"listitem\"]:nth-child(1) > .elementor-social-icon-facebook.elementor-repeater-item-d00ff94.elementor-social-icon > .elementor-screen-only :: <span class=\"elementor-screen-only\">Facebook</span>",
+    ".elementor-element-f6bc69b > .elementor-social-icons-wrapper.elementor-grid[role=\"list\"] > .elementor-grid-item[role=\"listitem\"]:nth-child(2) > .elementor-social-icon-instagram.elementor-repeater-item-a93bafb.elementor-social-icon > .elementor-screen-only :: <span class=\"elementor-screen-only\">Instagram</span>"
+   ]
+  }
+ ],
+ "https://realoneinvest.com/@390": [
+  {
+   "id": "aria-required-children",
+   "impact": "critical",
+   "help": "Certain ARIA roles must contain particular children",
+   "count": 3,
+   "examples": [
+    ".elementor-tabs-content-wrapper :: <div class=\"elementor-tabs-content-wrapper\" role=\"tablist\" aria-orientation=\"vertical\">",
+    ".elementor-element-a7990bd > .elementor-widget-container > .elementor-loop-container.elementor-grid[role=\"list\"] :: <div class=\"elementor-loop-container elementor-grid\" role=\"list\">",
+    ".elementor-element-de161f9 > .elementor-widget-container > .elementor-loop-container.elementor-grid[role=\"list\"] :: <div class=\"elementor-loop-container elementor-grid\" role=\"list\">"
+   ]
+  },
+  {
+   "id": "button-name",
+   "impact": "critical",
+   "help": "Buttons must have discernible text",
+   "count": 4,
+   "examples": [
+    ".menu-canvas > .menu-toggle :: <button class=\"menu-toggle\">\n<span></span>\n</button>",
+    "#menu-duplicate-pages-menu-1 > .menu-item-23332.menu-item-type-custom.menu-item-object-custom > .dropdown-toggle :: <button class=\"dropdown-toggle\"></button>",
+    "#menu-duplicate-pages-menu-1 > .menu-item-23333.menu-item-type-custom.menu-item-object-custom > .dropdown-toggle :: <button class=\"dropdown-toggle\"></button>"
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 10,
+   "examples": [
+    ".elementor-element-6bf90ee > .elementor-widget-container > .ova-heading > .top-heading > .sub-title-wrapper > .sub-title :: <h3 class=\"sub-title\">Our Portfolio</h3>",
+    ".elementor-tab-mobile-title.elementor-active[aria-controls=\"elementor-tab-content-4941\"] :: <div class=\"elementor-tab-title elementor-tab-mobile-title elementor-active\" aria-selected=\"true\" data-tab=\"1\" role=\"tab\" tabindex=\"0\" aria-controls=\"elementor-",
+    ".e-loop-item-24679 > .elementor-element-f445b6d.flip-container[data-id=\"f445b6d\"] > .elementor-element-d88c0d3.flipper[data-id=\"d88c0d3\"] > .elementor-element-19f7da6.front[data-id=\"19f7da6\"] > .elementor-element-7a55177.e-flex[data-id=\"7a55177\"] > .elementor-element-a1cf3d8.e-flex[data-id=\"a1cf3d8\"] > .elementor-element-7c7c5f1.e-flex[data-id=\"7c7c5f1\"] > .elementor-element-3ae2391[data-id=\"3ae2391\"][data-widget_type=\"heading.default\"] > .elementor-heading-title.elementor-size-default :: <h2 class=\"elementor-heading-title elementor-size-default\">Open</h2>"
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "count": 1,
+   "examples": [
+    ".elementor-element-9ce16a9 > .elementor-widget-container > .ova-heading > .invert-color.top-heading > .sub-title-wrapper > .sub-title :: <h3 class=\"sub-title\">Our testimonials</h3>"
+   ]
+  },
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "help": "Document should have one main landmark",
+   "count": 2,
+   "examples": [
+    "html :: <html lang=\"en-US\" class=\"plt-desktop md\" mode=\"md\">",
+    "#inline-Hc3yxusjWOPRIC3zR6Pw html :: <html>"
+   ]
+  },
+  {
+   "id": "landmark-unique",
+   "impact": "moderate",
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "count": 2,
+   "examples": [
+    ".menu-canvas :: <nav class=\"menu-canvas\">",
+    ".elementor-element-8ea1ed3 > .e-n-carousel.swiper.swiper-initialized :: <div class=\"e-n-carousel swiper swiper-initialized swiper-horizontal swiper-pointer-events\" role=\"region\" aria-roledescription=\"carousel\" aria-label=\"Carousel\" "
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "count": 1,
+   "examples": [
+    ".elementor-element-8ea077a > a[href$=\"realoneinvest.com\"] :: <a href=\"https://realoneinvest.com\">"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "help": "All page content should be contained by landmarks",
+   "count": 76,
+   "examples": [
+    ".logo_mobile :: <img data-lazyloaded=\"1\" src=\"http://realoneinvest...\" data-src=\"http://realoneinvest...\" alt=\"realoneinvest.com\" class=\"logo_mobile entered ...\" style=\"width:a",
+    ".elementor-element-ca5a6ed :: <div class=\"elementor-element elementor-element-ca5a6ed elementor-widget elementor-widget-counter\" data-id=\"ca5a6ed\" data-element_type=\"widget\" data-e-type=\"wid",
+    ".elementor-element-43e53a4 :: <div class=\"elementor-element elementor-element-43e53a4 elementor-widget elementor-widget-counter\" data-id=\"43e53a4\" data-element_type=\"widget\" data-e-type=\"wid"
+   ]
+  }
+ ],
+ "https://realoneinvest.com/for-investment/platinum-ranch/@1440": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 5,
+   "examples": [
+    ".elementor-element-86ec26d > .elementor-widget-container > .ova-contact-info > .contact > .info > .item > a[href=\"tel:+1 (469)-649-1614 \"][title=\"address\"] :: <a href=\"tel:+1 (469)-649-1614 \" title=\"address\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t+1 (469)-649-1614\t\t\t\t\t\t\t\t\t\t\t\t</a>",
+    ".elementor-element-a50388a > .elementor-widget-container > .ova-contact-info > .contact > .info > .item > a[href=\"mailto:info@realoneinvest.com \"][title=\"address\"] :: <a href=\"mailto:info@realoneinvest.com \" title=\"address\">\n\t\t\t\t\t\t\t\t\t\t\t\t\tinfo@realoneinvest.com\t\t\t\t\t\t\t\t\t\t\t\t</a>",
+    ".elementor-element-34f47da > .elementor-widget-container > .ova-contact-info > .contact > .info > .item :: <li class=\"item\">\n\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t10030 Coit Rd, Suite 200, Frisco, TX 75035\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t</li>"
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "count": 1,
+   "examples": [
+    ".elementor-element-5db2a99 > .elementor-icon-box-wrapper > .elementor-icon-box-content > .elementor-icon-box-title :: <h3 class=\"elementor-icon-box-title\">\n\t\t\t\t\t\t<span>\n\t\t\t\t\t\t\tGunter, TX<br><small style=\"color: #000000 !important;text-transform: capitalize !important;font-weigh"
+   ]
+  },
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "help": "Document should have one main landmark",
+   "count": 2,
+   "examples": [
+    "html :: <html lang=\"en-US\" class=\"plt-desktop md\" mode=\"md\">",
+    "#inline-Hc3yxusjWOPRIC3zR6Pw html :: <html>"
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "count": 1,
+   "examples": [
+    ".elementor-element-8ea077a > a[href$=\"realoneinvest.com\"] :: <a href=\"https://realoneinvest.com\">"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "help": "All page content should be contained by landmarks",
+   "count": 37,
+   "examples": [
+    ".elementor-element-18b661d :: <div class=\"elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-18b661d\" data-id=\"18b661d\" data-element_type=\"column\" dat",
+    ".elementor-element-f6bc69b > .elementor-social-icons-wrapper.elementor-grid[role=\"list\"] > .elementor-grid-item[role=\"listitem\"]:nth-child(1) > .elementor-social-icon-facebook.elementor-repeater-item-d00ff94.elementor-social-icon > .elementor-screen-only :: <span class=\"elementor-screen-only\">Facebook</span>",
+    ".elementor-element-f6bc69b > .elementor-social-icons-wrapper.elementor-grid[role=\"list\"] > .elementor-grid-item[role=\"listitem\"]:nth-child(2) > .elementor-social-icon-instagram.elementor-repeater-item-a93bafb.elementor-social-icon > .elementor-screen-only :: <span class=\"elementor-screen-only\">Instagram</span>"
+   ]
+  }
+ ],
+ "https://realoneinvest.com/for-investment/platinum-ranch/@390": [
+  {
+   "id": "button-name",
+   "impact": "critical",
+   "help": "Buttons must have discernible text",
+   "count": 4,
+   "examples": [
+    ".menu-canvas > .menu-toggle :: <button class=\"menu-toggle\">\n            \t<span></span>\n            </button>",
+    "#menu-duplicate-pages-menu-1 > .menu-item-23332.menu-item-type-custom.menu-item-object-custom > .dropdown-toggle :: <button class=\"dropdown-toggle\"></button>",
+    "#menu-duplicate-pages-menu-1 > .menu-item-23333.menu-item-type-custom.menu-item-object-custom > .dropdown-toggle :: <button class=\"dropdown-toggle\"></button>"
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 2,
+   "examples": [
+    "#e-n-tab-title-422353871 > .e-n-tab-title-text :: <span class=\"e-n-tab-title-text\">\n\t\t\t\tOverview\t\t\t</span>",
+    "#inline-Hc3yxusjWOPRIC3zR6Pw p :: <p style=\"text-align: center;padding-left: 0px!important;\">SUBMIT</p>"
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "count": 1,
+   "examples": [
+    ".elementor-element-5db2a99 > .elementor-icon-box-wrapper > .elementor-icon-box-content > .elementor-icon-box-title :: <h3 class=\"elementor-icon-box-title\">\n\t\t\t\t\t\t<span>\n\t\t\t\t\t\t\tGunter, TX<br><small style=\"color: #000000 !important;text-transform: capitalize !important;font-weigh"
+   ]
+  },
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "help": "Document should have one main landmark",
+   "count": 2,
+   "examples": [
+    "html :: <html lang=\"en-US\" class=\"plt-desktop md\" mode=\"md\">",
+    "#inline-Hc3yxusjWOPRIC3zR6Pw html :: <html>"
+   ]
+  },
+  {
+   "id": "landmark-unique",
+   "impact": "moderate",
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "count": 1,
+   "examples": [
+    ".menu-canvas :: <nav class=\"menu-canvas\">"
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "count": 1,
+   "examples": [
+    ".elementor-element-8ea077a > a[href$=\"realoneinvest.com\"] :: <a href=\"https://realoneinvest.com\">"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "help": "All page content should be contained by landmarks",
+   "count": 29,
+   "examples": [
+    ".logo_mobile :: <img data-lazyloaded=\"1\" src=\"http://realoneinvest...\" data-src=\"http://realoneinvest...\" alt=\"realoneinvest.com\" class=\"logo_mobile entered ...\" style=\"width:a",
+    ".elementor-element-ffde1ab :: <div class=\"elementor-element el...\" data-id=\"ffde1ab\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{\"background_backgro...\">",
+    ".elementor-element-5db2a99 > .elementor-icon-box-wrapper > .elementor-icon-box-content :: <div class=\"elementor-icon-box-content\">\n\n\t\t\t\t\t\t\t\t\t<h3 class=\"elementor-icon-box-title\">\n\t\t\t\t\t\t<span>\n\t\t\t\t\t\t\tGunter, TX<br><small style=\"color: #000000 !importa"
+   ]
+  }
+ ],
+ "https://realoneinvest.com/eb5/@1440": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "help": "Elements must only use supported ARIA attributes",
+   "count": 2,
+   "examples": [
+    "#elementor-tab-title-2671 :: <div id=\"elementor-tab-title-2671\" class=\"elementor-tab-title elementor-active\" data-tab=\"1\" role=\"button\" aria-controls=\"elementor-tab-content-2671\" aria-expan",
+    "#elementor-tab-title-1031 :: <div id=\"elementor-tab-title-1031\" class=\"elementor-tab-title elementor-active\" data-tab=\"1\" role=\"button\" aria-controls=\"elementor-tab-content-1031\" aria-expan"
+   ]
+  },
+  {
+   "id": "aria-required-children",
+   "impact": "critical",
+   "help": "Certain ARIA roles must contain particular children",
+   "count": 1,
+   "examples": [
+    ".elementor-loop-container :: <div class=\"elementor-loop-container elementor-grid\" role=\"list\">"
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 26,
+   "examples": [
+    ".elementor-element-86ec26d > .elementor-widget-container > .ova-contact-info > .contact > .info > .item > a[href=\"tel:+1 (469)-649-1614 \"][title=\"address\"] :: <a href=\"tel:+1 (469)-649-1614 \" title=\"address\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t+1 (469)-649-1614\t\t\t\t\t\t\t\t\t\t\t\t</a>",
+    ".elementor-element-a50388a > .elementor-widget-container > .ova-contact-info > .contact > .info > .item > a[href=\"mailto:info@realoneinvest.com \"][title=\"address\"] :: <a href=\"mailto:info@realoneinvest.com \" title=\"address\">\n\t\t\t\t\t\t\t\t\t\t\t\t\tinfo@realoneinvest.com\t\t\t\t\t\t\t\t\t\t\t\t</a>",
+    ".elementor-element-34f47da > .elementor-widget-container > .ova-contact-info > .contact > .info > .item :: <li class=\"item\">\n\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t10030 Coit Rd, Suite 200, Frisco, TX 75035\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t</li>"
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "count": 1,
+   "examples": [
+    ".elementor-element-cd7a893 > .elementor-widget-container > .ova-heading > .top-heading > .sub-title-wrapper > .sub-title :: <h3 class=\"sub-title\">We Unlock Boundless Horizons:</h3>"
+   ]
+  },
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "help": "Document should have one main landmark",
+   "count": 2,
+   "examples": [
+    "html :: <html lang=\"en-US\" class=\"plt-desktop md\" mode=\"md\">",
+    "#inline-Hc3yxusjWOPRIC3zR6Pw html :: <html>"
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "count": 1,
+   "examples": [
+    ".elementor-element-8ea077a > a[href$=\"realoneinvest.com\"] :: <a href=\"https://realoneinvest.com\">"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "help": "All page content should be contained by landmarks",
+   "count": 91,
+   "examples": [
+    ".elementor-element-18b661d :: <div class=\"elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-18b661d\" data-id=\"18b661d\" data-element_type=\"column\" dat",
+    ".elementor-element-f6bc69b > .elementor-social-icons-wrapper.elementor-grid[role=\"list\"] > .elementor-grid-item[role=\"listitem\"]:nth-child(1) > .elementor-social-icon-facebook.elementor-repeater-item-d00ff94.elementor-social-icon > .elementor-screen-only :: <span class=\"elementor-screen-only\">Facebook</span>",
+    ".elementor-element-f6bc69b > .elementor-social-icons-wrapper.elementor-grid[role=\"list\"] > .elementor-grid-item[role=\"listitem\"]:nth-child(2) > .elementor-social-icon-instagram.elementor-repeater-item-a93bafb.elementor-social-icon > .elementor-screen-only :: <span class=\"elementor-screen-only\">Instagram</span>"
+   ]
+  }
+ ],
+ "https://realoneinvest.com/eb5/@390": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "help": "Elements must only use supported ARIA attributes",
+   "count": 2,
+   "examples": [
+    "#elementor-tab-title-2671 :: <div id=\"elementor-tab-title-2671\" class=\"elementor-tab-title elementor-active\" data-tab=\"1\" role=\"button\" aria-controls=\"elementor-tab-content-2671\" aria-expan",
+    "#elementor-tab-title-1031 :: <div id=\"elementor-tab-title-1031\" class=\"elementor-tab-title elementor-active\" data-tab=\"1\" role=\"button\" aria-controls=\"elementor-tab-content-1031\" aria-expan"
+   ]
+  },
+  {
+   "id": "aria-required-children",
+   "impact": "critical",
+   "help": "Certain ARIA roles must contain particular children",
+   "count": 1,
+   "examples": [
+    ".elementor-loop-container :: <div class=\"elementor-loop-container elementor-grid\" role=\"list\">"
+   ]
+  },
+  {
+   "id": "button-name",
+   "impact": "critical",
+   "help": "Buttons must have discernible text",
+   "count": 4,
+   "examples": [
+    ".menu-canvas > .menu-toggle :: <button class=\"menu-toggle\">\n            \t<span></span>\n            </button>",
+    "#menu-duplicate-pages-menu-1 > .menu-item-23332.menu-item-type-custom.menu-item-object-custom > .dropdown-toggle :: <button class=\"dropdown-toggle\"></button>",
+    "#menu-duplicate-pages-menu-1 > .current-menu-ancestor.current-menu-parent.menu-item-23333 > .dropdown-toggle :: <button class=\"dropdown-toggle\"></button>"
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 23,
+   "examples": [
+    ".elementor-element-cd7a893 > .elementor-widget-container > .ova-heading > .top-heading > .sub-title-wrapper > .sub-title :: <h3 class=\"sub-title\">We Unlock Boundless Horizons:</h3>",
+    ".e-loop-item-18094 > .elementor-element-f445b6d.flip-container[data-id=\"f445b6d\"] > .elementor-element-d88c0d3.flipper[data-id=\"d88c0d3\"] > .elementor-element-19f7da6.front[data-id=\"19f7da6\"] > .elementor-element-317626d.e-transform[data-id=\"317626d\"] > .elementor-heading-title.elementor-size-default :: <h2 class=\"elementor-heading-title elementor-size-default\">EB5</h2>",
+    ".e-loop-item-18094 > .elementor-element-f445b6d.flip-container[data-id=\"f445b6d\"] > .elementor-element-d88c0d3.flipper[data-id=\"d88c0d3\"] > .elementor-element-19f7da6.front[data-id=\"19f7da6\"] > .elementor-element-7a55177.e-flex[data-id=\"7a55177\"] > .elementor-element-a1cf3d8.e-flex[data-id=\"a1cf3d8\"] > .elementor-element-7c7c5f1.e-flex[data-id=\"7c7c5f1\"] > .elementor-element-3ae2391[data-id=\"3ae2391\"][data-widget_type=\"heading.default\"] > .elementor-heading-title.elementor-size-default :: <h2 class=\"elementor-heading-title elementor-size-default\">Fully Funded</h2>"
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "count": 1,
+   "examples": [
+    ".elementor-element-cd7a893 > .elementor-widget-container > .ova-heading > .top-heading > .sub-title-wrapper > .sub-title :: <h3 class=\"sub-title\">We Unlock Boundless Horizons:</h3>"
+   ]
+  },
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "help": "Document should have one main landmark",
+   "count": 2,
+   "examples": [
+    "html :: <html lang=\"en-US\" class=\"plt-desktop md\" mode=\"md\">",
+    "#inline-Hc3yxusjWOPRIC3zR6Pw html :: <html>"
+   ]
+  },
+  {
+   "id": "landmark-unique",
+   "impact": "moderate",
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "count": 1,
+   "examples": [
+    ".menu-canvas :: <nav class=\"menu-canvas\">"
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "count": 1,
+   "examples": [
+    ".elementor-element-8ea077a > a[href$=\"realoneinvest.com\"] :: <a href=\"https://realoneinvest.com\">"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "help": "All page content should be contained by landmarks",
+   "count": 83,
+   "examples": [
+    ".logo_mobile :: <img data-lazyloaded=\"1\" src=\"http://realoneinvest...\" data-src=\"http://realoneinvest...\" alt=\"realoneinvest.com\" class=\"logo_mobile entered ...\" style=\"width:a",
+    ".elementor-element-a8df068 :: <div class=\"elementor-element el...\" data-id=\"a8df068\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{\"background_backgro...\">",
+    ".elementor-element-8435068 :: <div class=\"elementor-element elementor-element-8435068 e-flex e-con-boxed wpr-particle-no wpr-jarallax-no wpr-parallax-no wpr-sticky-section-no wpr-equal-heigh"
+   ]
+  }
+ ],
+ "https://realoneinvest.com/fixed-income-fund/@1440": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "help": "Elements must only use supported ARIA attributes",
+   "count": 1,
+   "examples": [
+    "#elementor-tab-title-1241 :: <div id=\"elementor-tab-title-1241\" class=\"elementor-tab-title elementor-active\" data-tab=\"1\" role=\"button\" aria-controls=\"elementor-tab-content-1241\" aria-expan"
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 14,
+   "examples": [
+    ".elementor-element-86ec26d > .elementor-widget-container > .ova-contact-info > .contact > .info > .item > a[href=\"tel:+1 (469)-649-1614 \"][title=\"address\"] :: <a href=\"tel:+1 (469)-649-1614 \" title=\"address\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t+1 (469)-649-1614\t\t\t\t\t\t\t\t\t\t\t\t</a>",
+    ".elementor-element-a50388a > .elementor-widget-container > .ova-contact-info > .contact > .info > .item > a[href=\"mailto:info@realoneinvest.com \"][title=\"address\"] :: <a href=\"mailto:info@realoneinvest.com \" title=\"address\">\n\t\t\t\t\t\t\t\t\t\t\t\t\tinfo@realoneinvest.com\t\t\t\t\t\t\t\t\t\t\t\t</a>",
+    ".elementor-element-34f47da > .elementor-widget-container > .ova-contact-info > .contact > .info > .item :: <li class=\"item\">\n\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t10030 Coit Rd, Suite 200, Frisco, TX 75035\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t</li>"
+   ]
+  },
+  {
+   "id": "empty-heading",
+   "impact": "minor",
+   "help": "Headings should not be empty",
+   "count": 3,
+   "examples": [
+    ".elementor-repeater-item-0232f9b > .wpr-feature-list-content-wrap > .wpr-feature-list-title :: <h2 class=\"wpr-feature-list-title\"><a class=\"wpr-feature-list-url\" target=\"_blank\" rel=\"nofollow\"></a></h2>",
+    ".elementor-repeater-item-da35104 > .wpr-feature-list-content-wrap > .wpr-feature-list-title :: <h2 class=\"wpr-feature-list-title\"><a class=\"wpr-feature-list-url\" target=\"_blank\" rel=\"nofollow\"></a></h2>",
+    ".elementor-repeater-item-2e7afb7 > .wpr-feature-list-content-wrap > .wpr-feature-list-title :: <h2 class=\"wpr-feature-list-title\"><a class=\"wpr-feature-list-url\" target=\"_blank\" rel=\"nofollow\"></a></h2>"
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "count": 1,
+   "examples": [
+    ".elementor-element-1aeb22a > .elementor-widget-container > .ova-heading > .top-heading > .sub-title-wrapper > .sub-title :: <h3 class=\"sub-title\">Simple, Secure Process</h3>"
+   ]
+  },
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "help": "Document should have one main landmark",
+   "count": 2,
+   "examples": [
+    "html :: <html lang=\"en-US\" class=\"plt-desktop md\" mode=\"md\">",
+    "#inline-Hc3yxusjWOPRIC3zR6Pw html :: <html>"
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "count": 1,
+   "examples": [
+    ".elementor-element-8ea077a > a[href$=\"realoneinvest.com\"] :: <a href=\"https://realoneinvest.com\">"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "help": "All page content should be contained by landmarks",
+   "count": 76,
+   "examples": [
+    ".elementor-element-18b661d :: <div class=\"elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-18b661d\" data-id=\"18b661d\" data-element_type=\"column\" dat",
+    ".elementor-element-f6bc69b > .elementor-social-icons-wrapper.elementor-grid[role=\"list\"] > .elementor-grid-item[role=\"listitem\"]:nth-child(1) > .elementor-social-icon-facebook.elementor-repeater-item-d00ff94.elementor-social-icon > .elementor-screen-only :: <span class=\"elementor-screen-only\">Facebook</span>",
+    ".elementor-element-f6bc69b > .elementor-social-icons-wrapper.elementor-grid[role=\"list\"] > .elementor-grid-item[role=\"listitem\"]:nth-child(2) > .elementor-social-icon-instagram.elementor-repeater-item-a93bafb.elementor-social-icon > .elementor-screen-only :: <span class=\"elementor-screen-only\">Instagram</span>"
+   ]
+  }
+ ],
+ "https://realoneinvest.com/fixed-income-fund/@390": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "help": "Elements must only use supported ARIA attributes",
+   "count": 1,
+   "examples": [
+    "#elementor-tab-title-1241 :: <div id=\"elementor-tab-title-1241\" class=\"elementor-tab-title elementor-active\" data-tab=\"1\" role=\"button\" aria-controls=\"elementor-tab-content-1241\" aria-expan"
+   ]
+  },
+  {
+   "id": "button-name",
+   "impact": "critical",
+   "help": "Buttons must have discernible text",
+   "count": 4,
+   "examples": [
+    ".menu-canvas > .menu-toggle :: <button class=\"menu-toggle\">\n            \t<span></span>\n            </button>",
+    "#menu-duplicate-pages-menu-1 > .menu-item-23332.menu-item-type-custom.menu-item-object-custom > .dropdown-toggle :: <button class=\"dropdown-toggle\"></button>",
+    "#menu-duplicate-pages-menu-1 > .current-menu-ancestor.current-menu-parent.menu-item-23333 > .dropdown-toggle :: <button class=\"dropdown-toggle\"></button>"
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 11,
+   "examples": [
+    "#elementor-tab-title-1241 > .elementor-accordion-title :: <a class=\"elementor-accordion-title\" tabindex=\"0\">Land Acquisitions</a>",
+    ".eyebrow :: <span class=\"eyebrow\">One of Our Official Collaborations</span>",
+    ".cta :: <a href=\"https://realoneinvest.com/collaboration/\" class=\"cta\">Learn About Our Collaboration →</a>"
+   ]
+  },
+  {
+   "id": "empty-heading",
+   "impact": "minor",
+   "help": "Headings should not be empty",
+   "count": 3,
+   "examples": [
+    ".elementor-repeater-item-0232f9b > .wpr-feature-list-content-wrap > .wpr-feature-list-title :: <h2 class=\"wpr-feature-list-title\"><a class=\"wpr-feature-list-url\" target=\"_blank\" rel=\"nofollow\"></a></h2>",
+    ".elementor-repeater-item-da35104 > .wpr-feature-list-content-wrap > .wpr-feature-list-title :: <h2 class=\"wpr-feature-list-title\"><a class=\"wpr-feature-list-url\" target=\"_blank\" rel=\"nofollow\"></a></h2>",
+    ".elementor-repeater-item-2e7afb7 > .wpr-feature-list-content-wrap > .wpr-feature-list-title :: <h2 class=\"wpr-feature-list-title\"><a class=\"wpr-feature-list-url\" target=\"_blank\" rel=\"nofollow\"></a></h2>"
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "count": 1,
+   "examples": [
+    ".elementor-element-1aeb22a > .elementor-widget-container > .ova-heading > .top-heading > .sub-title-wrapper > .sub-title :: <h3 class=\"sub-title\">Simple, Secure Process</h3>"
+   ]
+  },
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "help": "Document should have one main landmark",
+   "count": 2,
+   "examples": [
+    "html :: <html lang=\"en-US\" class=\"plt-desktop md\" mode=\"md\">",
+    "#inline-Hc3yxusjWOPRIC3zR6Pw html :: <html>"
+   ]
+  },
+  {
+   "id": "landmark-unique",
+   "impact": "moderate",
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "count": 1,
+   "examples": [
+    ".menu-canvas :: <nav class=\"menu-canvas\">"
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "count": 1,
+   "examples": [
+    ".elementor-element-8ea077a > a[href$=\"realoneinvest.com\"] :: <a href=\"https://realoneinvest.com\">"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "help": "All page content should be contained by landmarks",
+   "count": 68,
+   "examples": [
+    ".logo_mobile :: <img data-lazyloaded=\"1\" src=\"http://realoneinvest...\" data-src=\"http://realoneinvest...\" alt=\"realoneinvest.com\" class=\"logo_mobile entered ...\" style=\"width:a",
+    ".elementor-element-0c7302c :: <div class=\"elementor-element el...\" data-id=\"0c7302c\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{\"background_backgro...\">",
+    ".elementor-element-1d5b53c :: <div class=\"elementor-element elementor-element-1d5b53c e-con-full e-flex wpr-particle-no wpr-jarallax-no wpr-parallax-no wpr-sticky-section-no wpr-equal-height"
+   ]
+  }
+ ],
+ "https://realoneinvest.com/contact-us/@1440": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 10,
+   "examples": [
+    ".elementor-element-86ec26d > .elementor-widget-container > .ova-contact-info > .contact > .info > .item > a[href=\"tel:+1 (469)-649-1614 \"][title=\"address\"] :: <a href=\"tel:+1 (469)-649-1614 \" title=\"address\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t+1 (469)-649-1614\t\t\t\t\t\t\t\t\t\t\t\t</a>",
+    ".elementor-element-a50388a > .elementor-widget-container > .ova-contact-info > .contact > .info > .item > a[href=\"mailto:info@realoneinvest.com \"][title=\"address\"] :: <a href=\"mailto:info@realoneinvest.com \" title=\"address\">\n\t\t\t\t\t\t\t\t\t\t\t\t\tinfo@realoneinvest.com\t\t\t\t\t\t\t\t\t\t\t\t</a>",
+    ".elementor-element-34f47da > .elementor-widget-container > .ova-contact-info > .contact > .info > .item :: <li class=\"item\">\n\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t10030 Coit Rd, Suite 200, Frisco, TX 75035\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t</li>"
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "count": 1,
+   "examples": [
+    ".elementor-element-cbbccf6 > .elementor-widget-container > .ova-heading > .top-heading > .sub-title-wrapper > h3 :: <h3 class=\"sub-title\">Get in touch</h3>"
+   ]
+  },
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "help": "Document should have one main landmark",
+   "count": 4,
+   "examples": [
+    "html :: <html lang=\"en-US\" class=\"plt-desktop md\" mode=\"md\">",
+    "#inline-zMKCoj7GjVOvKfCtNItE html :: <html>",
+    ".elementor-custom-embed > iframe html :: <html>"
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "count": 1,
+   "examples": [
+    ".elementor-element-8ea077a > a[href$=\"realoneinvest.com\"] :: <a href=\"https://realoneinvest.com\">"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "help": "All page content should be contained by landmarks",
+   "count": 49,
+   "examples": [
+    ".elementor-element-18b661d :: <div class=\"elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-18b661d\" data-id=\"18b661d\" data-element_type=\"column\" dat",
+    ".elementor-element-f6bc69b > .elementor-social-icons-wrapper.elementor-grid[role=\"list\"] > .elementor-grid-item[role=\"listitem\"]:nth-child(1) > .elementor-social-icon-facebook.elementor-repeater-item-d00ff94.elementor-social-icon > .elementor-screen-only :: <span class=\"elementor-screen-only\">Facebook</span>",
+    ".elementor-element-f6bc69b > .elementor-social-icons-wrapper.elementor-grid[role=\"list\"] > .elementor-grid-item[role=\"listitem\"]:nth-child(2) > .elementor-social-icon-instagram.elementor-repeater-item-a93bafb.elementor-social-icon > .elementor-screen-only :: <span class=\"elementor-screen-only\">Instagram</span>"
+   ]
+  }
+ ],
+ "https://realoneinvest.com/contact-us/@390": [
+  {
+   "id": "button-name",
+   "impact": "critical",
+   "help": "Buttons must have discernible text",
+   "count": 4,
+   "examples": [
+    ".menu-canvas > .menu-toggle :: <button class=\"menu-toggle\">\n            \t<span></span>\n            </button>",
+    "#menu-duplicate-pages-menu-1 > .menu-item-23332.menu-item-type-custom.menu-item-object-custom > .dropdown-toggle :: <button class=\"dropdown-toggle\"></button>",
+    "#menu-duplicate-pages-menu-1 > .menu-item-23333.menu-item-type-custom.menu-item-object-custom > .dropdown-toggle :: <button class=\"dropdown-toggle\"></button>"
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "count": 6,
+   "examples": [
+    ".elementor-element-cbbccf6 > .elementor-widget-container > .ova-heading > .top-heading > .sub-title-wrapper > h3 :: <h3 class=\"sub-title\">Get in touch</h3>",
+    ".elementor-element-b225744 > .elementor-widget-container > .ova-contact-info > .contact > .label :: <div class=\"label\">\n\t\t\t\t\t\t\tHave any question?\t\t\t\t\t\t</div>",
+    ".elementor-element-dfcb5b7 > .elementor-widget-container > .ova-contact-info > .contact > .label :: <div class=\"label\">\n\t\t\t\t\t\t\tWrite email\t\t\t\t\t\t</div>"
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "count": 1,
+   "examples": [
+    ".elementor-element-cbbccf6 > .elementor-widget-container > .ova-heading > .top-heading > .sub-title-wrapper > h3 :: <h3 class=\"sub-title\">Get in touch</h3>"
+   ]
+  },
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "help": "Document should have one main landmark",
+   "count": 4,
+   "examples": [
+    "html :: <html lang=\"en-US\" class=\"plt-desktop md\" mode=\"md\">",
+    "#inline-zMKCoj7GjVOvKfCtNItE html :: <html>",
+    ".elementor-custom-embed > iframe html :: <html>"
+   ]
+  },
+  {
+   "id": "landmark-unique",
+   "impact": "moderate",
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "count": 1,
+   "examples": [
+    ".menu-canvas :: <nav class=\"menu-canvas\">"
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "help": "Links must have discernible text",
+   "count": 1,
+   "examples": [
+    ".elementor-element-8ea077a > a[href$=\"realoneinvest.com\"] :: <a href=\"https://realoneinvest.com\">"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "help": "All page content should be contained by landmarks",
+   "count": 42,
+   "examples": [
+    ".logo_mobile :: <img data-lazyloaded=\"1\" src=\"http://realoneinvest...\" data-src=\"http://realoneinvest...\" alt=\"realoneinvest.com\" class=\"logo_mobile entered ...\" style=\"width:a",
+    ".elementor-element-39dff35 :: <div class=\"elementor-element el...\" data-id=\"39dff35\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{\"background_backgro...\">",
+    ".elementor-element-cbbccf6 :: <div class=\"elementor-element elementor-element-cbbccf6 elementor-widget elementor-widget-prooty_elementor_heading\" data-id=\"cbbccf6\" data-element_type=\"widget\""
+   ]
+  }
+ ]
+}
