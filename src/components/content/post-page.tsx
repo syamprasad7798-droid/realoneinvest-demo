@@ -7,6 +7,7 @@ import { post, posts } from "@/lib/content";
 import { localImage } from "@/lib/links";
 import { site } from "@/lib/site";
 import { ConnectBlock } from "@/components/content/cta";
+import { LeadForm } from "@/components/content/lead-form";
 import { PostBody } from "@/components/content/post-body";
 import { PostCard, formatDate, postHref } from "@/components/content/post-card";
 import { Container } from "@/components/site/container";
@@ -70,6 +71,12 @@ export function PostPage({ section, slug }: { section: Post["section"]; slug: st
         )}
         <Container className="max-w-3xl pb-16">
           <PostBody html={p.bodyHtml} />
+          <aside aria-labelledby="enquiry" className="mt-14 rounded-2xl bg-paper p-6 sm:p-8">
+            <h2 id="enquiry" className="text-2xl font-semibold">Enquiry Form</h2>
+            <div className="mt-4 rounded-xl bg-white p-1.5">
+              <LeadForm src={site.forms.enquiry} title="Enquiry Form" height={640} />
+            </div>
+          </aside>
         </Container>
       </article>
       {more.length > 0 && (

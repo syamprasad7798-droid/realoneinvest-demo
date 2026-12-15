@@ -7,8 +7,6 @@ import { PageHero, ConnectBlock } from "@/components/content/cta";
 import { InsightsGrid, type PostSummary } from "@/components/content/insights-grid";
 import { formatDate, postHref } from "@/components/content/post-card";
 import { Container } from "@/components/site/container";
-import { LeadForm } from "@/components/content/lead-form";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "RealOne Insights Hub",
@@ -50,14 +48,6 @@ export default function InsightsPage() {
           <Suspense fallback={<div className="h-96" />}>
             <InsightsGrid posts={list} />
           </Suspense>
-        </Container>
-      </section>
-      <section className="py-14 sm:py-20">
-        <Container className="max-w-3xl">
-          <h2 className="text-3xl font-semibold">Newsletter</h2>
-          <div className="mt-6 rounded-2xl bg-white p-2 ring-1 ring-border">
-            <LeadForm src={site.forms.newsletter} title="Newsletter sign-up" height={420} />
-          </div>
         </Container>
       </section>
       <ConnectBlock />

@@ -3,7 +3,9 @@ import { mapHref } from "@/lib/links";
 
 /** WordPress post HTML, sanitized at build time, with old links rewritten and missing images dropped. */
 export function cleanWpHtml(html: string) {
-  return sanitizeHtml(html, {
+  // Embedded PDF brochures become a download link (the files are re-hosted under /media).
+  const withPdfLinks = html.replace(/<iframe[^>]*src="([^"]+\.pdf)"[^>]*>[\s\S]*?<\/iframe>/gi, (_m, src: string) => `<p><a href="${src}">Download the brochure (PDF)</a></p>`);
+  return sanitizeHtml(withPdfLinks, {
     allowedTags: [
       "h2", "h3", "h4", "h5", "h6", "p", "a", "ul", "ol", "li", "strong", "b", "em", "i", "blockquote",
       "figure", "figcaption", "img", "table", "thead", "tbody", "tr", "th", "td", "br", "hr", "span", "iframe",
@@ -22,7 +24,8 @@ export function cleanWpHtml(html: string) {
       img: (tagName, attribs) => ({ tagName, attribs: { ...attribs, loading: "lazy", decoding: "async" } }),
       iframe: (tagName, attribs) => ({ tagName, attribs: { ...attribs, loading: "lazy", title: attribs.title || "Embedded video" } }),
     },
-    exclusiveFilter: (frame) => (frame.tag === "img" && !String(frame.attribs.src || "").startsWith("/media/")) || (frame.tag === "p" && !frame.text.trim() && !frame.mediaChildren.length),
+    exclusiveFilter: (frame) =>
+      (frame.tag === "a" && !frame.text.trim() && !frame.mediaChildren.length) || (frame.tag === "img" && !String(frame.attribs.src || "").startsWith("/media/")) || (frame.tag === "p" && !frame.text.trim() && !frame.mediaChildren.length),
   });
 }
 

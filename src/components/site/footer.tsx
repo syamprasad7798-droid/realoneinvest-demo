@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { Container } from "./container";
+import { LeadForm } from "@/components/content/lead-form";
 
 const columns = [
   {
@@ -42,6 +43,14 @@ const columns = [
 export function SiteFooter() {
   return (
     <footer className="mt-auto bg-brand-950 text-white/80">
+      <div className="border-b border-white/10">
+        <Container className="grid items-center gap-6 py-10 lg:grid-cols-[1fr_1.4fr]">
+          <h2 className="font-serif text-2xl text-white">Newsletter</h2>
+          <div className="rounded-2xl bg-white p-1.5">
+            <LeadForm src={site.forms.newsletter} title="Newsletter" height={300} />
+          </div>
+        </Container>
+      </div>
       <Container className="grid gap-12 py-16 lg:grid-cols-[1.2fr_2fr]">
         <div>
           <div className="inline-block rounded-xl bg-white p-3">
@@ -62,6 +71,7 @@ export function SiteFooter() {
               <a className="hover:text-white" href={site.whatsappHref}>{site.whatsappDisplay}</a> (WhatsApp)
             </p>
           </address>
+          <a href={site.portalLogin} className="mt-6 inline-flex rounded-full bg-orange px-5 py-2.5 text-sm font-semibold text-ink hover:brightness-105">Invest Now</a>
         </div>
         <div className="grid gap-10 sm:grid-cols-3">
           {columns.map((c) => (

@@ -27,6 +27,7 @@ export function CmsPage({
   blocks,
   before,
   after,
+  connect,
 }: {
   pageKey: string;
   title: string;
@@ -35,6 +36,7 @@ export function CmsPage({
   blocks?: Block[];
   before?: React.ReactNode;
   after?: React.ReactNode;
+  connect?: React.ComponentProps<typeof ConnectBlock>;
 }) {
   const b = blocks ?? pageBlocks(pageKey);
   const lead = cleanDescription(page(pageKey).seo.description, pageKey);
@@ -44,7 +46,7 @@ export function CmsPage({
       {before}
       <RichPage blocks={b} />
       {after}
-      <ConnectBlock />
+      <ConnectBlock {...connect} />
     </>
   );
 }

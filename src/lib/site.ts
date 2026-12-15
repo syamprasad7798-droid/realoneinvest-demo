@@ -28,6 +28,8 @@ export const site = {
   forms: {
     contact: "https://api.leadconnectorhq.com/widget/form/zMKCoj7GjVOvKfCtNItE",
     newsletter: "https://api.leadconnectorhq.com/widget/form/Hc3yxusjWOPRIC3zR6Pw",
+    /** "Enquiry Form" shown on every blog post. */
+    enquiry: "https://api.leadconnectorhq.com/widget/form/OfSHZszwTctELCerwTYd",
   },
   ga4: "G-2KKPQXEN5J",
   /** New on this site (Srini, 2026-12-15). Details still TODO(content): research/open-questions.md #43. */

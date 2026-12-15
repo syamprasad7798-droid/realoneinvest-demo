@@ -1,13 +1,17 @@
-import redirectsData from "../../content/redirects.json";
+import redirectMap from "@/lib/redirect-map.json";
 
-const OLD_HOSTS = ["https://realoneinvest.com", "http://realoneinvest.com", "https://www.realoneinvest.com"];
-const map = new Map<string, string>();
-for (const r of redirectsData.redirects) {
-  map.set(r.source.toLowerCase(), r.destination);
-  map.set(r.source.toLowerCase().replace(/\/$/, ""), r.destination);
+const OLD_HOSTS = ["https://realoneinvest.com", "http://realoneinvest.com", "https://www.realoneinvest.com", "http://www.realoneinvest.com"];
+const redirects = redirectMap.redirects as Record<string, string>;
+
+function norm(path: string) {
+  let p = path;
+  try {
+    p = decodeURIComponent(p);
+  } catch {}
+  return p.toLowerCase().replace(/\/{2,}/g, "/").replace(/\/+$/, "") || "/";
 }
 
-/** Rewrite a link that points at the old WordPress site to its new path. External links pass through. */
+/** Rewrite a link that points at the old WordPress site to its new path (same map as proxy.ts). External links pass through. */
 export function mapHref(href: string): string {
   if (!href) return href;
   let path = href;
@@ -17,12 +21,14 @@ export function mapHref(href: string): string {
       break;
     }
   }
-  if (path === href && /^https?:/.test(href)) return href;
+  if (path === href && /^(https?:|mailto:|tel:)/.test(href)) return href;
   const [p, hash] = path.split("#");
   if (!p) return hash ? `#${hash}` : "/";
-  const target = map.get(p.toLowerCase()) ?? map.get(p.toLowerCase().replace(/\/$/, ""));
+  const [pathname, query] = p.split("?");
+  if (pathname.startsWith("/wp-content/uploads/")) return pathname.replace("/wp-content/uploads/", "/media/");
+  const target = redirects[norm(pathname)];
   if (target) return target;
-  return p.replace(/\/$/, "") || "/";
+  return (pathname.replace(/\/+$/, "") || "/") + (query ? `?${query}` : "") + (hash ? `#${hash}` : "");
 }
 
 /** Only images we host ourselves are rendered; old-site images that 404 are skipped. */

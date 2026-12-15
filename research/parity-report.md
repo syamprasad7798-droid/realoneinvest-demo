@@ -1,0 +1,417 @@
+# Parity report
+
+Checked against http://localhost:3100. 876 found, 2 missing, 58 legacy-copy variants, 345 need a manual check.
+
+## Missing
+
+- [3] /invest/eb5 · Section: Fully Funded
+- [5]  · 2025-12-18 · Event · **SABA CATALYST 2025** (`%f0%9d%97%a6%f0%9d%97%94%f0%9d%97%95%f0%9d%97%94-%f0%9d%97%96%f0%9d%97%94%f0%9d%97%a7%f0%9d%97%94%f0%9d%97%9f%f0%9d%97%ac%f0%9d%97%a6%f0%9d%97%a7-%f0%9d%9f%ae%f0%9d%9f%ac%f0%9d%9f%ae%f0%9d%9f%b1` → `/community/%f0%9d%97%a6%f0%9d%97%94%f0%9d%97%95%f0%9d%97%94-%f0%9d%97%96%f0%9d%97%94%f0%9d%97%a7%f0%9d%97%94%f0%9d%97%9f%f0%9d%97%ac%f0%9d%97%a6%f0%9d%97%a7-%f0%9d%9f%ae%f0%9d%9f%ac%f0%9d%9f%ae%f0%9d%9f%b1`), body + featured image + meta
+
+## Legacy-copy variants (old /listing/ and /apartment/ duplicates; see open-questions §C)
+
+- [4] /invest/offerings/anvaya-lexington-park · Location: Frisco,TX,75035
+- [4] /invest/offerings/anvaya-lexington-park · Capital Raising: $20 M
+- [4] /invest/offerings/anvaya-lexington-park · Project Duration: 3 years
+- [4] /invest/offerings/anvaya-lexington-park · Expected Returns: 4%
+- [4] /properties/for-lease/custer-main-business-park · Total Area: 2,000-12,000 sq ft
+- [4] /properties/for-sale/coit-main · Location: Main & Coit Intersection
+- [4] /properties/for-sale/coit-main · Price: $43 - $45/sq ft
+- [4] /properties/for-sale/coit-main · Total Area: 2,000-12,000 sq ft
+- [4] /properties/for-sale/stacy-alma · Location: Stacy Rd and Alma Dr Intersection
+- [4] /properties/for-sale/stacy-alma · Price: $40 - $43/sq ft
+- [4] /properties/for-sale/stacy-alma · Total Area: 4,000 sq ft
+- [4] /invest/offerings/little-elm-lake-front · Location: 305 E. Eldorado Parkway
+- [4] /invest/offerings/little-elm-lake-front · Property Type: Restaurant, Retail
+- [4] /invest/offerings/little-elm-lake-front · Price: $370/sq ft
+- [4] /invest/offerings/little-elm-lake-front · Total Area: 4,000 sq ft
+- [4] /invest/offerings/little-elm-lake-front · Size: 4000 SF | Zoned Commercial
+- [4] /invest/offerings/little-elm-lake-front · Type: New Construction | Tenant Improvement (TI) Package Available
+- [4] /invest/offerings/little-elm-lake-front · Availability: Restaurant and Retail
+- [4] /invest/offerings/little-elm-lake-front · Location: 305 E. Eldorado Pkwy, Little Elm, TX
+- [4] /invest/offerings/little-elm-lake-front · Accessibility: Great Visibility and Access to Eldorado Parkway
+- [4] /invest/offerings/little-elm-lake-front · Delivery: Available – Immediate Move In
+- [4] /properties/for-sale/lexington-park_retail · Price: $440 - $470/sq ft
+- [4] /properties/for-sale/lexington-park_retail · Total Area: 6,400-14,650 sq ft
+- [4] /properties/for-sale/custer-main-park · Total Area: 10,000-12,000 sq ft
+- [4] /properties/for-lease/coit-main · Location: Main & Coit Intersection
+- [4] /properties/for-lease/coit-main · Total Area: 2,000-12,000 sq ft
+- [4] /properties/for-lease/stacy-alma · Location: Stacy Rd & Alma Dr Intersection
+- [4] /properties/for-lease/stacy-alma · Price: $470/sq ft
+- [4] /properties/for-lease/stacy-alma · Total Area: 10,000-12,000 sq ft
+- [4] /properties/for-sale/lexington-park_medical-office · Price: $385-$395/sq ft
+- [4] /properties/for-sale/lexington-park_medical-office · Total Area: 3,400-8,250 sq ft
+- [4] /properties/for-sale/lexington-park_restaurant · Price: $520/sq ft
+- [4] /properties/for-sale/lexington-park_restaurant · Total Area: 1,200-5,500 sq ft
+- [4] /invest/offerings/gates-of-tioga · Strategic Location: Hard Corner, situated off Highway FM 121 (proposed 6 lanes) and a major arterial road.
+- [4] /invest/offerings/bryson-ranch · Location: Pilot Point, TX
+- [4] /invest/offerings/anvaya-lexington-park · Total Finish out Cost: $445/sq ft
+- [4] /invest/offerings/anvaya-lexington-park · Project Avg Rent: $40+NNN/sq ft
+- [4] /invest/offerings/anvaya-lexington-park · Total Build sq ft: 24,000 sq ft
+- [4] /invest/offerings/little-elm-lake-front · Expected Returns: 70-80%
+- [4] /invest/offerings/lexington-phase-3 · Location: Coit Road
+- [4] /invest/offerings/lexington-phase-3 · Expected Returns: 70-80%
+- [4] /invest/offerings/lexington-phase-3 · Entity Name: Suniksha LexingtoN3 LP
+- [4] /invest/offerings/lexington-phase-1 · Price: $17.5/Sq.Ft
+- [4] /invest/offerings/gates-of-tioga · Strategic Location: Hard Corner, situated off Highway FM 121 (proposed 6 lanes) and a major arterial road.
+- [4] /properties/for-sale/custer-main-park · Project Duration: 36 Months
+- [4] /properties/for-sale/custer-main-park · Expected Returns: 25% AAR
+- [4] /properties/for-sale/custer-main-park · Entity Name: ARO CUSTER MAIN PARK LLC
+- [4] /invest/offerings/little-elm-lake-front · Size: 4000 SF | Zoned Commercial
+- [4] /invest/offerings/custer-main-park · Size: 6.3 Acres | Zoned Commercial.
+- [4] /invest/offerings/custer-main-park · Type: New Construction | Tenant Improvement (TI)
+- [4] /invest/offerings/custer-main-park · Availability: Restaurant, Retail and Office Spaces.
+- [4] /invest/offerings/custer-main-park · Location: Frisco, TX – One of the Fastest-Growing Cities in the U.S.
+- [4] /invest/offerings/custer-main-park · Intersection: Main & Custer Intersection adjacent to “Grove Master community”.
+- [4] /invest/offerings/custer-main-park · Delivery: Estimated Completion – Q1 2027.
+- [4] /invest/offerings/little-elm-lake-front · Expected Returns: 70-80%
+- [4] /invest/offerings/lexington-phase-3 · Expected Returns: 70-80%
+- [4] /invest/offerings/lexington-phase-3 · Entity Name: Suniksha LexingtoN3 LP
+- [4] /properties/for-lease/coit-main · Intersection: Coit & Main, Frisco Location
+
+## Manual check
+
+- [1]  · Top bar: phone, email, address (`content/_global-header-footer.md`)
+- [1]  · Social link: Facebook → https://www.facebook.com/RealoneInvest/
+- [1]  · Social link: Instagram → https://www.instagram.com/realoneinvest/?igsh=bjhjdmUxdHloMzJw
+- [1]  · Social link: X-twitter → https://x.com/RealOneInvest?t=71EiKBGIjVNKRW03lw6QAg&s=08
+- [1]  · Social link: Linkedin → https://www.linkedin.com/company/realoneinvest/?viewAsMember=true
+- [1]  · Social link: Youtube → https://www.youtube.com/@realoneinvest
+- [1]  · Social link: Whatsapp → https://wa.me/14694301699
+- [1]  · Main nav items (Home, About, Properties ▸ For Investment / For Lease / For Sale, Services ▸ Buyer services / EB5 / FIXED INCOME FUND / INVESTMENT ADVICE, Resources ▸ Realonehub / How It Works / Faqs / Investors Benefits, Contact Us) → new IA in `05-proposed-sitemap.md`
+- [1]  · "Sign In" → https://realoneinvest.cashflowportal.com/accounts/login (keep external portal)
+- [1]  · Footer founder block: "Srinivasulu Mupparaju / Founder & Visionary CEO, RealOneInvest" + tagline + "Invest Now" (portal)
+- [1]  · Footer newsletter (replace unrendered Forminator shortcode with the LeadConnector form)
+- [1]  · Footer legal links: Privacy Policy, Terms of Use; copyright line
+- [1]  · LeadConnector chat widget (site-wide)
+- [1]  · GA4 measurement ID G-2KKPQXEN5J (confirm it is the current property)
+- [1]  · Hero background video https://www.youtube.com/watch?v=EJljmLZaG_w (or a replacement Srini approves)
+- [2]  · LeadConnector (GoHighLevel) form `Hc3yxusjWOPRIC3zR6Pw` (on 263 pages)
+- [2]  · Elementor Pro form form `None` (on 263 pages) fields: form_fields[email]
+- [2]  · LeadConnector (GoHighLevel) form `OfSHZszwTctELCerwTYd` (on 61 pages)
+- [2]  · Royal Elementor Addons form form `None` (on 43 pages) fields: form_fields[name], form_fields[email], form_fields[message]
+- [2]  · WordPress comments form `commentform` (on 6 pages) fields: comment, author, email, url, wp-comment-cookies-consent, submit
+- [2]  · Elementor Pro form form `None` (on 2 pages) fields: form_fields[name], form_fields[email], form_fields[message]
+- [2]  · LeadConnector (GoHighLevel) form `zMKCoj7GjVOvKfCtNItE` (on 1 pages)
+- [2]  · Forminator (unrendered shortcode) form `12885` (on 1 pages)
+- [2]  · Investor portal links: every "Invest Now" / "Sign In" goes to realoneinvest.cashflowportal.com (offering-specific URLs listed per property below)
+- [2]  · Booking link https://go.realoneinvest.com/book-now/ ("Book A Call Now")
+- [2]  · WhatsApp link https://wa.me/14694301699
+- [3] /about · Meta title + description + OG tags
+- [3] /about · H1 / heading structure
+- [3] /about · All CTAs + destinations (table in content file)
+- [3] /about · All images (alt text written for each)
+- [3] /services/buyer · Meta title + description + OG tags
+- [3] /services/buyer · H1 / heading structure
+- [3] /services/buyer · All CTAs + destinations (table in content file)
+- [3] /services/buyer · All images (alt text written for each)
+- [3] /invest/self-directed-ira · Meta title + description + OG tags
+- [3] /invest/self-directed-ira · H1 / heading structure
+- [3] /invest/self-directed-ira · All CTAs + destinations (table in content file)
+- [3] /invest/self-directed-ira · All images (alt text written for each)
+- [3] /contact · Meta title + description + OG tags
+- [3] /contact · H1 / heading structure
+- [3] /contact · All CTAs + destinations (table in content file)
+- [3] /contact · All images (alt text written for each)
+- [3] /invest/eb5 · Meta title + description + OG tags
+- [3] /invest/eb5 · H1 / heading structure
+- [3] /invest/eb5 · All CTAs + destinations (table in content file)
+- [3] /invest/eb5 · All images (alt text written for each)
+- [3] /invest/faqs · Meta title + description + OG tags
+- [3] /invest/faqs · H1 / heading structure
+- [3] /invest/faqs · All CTAs + destinations (table in content file)
+- [3] /invest/faqs · All images (alt text written for each)
+- [3] /invest/fixed-income-fund · Meta title + description + OG tags
+- [3] /invest/fixed-income-fund · H1 / heading structure
+- [3] /invest/fixed-income-fund · All CTAs + destinations (table in content file)
+- [3] /invest/fixed-income-fund · All images (alt text written for each)
+- [3] /invest/funds · Meta title + description + OG tags
+- [3] /invest/funds · H1 / heading structure
+- [3] /invest/funds · All CTAs + destinations (table in content file)
+- [3] /invest/funds · All images (alt text written for each)
+- [3] / · Meta title + description + OG tags
+- [3] / · H1 / heading structure
+- [3] / · All CTAs + destinations (table in content file)
+- [3] / · All images (alt text written for each)
+- [3] /invest/how-it-works · Meta title + description + OG tags
+- [3] /invest/how-it-works · H1 / heading structure
+- [3] /invest/how-it-works · All CTAs + destinations (table in content file)
+- [3] /invest/how-it-works · All images (alt text written for each)
+- [3] /services/investment-advice · Meta title + description + OG tags
+- [3] /services/investment-advice · H1 / heading structure
+- [3] /services/investment-advice · All CTAs + destinations (table in content file)
+- [3] /services/investment-advice · All images (alt text written for each)
+- [3] /invest/investor-benefits · Meta title + description + OG tags
+- [3] /invest/investor-benefits · H1 / heading structure
+- [3] /invest/investor-benefits · All CTAs + destinations (table in content file)
+- [3] /invest/investor-benefits · All images (alt text written for each)
+- [3] /privacy · Meta title + description + OG tags
+- [3] /privacy · H1 / heading structure
+- [3] /privacy · All CTAs + destinations (table in content file)
+- [3] /privacy · All images (alt text written for each)
+- [3] /community · Meta title + description + OG tags
+- [3] /community · H1 / heading structure
+- [3] /community · All CTAs + destinations (table in content file)
+- [3] /community · All images (alt text written for each)
+- [3] /services/seller · Meta title + description + OG tags
+- [3] /services/seller · H1 / heading structure
+- [3] /services/seller · All CTAs + destinations (table in content file)
+- [3] /services/seller · All images (alt text written for each)
+- [3] /terms · Meta title + description + OG tags
+- [3] /terms · H1 / heading structure
+- [3] /terms · All CTAs + destinations (table in content file)
+- [3] /terms · All images (alt text written for each)
+- [4] /invest/offerings/gunter-pride-estates · Full detail text (58 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/gunter-pride-estates · 4 gallery images
+- [4] /invest/offerings/gates-of-tioga · Full detail text (54 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/gates-of-tioga · 4 gallery images
+- [4] /invest/offerings/grove-phase-2 · Full detail text (36 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/grove-phase-2 · 3 gallery images
+- [4] /invest/offerings/custer-main-park · Full detail text (50 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/custer-main-park · 4 gallery images
+- [4] /invest/offerings/bryson-ranch · Full detail text (50 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/bryson-ranch · 4 gallery images
+- [4] /invest/offerings/anvaya-lexington-park · Full detail text (57 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/anvaya-lexington-park · 3 gallery images
+- [4] /invest/offerings/little-elm-lake-front · Full detail text (58 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/little-elm-lake-front · 4 gallery images
+- [4] /invest/offerings/lexington-phase-3 · Full detail text (57 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/lexington-phase-3 · 4 gallery images
+- [4] /invest/offerings/lexington-phase-2 · Full detail text (56 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/lexington-phase-2 · 4 gallery images
+- [4] /invest/offerings/lexington-phase-1 · Full detail text (59 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/lexington-phase-1 · 4 gallery images
+- [4] /invest/offerings/platinum-ranch-tract-2 · Full detail text (56 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/platinum-ranch-tract-2 · 4 gallery images
+- [4] /invest/offerings/platinum-ranch · Full detail text (56 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/platinum-ranch · 4 gallery images
+- [4] /invest/offerings/crooked-cross-tract-1-2 · Full detail text (55 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/crooked-cross-tract-1-2 · 4 gallery images
+- [4] /invest/offerings/coit-380 · Full detail text (35 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/coit-380 · 4 gallery images
+- [4] /properties/for-sale/realone-square · Property ID:
+- [4] /properties/for-sale/realone-square · No of units:
+- [4] /properties/for-sale/realone-square · Stories:
+- [4] /properties/for-sale/realone-square · Full detail text (17 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/realone-square · 4 gallery images
+- [4] /properties/for-sale/realone-square · Map location
+- [4] /properties/for-sale/platinum-ranch-tract-6 · Property ID:
+- [4] /properties/for-sale/platinum-ranch-tract-6 · No of units:
+- [4] /properties/for-sale/platinum-ranch-tract-6 · Stories:
+- [4] /properties/for-sale/platinum-ranch-tract-6 · Full detail text (22 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/platinum-ranch-tract-6 · 3 gallery images
+- [4] /properties/for-sale/platinum-ranch-tract-6 · Map location
+- [4] /properties/for-sale/platinum-ranch-tract-2 · Property ID:
+- [4] /properties/for-sale/platinum-ranch-tract-2 · No of units:
+- [4] /properties/for-sale/platinum-ranch-tract-2 · Stories:
+- [4] /properties/for-sale/platinum-ranch-tract-2 · Full detail text (22 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/platinum-ranch-tract-2 · 4 gallery images
+- [4] /properties/for-sale/platinum-ranch-tract-2 · Map location
+- [4] /properties/for-sale/bryson-ranch · No of units:
+- [4] /properties/for-sale/bryson-ranch · Stories:
+- [4] /properties/for-sale/bryson-ranch · Full detail text (21 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/bryson-ranch · 4 gallery images
+- [4] /properties/for-sale/bryson-ranch · Map location
+- [4] /properties/for-sale/lexington-park_restaurant · Full detail text (31 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/lexington-park_restaurant · 3 gallery images
+- [4] /properties/for-sale/lexington-park_restaurant · Map location
+- [4] /properties/for-sale/lexington-park_medical-office · Full detail text (29 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/lexington-park_medical-office · 3 gallery images
+- [4] /properties/for-sale/lexington-park_medical-office · Map location
+- [4] /properties/for-sale/stacy-alma · No of units:
+- [4] /properties/for-sale/stacy-alma · Stories:
+- [4] /properties/for-sale/stacy-alma · Full detail text (26 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/stacy-alma · 3 gallery images
+- [4] /properties/for-sale/stacy-alma · Map location
+- [4] /properties/for-sale/coit-main · No of units:
+- [4] /properties/for-sale/coit-main · Stories:
+- [4] /properties/for-sale/coit-main · Full detail text (26 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/coit-main · 3 gallery images
+- [4] /properties/for-sale/coit-main · Map location
+- [4] /properties/for-sale/custer-main-park · No of units:
+- [4] /properties/for-sale/custer-main-park · Stories:
+- [4] /properties/for-sale/custer-main-park · Full detail text (28 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/custer-main-park · 3 gallery images
+- [4] /properties/for-sale/custer-main-park · Map location
+- [4] /properties/for-sale/lexington-park_retail · Full detail text (28 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/lexington-park_retail · 3 gallery images
+- [4] /properties/for-sale/lexington-park_retail · Map location
+- [4] /properties/for-lease/realone-square-coit-380 · No of units:
+- [4] /properties/for-lease/realone-square-coit-380 · Stories:
+- [4] /properties/for-lease/realone-square-coit-380 · Full detail text (22 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-lease/realone-square-coit-380 · 4 gallery images
+- [4] /properties/for-lease/realone-square-coit-380 · Map location
+- [4] /properties/for-lease/stacy-alma · No of units:
+- [4] /properties/for-lease/stacy-alma · Stories:
+- [4] /properties/for-lease/stacy-alma · Full detail text (24 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-lease/stacy-alma · 3 gallery images
+- [4] /properties/for-lease/stacy-alma · Map location
+- [4] /properties/for-lease/coit-main · No of units:
+- [4] /properties/for-lease/coit-main · Stories:
+- [4] /properties/for-lease/coit-main · Full detail text (23 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-lease/coit-main · 3 gallery images
+- [4] /properties/for-lease/coit-main · Map location
+- [4] /properties/for-lease/custer-main-business-park · No of units:
+- [4] /properties/for-lease/custer-main-business-park · Stories:
+- [4] /properties/for-lease/custer-main-business-park · Full detail text (28 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-lease/custer-main-business-park · 3 gallery images
+- [4] /properties/for-lease/custer-main-business-park · Map location
+- [4] /invest/offerings/anvaya-lexington-park · Full detail text (7 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/anvaya-lexington-park · 2 gallery images
+- [4] /invest/offerings/anvaya-lexington-park · Map location
+- [4] /properties/for-lease/custer-main-business-park · Full detail text (30 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-lease/custer-main-business-park · 4 gallery images
+- [4] /properties/for-lease/custer-main-business-park · Map location
+- [4] /properties/for-sale/coit-main · Full detail text (22 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/coit-main · 4 gallery images
+- [4] /properties/for-sale/coit-main · Map location
+- [4] /properties/for-sale/stacy-alma · Full detail text (23 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/stacy-alma · 3 gallery images
+- [4] /properties/for-sale/stacy-alma · Map location
+- [4] /invest/offerings/little-elm-lake-front · Full detail text (29 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/little-elm-lake-front · 3 gallery images
+- [4] /invest/offerings/little-elm-lake-front · Map location
+- [4] /properties/for-sale/lexington-park_retail · Full detail text (41 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/lexington-park_retail · 3 gallery images
+- [4] /properties/for-sale/lexington-park_retail · Map location
+- [4] /properties/for-sale/custer-main-park · Full detail text (30 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/custer-main-park · 3 gallery images
+- [4] /properties/for-sale/custer-main-park · Map location
+- [4] /properties/for-lease/coit-main · Full detail text (29 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-lease/coit-main · 3 gallery images
+- [4] /properties/for-lease/coit-main · Map location
+- [4] /properties/for-lease/stacy-alma · Full detail text (30 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-lease/stacy-alma · 3 gallery images
+- [4] /properties/for-lease/stacy-alma · Map location
+- [4] /properties/for-sale/lexington-park_medical-office · Full detail text (36 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/lexington-park_medical-office · 4 gallery images
+- [4] /properties/for-sale/lexington-park_medical-office · Map location
+- [4] /properties/for-sale/lexington-park_restaurant · Full detail text (39 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/lexington-park_restaurant · 4 gallery images
+- [4] /properties/for-sale/lexington-park_restaurant · Map location
+- [4] /invest/offerings/gunter-pride-estates · Full detail text (50 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/gunter-pride-estates · 4 gallery images
+- [4] /invest/offerings/gunter-pride-estates · Map location
+- [4] /invest/offerings/gates-of-tioga · Full detail text (65 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/gates-of-tioga · 4 gallery images
+- [4] /invest/offerings/gates-of-tioga · Map location
+- [4] /invest/offerings/grove-phase-2 · Full detail text (27 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/grove-phase-2 · 4 gallery images
+- [4] /invest/offerings/grove-phase-2 · Map location
+- [4] /invest/offerings/custer-main-park · Full detail text (45 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/custer-main-park · 4 gallery images
+- [4] /invest/offerings/custer-main-park · Map location
+- [4] /invest/offerings/bryson-ranch · Full detail text (45 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/bryson-ranch · 4 gallery images
+- [4] /invest/offerings/bryson-ranch · Map location
+- [4] /invest/offerings/anvaya-lexington-park · Full detail text (69 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/anvaya-lexington-park · 4 gallery images
+- [4] /invest/offerings/anvaya-lexington-park · Map location
+- [4] /invest/offerings/little-elm-lake-front · Full detail text (70 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/little-elm-lake-front · 4 gallery images
+- [4] /invest/offerings/little-elm-lake-front · Map location
+- [4] /invest/offerings/lexington-phase-3 · Full detail text (71 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/lexington-phase-3 · 4 gallery images
+- [4] /invest/offerings/lexington-phase-3 · Map location
+- [4] /invest/offerings/lexington-phase-2 · Full detail text (52 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/lexington-phase-2 · 4 gallery images
+- [4] /invest/offerings/lexington-phase-2 · Map location
+- [4] /invest/offerings/lexington-phase-1 · Full detail text (53 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/lexington-phase-1 · 4 gallery images
+- [4] /invest/offerings/lexington-phase-1 · Map location
+- [4] /invest/offerings/platinum-ranch-tract-2 · Full detail text (51 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/platinum-ranch-tract-2 · 4 gallery images
+- [4] /invest/offerings/platinum-ranch-tract-2 · Map location
+- [4] /invest/offerings/platinum-ranch · Full detail text (51 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/platinum-ranch · 4 gallery images
+- [4] /invest/offerings/platinum-ranch · Map location
+- [4] /invest/offerings/crooked-cross-tract-1-2 · Full detail text (66 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/crooked-cross-tract-1-2 · 4 gallery images
+- [4] /invest/offerings/crooked-cross-tract-1-2 · Map location
+- [4] /invest/offerings/gates-of-tioga · Full detail text (140 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/gates-of-tioga · 5 gallery images
+- [4] /invest/offerings/gates-of-tioga · Map location
+- [4] /invest/offerings/grove-phase-2 · Full detail text (77 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/grove-phase-2 · 3 gallery images
+- [4] /invest/offerings/grove-phase-2 · Map location
+- [4] /properties/for-sale/custer-main-park · Full detail text (91 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/custer-main-park · 4 gallery images
+- [4] /properties/for-sale/custer-main-park · Map location
+- [4] /invest/offerings/little-elm-lake-front · Full detail text (55 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/little-elm-lake-front · 2 gallery images
+- [4] /invest/offerings/little-elm-lake-front · Map location
+- [4] /properties/for-sale/lexington-park_retail · Full detail text (68 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/lexington-park_retail · 2 gallery images
+- [4] /properties/for-sale/lexington-park_retail · Map location
+- [4] /invest/offerings/custer-main-park · Full detail text (55 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/custer-main-park · 2 gallery images
+- [4] /invest/offerings/custer-main-park · Map location
+- [4] /properties/for-sale/coit-main · Full detail text (54 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/coit-main · 2 gallery images
+- [4] /properties/for-sale/coit-main · Map location
+- [4] /invest/offerings/bryson-ranch · Full detail text (91 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/bryson-ranch · 5 gallery images
+- [4] /invest/offerings/bryson-ranch · Map location
+- [4] /invest/offerings/anvaya-lexington-park · Full detail text (99 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/anvaya-lexington-park · 3 gallery images
+- [4] /invest/offerings/anvaya-lexington-park · Map location
+- [4] /invest/offerings/little-elm-lake-front · Full detail text (100 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/little-elm-lake-front · 4 gallery images
+- [4] /invest/offerings/little-elm-lake-front · Map location
+- [4] /invest/offerings/lexington-phase-3 · Full detail text (100 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/lexington-phase-3 · 4 gallery images
+- [4] /invest/offerings/lexington-phase-3 · Map location
+- [4] /invest/offerings/lexington-phase-2 · Full detail text (99 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/lexington-phase-2 · 4 gallery images
+- [4] /invest/offerings/lexington-phase-2 · Map location
+- [4] /invest/offerings/lexington-phase-1 · Full detail text (98 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/lexington-phase-1 · 4 gallery images
+- [4] /invest/offerings/lexington-phase-1 · Map location
+- [4] /properties/for-lease/custer-main-business-park · Full detail text (55 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-lease/custer-main-business-park · 3 gallery images
+- [4] /properties/for-lease/custer-main-business-park · Map location
+- [4] /properties/for-lease/coit-main · Full detail text (47 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-lease/coit-main · 2 gallery images
+- [4] /properties/for-lease/coit-main · Map location
+- [4] /properties/for-lease/stacy-alma · Full detail text (48 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-lease/stacy-alma · 3 gallery images
+- [4] /properties/for-lease/stacy-alma · Map location
+- [4] /properties/for-lease/stacy-alma · Full detail text (55 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-lease/stacy-alma · 3 gallery images
+- [4] /properties/for-lease/stacy-alma · Map location
+- [4] /properties/for-sale/lexington-park_medical-office · Full detail text (63 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/lexington-park_medical-office · 6 gallery images
+- [4] /properties/for-sale/lexington-park_medical-office · Map location
+- [4] /properties/for-sale/lexington-park_restaurant · Full detail text (84 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /properties/for-sale/lexington-park_restaurant · 5 gallery images
+- [4] /properties/for-sale/lexington-park_restaurant · Map location
+- [4] /invest/offerings/platinum-ranch-tract-2 · Full detail text (97 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/platinum-ranch-tract-2 · 4 gallery images
+- [4] /invest/offerings/platinum-ranch-tract-2 · Map location
+- [4] /invest/offerings/crooked-cross-tract-1-2 · Full detail text (96 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/crooked-cross-tract-1-2 · 4 gallery images
+- [4] /invest/offerings/crooked-cross-tract-1-2 · Map location
+- [4] /invest/offerings/platinum-ranch · Full detail text (141 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings/platinum-ranch · 4 gallery images
+- [4] /invest/offerings/platinum-ranch · Map location
+- [4] /invest/offerings · Full detail text (58 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings · 4 gallery images
+- [4] /invest/offerings · Full detail text (58 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings · 4 gallery images
+- [4] /invest/offerings · Full detail text (58 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings · 4 gallery images
+- [4] /invest/offerings · Full detail text (58 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings · 4 gallery images
+- [4] /invest/offerings · Full detail text (58 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings · 4 gallery images
+- [4] /invest/offerings · Full detail text (58 blocks: overview, business plan, entity structure, financials, timeline, description…)
+- [4] /invest/offerings · 4 gallery images
+- [8]  · Team: Srinivasulu Mupparaju, Founder & Visionary CEO, RealOneInvest (bio, photo)
+- [8]  · Contact: +1 (469)-649-1614 · info@realoneinvest.com · 10030 Coit Rd, Suite 200, Frisco, TX 75035
+- [8]  · Contact page form (LeadConnector zMKCoj7GjVOvKfCtNItE) + map
+- [8]  · Legal page: Privacy Policy - realoneinvest.com (84 blocks, verbatim)
+- [8]  · Legal page: Terms and Conditions - realoneinvest.com (25 blocks, verbatim)
+- [9]  · Every non-spam image in `assets/manifest.csv` is either reused (re-exported, with alt text) or deliberately replaced (logged in open-questions)
+- [9]  · 8 PDFs (brochures) re-hosted on the new site; staging-domain (hostingersite) URLs replaced
+- [9]  · Logo files (SVG/PNG) obtained from Srini
+- [10]  · All 484 301s from `redirects.json` deployed and spot-tested
+- [10]  · All 535 spam URLs return 410

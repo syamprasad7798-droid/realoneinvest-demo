@@ -13,7 +13,7 @@ export function StatBand() {
           </div>
         ))}
       </div>
-      <p className="mx-auto max-w-7xl px-5 pb-5 text-center text-xs text-white/55 sm:px-8">
+      <p className="mx-auto max-w-7xl px-5 pb-5 text-center text-xs text-white/75 sm:px-8">
         Figures as published by RealOne Invest. TODO(content): add source and “as of” date.
       </p>
     </section>

@@ -63,7 +63,7 @@ export default function FixedIncomeFundPage() {
         <Container>
           <Eyebrow>Fund Highlights</Eyebrow>
           <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Breakdown of Note Series and Returns:</h2>
-          <div className="mt-8 overflow-x-auto rounded-2xl bg-white ring-1 ring-border">
+          <div tabIndex={0} role="region" aria-label="Note series and returns" className="mt-8 overflow-x-auto rounded-2xl bg-white ring-1 ring-border">
             <table className="w-full min-w-[640px] text-left">
               <thead className="bg-brand-900 text-white">
                 <tr>

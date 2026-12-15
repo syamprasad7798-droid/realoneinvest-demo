@@ -9,7 +9,7 @@ import { StatBand } from "@/components/content/stat-band";
 import { OfferingCard, ListingCard } from "@/components/content/cards";
 import { ConnectBlock } from "@/components/content/cta";
 import { VideoFacade } from "@/components/content/video-facade";
-import { LeadForm } from "@/components/content/lead-form";
+import { youTubeId } from "@/lib/links";
 import { MicroDisclaimer } from "@/components/content/disclaimer";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PostCard } from "@/components/content/post-card";
@@ -38,10 +38,15 @@ const why = [
 
 export default function Home() {
   const inv = inPageOrder("for-investment", offerings()).slice(0, 3);
-  const sale = inPageOrder("for-sale", listings("sale")).slice(0, 3);
-  const lease = inPageOrder("for-lease", listings("lease")).slice(0, 3);
-  const quotes = testimonials().filter((t) => t.text && !t.videoUrl);
+  const sale = inPageOrder("for-sale", listings("sale")).slice(0, 6);
+  const lease = inPageOrder("for-lease", listings("lease"));
+  // The old home's "What they’re saying" slider (research/content/home.md).
+  const quotes = testimonials().filter((t) => t.text && t.sourceUrl.includes("What they"));
   const latest = posts("insights").slice(0, 3);
+  const videos = testimonials().flatMap((t) => {
+    const id = t.videoUrl ? youTubeId(t.videoUrl) : null;
+    return id ? [{ id, name: t.name }] : [];
+  });
   const generalFaqs = faqs().filter((f) => f.group === "General");
 
   return (
@@ -51,7 +56,7 @@ export default function Home() {
         <Image src="/media/2026/08/view-5-1536x864.jpg" alt="Rendering of Realone Square (Coit 380), Prosper, TX" fill priority sizes="100vw" className="-z-10 object-cover opacity-45" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950 via-brand-950/85 to-brand-950/30" />
         <Container className="py-20 sm:py-28 lg:py-32">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange">Welcome To RealOne Invest</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange-soft">Welcome To RealOne Invest</p>
           <h1 className="mt-4 max-w-3xl text-5xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">Empowering Growth Building Legacies</h1>
           <p className="mt-6 max-w-2xl text-lg text-white/85">
             Commercial real estate investing, EB-5, a Fixed Income Fund, and commercial space for lease and sale across Dallas–Fort Worth. Based in Frisco, TX.
@@ -66,7 +71,7 @@ export default function Home() {
             {pillars.map((p) => (
               <li key={p.tag}>
                 <Link href={p.href} className="group flex h-full flex-col rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur transition hover:bg-white/15">
-                  <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange">
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-soft">
                     <p.icon className="size-4" aria-hidden /> {p.tag}
                   </span>
                   <span className="mt-3 font-serif text-xl font-semibold leading-snug">{p.title}</span>
@@ -131,20 +136,20 @@ export default function Home() {
           <p className="mt-4 max-w-2xl text-lg text-muted-ink">Showcasing a diverse portfolio of high-performing real estate projects that deliver consistent returns and long-term growth.</p>
           <Tabs defaultValue="investment" className="mt-10">
             <TabsList className="h-auto rounded-full bg-paper p-1">
-              <TabsTrigger value="investment" className="rounded-full px-5 py-2 data-[state=active]:bg-brand-900 data-[state=active]:text-white">For Investment</TabsTrigger>
-              <TabsTrigger value="sale" className="rounded-full px-5 py-2 data-[state=active]:bg-brand-900 data-[state=active]:text-white">For Sale</TabsTrigger>
-              <TabsTrigger value="lease" className="rounded-full px-5 py-2 data-[state=active]:bg-brand-900 data-[state=active]:text-white">For Lease</TabsTrigger>
+              <TabsTrigger value="investment" className="rounded-full px-5 py-2 text-ink data-[state=active]:bg-brand-900 data-[state=active]:text-white">For Investment</TabsTrigger>
+              <TabsTrigger value="sale" className="rounded-full px-5 py-2 text-ink data-[state=active]:bg-brand-900 data-[state=active]:text-white">For Sale</TabsTrigger>
+              <TabsTrigger value="lease" className="rounded-full px-5 py-2 text-ink data-[state=active]:bg-brand-900 data-[state=active]:text-white">For Lease</TabsTrigger>
             </TabsList>
-            <TabsContent value="investment" className="mt-8">
+            <TabsContent value="investment" forceMount className="mt-8 data-[state=inactive]:hidden">
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{inv.map((o) => <OfferingCard key={o.slug} o={o} />)}</div>
               <MicroDisclaimer className="mt-6" />
               <Link href="/invest/offerings" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brand-700">View Properties <ArrowRight className="size-4" aria-hidden /></Link>
             </TabsContent>
-            <TabsContent value="sale" className="mt-8">
+            <TabsContent value="sale" forceMount className="mt-8 data-[state=inactive]:hidden">
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{sale.map((l) => <ListingCard key={l.slug} l={l} />)}</div>
               <Link href="/properties/for-sale" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brand-700">View Properties <ArrowRight className="size-4" aria-hidden /></Link>
             </TabsContent>
-            <TabsContent value="lease" className="mt-8">
+            <TabsContent value="lease" forceMount className="mt-8 data-[state=inactive]:hidden">
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{lease.map((l) => <ListingCard key={l.slug} l={l} />)}</div>
               <Link href="/properties/for-lease" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brand-700">View Properties <ArrowRight className="size-4" aria-hidden /></Link>
             </TabsContent>
@@ -179,16 +184,33 @@ export default function Home() {
           <Eyebrow>Our testimonials</Eyebrow>
           <h2 className="mt-3 text-4xl font-semibold">What they’re saying</h2>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {quotes.slice(0, 6).map((t, i) => (
+            {quotes.map((t, i) => (
               <figure key={t.name + i} className="flex flex-col rounded-2xl bg-paper p-6">
                 <blockquote className="leading-relaxed text-ink">“{t.text}”</blockquote>
                 <figcaption className="mt-auto pt-5 text-sm font-semibold text-brand-900">{t.name}{t.label ? <span className="font-normal text-muted-ink"> · {t.label}</span> : null}</figcaption>
               </figure>
             ))}
           </div>
-          <Link href="/about/testimonials" className="mt-8 inline-flex items-center gap-1.5 font-semibold text-brand-700">Video testimonials from our happy clients <ArrowRight className="size-4" aria-hidden /></Link>
+          <Link href="/about/testimonials" className="mt-8 inline-flex items-center gap-1.5 font-semibold text-brand-700">All client reviews <ArrowRight className="size-4" aria-hidden /></Link>
         </Container>
       </section>
+
+      {/* Video testimonials (old home slider) */}
+      {videos.length > 0 && (
+        <section className="pb-20">
+          <Container>
+            <h2 className="text-3xl font-semibold">Video testimonials from our happy clients</h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              {videos.map((v) => (
+                <figure key={v.id}>
+                  <VideoFacade id={v.id} title={`${v.name}, video testimonial`} />
+                  <figcaption className="mt-3 font-semibold">{v.name}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       {/* FAQ */}
       <section className="bg-paper py-20">
@@ -211,19 +233,13 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* The old home ran this video as the hero background and had the newsletter form below it. */}
+      {/* The old home ran this video as the hero background. */}
       <section className="py-20">
-        <Container className="grid items-start gap-10 lg:grid-cols-2">
+        <Container className="max-w-4xl">
           <div>
             <h2 className="text-3xl font-semibold">RealOne Invest</h2>
             <div className="mt-6">
               <VideoFacade id="EJljmLZaG_w" title="RealOne Invest" />
-            </div>
-          </div>
-          <div>
-            <h2 className="text-3xl font-semibold">Newsletter</h2>
-            <div className="mt-6 rounded-2xl bg-white p-2 ring-1 ring-border">
-              <LeadForm src={site.forms.newsletter} title="Newsletter" height={420} />
             </div>
           </div>
         </Container>
