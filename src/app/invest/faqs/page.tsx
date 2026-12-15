@@ -22,7 +22,11 @@ export default function FaqsPage() {
       <PageHero eyebrow="Invest" title="Frequently Asked Questions" crumbs={[{ label: "Invest", href: "/invest" }, { label: "FAQs" }]}>
         <nav aria-label="FAQ topics" className="mt-6 flex flex-wrap gap-2">
           {groups.map((g) => (
-            <a key={g.key} href={`#${g.key.replace(/\s+/g, "-").toLowerCase()}`} className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-900 ring-1 ring-border hover:bg-brand-100">
+            <a
+              key={g.key}
+              href={`#${g.key.replace(/\s+/g, "-").toLowerCase()}`}
+              className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-900 ring-1 ring-border hover:bg-brand-100"
+            >
               {g.title}
             </a>
           ))}
@@ -34,7 +38,9 @@ export default function FaqsPage() {
             <div>
               <h2 className="text-3xl font-semibold sm:text-4xl">{g.title}</h2>
               {g.more && (
-                <Link href={g.more.href} className="mt-4 inline-block font-semibold text-brand-700">{g.more.label} →</Link>
+                <Link href={g.more.href} className="mt-4 inline-block font-semibold text-brand-700">
+                  {g.more.label} →
+                </Link>
               )}
             </div>
             <FaqList items={all.filter((f) => f.group === g.key)} />

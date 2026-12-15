@@ -8,7 +8,12 @@ function norm(path: string) {
   try {
     p = decodeURIComponent(p);
   } catch {}
-  return p.toLowerCase().replace(/\/{2,}/g, "/").replace(/\/+$/, "") || "/";
+  return (
+    p
+      .toLowerCase()
+      .replace(/\/{2,}/g, "/")
+      .replace(/\/+$/, "") || "/"
+  );
 }
 
 /** Rewrite a link that points at the old WordPress site to its new path (same map as proxy.ts). External links pass through. */

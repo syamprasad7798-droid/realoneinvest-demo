@@ -62,25 +62,36 @@ export function SiteFooter() {
           <address className="mt-6 space-y-1.5 text-sm not-italic">
             <p>{site.address}</p>
             <p>
-              <a className="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>
+              <a className="hover:text-white" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>
             </p>
             <p>
-              <a className="hover:text-white" href={site.phoneHref}>{site.phone}</a>
+              <a className="hover:text-white" href={site.phoneHref}>
+                {site.phone}
+              </a>
             </p>
             <p>
-              <a className="hover:text-white" href={site.whatsappHref}>{site.whatsappDisplay}</a> (WhatsApp)
+              <a className="hover:text-white" href={site.whatsappHref}>
+                {site.whatsappDisplay}
+              </a>{" "}
+              (WhatsApp)
             </p>
           </address>
-          <a href={site.portalLogin} className="mt-6 inline-flex rounded-full bg-orange px-5 py-2.5 text-sm font-semibold text-ink hover:brightness-105">Invest Now</a>
+          <a href={site.portalLogin} className="mt-6 inline-flex rounded-full bg-orange px-5 py-2.5 text-sm font-semibold text-ink hover:brightness-105">
+            Invest Now
+          </a>
         </div>
         <div className="grid gap-10 sm:grid-cols-3">
           {columns.map((c) => (
             <nav key={c.title} aria-label={c.title}>
-              <h2 className="font-sans text-sm font-semibold uppercase tracking-wider text-white">{c.title}</h2>
+              <h2 className="font-sans text-sm font-semibold tracking-wider text-white uppercase">{c.title}</h2>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {c.links.map(([label, href]) => (
                   <li key={href}>
-                    <Link href={href} className="hover:text-white">{label}</Link>
+                    <Link href={href} className="hover:text-white">
+                      {label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -93,14 +104,17 @@ export function SiteFooter() {
         <Container className="grid gap-6 py-10 text-xs leading-relaxed text-white/70 md:grid-cols-2">
           {/* NEEDS LEGAL REVIEW: placeholder regulatory text. Replace with counsel-approved wording (open-questions §F). */}
           <p>
-            <strong className="text-white/90">Important information (NEEDS LEGAL REVIEW).</strong> Nothing on this website is an offer to sell or a
-            solicitation of an offer to buy any security. Offerings are made only through official offering documents. Private real estate
-            investments are speculative, illiquid and involve a high degree of risk, including the possible loss of your entire investment.
+            <strong className="text-white/90">Important information (NEEDS LEGAL REVIEW).</strong> Nothing on this website is an offer to sell or a solicitation
+            of an offer to buy any security. Offerings are made only through official offering documents. Private real estate investments are speculative,
+            illiquid and involve a high degree of risk, including the possible loss of your entire investment.
           </p>
           <p>
-            Expected, projected or target returns, including any annualized return (AAR) figures, are estimates and are not guaranteed. Past
-            performance is not a guarantee of future results. EB-5 investment does not guarantee a U.S. visa or green card. Read the{" "}
-            <Link href="/disclosures" className="underline hover:text-white">full disclosures</Link>.
+            Expected, projected or target returns, including any annualized return (AAR) figures, are estimates and are not guaranteed. Past performance is not
+            a guarantee of future results. EB-5 investment does not guarantee a U.S. visa or green card. Read the{" "}
+            <Link href="/disclosures" className="underline hover:text-white">
+              full disclosures
+            </Link>
+            .
           </p>
         </Container>
       </div>
@@ -109,12 +123,26 @@ export function SiteFooter() {
         <Container className="flex flex-col items-start justify-between gap-4 py-6 text-sm sm:flex-row sm:items-center">
           <p>All Rights Reserved © Realoneinvest 2026</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
-            <li><Link href="/privacy" className="hover:text-white">Privacy Policy</Link></li>
-            <li><Link href="/terms" className="hover:text-white">Terms of Use</Link></li>
-            <li><Link href="/disclosures" className="hover:text-white">Disclosures</Link></li>
+            <li>
+              <Link href="/privacy" className="hover:text-white">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms" className="hover:text-white">
+                Terms of Use
+              </Link>
+            </li>
+            <li>
+              <Link href="/disclosures" className="hover:text-white">
+                Disclosures
+              </Link>
+            </li>
             {site.social.map((s) => (
               <li key={s.network}>
-                <a href={s.href} className="hover:text-white" rel="noopener" target="_blank">{s.network}</a>
+                <a href={s.href} className="hover:text-white" rel="noopener" target="_blank">
+                  {s.network}
+                </a>
               </li>
             ))}
           </ul>

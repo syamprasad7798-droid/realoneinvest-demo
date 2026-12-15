@@ -20,8 +20,7 @@ function norm(path: string) {
 
 const GONE_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Page removed | RealOne Invest</title><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1.25rem;color:#14201e"><h1>This page has been removed</h1><p>It is no longer part of realoneinvest.com.</p><p><a href="/" style="color:#1f6f63">Go to the home page</a></p></body></html>`;
 
-const goneResponse = () =>
-  new NextResponse(GONE_HTML, { status: 410, headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex" } });
+const goneResponse = () => new NextResponse(GONE_HTML, { status: 410, headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex" } });
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

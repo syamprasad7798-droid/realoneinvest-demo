@@ -4,10 +4,29 @@ import { site } from "@/lib/site";
 import { postHref } from "@/components/content/post-card";
 
 const STATIC = [
-  "/", "/invest", "/invest/offerings", "/invest/fixed-income-fund", "/invest/funds", "/invest/eb5", "/invest/how-it-works",
-  "/invest/investor-benefits", "/invest/self-directed-ira", "/invest/faqs", "/properties", "/properties/for-lease", "/properties/for-sale",
-  "/services/buyer", "/services/seller", "/services/investment-advice", "/about", "/about/testimonials", "/community", "/insights",
-  "/contact", "/privacy", "/terms",
+  "/",
+  "/invest",
+  "/invest/offerings",
+  "/invest/fixed-income-fund",
+  "/invest/funds",
+  "/invest/eb5",
+  "/invest/how-it-works",
+  "/invest/investor-benefits",
+  "/invest/self-directed-ira",
+  "/invest/faqs",
+  "/properties",
+  "/properties/for-lease",
+  "/properties/for-sale",
+  "/services/buyer",
+  "/services/seller",
+  "/services/investment-advice",
+  "/about",
+  "/about/testimonials",
+  "/community",
+  "/insights",
+  "/contact",
+  "/privacy",
+  "/terms",
 ];
 
 // Dates come from the content files, so this is prerendered at build time.

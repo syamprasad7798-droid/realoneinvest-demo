@@ -11,7 +11,10 @@ for (const path of process.argv.slice(2)) {
     const res = await p.goto(base + path, { waitUntil: "load" });
     await p.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
     await p.evaluate(async () => {
-      for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
+      for (let y = 0; y < document.body.scrollHeight; y += 600) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 60));
+      }
       window.scrollTo(0, 0);
     });
     await p.waitForTimeout(1500);

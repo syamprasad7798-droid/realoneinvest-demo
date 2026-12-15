@@ -21,7 +21,9 @@ export function SiteHeader() {
               <MapPin className="size-3.5" aria-hidden /> {site.address}
             </span>
           </div>
-          <a href={site.whatsappHref} className="hover:text-white">WhatsApp {site.whatsappDisplay}</a>
+          <a href={site.whatsappHref} className="hover:text-white">
+            WhatsApp {site.whatsappDisplay}
+          </a>
         </Container>
       </div>
       <Container className="flex h-16 items-center justify-between gap-4 md:h-[72px]">
@@ -30,10 +32,7 @@ export function SiteHeader() {
         </Link>
         <DesktopNav groups={nav} />
         <div className="flex items-center gap-2">
-          <a
-            href={site.portalLogin}
-            className="hidden rounded-full px-4 py-2 text-sm font-semibold text-brand-900 hover:bg-brand-100 sm:inline-flex"
-          >
+          <a href={site.portalLogin} className="hidden rounded-full px-4 py-2 text-sm font-semibold text-brand-900 hover:bg-brand-100 sm:inline-flex">
             Investor Login
           </a>
           <Link

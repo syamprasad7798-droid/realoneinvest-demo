@@ -16,7 +16,9 @@ export const metadata: Metadata = {
 
 export default function InsightsPage() {
   const hub = page("realonehub").blocks;
-  const welcome = hub.filter((b) => b.type === "p" && /^(Welcome to the RealOne Insights Hub|At RealOne, we don’t just invest|Whether you’re identifying)/.test(b.text));
+  const welcome = hub.filter(
+    (b) => b.type === "p" && /^(Welcome to the RealOne Insights Hub|At RealOne, we don’t just invest|Whether you’re identifying)/.test(b.text),
+  );
   const hubImg = hub.find((b) => b.type === "img");
   const list: PostSummary[] = posts("insights").map((p) => ({
     href: postHref(p),
@@ -29,11 +31,18 @@ export default function InsightsPage() {
   }));
   return (
     <>
-      <PageHero eyebrow="Where Vision Meets Knowledge" title="RealOne Insights Hub" lead="Discover. Learn. Invest with Purpose." crumbs={[{ label: "Insights" }]} />
+      <PageHero
+        eyebrow="Where Vision Meets Knowledge"
+        title="RealOne Insights Hub"
+        lead="Discover. Learn. Invest with Purpose."
+        crumbs={[{ label: "Insights" }]}
+      />
       <section className="py-14 sm:py-20">
         <Container className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div className="space-y-4 text-lg leading-relaxed text-ink/85">
-            {welcome.map((b, i) => <p key={i}>{"text" in b ? b.text : ""}</p>)}
+            {welcome.map((b, i) => (
+              <p key={i}>{"text" in b ? b.text : ""}</p>
+            ))}
           </div>
           {hubImg?.type === "img" && localImage(hubImg.src) && (
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-paper-2">

@@ -25,7 +25,14 @@ export function OrgJsonLd() {
         telephone: "+1-469-649-1614",
         email: site.email,
         parentOrganization: { "@id": `${site.url}/#org` },
-        address: { "@type": "PostalAddress", streetAddress: "10030 Coit Rd, Suite 200", addressLocality: "Frisco", addressRegion: "TX", postalCode: "75035", addressCountry: "US" },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "10030 Coit Rd, Suite 200",
+          addressLocality: "Frisco",
+          addressRegion: "TX",
+          postalCode: "75035",
+          addressCountry: "US",
+        },
       },
     ],
   };

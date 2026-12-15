@@ -5,19 +5,9 @@ export function Container({ className, ...props }: React.ComponentProps<"div">) 
 }
 
 export function Section({ className, tone = "white", ...props }: React.ComponentProps<"section"> & { tone?: "white" | "paper" | "brand" }) {
-  return (
-    <section
-      className={cn(
-        "py-16 sm:py-24",
-        tone === "paper" && "bg-paper",
-        tone === "brand" && "bg-brand-900 text-white",
-        className,
-      )}
-      {...props}
-    />
-  );
+  return <section className={cn("py-16 sm:py-24", tone === "paper" && "bg-paper", tone === "brand" && "bg-brand-900 text-white", className)} {...props} />;
 }
 
 export function Eyebrow({ className, ...props }: React.ComponentProps<"p">) {
-  return <p className={cn("text-sm font-semibold uppercase tracking-[0.14em] text-brand-700", className)} {...props} />;
+  return <p className={cn("text-sm font-semibold tracking-[0.14em] text-brand-700 uppercase", className)} {...props} />;
 }

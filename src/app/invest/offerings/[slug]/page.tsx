@@ -37,7 +37,9 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
   if (!o) notFound();
   const location = headlineValue(o.headline, "Location");
   const facts = o.headline.filter((h) => h.label !== "Location");
-  const others = offerings().filter((x) => x.slug !== o.slug).slice(0, 3);
+  const others = offerings()
+    .filter((x) => x.slug !== o.slug)
+    .slice(0, 3);
   const has = {
     overview: o.overview.length > 0,
     "business-plan": o.businessPlan.length > 0,
@@ -51,9 +53,17 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
       <section className="bg-paper">
         <Container className="pt-8 pb-10">
           <nav aria-label="Breadcrumb" className="mb-5 text-sm text-muted-ink">
-            <Link href="/" className="hover:text-ink">Home</Link> <span aria-hidden>/</span>{" "}
-            <Link href="/invest/offerings" className="hover:text-ink">Offerings</Link> <span aria-hidden>/</span>{" "}
-            <span aria-current="page" className="text-ink">{o.name}</span>
+            <Link href="/" className="hover:text-ink">
+              Home
+            </Link>{" "}
+            <span aria-hidden>/</span>{" "}
+            <Link href="/invest/offerings" className="hover:text-ink">
+              Offerings
+            </Link>{" "}
+            <span aria-hidden>/</span>{" "}
+            <span aria-current="page" className="text-ink">
+              {o.name}
+            </span>
           </nav>
           <div className="flex flex-wrap items-center gap-3">
             <StatusBadge status={o.status} />
@@ -72,10 +82,17 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
 
       <Container className="grid gap-12 py-12 lg:grid-cols-[1fr_360px]">
         <div className="min-w-0">
-          <nav aria-label="On this page" className="sticky top-[72px] z-10 -mx-5 mb-8 overflow-x-auto border-b border-border bg-white/95 px-5 backdrop-blur md:top-[108px]">
-            <ul className="flex gap-6 whitespace-nowrap text-sm font-semibold">
+          <nav
+            aria-label="On this page"
+            className="sticky top-[72px] z-10 -mx-5 mb-8 overflow-x-auto border-b border-border bg-white/95 px-5 backdrop-blur md:top-[108px]"
+          >
+            <ul className="flex gap-6 text-sm font-semibold whitespace-nowrap">
               {SECTIONS.filter(([id]) => has[id]).map(([id, label]) => (
-                <li key={id}><a href={`#${id}`} className="inline-block border-b-2 border-transparent py-3 hover:border-orange">{label}</a></li>
+                <li key={id}>
+                  <a href={`#${id}`} className="inline-block border-b-2 border-transparent py-3 hover:border-orange">
+                    {label}
+                  </a>
+                </li>
               ))}
             </ul>
           </nav>
@@ -110,7 +127,11 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
                 ))}
               </dl>
               <MicroDisclaimer className="mt-3" />
-              {o.financialImages.length > 0 && <div className="mt-6"><ImageStrip images={o.financialImages} name={`${o.name} financials`} /></div>}
+              {o.financialImages.length > 0 && (
+                <div className="mt-6">
+                  <ImageStrip images={o.financialImages} name={`${o.name} financials`} />
+                </div>
+              )}
             </section>
           )}
           {has.timeline && (
@@ -119,8 +140,10 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
               <ol className="mt-6 space-y-0">
                 {o.timeline.map((t, i) => (
                   <li key={t.label} className="relative flex gap-5 pb-8 last:pb-0">
-                    {i < o.timeline.length - 1 && <span aria-hidden className="absolute left-[15px] top-8 h-full w-px bg-border" />}
-                    <span className="tabular relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-900 text-sm font-semibold text-white">{i + 1}</span>
+                    {i < o.timeline.length - 1 && <span aria-hidden className="absolute top-8 left-[15px] h-full w-px bg-border" />}
+                    <span className="tabular relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-900 text-sm font-semibold text-white">
+                      {i + 1}
+                    </span>
                     <div>
                       <p className="font-semibold text-ink">{t.label}</p>
                       <p className="tabular text-sm text-muted-ink">{t.date}</p>
@@ -146,7 +169,7 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
         <aside className="lg:sticky lg:top-[124px] lg:self-start" aria-label="Offering at a glance">
           <div className="rounded-2xl border border-border bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="font-sans text-sm font-semibold uppercase tracking-wider text-muted-ink">At a glance</h2>
+              <h2 className="font-sans text-sm font-semibold tracking-wider text-muted-ink uppercase">At a glance</h2>
               <StatusBadge status={o.status} />
             </div>
             <dl className="mt-4 divide-y divide-border">
@@ -161,7 +184,10 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
               <a href={o.investUrl ?? site.portalLogin} className="rounded-full bg-orange px-5 py-3 text-center font-semibold text-ink hover:brightness-105">
                 Invest Now
               </a>
-              <Link href={`/contact?topic=${encodeURIComponent(o.name)}`} className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-700 px-5 py-3 font-semibold text-brand-900 hover:bg-brand-100">
+              <Link
+                href={`/contact?topic=${encodeURIComponent(o.name)}`}
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-700 px-5 py-3 font-semibold text-brand-900 hover:bg-brand-100"
+              >
                 <FileText className="size-4" aria-hidden /> Request documents
               </Link>
               <a href={site.bookCall} className="inline-flex items-center justify-center gap-2 px-5 py-2 text-sm font-semibold text-brand-700 hover:underline">
@@ -178,7 +204,9 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
           <Container>
             <h2 className="text-3xl font-semibold">More offerings</h2>
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {others.map((x) => <OfferingCard key={x.slug} o={x} />)}
+              {others.map((x) => (
+                <OfferingCard key={x.slug} o={x} />
+              ))}
             </div>
           </Container>
         </section>

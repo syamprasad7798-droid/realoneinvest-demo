@@ -139,9 +139,7 @@ function sharedImages() {
 export function propertyImages(r: { images: string[]; gallery: string[]; financialImages?: string[] }) {
   const shared = sharedImages();
   const fin = new Set(r.financialImages ?? []);
-  return Array.from(new Set([...r.images, ...r.gallery])).filter(
-    (i) => i.startsWith("/media/") && !shared.has(i) && !fin.has(i),
-  );
+  return Array.from(new Set([...r.images, ...r.gallery])).filter((i) => i.startsWith("/media/") && !shared.has(i) && !fin.has(i));
 }
 
 /** Order records the way the old index page listed them (its "View Details"/"Invest Now" links). */

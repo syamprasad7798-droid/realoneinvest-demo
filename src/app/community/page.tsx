@@ -19,7 +19,9 @@ export default function CommunityPage() {
         <Container>
           <h2 className="sr-only">Events</h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((p) => <PostCard key={p.slug} p={p} />)}
+            {list.map((p) => (
+              <PostCard key={p.slug} p={p} />
+            ))}
           </div>
         </Container>
       </section>

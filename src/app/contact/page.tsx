@@ -28,7 +28,11 @@ export default function ContactPage() {
             <ul className="mt-8 space-y-4">
               {ways.map(({ label, value, href, Icon }) => (
                 <li key={label}>
-                  <a href={href} className="flex items-start gap-4 rounded-2xl bg-white p-5 ring-1 ring-border transition hover:ring-brand-500" {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
+                  <a
+                    href={href}
+                    className="flex items-start gap-4 rounded-2xl bg-white p-5 ring-1 ring-border transition hover:ring-brand-500"
+                    {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+                  >
                     <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-900">
                       <Icon className="size-5" aria-hidden />
                     </span>
@@ -40,11 +44,15 @@ export default function ContactPage() {
                 </li>
               ))}
             </ul>
-            <a href={site.bookCall} className="mt-6 inline-flex rounded-full bg-orange px-6 py-3 font-semibold text-ink hover:brightness-105">Book A Call Now</a>
+            <a href={site.bookCall} className="mt-6 inline-flex rounded-full bg-orange px-6 py-3 font-semibold text-ink hover:brightness-105">
+              Book A Call Now
+            </a>
             <ul aria-label="Social media" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-brand-700">
               {site.social.map((s) => (
                 <li key={s.network}>
-                  <a href={s.href} target="_blank" rel="noopener" className="hover:underline">{s.network}</a>
+                  <a href={s.href} target="_blank" rel="noopener" className="hover:underline">
+                    {s.network}
+                  </a>
                 </li>
               ))}
             </ul>

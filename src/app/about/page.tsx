@@ -37,7 +37,8 @@ export default function AboutPage() {
   const whyEnd = at("Let’s Connect");
   for (let i = at("Why Choose RealOne Invest") + 1; i < whyEnd; i++) {
     const b = blocks[i];
-    if (b.type === "h") why.push({ icon: blocks[i - 1]?.type === "img" ? (blocks[i - 1] as { src: string }).src : undefined, title: b.text, line: text(blocks[i + 1]) });
+    if (b.type === "h")
+      why.push({ icon: blocks[i - 1]?.type === "img" ? (blocks[i - 1] as { src: string }).src : undefined, title: b.text, line: text(blocks[i + 1]) });
   }
 
   return (
@@ -62,7 +63,9 @@ export default function AboutPage() {
                 <h3 className="text-xl font-semibold text-brand-900">{v.name}</h3>
                 <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-muted-ink">
                   {v.points.map((p) => (
-                    <li key={p} className="border-l-2 border-orange pl-3">{p}</li>
+                    <li key={p} className="border-l-2 border-orange pl-3">
+                      {p}
+                    </li>
                   ))}
                 </ul>
               </article>
@@ -75,12 +78,20 @@ export default function AboutPage() {
         <Container className="grid items-start gap-10 lg:grid-cols-[1fr_1.4fr]">
           {founderImg?.type === "img" && localImage(founderImg.src) && (
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-paper-2">
-              <Image src={localImage(founderImg.src)!} alt="Srinivasulu Mupparaju" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-top" />
+              <Image
+                src={localImage(founderImg.src)!}
+                alt="Srinivasulu Mupparaju"
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover object-top"
+              />
             </div>
           )}
           <div>
             <Eyebrow>{founderRole}</Eyebrow>
-            <h2 id="founder" className="mt-2 text-3xl font-semibold sm:text-4xl">Srinivasulu Mupparaju</h2>
+            <h2 id="founder" className="mt-2 text-3xl font-semibold sm:text-4xl">
+              Srinivasulu Mupparaju
+            </h2>
             <p className="mt-5 leading-relaxed text-ink/85">{bio}</p>
             {quote && <blockquote className="mt-8 border-l-4 border-orange pl-5 font-serif text-xl text-brand-900">“{quote}”</blockquote>}
           </div>
