@@ -1,0 +1,157 @@
+{
+  "slug": "custer-main-business-park",
+  "name": "Custer/Main Business Park",
+  "status": "For Lease",
+  "sourceUrl": "https://realoneinvest.com/for-lease/custer-main-business-park/",
+  "wpModified": "2026-03-30",
+  "headline": [
+    {
+      "label": "Location",
+      "value": "Custer/Main Intersection, Frisco, TX 75035"
+    },
+    {
+      "label": "Property Type",
+      "value": "Restaurant, Office, Retail"
+    },
+    {
+      "label": "Price",
+      "value": "Upon Request"
+    },
+    {
+      "label": "Total Area",
+      "value": "2,000-12,000 Sq.Ft"
+    }
+  ],
+  "images": [
+    "/media/2026/01/Screenshot-26.png-2025-06-12-01-07-07-9672-2-e1768483627221-1024x516.png",
+    "/media/2026/08/Upcoming-Project-1.png",
+    "/media/2025/12/image-2.png"
+  ],
+  "seo": {
+    "title": "Custer/Main Business Park - realoneinvest.com",
+    "description": "Upon Request"
+  },
+  "kind": "lease",
+  "details": [
+    {
+      "label": "Property ID",
+      "value": "1017"
+    },
+    {
+      "label": "Property Type",
+      "value": "Restaurant, Office, Retail"
+    },
+    {
+      "label": "Total Area",
+      "value": "2,000-12,000 Sq.Ft"
+    },
+    {
+      "label": "Price",
+      "value": "Upon Request"
+    },
+    {
+      "label": "No of units",
+      "value": ""
+    },
+    {
+      "label": "Stories",
+      "value": ""
+    },
+    {
+      "label": "Size",
+      "value": "6.3 Acres | Zoned Commercial"
+    },
+    {
+      "label": "Type",
+      "value": "New Construction | Tenant Improvement (TI)"
+    },
+    {
+      "label": "Availability",
+      "value": "Restaurant Retail and Office Spaces"
+    },
+    {
+      "label": "Location",
+      "value": "Frisco, TX – One of the Fastest-Growing"
+    },
+    {
+      "label": "Intersection",
+      "value": "Main & Custer Intersection adjacent to “Grove Master community”"
+    },
+    {
+      "label": "Delivery",
+      "value": "Estimated Completion – Q1 2027"
+    }
+  ],
+  "description": [
+    {
+      "type": "li",
+      "text": "Size: 6.3 Acres | Zoned Commercial"
+    },
+    {
+      "type": "li",
+      "text": "Type: New Construction | Tenant Improvement (TI)"
+    },
+    {
+      "type": "li",
+      "text": "Package Available"
+    },
+    {
+      "type": "li",
+      "text": "Availability: Restaurant Retail and Office Spaces"
+    },
+    {
+      "type": "li",
+      "text": "Location: Frisco, TX – One of the Fastest-Growing"
+    },
+    {
+      "type": "li",
+      "text": "Cities in the U.S."
+    },
+    {
+      "type": "li",
+      "text": "Intersection: Main & Custer Intersection adjacent to “Grove Master community”"
+    },
+    {
+      "type": "li",
+      "text": "Delivery: Estimated Completion – Q1 2027"
+    },
+    {
+      "type": "li",
+      "text": "This project is available for EB5 investment"
+    }
+  ],
+  "neighbourhood": [
+    {
+      "type": "li",
+      "text": "Walgreens 0.1 mi",
+      "href": "#"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": "Walgreens"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": "Walgreens"
+    },
+    {
+      "type": "li",
+      "text": "chase Bank 0.2 mi",
+      "href": "#"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " chase Bank"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " chase Bank"
+    }
+  ],
+  "gallery": [],
+  "mapQuery": "Custer%2FMain%20Intersection%2C%20Frisco%2C%20TX%2075035"
+}

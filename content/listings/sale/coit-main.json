@@ -1,0 +1,160 @@
+{
+  "slug": "coit-main",
+  "name": "Coit/Main",
+  "status": "For Sale",
+  "sourceUrl": "https://realoneinvest.com/for-sale/coit-main/",
+  "wpModified": "2026-03-30",
+  "headline": [
+    {
+      "label": "Location",
+      "value": "Coit Rd & Main St, Frisco, TX 75035"
+    },
+    {
+      "label": "Property Type",
+      "value": "Restaurant, Retail"
+    },
+    {
+      "label": "Price",
+      "value": "Upon Request"
+    },
+    {
+      "label": "Total Area",
+      "value": "2,000-12,000 Sq.Ft"
+    }
+  ],
+  "images": [
+    "/media/2025/12/Sheet-3D-View_page-0001.jpg-2025-06-19-12-18-55-4294-1024x458.jpg",
+    "/media/2026/08/Upcoming-Project-1.png",
+    "/media/2025/12/image-2.png"
+  ],
+  "seo": {
+    "title": "Coit/Main - realoneinvest.com",
+    "description": "Upon Request"
+  },
+  "kind": "sale",
+  "details": [
+    {
+      "label": "Property ID",
+      "value": "1013"
+    },
+    {
+      "label": "Property Type",
+      "value": "Restaurant, Retail"
+    },
+    {
+      "label": "Total Area",
+      "value": "2,000-12,000 Sq.Ft"
+    },
+    {
+      "label": "Price",
+      "value": "Upon Request"
+    },
+    {
+      "label": "No of units",
+      "value": ""
+    },
+    {
+      "label": "Stories",
+      "value": ""
+    },
+    {
+      "label": "Size",
+      "value": "3 Acres | Zoned Commercial"
+    },
+    {
+      "label": "Type",
+      "value": "New Construction | Tenant Improvement (TI) Package Available"
+    },
+    {
+      "label": "Availability",
+      "value": "Restaurant and Retail"
+    },
+    {
+      "label": "Location",
+      "value": "Frisco, TX – One of the Fastest-Growing Cities in the U.S."
+    },
+    {
+      "label": "Intersection",
+      "value": "Coit & Main"
+    },
+    {
+      "label": "Delivery",
+      "value": "Estimated Completion – Q1 2026"
+    }
+  ],
+  "description": [
+    {
+      "type": "li",
+      "text": "Size: 3 Acres | Zoned Commercial"
+    },
+    {
+      "type": "li",
+      "text": "Type: New Construction | Tenant Improvement (TI) Package Available"
+    },
+    {
+      "type": "li",
+      "text": "Availability: Restaurant and Retail"
+    },
+    {
+      "type": "li",
+      "text": "Location: Frisco, TX – One of the Fastest-Growing Cities in the U.S."
+    },
+    {
+      "type": "li",
+      "text": "Intersection: Coit & Main"
+    },
+    {
+      "type": "li",
+      "text": "Delivery: Estimated Completion – Q1 2026"
+    }
+  ],
+  "neighbourhood": [
+    {
+      "type": "li",
+      "text": "Hutchins BBQ 2.4 mi",
+      "href": "#"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " Hutchins BBQ"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " Hutchins BBQ"
+    },
+    {
+      "type": "li",
+      "text": "Great Clips 3.2 mi",
+      "href": "#"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " Great Clips"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " Great Clips"
+    },
+    {
+      "type": "li",
+      "text": "Tom Thumb 4.5 mi",
+      "href": "#"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " Tom Thumb"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " Tom Thumb"
+    }
+  ],
+  "gallery": [],
+  "mapQuery": "Coit%20Rd%20%26amp%3B%20Main%20St%2C%20Frisco%2C%20TX%2075035"
+}

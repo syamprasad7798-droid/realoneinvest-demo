@@ -1,0 +1,113 @@
+{
+  "contact": {
+    "phone": "+1 (469)-649-1614",
+    "phoneHref": "tel:+1 (469)-649-1614",
+    "email": "info@realoneinvest.com",
+    "address": "10030 Coit Rd, Suite 200, Frisco, TX 75035",
+    "addressOnContactPage": "10030 Coit Rd, Suite #200, Frisco, TX 75035",
+    "mapsLink": "https://maps.app.goo.gl/doLSyKJJeGSHyuqNA",
+    "whatsapp": [
+      "https://wa.me/14694301699"
+    ],
+    "footerEmailBug": [
+      "info@navajowhite-mule-160607.hostingersite.com"
+    ],
+    "investorPortal": "https://realoneinvest.cashflowportal.com/accounts/login",
+    "sourceUrl": [
+      "https://realoneinvest.com/contact-us/",
+      "global header/footer"
+    ]
+  },
+  "social": [
+    {
+      "network": "Facebook",
+      "url": "https://www.facebook.com/RealoneInvest/",
+      "sourceUrl": "https://realoneinvest.com/ (global header)"
+    },
+    {
+      "network": "Instagram",
+      "url": "https://www.instagram.com/realoneinvest/?igsh=bjhjdmUxdHloMzJw",
+      "sourceUrl": "https://realoneinvest.com/ (global header)"
+    },
+    {
+      "network": "X-twitter",
+      "url": "https://x.com/RealOneInvest?t=71EiKBGIjVNKRW03lw6QAg&s=08",
+      "sourceUrl": "https://realoneinvest.com/ (global header)"
+    },
+    {
+      "network": "Linkedin",
+      "url": "https://www.linkedin.com/company/realoneinvest/?viewAsMember=true",
+      "sourceUrl": "https://realoneinvest.com/ (global header)"
+    },
+    {
+      "network": "Youtube",
+      "url": "https://www.youtube.com/@realoneinvest",
+      "sourceUrl": "https://realoneinvest.com/ (global header)"
+    },
+    {
+      "network": "Whatsapp",
+      "url": "https://wa.me/14694301699",
+      "sourceUrl": "https://realoneinvest.com/ (global header)"
+    }
+  ],
+  "forms": [
+    {
+      "provider": "LeadConnector (GoHighLevel)",
+      "formId": "Hc3yxusjWOPRIC3zR6Pw",
+      "embedSrc": "https://api.leadconnectorhq.com/widget/form/Hc3yxusjWOPRIC3zR6Pw",
+      "title": "Newsletter"
+    },
+    {
+      "provider": "Elementor Pro form",
+      "formId": null,
+      "embedSrc": null,
+      "title": null
+    },
+    {
+      "provider": "LeadConnector (GoHighLevel)",
+      "formId": "OfSHZszwTctELCerwTYd",
+      "embedSrc": "https://api.leadconnectorhq.com/widget/form/OfSHZszwTctELCerwTYd",
+      "title": "Enquiry Form"
+    },
+    {
+      "provider": "Royal Elementor Addons form",
+      "formId": null,
+      "embedSrc": null,
+      "title": null
+    },
+    {
+      "provider": "WordPress comments",
+      "formId": "commentform",
+      "embedSrc": null,
+      "title": null
+    },
+    {
+      "provider": "Elementor Pro form",
+      "formId": null,
+      "embedSrc": null,
+      "title": null
+    },
+    {
+      "provider": "LeadConnector (GoHighLevel)",
+      "formId": "zMKCoj7GjVOvKfCtNItE",
+      "embedSrc": "https://api.realoneinvest.com/widget/form/zMKCoj7GjVOvKfCtNItE",
+      "title": "Contact us Form"
+    },
+    {
+      "provider": "Forminator (unrendered shortcode)",
+      "formId": "12885",
+      "embedSrc": null,
+      "title": null
+    }
+  ],
+  "analytics": {
+    "ga4": "G-2KKPQXEN5J",
+    "leadconnectorChatWidget": true,
+    "notes": "Found in page scripts (gtag config and LeadConnector chat-widget loader)."
+  },
+  "heroVideo": {
+    "url": "https://www.youtube.com/watch?v=EJljmLZaG_w",
+    "use": "Home hero background video (Elementor)",
+    "sourceUrl": "https://realoneinvest.com/"
+  }
+}

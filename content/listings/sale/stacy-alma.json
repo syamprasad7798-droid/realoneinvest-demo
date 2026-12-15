@@ -1,0 +1,153 @@
+{
+  "slug": "stacy-alma",
+  "name": "Stacy/Alma",
+  "status": "For Sale",
+  "sourceUrl": "https://realoneinvest.com/for-sale/stacy-alma/",
+  "wpModified": "2026-03-30",
+  "headline": [
+    {
+      "label": "Location",
+      "value": "Stacy Rd and Alma, McKinney, TX 75070"
+    },
+    {
+      "label": "Property Type",
+      "value": "Restaurant, Retail"
+    },
+    {
+      "label": "Price",
+      "value": "$470/Sq.Ft"
+    },
+    {
+      "label": "Total Area",
+      "value": "10,000-12,000 Sq.Ft"
+    }
+  ],
+  "images": [
+    "/media/2025/12/Renderring-Image-2025-05-26-at-10.43.57-PM.jpeg-2025-06-19-12-14-30-8312-1024x507.jpeg",
+    "/media/2026/08/Upcoming-Project-1.png",
+    "/media/2025/12/image-2.png"
+  ],
+  "seo": {
+    "title": "Stacy/Alma - realoneinvest.com",
+    "description": "$470/Sq.Ft"
+  },
+  "kind": "sale",
+  "details": [
+    {
+      "label": "Property ID",
+      "value": "1012"
+    },
+    {
+      "label": "Property Type",
+      "value": "Restaurant, Retail"
+    },
+    {
+      "label": "Total Area",
+      "value": "10,000-12,000 Sq.Ft"
+    },
+    {
+      "label": "Price",
+      "value": "$470/Sq.Ft"
+    },
+    {
+      "label": "No of units",
+      "value": ""
+    },
+    {
+      "label": "Stories",
+      "value": ""
+    },
+    {
+      "label": "Size",
+      "value": "4.3 Acres | Zoned Commercial"
+    },
+    {
+      "label": "Type",
+      "value": "New Construction | Tenant Improvement (TI) Package Available"
+    },
+    {
+      "label": "Availability",
+      "value": "Restaurant and Retail Spaces"
+    },
+    {
+      "label": "Location",
+      "value": "McKinney, TX – One of the Fastest-Growing Cities in the U.S."
+    },
+    {
+      "label": "Intersection",
+      "value": "SEC of Stacy Rd & Alma Dr"
+    },
+    {
+      "label": "Accessibility",
+      "value": "Immediate Proximity to Highway 121"
+    },
+    {
+      "label": "Delivery",
+      "value": "Estimated Completion – Q1 2026"
+    }
+  ],
+  "description": [
+    {
+      "type": "li",
+      "text": "Size: 4.3 Acres | Zoned Commercial"
+    },
+    {
+      "type": "li",
+      "text": "Type: New Construction | Tenant Improvement (TI) Package Available"
+    },
+    {
+      "type": "li",
+      "text": "Availability: Restaurant and Retail Spaces"
+    },
+    {
+      "type": "li",
+      "text": "Location: McKinney, TX – One of the Fastest-Growing Cities in the U.S."
+    },
+    {
+      "type": "li",
+      "text": "Intersection: SEC of Stacy Rd & Alma Dr"
+    },
+    {
+      "type": "li",
+      "text": "Accessibility: Immediate Proximity to Highway 121"
+    },
+    {
+      "type": "li",
+      "text": "Delivery: Estimated Completion – Q1 2026"
+    }
+  ],
+  "neighbourhood": [
+    {
+      "type": "li",
+      "text": "Highway 121 0.1 mi",
+      "href": "#"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " Highway 121"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " Highway 121"
+    },
+    {
+      "type": "li",
+      "text": "Estate at Stacy Crossing 0.3 mi",
+      "href": "#"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " Estate at Stacy Crossing"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " Estate at Stacy Crossing"
+    }
+  ],
+  "gallery": [],
+  "mapQuery": "Stacy%20Rd%20and%20Alma%2C%20McKinney%2C%20TX%2075070"
+}

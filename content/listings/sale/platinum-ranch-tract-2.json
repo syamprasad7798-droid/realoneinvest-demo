@@ -1,0 +1,132 @@
+{
+  "slug": "platinum-ranch-tract-2",
+  "name": "Platinum Ranch Tract 2",
+  "status": "Fully Funded",
+  "sourceUrl": "https://realoneinvest.com/for-sale/platinum-ranch-tract-2/",
+  "wpModified": "2026-08-24",
+  "headline": [
+    {
+      "label": "Location",
+      "value": "CR 60 (Marilee Road) and DNT, Gunter, TX 75058"
+    },
+    {
+      "label": "Property Type",
+      "value": "Mixed Use – Commercial & Residential"
+    },
+    {
+      "label": "Price",
+      "value": "Upon Request"
+    },
+    {
+      "label": "Total Area",
+      "value": "20 Acres"
+    }
+  ],
+  "images": [
+    "/media/2026/02/Screenshot-2026-02-19-183556.png",
+    "/media/2026/02/Screenshot-2026-02-19-183633.png",
+    "/media/2026/08/Upcoming-Project-1.png",
+    "/media/2025/12/image-2.png"
+  ],
+  "seo": {
+    "title": "Platinum Ranch Tract 2 - realoneinvest.com",
+    "description": null
+  },
+  "kind": "sale",
+  "details": [
+    {
+      "label": "Property ID",
+      "value": ""
+    },
+    {
+      "label": "Property Type",
+      "value": "Mixed Use – Commercial & Residential"
+    },
+    {
+      "label": "Total Area",
+      "value": "20 Acres"
+    },
+    {
+      "label": "Price",
+      "value": "Upon Request"
+    },
+    {
+      "label": "No of units",
+      "value": ""
+    },
+    {
+      "label": "Stories",
+      "value": ""
+    }
+  ],
+  "description": [
+    {
+      "type": "p",
+      "text": "Size : 20 Acres | Zoned Mixed Use (Commercial & Residential). Type : New Development | Mixed-Use Opportunities Available. Availability : Hotel, Restaurant, Retail, Medical, Office, and Multifamily Spaces. Location : Gunter, TX – A Prime Area with Strong Future Growth Potential. Intersection : DNT (Grayson County Tollway) & CR 60 (Future Grayson County Parkway). Delivery : Estimated Completion – 2024."
+    }
+  ],
+  "neighbourhood": [
+    {
+      "type": "li",
+      "text": "MI Homes 0.1 mi",
+      "href": "#"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": "MI Homes"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": "MI Homes"
+    },
+    {
+      "type": "li",
+      "text": "Crooked Cross Ranch 0.2 mi",
+      "href": "#"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": "Crooked Cross Ranch"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": "Crooked Cross Ranch"
+    },
+    {
+      "type": "li",
+      "text": "Legacy Hills Community 0.3 mi",
+      "href": "#"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": "Legacy Hills Community"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": "Legacy Hills Community"
+    },
+    {
+      "type": "li",
+      "text": "Platinum Ranch 0.4 mi",
+      "href": "#"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": "Platinum Ranch"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": "Platinum Ranch"
+    }
+  ],
+  "gallery": [],
+  "mapQuery": "CR%2060%20%28Marilee%20Road%29%20and%20DNT%2C%20Gunter%2C%20TX%2075058"
+}

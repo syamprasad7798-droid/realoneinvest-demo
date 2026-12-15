@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Real Estate Investment",
+    "summary": "Access high-yield, handpicked real estate opportunities.",
+    "link": "https://realoneinvest.com/investment-advice/",
+    "page": "/investment-advice/",
+    "sourceUrl": "https://realoneinvest.com/"
+  },
+  {
+    "name": "EB5",
+    "summary": "Secure U.S. residency through investment in qualifying U.S. businesses.",
+    "link": "https://realoneinvest.com/eb5/",
+    "page": "/eb5/",
+    "sourceUrl": "https://realoneinvest.com/"
+  },
+  {
+    "name": "Lease/Sale",
+    "summary": "Flexible leasing and expert buying/selling guidance in prime, high-demand locations for profitable transactions.",
+    "link": "https://realoneinvest.com/for-sale/",
+    "page": "/for-sale/",
+    "sourceUrl": "https://realoneinvest.com/"
+  },
+  {
+    "name": "Fixed Income Fund",
+    "summary": "Stable returns with low-risk fixed-income investment opportunities.",
+    "link": "https://realoneinvest.com/fixed-income-fund/",
+    "page": "/fixed-income-fund/",
+    "sourceUrl": "https://realoneinvest.com/"
+  },
+  {
+    "name": "Buyer services",
+    "summary": null,
+    "link": "https://realoneinvest.com/buyer-services/",
+    "page": "/buyer-services/",
+    "sourceUrl": "nav"
+  },
+  {
+    "name": "Seller Services",
+    "summary": null,
+    "link": "https://realoneinvest.com/seller-services/",
+    "page": "/seller-services/",
+    "sourceUrl": "footer page list (not in nav)"
+  }
+]

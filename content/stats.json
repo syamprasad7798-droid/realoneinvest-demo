@@ -1,0 +1,42 @@
+[
+  {
+    "label": "Portfolio Under Management",
+    "value": "250",
+    "suffix": "M+",
+    "display": "250M+",
+    "sourceUrl": "https://realoneinvest.com/",
+    "note": "Elementor counter; value is the animation end value read after scrolling. Needs a source and an \"as of\" date before reuse."
+  },
+  {
+    "label": "Number of Projects",
+    "value": "15",
+    "suffix": "",
+    "display": "15",
+    "sourceUrl": "https://realoneinvest.com/",
+    "note": "Elementor counter; value is the animation end value read after scrolling. Needs a source and an \"as of\" date before reuse."
+  },
+  {
+    "label": "Investor Partnered",
+    "value": "600",
+    "suffix": "+",
+    "display": "600+",
+    "sourceUrl": "https://realoneinvest.com/",
+    "note": "Elementor counter; value is the animation end value read after scrolling. Needs a source and an \"as of\" date before reuse."
+  },
+  {
+    "label": "Ongoing Projects",
+    "value": "9",
+    "suffix": "",
+    "display": "9",
+    "sourceUrl": "https://realoneinvest.com/",
+    "note": "Elementor counter; value is the animation end value read after scrolling. Needs a source and an \"as of\" date before reuse."
+  },
+  {
+    "label": "Projects Completed",
+    "value": "6",
+    "suffix": "",
+    "display": "6",
+    "sourceUrl": "https://realoneinvest.com/",
+    "note": "Elementor counter; value is the animation end value read after scrolling. Needs a source and an \"as of\" date before reuse."
+  }
+]

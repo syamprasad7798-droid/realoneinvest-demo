@@ -1,0 +1,957 @@
+{
+  "sourceUrl": "https://realoneinvest.com/for-investment/",
+  "newPath": "/invest/offerings",
+  "seo": {
+    "title": "Dallas Investment Property & Commercial Real Estate Opportunities",
+    "description": "Discover high-return Dallas investment property and commercial real estate opportunities designed for passive income investors."
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Display when you choose background per Post"
+    },
+    {
+      "type": "h",
+      "text": "For Investment",
+      "level": 1
+    },
+    {
+      "type": "h",
+      "text": "Realone Square (Coit 380)",
+      "level": 1
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/08/Upcoming-Project-1.png",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "Open",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Realone Square (Coit 380)",
+      "level": 2
+    },
+    {
+      "type": "li",
+      "text": "Coit Rd & US 380 Intersection, Prosper, TX 75078"
+    },
+    {
+      "type": "p",
+      "text": "Capital raising"
+    },
+    {
+      "type": "p",
+      "text": "No. of shares"
+    },
+    {
+      "type": "p",
+      "text": "Expected Returns"
+    },
+    {
+      "type": "p",
+      "text": "Project duration"
+    },
+    {
+      "type": "link",
+      "text": "View Details",
+      "href": "https://realoneinvest.com/for-investment/coit-380/"
+    },
+    {
+      "type": "h",
+      "text": "Crooked Cross Tract 1 & 2",
+      "level": 1
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/Picture1.png-2024-11-27-09-59-03-2611-2.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "Fully Funded",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Crooked Cross Tract 1 & 2",
+      "level": 2
+    },
+    {
+      "type": "li",
+      "text": "Gunter, TX"
+    },
+    {
+      "type": "h",
+      "text": "$9M",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Capital raising"
+    },
+    {
+      "type": "h",
+      "text": "90",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "No. of shares"
+    },
+    {
+      "type": "h",
+      "text": "25% AAR",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Expected Returns"
+    },
+    {
+      "type": "h",
+      "text": "36 Months",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Project duration"
+    },
+    {
+      "type": "link",
+      "text": "Invest Now",
+      "href": "https://realoneinvest.com/for-investment/crooked-cross-tract-1-2/"
+    },
+    {
+      "type": "h",
+      "text": "Platinum Ranch",
+      "level": 1
+    },
+    {
+      "type": "img",
+      "src": "/media/2025/12/pdf_page-0001.jpg-2024-12-16-09-32-09-9143-e1768203695350.webp",
+      "alt": "platinum ranch gunter tx"
+    },
+    {
+      "type": "h",
+      "text": "Fully Funded",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Platinum Ranch",
+      "level": 2
+    },
+    {
+      "type": "li",
+      "text": "Gunter, TX"
+    },
+    {
+      "type": "h",
+      "text": "$10M",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Capital raising"
+    },
+    {
+      "type": "h",
+      "text": "100",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "No. of shares"
+    },
+    {
+      "type": "h",
+      "text": "25% AAR",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Expected Returns"
+    },
+    {
+      "type": "h",
+      "text": "36 Months",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Project duration"
+    },
+    {
+      "type": "link",
+      "text": "Invest Now",
+      "href": "https://realoneinvest.com/for-investment/platinum-ranch/"
+    },
+    {
+      "type": "h",
+      "text": "Platinum Ranch Tract – 2",
+      "level": 1
+    },
+    {
+      "type": "img",
+      "src": "/media/2025/12/PT2.png-2025-02-09-02-22-39-3467.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "Fully Funded",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Platinum Ranch Tract - 2",
+      "level": 2
+    },
+    {
+      "type": "li",
+      "text": "Gunter, TX"
+    },
+    {
+      "type": "h",
+      "text": "$4.2M",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Capital raising"
+    },
+    {
+      "type": "h",
+      "text": "42",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "No. of shares"
+    },
+    {
+      "type": "h",
+      "text": "25% AAR",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Expected Returns"
+    },
+    {
+      "type": "h",
+      "text": "36 Months",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Project duration"
+    },
+    {
+      "type": "link",
+      "text": "Invest Now",
+      "href": "https://realoneinvest.com/for-investment/platinum-ranch-tract-2/"
+    },
+    {
+      "type": "h",
+      "text": "Lexington Phase – 1",
+      "level": 1
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/Lexington-Phase-1.png-2023-04-04-04-02-33-7920.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "EB5",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Fully Funded",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Lexington Phase - 1",
+      "level": 2
+    },
+    {
+      "type": "li",
+      "text": "9964 Coit Rd, Frisco, TX 75035"
+    },
+    {
+      "type": "h",
+      "text": "$3.5M",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Capital raising"
+    },
+    {
+      "type": "h",
+      "text": "35",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "No. of shares"
+    },
+    {
+      "type": "h",
+      "text": "70% - 80%",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Expected Returns"
+    },
+    {
+      "type": "h",
+      "text": "18 Months",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Project duration"
+    },
+    {
+      "type": "link",
+      "text": "Invest Now",
+      "href": "https://realoneinvest.com/for-investment/lexington-phase-1/"
+    },
+    {
+      "type": "h",
+      "text": "Lexington Phase – 2",
+      "level": 1
+    },
+    {
+      "type": "img",
+      "src": "/media/2025/12/phase-2-big.png-2023-04-14-11-58-06-8439.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "EB5",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Fully Funded",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Lexington Phase - 2",
+      "level": 2
+    },
+    {
+      "type": "li",
+      "text": "10030 Coit Rd, Frisco, TX 75035"
+    },
+    {
+      "type": "h",
+      "text": "$4.5M",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Capital raising"
+    },
+    {
+      "type": "h",
+      "text": "45",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "No. of shares"
+    },
+    {
+      "type": "h",
+      "text": "100%",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Expected Returns"
+    },
+    {
+      "type": "h",
+      "text": "30 Months",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Project duration"
+    },
+    {
+      "type": "link",
+      "text": "Invest Now",
+      "href": "https://realoneinvest.com/for-investment/lexington-phase-2/"
+    },
+    {
+      "type": "h",
+      "text": "Lexington Phase – 3",
+      "level": 1
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/Lexington-Phase-1.png-2023-04-04-04-02-33-7920.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "EB5",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Fully Funded",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Lexington Phase - 3",
+      "level": 2
+    },
+    {
+      "type": "li",
+      "text": "10030 Coit Rd, Frisco, TX 75035"
+    },
+    {
+      "type": "h",
+      "text": "$4.5M",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Capital raising"
+    },
+    {
+      "type": "h",
+      "text": "25",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "No. of shares"
+    },
+    {
+      "type": "h",
+      "text": "70% - 80%",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Expected Returns"
+    },
+    {
+      "type": "h",
+      "text": "24 Months",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Project duration"
+    },
+    {
+      "type": "link",
+      "text": "Invest Now",
+      "href": "https://realoneinvest.com/for-investment/lexington-phase-3/"
+    },
+    {
+      "type": "h",
+      "text": "Little Elm Lake Front",
+      "level": 1
+    },
+    {
+      "type": "img",
+      "src": "/media/2025/12/Picture1.png-2023-05-29-04-57-43-3231.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "Fully Funded",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Little Elm Lake Front",
+      "level": 2
+    },
+    {
+      "type": "li",
+      "text": "307 E Eldorado Pkwy, Little Elm, TX"
+    },
+    {
+      "type": "h",
+      "text": "$1.2M",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Capital raising"
+    },
+    {
+      "type": "h",
+      "text": "24",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "No. of shares"
+    },
+    {
+      "type": "h",
+      "text": "70% - 80%",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Expected Returns"
+    },
+    {
+      "type": "h",
+      "text": "36 Months",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Project duration"
+    },
+    {
+      "type": "link",
+      "text": "Invest Now",
+      "href": "https://realoneinvest.com/for-investment/little-elm-lake-front/"
+    },
+    {
+      "type": "h",
+      "text": "Anvaya Lexington Park",
+      "level": 1
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/Lexington-Phase-1.png-2023-04-04-04-02-33-7920.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "Fully Funded",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Anvaya Lexington Park",
+      "level": 2
+    },
+    {
+      "type": "li",
+      "text": "Main St, TX"
+    },
+    {
+      "type": "h",
+      "text": "$3.5M",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Capital raising"
+    },
+    {
+      "type": "h",
+      "text": "35",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "No. of shares"
+    },
+    {
+      "type": "h",
+      "text": "75% - 80%",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Expected Returns"
+    },
+    {
+      "type": "h",
+      "text": "36 - 48 Months",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Project duration"
+    },
+    {
+      "type": "link",
+      "text": "Invest Now",
+      "href": "https://realoneinvest.com/for-investment/anvaya-lexington-park/"
+    },
+    {
+      "type": "h",
+      "text": "Bryson Ranch",
+      "level": 1
+    },
+    {
+      "type": "img",
+      "src": "/media/2025/12/Bryson_Ranch.jpg-2024-02-01-03-21-24-6893.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "Fully Funded",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Bryson Ranch",
+      "level": 2
+    },
+    {
+      "type": "li",
+      "text": "Gunter, TX"
+    },
+    {
+      "type": "h",
+      "text": "$4.2M",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Capital raising"
+    },
+    {
+      "type": "h",
+      "text": "84",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "No. of shares"
+    },
+    {
+      "type": "h",
+      "text": "70% - 75%",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Expected Returns"
+    },
+    {
+      "type": "h",
+      "text": "36 Months",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Project duration"
+    },
+    {
+      "type": "link",
+      "text": "Invest Now",
+      "href": "https://realoneinvest.com/for-investment/bryson-ranch/"
+    },
+    {
+      "type": "h",
+      "text": "Custer Main Park",
+      "level": 1
+    },
+    {
+      "type": "img",
+      "src": "/media/2025/12/Custer-Main-Park.png-2024-09-06-03-59-44-5241.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "EB5",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Fully Funded",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Custer Main Park",
+      "level": 2
+    },
+    {
+      "type": "li",
+      "text": "Custer/Main Intersection, Frisco, TX 75035"
+    },
+    {
+      "type": "h",
+      "text": "$6.2M",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Capital raising"
+    },
+    {
+      "type": "h",
+      "text": "62",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "No. of shares"
+    },
+    {
+      "type": "h",
+      "text": "25% AAR",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Expected Returns"
+    },
+    {
+      "type": "h",
+      "text": "36 Months",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Project duration"
+    },
+    {
+      "type": "link",
+      "text": "Invest Now",
+      "href": "https://realoneinvest.com/for-investment/custer-main-park/"
+    },
+    {
+      "type": "h",
+      "text": "Grove Phase – 2",
+      "level": 1
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/Lexington-Phase-1.png-2023-04-04-04-02-33-7920.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "Fully Funded",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Grove Phase - 2",
+      "level": 2
+    },
+    {
+      "type": "li",
+      "text": "Main & Custer Intersection, TX"
+    },
+    {
+      "type": "h",
+      "text": "$3.4M",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Capital raising"
+    },
+    {
+      "type": "h",
+      "text": "34",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "No. of shares"
+    },
+    {
+      "type": "h",
+      "text": "25% AAR",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Expected Returns"
+    },
+    {
+      "type": "h",
+      "text": "36 Months",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Project duration"
+    },
+    {
+      "type": "link",
+      "text": "Invest Now",
+      "href": "https://realoneinvest.com/for-investment/grove-phase-2/"
+    },
+    {
+      "type": "h",
+      "text": "Gates of Tioga",
+      "level": 1
+    },
+    {
+      "type": "img",
+      "src": "/media/2025/12/Picture2.png-2025-01-23-07-15-31-7216.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "Fully Funded",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Gates of Tioga",
+      "level": 2
+    },
+    {
+      "type": "li",
+      "text": "Tioga, TX"
+    },
+    {
+      "type": "h",
+      "text": "$3.5M",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Capital raising"
+    },
+    {
+      "type": "h",
+      "text": "70",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "No. of shares"
+    },
+    {
+      "type": "h",
+      "text": "25% AAR",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Expected Returns"
+    },
+    {
+      "type": "h",
+      "text": "36 Months",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Project duration"
+    },
+    {
+      "type": "link",
+      "text": "Invest Now",
+      "href": "https://realoneinvest.com/for-investment/gates-of-tioga/"
+    },
+    {
+      "type": "h",
+      "text": "Gunter Pride Estates",
+      "level": 1
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/guntur.png-2023-04-28-02-16-08-3924.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "Close",
+      "level": 2
+    },
+    {
+      "type": "h",
+      "text": "Gunter Pride Estates",
+      "level": 2
+    },
+    {
+      "type": "li",
+      "text": "Gunter, TX"
+    },
+    {
+      "type": "h",
+      "text": "$3.36 M",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Capital raising"
+    },
+    {
+      "type": "h",
+      "text": "15",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "No. of shares"
+    },
+    {
+      "type": "h",
+      "text": "20%",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Expected Returns"
+    },
+    {
+      "type": "h",
+      "text": "2 - 4 years",
+      "level": 3
+    },
+    {
+      "type": "p",
+      "text": "Project duration"
+    },
+    {
+      "type": "link",
+      "text": "View Details",
+      "href": "https://realoneinvest.com/for-investment/gunter-pride-estates/"
+    },
+    {
+      "type": "h",
+      "text": "Let’s Connect",
+      "level": 3
+    },
+    {
+      "type": "h",
+      "text": "Ready to Take the Next Step?",
+      "level": 2
+    },
+    {
+      "type": "p",
+      "text": "We’d love to talk about how RealOne Invest can help you grow your portfolio. Schedule a call with us today to explore investment opportunities and get all your questions answered."
+    },
+    {
+      "type": "link",
+      "text": "Book A Call Now",
+      "href": "https://realoneinvest.com/contact-us/"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/02/ChatGPT_Image_Feb_25__2026__12_52_08_PM-removebg-preview.png",
+      "alt": ""
+    },
+    {
+      "type": "p",
+      "text": "Edit Template"
+    }
+  ]
+}

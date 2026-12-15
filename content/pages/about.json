@@ -1,0 +1,262 @@
+{
+  "sourceUrl": "https://realoneinvest.com/about/",
+  "newPath": "/about",
+  "seo": {
+    "title": "About RealOne Invest | Commercial Property Experts",
+    "description": "Learn how RealOne Invest guides Texas real estate investors in commercial property investing with expert strategies and income-focused deals."
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Display when you choose background per Post"
+    },
+    {
+      "type": "h",
+      "text": "About",
+      "level": 1
+    },
+    {
+      "type": "h",
+      "text": "Our Mission",
+      "level": 2
+    },
+    {
+      "type": "p",
+      "text": "To create a path to ownership and financial freedom for aspiring entrepreneurs and investors. Through real estate opportunities, strategic guidance, and meaningful partnerships."
+    },
+    {
+      "type": "h",
+      "text": "Our Mission",
+      "level": 2
+    },
+    {
+      "type": "p",
+      "text": "To create a path to ownership and financial freedom for aspiring entrepreneurs and investors. Through real estate opportunities, strategic guidance, and meaningful partnerships."
+    },
+    {
+      "type": "p",
+      "text": "Portfolio Under Management 250 M+ Number of Projects 15 Investor Partnered 600 + Ongoing Projects 9"
+    },
+    {
+      "type": "h",
+      "text": "Our Values",
+      "level": 2
+    },
+    {
+      "type": "p",
+      "text": "Commitment"
+    },
+    {
+      "type": "li",
+      "text": "Empowering investors to achieve financial freedom through smart real estate strategies."
+    },
+    {
+      "type": "li",
+      "text": "Guiding beyond investment—into land, development, and business opportunities."
+    },
+    {
+      "type": "li",
+      "text": "Building trusted, long-term partnerships rooted in clarity and consistency."
+    },
+    {
+      "type": "p",
+      "text": "Transparency"
+    },
+    {
+      "type": "li",
+      "text": "We communicate with clarity and honesty—no hidden terms or fine print."
+    },
+    {
+      "type": "li",
+      "text": "Every decision and deal is shared openly with our investors."
+    },
+    {
+      "type": "li",
+      "text": "Trust is built through full visibility at every stage."
+    },
+    {
+      "type": "p",
+      "text": "Continuous Learning"
+    },
+    {
+      "type": "li",
+      "text": "We stay ahead by studying markets, trends, and policies that shape real estate."
+    },
+    {
+      "type": "li",
+      "text": "We learn from every deal—refining our strategies to serve better."
+    },
+    {
+      "type": "li",
+      "text": "Growth comes from staying curious, humble, and adaptable."
+    },
+    {
+      "type": "p",
+      "text": "Integrity"
+    },
+    {
+      "type": "li",
+      "text": "We do what’s right, even when it’s not the easiest path."
+    },
+    {
+      "type": "li",
+      "text": "Our advice and actions always reflect our investors’ best interests."
+    },
+    {
+      "type": "li",
+      "text": "We honor every commitment we make—with consistency and discipline."
+    },
+    {
+      "type": "p",
+      "text": "Community Focus"
+    },
+    {
+      "type": "li",
+      "text": "We invest with a sense of place—supporting local economies and ecosystems."
+    },
+    {
+      "type": "li",
+      "text": "Our vision extends beyond profit to impact and responsibility."
+    },
+    {
+      "type": "li",
+      "text": "We aim to create value for both investors and the communities we enter."
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/03/image-3-1.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "Founder & Visionary CEO, RealOneInvest",
+      "level": 3
+    },
+    {
+      "type": "h",
+      "text": "Srinivasulu Mupparaju",
+      "level": 2
+    },
+    {
+      "type": "p",
+      "text": "He began his professional journey in Information Technology, where he developed a strong foundation in data analysis, systems thinking, risk management, and structured execution. While building a successful IT career, he recognized that long-term financial independence requires more than active income — it requires strategic ownership of quality assets. Applying his analytical mindset to real estate, Srini approached investing with discipline, focusing on market cycles, underwriting fundamentals, and long-term asset performance rather than speculation. This strategic approach led him to establish RealOneInvest — a growth-focused, compliance-driven real estate syndication platform built for serious investors. Through rigorous due diligence and a data-driven framework, Srini evaluates opportunities based on strong fundamentals, risk-adjusted potential, and long-term stability across key U.S. markets. His mission is clear: to create structured, transparent pathways to financial independence and multi-generational wealth through institutional-grade real estate investing."
+    },
+    {
+      "type": "p",
+      "text": "We’re here to help you build a life of confidence, ownership, and financial freedom."
+    },
+    {
+      "type": "h",
+      "text": "Why Choose RealOne Invest",
+      "level": 2
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/02/icon1-1-1.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "Strong Returns",
+      "level": 2
+    },
+    {
+      "type": "p",
+      "text": "Designed for consistent growth"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/02/icon6-1-1.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "Premium Property",
+      "level": 2
+    },
+    {
+      "type": "p",
+      "text": "We handpick high-quality investment"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/02/icon5-1-1.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "Complete Transparency",
+      "level": 2
+    },
+    {
+      "type": "p",
+      "text": "No hidden terms — clear insights"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/02/icon4-1-1.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "Trusted By Investors",
+      "level": 2
+    },
+    {
+      "type": "p",
+      "text": "Backed by a proven track record"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/02/icon3-1-1.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "Expert Guidance",
+      "level": 2
+    },
+    {
+      "type": "p",
+      "text": "Our team provides end-to-end"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/02/icon2-1-1.webp",
+      "alt": ""
+    },
+    {
+      "type": "h",
+      "text": "Global Investment Access",
+      "level": 2
+    },
+    {
+      "type": "p",
+      "text": "Invest confidently in diverse"
+    },
+    {
+      "type": "h",
+      "text": "Let’s Connect",
+      "level": 3
+    },
+    {
+      "type": "h",
+      "text": "Ready to Take the Next Step?",
+      "level": 2
+    },
+    {
+      "type": "p",
+      "text": "We’d love to talk about how RealOne Invest can help you grow your portfolio. Schedule a call with us today to explore investment opportunities and get all your questions answered."
+    },
+    {
+      "type": "link",
+      "text": "Book A Call Now",
+      "href": "https://realoneinvest.com/contact-us/"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/02/ChatGPT_Image_Feb_25__2026__12_52_08_PM-removebg-preview-1.png",
+      "alt": "passive income through real estate"
+    }
+  ]
+}

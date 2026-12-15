@@ -1,0 +1,117 @@
+{
+  "slug": "bryson-ranch",
+  "name": "Bryson Ranch",
+  "status": "Fully Funded",
+  "sourceUrl": "https://realoneinvest.com/for-sale/bryson-ranch/",
+  "wpModified": "2026-08-24",
+  "headline": [
+    {
+      "label": "Location",
+      "value": "Mobberly Rd & Hames Rd, Pilot Point, TX 76258"
+    },
+    {
+      "label": "Property Type",
+      "value": "Commercial Land Investment"
+    },
+    {
+      "label": "Price",
+      "value": "Upon Request"
+    },
+    {
+      "label": "Total Area",
+      "value": "40 Acres (2 x 20-acre parcels)"
+    }
+  ],
+  "images": [
+    "/media/2026/02/Screenshot-2026-02-19-182535-1024x554.png",
+    "/media/2026/02/Screenshot-2026-02-19-182359.png",
+    "/media/2026/08/Upcoming-Project-1.png",
+    "/media/2025/12/image-2.png"
+  ],
+  "seo": {
+    "title": "Bryson Ranch - realoneinvest.com",
+    "description": null
+  },
+  "kind": "sale",
+  "details": [
+    {
+      "label": "Property ID",
+      "value": "2"
+    },
+    {
+      "label": "Property Type",
+      "value": "Commercial Land Investment"
+    },
+    {
+      "label": "Total Area",
+      "value": "40 Acres (2 x 20-acre parcels)"
+    },
+    {
+      "label": "Price",
+      "value": "Upon Request"
+    },
+    {
+      "label": "No of units",
+      "value": ""
+    },
+    {
+      "label": "Stories",
+      "value": ""
+    }
+  ],
+  "description": [
+    {
+      "type": "p",
+      "text": "Size : 40 Acres | Zoned Commercial & Residential. Type : Land Development | Mixed-Use Development Approved. Availability : Commercial, Retail, and Residential Pad Sites Available. Location : Aubrey/Pilot Point, TX – Positioned for High Future Demand. Intersection : Mobberly Road & Hanes Road, Near Major Residential Communities. Delivery : Estimated Completion – 2027."
+    }
+  ],
+  "neighbourhood": [
+    {
+      "type": "li",
+      "text": "Bryson Ranch 0.1 mi",
+      "href": "#"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": "Bryson Ranch"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": "Bryson Ranch"
+    },
+    {
+      "type": "li",
+      "text": "Mobberly Farms 0.2 mi",
+      "href": "#"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": "Mobberly Farms"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": "Mobberly Farms"
+    },
+    {
+      "type": "li",
+      "text": "Talley Ranch 0.3 mi",
+      "href": "#"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": "Talley Ranch"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": "Talley Ranch"
+    }
+  ],
+  "gallery": [],
+  "mapQuery": "Mobberly%20Rd%20%26amp%3B%20Hames%20Rd%2C%20Pilot%20Point%2C%20TX%2076258"
+}

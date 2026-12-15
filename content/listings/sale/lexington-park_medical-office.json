@@ -1,0 +1,168 @@
+{
+  "slug": "lexington-park_medical-office",
+  "name": "Lexington Phase 2&3",
+  "status": "For Sale",
+  "sourceUrl": "https://realoneinvest.com/for-sale/lexington-park_medical-office/",
+  "wpModified": "2026-08-24",
+  "headline": [
+    {
+      "label": "Location",
+      "value": "10030 Coit Rd, Frisco, TX 75035"
+    },
+    {
+      "label": "Property Type",
+      "value": "Retail"
+    },
+    {
+      "label": "Price",
+      "value": "$510 - $520/Sq.Ft"
+    },
+    {
+      "label": "Total Area",
+      "value": "3,400-8,250 Sq.Ft"
+    }
+  ],
+  "images": [
+    "/media/2025/12/Rendering-1-Lot-2.jpg-2024-04-19-09-08-35-1480-1024x340.jpg",
+    "/media/2026/08/Upcoming-Project-1.png",
+    "/media/2025/12/image-2.png"
+  ],
+  "seo": {
+    "title": "Lexington Phase 2&3 - realoneinvest.com",
+    "description": "$385-$395/Sq.Ft"
+  },
+  "kind": "sale",
+  "details": [
+    {
+      "label": "Property ID",
+      "value": "1003"
+    },
+    {
+      "label": "Property Type",
+      "value": "Retail"
+    },
+    {
+      "label": "Total Area",
+      "value": "3,400-8,250 Sq.Ft"
+    },
+    {
+      "label": "Price",
+      "value": "$510 - $520/Sq.Ft"
+    },
+    {
+      "label": "No of units",
+      "value": "2"
+    },
+    {
+      "label": "Stories",
+      "value": "1"
+    },
+    {
+      "label": "Building Size",
+      "value": "3400 – 8250 Sq.Ft of adaptable shell space, providing a flexible layout for medical office suites."
+    },
+    {
+      "label": "Location",
+      "value": "Situated in a prominent commercial area with easy access from major thoroughfares, excellent visibility, and ample parking, ensuring convenience for patients and staff."
+    },
+    {
+      "label": "Design Flexibility",
+      "value": "Open floor plan with high ceilings, allowing for customization and design flexibility to accommodate various medical specialties and healthcare services."
+    },
+    {
+      "label": "Infrastructure",
+      "value": "Basic infrastructure in place, including electrical, plumbing, HVAC, and fire safety systems, providing a solid foundation for medical practice operations."
+    },
+    {
+      "label": "Investment Potential",
+      "value": "Frisco’s growing population and robust economy make this property an attractive investment opportunity with the potential for long-term growth and stability."
+    }
+  ],
+  "description": [
+    {
+      "type": "p",
+      "text": "Introducing a prime opportunity to acquire a medical office building in the thriving city of Frisco, Texas. This strategically located shell building offers a blank canvas for medical professionals, investors, or developers to create a custom-designed healthcare facility tailored to their specific needs and specialties."
+    },
+    {
+      "type": "p",
+      "text": "Features:"
+    },
+    {
+      "type": "li",
+      "text": "Building Size: 3400 – 8250 Sq.Ft of adaptable shell space, providing a flexible layout for medical office suites."
+    },
+    {
+      "type": "li",
+      "text": "Location: Situated in a prominent commercial area with easy access from major thoroughfares, excellent visibility, and ample parking, ensuring convenience for patients and staff."
+    },
+    {
+      "type": "li",
+      "text": "Design Flexibility: Open floor plan with high ceilings, allowing for customization and design flexibility to accommodate various medical specialties and healthcare services."
+    },
+    {
+      "type": "li",
+      "text": "Infrastructure: Basic infrastructure in place, including electrical, plumbing, HVAC, and fire safety systems, providing a solid foundation for medical practice operations."
+    },
+    {
+      "type": "li",
+      "text": "Investment Potential: Frisco’s growing population and robust economy make this property an attractive investment opportunity with the potential for long-term growth and stability."
+    },
+    {
+      "type": "p",
+      "text": "Don’t miss out on the chance to own a premier medical office building in one of Frisco’s most dynamic healthcare hubs. Contact us today to explore this exceptional opportunity further and take the next step towards owning a distinguished healthcare facility in Frisco, Texas!"
+    },
+    {
+      "type": "p",
+      "text": "Contact us today to schedule a viewing and take the first step toward realizing your business aspirations in Frisco, Texas!"
+    }
+  ],
+  "neighbourhood": [
+    {
+      "type": "li",
+      "text": "Lexginton country 0.1 mi",
+      "href": "#"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " Lexginton country"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " Lexginton country"
+    },
+    {
+      "type": "li",
+      "text": "NYLO By Hiltion 3.2 mi",
+      "href": "#"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " NYLO By Hiltion"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " NYLO By Hiltion"
+    },
+    {
+      "type": "li",
+      "text": "DFW Airport 24 mi",
+      "href": "#"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " DFW Airport"
+    },
+    {
+      "type": "img",
+      "src": "/media/2026/01/placeholder-150x150.png",
+      "alt": " DFW Airport"
+    }
+  ],
+  "gallery": [],
+  "mapQuery": "10030%20Coit%20Rd%2C%20Frisco%2C%20TX%2075035"
+}

@@ -108,3 +108,8 @@ Full list with reasons in `url-map.csv`; the new home for every URL is in `05-ur
 40. Is GA4 `G-2KKPQXEN5J` the property you use? Do you also use Google Ads, given that DoubleClick loads? Which conversions matter (portal click, form submit, booked call)?
 41. Each funded offering has its own cashflowportal offering URL (`/offering/<id>`). Should "Invest Now" on closed deals point there, to the portal login, or nowhere (show "Fully funded")?
 42. **CMS choice** (see `07-tech-recommendation.md`). Who will update properties, news and testimonials, and how often? This decides between a headless CMS and in-repo content.
+
+## I. Phase 2 additions
+
+43. **RealOne Plaza** (10202–10426 Coit Rd, Frisco, TX; Apple Maps Look Around https://maps.apple/la/kxDuVmU8swpVE6). It is new: it isn't on the current site. What should the section say (tenants, for lease or not, year built)? Can you send a current photo and a 360° phone panorama from Coit Rd?
+44. **Chat widget.** The old site loads two LeadConnector chat widgets (ids `69a13db8a6ebf217a6b7b489` from beta.leadconnectorhq.com and `6a6a11d826a343b92b53f7c2` from the WordPress plugin). The new site loads only the second. Which one is the live inbox?
