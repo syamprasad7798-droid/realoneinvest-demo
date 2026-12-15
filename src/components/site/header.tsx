@@ -26,7 +26,7 @@ export function SiteHeader() {
       </div>
       <Container className="flex h-16 items-center justify-between gap-4 md:h-[72px]">
         <Link href="/" className="shrink-0" aria-label="RealOne Invest home">
-          <Image src="/brand/realoneinvest-logo.png" alt="RealOne Invest" width={764} height={327} priority className="h-10 w-auto md:h-12" />
+          <Image src="/brand/realoneinvest-logo.png" alt="RealOne Invest" width={112} height={48} priority className="h-10 w-auto md:h-12" />
         </Link>
         <DesktopNav groups={nav} />
         <div className="flex items-center gap-2">

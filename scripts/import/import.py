@@ -214,7 +214,19 @@ for o in offerings:
 for l in listings:
     write(f"listings/{l['kind']}/{l['slug']}.json", l)
 
-write('faqs.json', inv['faqs'])
+# The Phase 1 inventory folded EB-5 FAQ 2 into FAQ 1's answer (its question ends in a stray "?x").
+# Split any numbered question found inside an answer back into its own FAQ.
+faqs = []
+for f in inv['faqs']:
+    cur = dict(f, answer=[])
+    for para in f['answer']:
+        if re.match(r'^\d+\. .+\?x?$', para):
+            faqs.append(cur)
+            cur = dict(f, question=re.sub(r'\?x$', '?', para), answer=[])
+        else:
+            cur['answer'].append(para)
+    faqs.append(cur)
+write('faqs.json', faqs)
 write('testimonials.json', inv['testimonials'])
 write('stats.json', inv['stats'])
 write('team.json', inv['team'])

@@ -45,7 +45,7 @@ export function SiteFooter() {
       <Container className="grid gap-12 py-16 lg:grid-cols-[1.2fr_2fr]">
         <div>
           <div className="inline-block rounded-xl bg-white p-3">
-            <Image src="/brand/realoneinvest-logo.png" alt="RealOne Invest" width={764} height={327} className="h-10 w-auto" />
+            <Image src="/brand/realoneinvest-logo.png" alt="RealOne Invest" width={94} height={40} className="h-10 w-auto" />
           </div>
           <p className="mt-6 font-serif text-xl text-white">{site.founder.name}</p>
           <p className="text-sm">{site.founder.title}</p>

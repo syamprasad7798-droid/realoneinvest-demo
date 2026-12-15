@@ -1,0 +1,49 @@
+import type { Metadata } from "next";
+import type { Block } from "@/lib/content";
+import { page } from "@/lib/content";
+import { PageHero, ConnectBlock } from "./cta";
+import { RichPage, cleanBlocks } from "./rich-page";
+
+export function cmsMetadata(key: string, path: string, fallbackTitle: string): Metadata {
+  const seo = page(key).seo;
+  return { title: seo.title ?? fallbackTitle, description: seo.description ?? undefined, alternates: { canonical: path } };
+}
+
+/** Blocks of an old page, cleaned, with the trailing "Let’s Connect" block removed (rendered by ConnectBlock). */
+export function pageBlocks(key: string, opts: { skipHeadings?: string[]; keepTitle?: boolean } = {}): Block[] {
+  const all = cleanBlocks(page(key).blocks, { stopAt: /^Let’s Connect$/, ...opts });
+  if (opts.keepTitle) return all;
+  // The first heading is the old page title, shown in the hero instead.
+  const i = all.findIndex((b) => b.type === "h");
+  return i === -1 ? all : [...all.slice(0, i), ...all.slice(i + 1)];
+}
+
+export function CmsPage({
+  pageKey,
+  title,
+  eyebrow,
+  crumbs,
+  blocks,
+  before,
+  after,
+}: {
+  pageKey: string;
+  title: string;
+  eyebrow?: string;
+  crumbs: { label: string; href?: string }[];
+  blocks?: Block[];
+  before?: React.ReactNode;
+  after?: React.ReactNode;
+}) {
+  const b = blocks ?? pageBlocks(pageKey);
+  const lead = page(pageKey).seo.description ?? undefined;
+  return (
+    <>
+      <PageHero eyebrow={eyebrow} title={title} lead={lead} crumbs={crumbs} />
+      {before}
+      <RichPage blocks={b} />
+      {after}
+      <ConnectBlock />
+    </>
+  );
+}
