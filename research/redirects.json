@@ -1,0 +1,2951 @@
+{
+ "redirects": [
+  {
+   "source": "/apartment/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/2/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/page/2/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/page/5/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/author/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/cat_apartment/complex-apartment/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/cat_apartment/for-investment/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/cat_apartment/for-lease/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/cat_apartment/for-sale/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/cat_apartment/single-property/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/custome_category/eb5/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/custome_category/for-investment/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/custome_category/for-lease/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/custome_category/for-sale/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/fixedFunds/",
+   "destination": "/invest/fixed-income-fund",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/for-lease/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/listing/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/properties-for-lease-dallas-tx/",
+   "destination": "/properties/for-lease",
+   "permanent": true
+  },
+  {
+   "source": "/why-investors-are-targeting-mixed-use-properties-in-gunter-tx//",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/why-investors-are-targeting-mixed-use-properties-in-gunter-tx//2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/anvaya-lexington-park/",
+   "destination": "/invest/offerings/anvaya-lexington-park",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/bryson-ranch/",
+   "destination": "/invest/offerings/bryson-ranch",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/coit-main-2/",
+   "destination": "/properties/for-sale/coit-main",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/coit-main/",
+   "destination": "/properties/for-lease/coit-main",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/crooked-cross-tract-1-2/",
+   "destination": "/invest/offerings/crooked-cross-tract-1-2",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/custer-main-business-park/",
+   "destination": "/properties/for-lease/custer-main-business-park",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/custer-main-park-2/",
+   "destination": "/properties/for-sale/custer-main-park",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/custer-main-park/",
+   "destination": "/invest/offerings/custer-main-park",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/deluxe-apartment/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/gates-of-tioga/",
+   "destination": "/invest/offerings/gates-of-tioga",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/grove-phase-2/",
+   "destination": "/invest/offerings/grove-phase-2",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/lakefront-at-little-elm/",
+   "destination": "/invest/offerings/little-elm-lake-front",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/lexington-park_medical-office/",
+   "destination": "/properties/for-sale/lexington-park_medical-office",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/lexington-park_restaurant/",
+   "destination": "/properties/for-sale/lexington-park_restaurant",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/lexington-park_retail/",
+   "destination": "/properties/for-sale/lexington-park_retail",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/lexington-phase-1/",
+   "destination": "/invest/offerings/lexington-phase-1",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/lexington-phase-2/",
+   "destination": "/invest/offerings/lexington-phase-2",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/lexington-phase-3/",
+   "destination": "/invest/offerings/lexington-phase-3",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/little-elm-lake-front/",
+   "destination": "/invest/offerings/little-elm-lake-front",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/luxury-apartment/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/one-room-apartment/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/platinum-ranch-tract-2/",
+   "destination": "/invest/offerings/platinum-ranch-tract-2",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/platinum-ranch/",
+   "destination": "/invest/offerings/platinum-ranch",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/sea-view-apartment/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/stacy-alma-lease/",
+   "destination": "/properties/for-lease/stacy-alma",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/stacy-alma/",
+   "destination": "/properties/for-lease/stacy-alma",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/studio-apartment/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/vintage-apartment/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/listing/anvaya-lexington-park/",
+   "destination": "/invest/offerings/anvaya-lexington-park",
+   "permanent": true
+  },
+  {
+   "source": "/listing/bryson-ranch/",
+   "destination": "/invest/offerings/bryson-ranch",
+   "permanent": true
+  },
+  {
+   "source": "/listing/coit-main-2/",
+   "destination": "/properties/for-sale/coit-main",
+   "permanent": true
+  },
+  {
+   "source": "/listing/coit-main/",
+   "destination": "/properties/for-lease/coit-main",
+   "permanent": true
+  },
+  {
+   "source": "/listing/crooked-cross-tract-1-2/",
+   "destination": "/invest/offerings/crooked-cross-tract-1-2",
+   "permanent": true
+  },
+  {
+   "source": "/listing/custer-main-business-park/",
+   "destination": "/properties/for-lease/custer-main-business-park",
+   "permanent": true
+  },
+  {
+   "source": "/listing/custer-main-park-2/",
+   "destination": "/properties/for-sale/custer-main-park",
+   "permanent": true
+  },
+  {
+   "source": "/listing/custer-main-park/",
+   "destination": "/invest/offerings/custer-main-park",
+   "permanent": true
+  },
+  {
+   "source": "/listing/gates-of-tioga/",
+   "destination": "/invest/offerings/gates-of-tioga",
+   "permanent": true
+  },
+  {
+   "source": "/listing/grove-phase-2/",
+   "destination": "/invest/offerings/grove-phase-2",
+   "permanent": true
+  },
+  {
+   "source": "/listing/gunter-pride-estates/",
+   "destination": "/invest/offerings/gunter-pride-estates",
+   "permanent": true
+  },
+  {
+   "source": "/listing/lakefront-at-littleelm/",
+   "destination": "/invest/offerings/little-elm-lake-front",
+   "permanent": true
+  },
+  {
+   "source": "/listing/lexington-park/",
+   "destination": "/invest/offerings/anvaya-lexington-park",
+   "permanent": true
+  },
+  {
+   "source": "/listing/lexington-park_medical-office/",
+   "destination": "/properties/for-sale/lexington-park_medical-office",
+   "permanent": true
+  },
+  {
+   "source": "/listing/lexington-park_restaurant/",
+   "destination": "/properties/for-sale/lexington-park_restaurant",
+   "permanent": true
+  },
+  {
+   "source": "/listing/lexington-park_retail/",
+   "destination": "/properties/for-sale/lexington-park_retail",
+   "permanent": true
+  },
+  {
+   "source": "/listing/lexington-phase-1/",
+   "destination": "/invest/offerings/lexington-phase-1",
+   "permanent": true
+  },
+  {
+   "source": "/listing/lexington-phase-2/",
+   "destination": "/invest/offerings/lexington-phase-2",
+   "permanent": true
+  },
+  {
+   "source": "/listing/lexington-phase-3/",
+   "destination": "/invest/offerings/lexington-phase-3",
+   "permanent": true
+  },
+  {
+   "source": "/listing/little-elm-lake-front/",
+   "destination": "/invest/offerings/little-elm-lake-front",
+   "permanent": true
+  },
+  {
+   "source": "/listing/platinum-ranch-tract-2/",
+   "destination": "/invest/offerings/platinum-ranch-tract-2",
+   "permanent": true
+  },
+  {
+   "source": "/listing/platinum-ranch/",
+   "destination": "/invest/offerings/platinum-ranch",
+   "permanent": true
+  },
+  {
+   "source": "/listing/stacy-alma-2/",
+   "destination": "/properties/for-sale/stacy-alma",
+   "permanent": true
+  },
+  {
+   "source": "/listing/stacy-alma/",
+   "destination": "/properties/for-lease/stacy-alma",
+   "permanent": true
+  },
+  {
+   "source": "/apartment-carousel/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartments-2/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartments/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/client-reviews/",
+   "destination": "/about/testimonials",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment-demo/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/fund-overview-copy/",
+   "destination": "/invest/funds",
+   "permanent": true
+  },
+  {
+   "source": "/home-1-v1/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/home-1/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/home-2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/home-3/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/home-new/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/how-it-works-2/",
+   "destination": "/invest/how-it-works",
+   "permanent": true
+  },
+  {
+   "source": "/how-it-works-demo/",
+   "destination": "/invest/how-it-works",
+   "permanent": true
+  },
+  {
+   "source": "/listing/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/news/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/our-agents/",
+   "destination": "/about",
+   "permanent": true
+  },
+  {
+   "source": "/our-faqs/",
+   "destination": "/invest/faqs",
+   "permanent": true
+  },
+  {
+   "source": "/our-services/",
+   "destination": "/services/investment-advice",
+   "permanent": true
+  },
+  {
+   "source": "/realone-hub-old/",
+   "destination": "/community",
+   "permanent": true
+  },
+  {
+   "source": "/seller-services-copy/",
+   "destination": "/services/seller",
+   "permanent": true
+  },
+  {
+   "source": "/test-sections/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/the-building/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/sample/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/author/oriondigitaldevelopmentgmail-com/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/author/stellentai/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/author/web2admin/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/eb5-investment/",
+   "destination": "/insights/eb5-investment-visa-us-the-ultimate-guide-2025-with-srini-mupparaju-rakesh-patel",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/anvaya-lexington-park/",
+   "destination": "/invest/offerings/anvaya-lexington-park",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/bryson-ranch/",
+   "destination": "/invest/offerings/bryson-ranch",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/coit-380/",
+   "destination": "/invest/offerings/coit-380",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/crooked-cross-tract-1-2/",
+   "destination": "/invest/offerings/crooked-cross-tract-1-2",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/custer-main-park/",
+   "destination": "/invest/offerings/custer-main-park",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/gates-of-tioga/",
+   "destination": "/invest/offerings/gates-of-tioga",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/grove-phase-2/",
+   "destination": "/invest/offerings/grove-phase-2",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/gunter-pride-estates/",
+   "destination": "/invest/offerings/gunter-pride-estates",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/lexington-phase-1/",
+   "destination": "/invest/offerings/lexington-phase-1",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/lexington-phase-2/",
+   "destination": "/invest/offerings/lexington-phase-2",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/lexington-phase-3/",
+   "destination": "/invest/offerings/lexington-phase-3",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/little-elm-lake-front/",
+   "destination": "/invest/offerings/little-elm-lake-front",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/platinum-ranch-tract-2/",
+   "destination": "/invest/offerings/platinum-ranch-tract-2",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/platinum-ranch/",
+   "destination": "/invest/offerings/platinum-ranch",
+   "permanent": true
+  },
+  {
+   "source": "/for-lease/coit-main/",
+   "destination": "/properties/for-lease/coit-main",
+   "permanent": true
+  },
+  {
+   "source": "/for-lease/custer-main-business-park/",
+   "destination": "/properties/for-lease/custer-main-business-park",
+   "permanent": true
+  },
+  {
+   "source": "/for-lease/realone-square-coit-380/",
+   "destination": "/properties/for-lease/realone-square-coit-380",
+   "permanent": true
+  },
+  {
+   "source": "/for-lease/stacy-alma/",
+   "destination": "/properties/for-lease/stacy-alma",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/bryson-ranch/",
+   "destination": "/properties/for-sale/bryson-ranch",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/coit-main/",
+   "destination": "/properties/for-sale/coit-main",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/custer-main-park/",
+   "destination": "/properties/for-sale/custer-main-park",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/lexington-park_medical-office/",
+   "destination": "/properties/for-sale/lexington-park_medical-office",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/lexington-park_restaurant/",
+   "destination": "/properties/for-sale/lexington-park_restaurant",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/lexington-park_retail/",
+   "destination": "/properties/for-sale/lexington-park_retail",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/platinum-ranch-tract-2/",
+   "destination": "/properties/for-sale/platinum-ranch-tract-2",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/platinum-ranch-tract-6/",
+   "destination": "/properties/for-sale/platinum-ranch-tract-6",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/realone-square/",
+   "destination": "/properties/for-sale/realone-square",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/stacy-alma/",
+   "destination": "/properties/for-sale/stacy-alma",
+   "permanent": true
+  },
+  {
+   "source": "/buyer-services/",
+   "destination": "/services/buyer",
+   "permanent": true
+  },
+  {
+   "source": "/collaboration/",
+   "destination": "/invest/self-directed-ira",
+   "permanent": true
+  },
+  {
+   "source": "/contact-us/",
+   "destination": "/contact",
+   "permanent": true
+  },
+  {
+   "source": "/eb5/",
+   "destination": "/invest/eb5",
+   "permanent": true
+  },
+  {
+   "source": "/faqs/",
+   "destination": "/invest/faqs",
+   "permanent": true
+  },
+  {
+   "source": "/fixed-income-fund/",
+   "destination": "/invest/fixed-income-fund",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/for-lease/",
+   "destination": "/properties/for-lease",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/",
+   "destination": "/properties/for-sale",
+   "permanent": true
+  },
+  {
+   "source": "/fund-overview/",
+   "destination": "/invest/funds",
+   "permanent": true
+  },
+  {
+   "source": "/how-it-works/",
+   "destination": "/invest/how-it-works",
+   "permanent": true
+  },
+  {
+   "source": "/investment-advice/",
+   "destination": "/services/investment-advice",
+   "permanent": true
+  },
+  {
+   "source": "/investors-benefits/",
+   "destination": "/invest/investor-benefits",
+   "permanent": true
+  },
+  {
+   "source": "/realonehub/",
+   "destination": "/community",
+   "permanent": true
+  },
+  {
+   "source": "/seller-services/",
+   "destination": "/services/seller",
+   "permanent": true
+  },
+  {
+   "source": "/%f0%9d%97%a6%f0%9d%97%94%f0%9d%97%95%f0%9d%97%94-%f0%9d%97%96%f0%9d%97%94%f0%9d%97%a7%f0%9d%97%94%f0%9d%97%9f%f0%9d%97%ac%f0%9d%97%a6%f0%9d%97%a7-%f0%9d%9f%ae%f0%9d%9f%ac%f0%9d%9f%ae%f0%9d%9f%b1/",
+   "destination": "/community/%f0%9d%97%a6%f0%9d%97%94%f0%9d%97%95%f0%9d%97%94-%f0%9d%97%96%f0%9d%97%94%f0%9d%97%a7%f0%9d%97%94%f0%9d%97%9f%f0%9d%97%ac%f0%9d%97%a6%f0%9d%97%a7-%f0%9d%9f%ae%f0%9d%9f%ac%f0%9d%9f%ae%f0%9d%9f%b1",
+   "permanent": true
+  },
+  {
+   "source": "/24-7-access-how-tech-revolutionized-property-management/",
+   "destination": "/insights/24-7-access-how-tech-revolutionized-property-management",
+   "permanent": true
+  },
+  {
+   "source": "/best-time-buy-or-sell-property-dallas/",
+   "destination": "/insights/best-time-buy-or-sell-property-dallas",
+   "permanent": true
+  },
+  {
+   "source": "/building-wealth-through-private-equity-real-estate-what-investors-need-to-know/",
+   "destination": "/insights/building-wealth-through-private-equity-real-estate-what-investors-need-to-know",
+   "permanent": true
+  },
+  {
+   "source": "/centurion-american-announces-expansive-new-gunter-development/",
+   "destination": "/insights/centurion-american-announces-expansive-new-gunter-development",
+   "permanent": true
+  },
+  {
+   "source": "/coit-main/",
+   "destination": "/properties/for-lease/coit-main",
+   "permanent": true
+  },
+  {
+   "source": "/common-hidden-costs-commercial-leasing/",
+   "destination": "/insights/common-hidden-costs-commercial-leasing",
+   "permanent": true
+  },
+  {
+   "source": "/cultural-and-professional-opportunities-for-eb-5-investors/",
+   "destination": "/insights/cultural-and-professional-opportunities-for-eb-5-investors",
+   "permanent": true
+  },
+  {
+   "source": "/custer-main-park/",
+   "destination": "/properties/for-sale/custer-main-park",
+   "permanent": true
+  },
+  {
+   "source": "/dara-picnic-2025/",
+   "destination": "/community/dara-picnic-2025",
+   "permanent": true
+  },
+  {
+   "source": "/debt-vs-equity-real-estate-investing/",
+   "destination": "/insights/debt-vs-equity-real-estate-investing",
+   "permanent": true
+  },
+  {
+   "source": "/diversified-fixed-income-portfolio-real-estate-investment-funds/",
+   "destination": "/insights/diversified-fixed-income-portfolio-real-estate-investment-funds",
+   "permanent": true
+  },
+  {
+   "source": "/eb-5-investments-secure-your-u-s-green-card-today/",
+   "destination": "/insights/eb-5-investments-secure-your-u-s-green-card-today",
+   "permanent": true
+  },
+  {
+   "source": "/eb-5-networking-opportunities-for-entrepreneurs/",
+   "destination": "/insights/eb-5-networking-opportunities-for-entrepreneurs",
+   "permanent": true
+  },
+  {
+   "source": "/eb5-form-i526-filing-guide/",
+   "destination": "/insights/eb5-form-i526-filing-guide",
+   "permanent": true
+  },
+  {
+   "source": "/eb5-investment-visa-us-the-ultimate-guide-2025-with-srini-mupparaju-rakesh-patel/",
+   "destination": "/insights/eb5-investment-visa-us-the-ultimate-guide-2025-with-srini-mupparaju-rakesh-patel",
+   "permanent": true
+  },
+  {
+   "source": "/eb5-visa-faqs-for-prospective-investors/",
+   "destination": "/insights/eb5-visa-faqs-for-prospective-investors",
+   "permanent": true
+  },
+  {
+   "source": "/expediting-the-eb5-visa-process-for-indian-nationals/",
+   "destination": "/insights/expediting-the-eb5-visa-process-for-indian-nationals",
+   "permanent": true
+  },
+  {
+   "source": "/from-vision-to-venture-the-inspiring-journey-of-srini-mupparaju/",
+   "destination": "/insights/from-vision-to-venture-the-inspiring-journey-of-srini-mupparaju",
+   "permanent": true
+  },
+  {
+   "source": "/ganesh-utsav-2025/",
+   "destination": "/community/ganesh-utsav-2025",
+   "permanent": true
+  },
+  {
+   "source": "/high-quality-effective-inspiring-built-space/",
+   "destination": "/insights/high-quality-effective-inspiring-built-space",
+   "permanent": true
+  },
+  {
+   "source": "/how-eb-5-funds-are-reshaping-americas-real-estate-landscape/",
+   "destination": "/insights/how-eb-5-funds-are-reshaping-americas-real-estate-landscape",
+   "permanent": true
+  },
+  {
+   "source": "/how-investors-earn-passive-income-through-realone-invest/",
+   "destination": "/insights/how-investors-earn-passive-income-through-realone-invest",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-analyze-investment-properties-a-complete-investors-guide/",
+   "destination": "/insights/how-to-analyze-investment-properties-a-complete-investors-guide",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-evaluate-large-acreage-land-opportunities-in-north-texas/",
+   "destination": "/insights/how-to-evaluate-large-acreage-land-opportunities-in-north-texas",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-sell-your-investment-property-without-paying-taxes-immediately/",
+   "destination": "/insights/how-to-sell-your-investment-property-without-paying-taxes-immediately",
+   "permanent": true
+  },
+  {
+   "source": "/how-u-s-elections-affect-your-eb-5-investment-strategy/",
+   "destination": "/insights/how-u-s-elections-affect-your-eb-5-investment-strategy",
+   "permanent": true
+  },
+  {
+   "source": "/immigration-by-investment-guide-to-the-us-eb-5-investor-visa/",
+   "destination": "/insights/immigration-by-investment-guide-to-the-us-eb-5-investor-visa",
+   "permanent": true
+  },
+  {
+   "source": "/investment-opportunities-loans-direct-investments/",
+   "destination": "/insights/investment-opportunities-loans-direct-investments",
+   "permanent": true
+  },
+  {
+   "source": "/it-serv-2k25/",
+   "destination": "/community/it-serv-2k25",
+   "permanent": true
+  },
+  {
+   "source": "/learn-the-truth-about-real-estate-industry/",
+   "destination": "/insights/learn-the-truth-about-real-estate-industry",
+   "permanent": true
+  },
+  {
+   "source": "/leasing-a-commercial-space-in-lexington-tx-process-for-business-owners/",
+   "destination": "/insights/leasing-a-commercial-space-in-lexington-tx-process-for-business-owners",
+   "permanent": true
+  },
+  {
+   "source": "/leasing-vs-buying-commercial-property-little-elm/",
+   "destination": "/insights/leasing-vs-buying-commercial-property-little-elm",
+   "permanent": true
+  },
+  {
+   "source": "/lets-understand-the-types-of-luxury-spaces/",
+   "destination": "/insights/lets-understand-the-types-of-luxury-spaces",
+   "permanent": true
+  },
+  {
+   "source": "/lexington-frisco-your-gateway-to-eb-5-success/",
+   "destination": "/insights/lexington-frisco-your-gateway-to-eb-5-success",
+   "permanent": true
+  },
+  {
+   "source": "/lexington-phase-23/",
+   "destination": "/invest/offerings/lexington-phase-2",
+   "permanent": true
+  },
+  {
+   "source": "/little-elm-lake-front/",
+   "destination": "/invest/offerings/little-elm-lake-front",
+   "permanent": true
+  },
+  {
+   "source": "/mahaa-icon-srini-mupparaju-realone-ceo-exclusive-interview-eb5-real-estate-in-usa-dallas/",
+   "destination": "/insights/mahaa-icon-srini-mupparaju-realone-ceo-exclusive-interview-eb5-real-estate-in-usa-dallas",
+   "permanent": true
+  },
+  {
+   "source": "/maximize-returns-proven-strategies-for-property-investment/",
+   "destination": "/insights/maximize-returns-proven-strategies-for-property-investment",
+   "permanent": true
+  },
+  {
+   "source": "/maximizing-roi-in-eb-5-proven-strategies-for-u-s-success/",
+   "destination": "/insights/maximizing-roi-in-eb-5-proven-strategies-for-u-s-success",
+   "permanent": true
+  },
+  {
+   "source": "/platinum-ranch-project-set-to-break-ground-in-late-2025/",
+   "destination": "/insights/platinum-ranch-project-set-to-break-ground-in-late-2025",
+   "permanent": true
+  },
+  {
+   "source": "/platinum-ranch-tract-2/",
+   "destination": "/invest/offerings/platinum-ranch-tract-2",
+   "permanent": true
+  },
+  {
+   "source": "/premium-commercial-spaces-in-frisco-tx-main-custer-ready-by-q1-2027/",
+   "destination": "/insights/premium-commercial-spaces-in-frisco-tx-main-custer-ready-by-q1-2027",
+   "permanent": true
+  },
+  {
+   "source": "/price-your-property-correctly-todays-market/",
+   "destination": "/insights/price-your-property-correctly-todays-market",
+   "permanent": true
+  },
+  {
+   "source": "/real-estate-investment-trusts-reits-passive-income-guide/",
+   "destination": "/insights/real-estate-investment-trusts-reits-passive-income-guide",
+   "permanent": true
+  },
+  {
+   "source": "/real-estate-private-equity-fund-how-it-works/",
+   "destination": "/insights/real-estate-private-equity-fund-how-it-works",
+   "permanent": true
+  },
+  {
+   "source": "/realoneinvest-helps-buyers-save-time-and-money/",
+   "destination": "/insights/realoneinvest-helps-buyers-save-time-and-money",
+   "permanent": true
+  },
+  {
+   "source": "/retail-leasing-tips-for-salon-spa-owners-in-lexington/",
+   "destination": "/insights/retail-leasing-tips-for-salon-spa-owners-in-lexington",
+   "permanent": true
+  },
+  {
+   "source": "/retail-space-opportunity-at-stacy-rd-alma-dr-mckinney-tx-delivering-q1-2026/",
+   "destination": "/insights/retail-space-opportunity-at-stacy-rd-alma-dr-mckinney-tx-delivering-q1-2026",
+   "permanent": true
+  },
+  {
+   "source": "/revolutionizing-real-estate-investment-how-realoneinvest-brings-wealth-to-your-fingertips/",
+   "destination": "/insights/revolutionizing-real-estate-investment-how-realoneinvest-brings-wealth-to-your-fingertips",
+   "permanent": true
+  },
+  {
+   "source": "/rising-gas-prices-impact-us-economy-investors/",
+   "destination": "/insights/rising-gas-prices-impact-us-economy-investors",
+   "permanent": true
+  },
+  {
+   "source": "/school-event/",
+   "destination": "/community/school-event",
+   "permanent": true
+  },
+  {
+   "source": "/should-you-invest-in-a-fund-of-private-companies-what-smart-investors-need-to-know/",
+   "destination": "/insights/should-you-invest-in-a-fund-of-private-companies-what-smart-investors-need-to-know",
+   "permanent": true
+  },
+  {
+   "source": "/smart-property-investments-tips-for-today-market/",
+   "destination": "/insights/smart-property-investments-tips-for-today-market",
+   "permanent": true
+  },
+  {
+   "source": "/sri-balaji-temple-inauguration-frisco-coit-rd/",
+   "destination": "/insights/sri-balaji-temple-inauguration-frisco-coit-rd",
+   "permanent": true
+  },
+  {
+   "source": "/stacy-alma/",
+   "destination": "/properties/for-lease/stacy-alma",
+   "permanent": true
+  },
+  {
+   "source": "/step-by-step-guide-to-the-eb-5-visa-program-for-investors-u-s-real-estate-investment/",
+   "destination": "/insights/step-by-step-guide-to-the-eb-5-visa-program-for-investors-u-s-real-estate-investment",
+   "permanent": true
+  },
+  {
+   "source": "/targeted-employment-areas-eb5-program/",
+   "destination": "/insights/targeted-employment-areas-eb5-program",
+   "permanent": true
+  },
+  {
+   "source": "/tech-transforming-real-estate-sales/",
+   "destination": "/insights/tech-transforming-real-estate-sales",
+   "permanent": true
+  },
+  {
+   "source": "/the-future-of-eb-5-what-changes-could-mean-for-investors/",
+   "destination": "/insights/the-future-of-eb-5-what-changes-could-mean-for-investors",
+   "permanent": true
+  },
+  {
+   "source": "/top-target-commercial-real-estate-investments-in-dallas-tx-for-2026/",
+   "destination": "/insights/top-target-commercial-real-estate-investments-in-dallas-tx-for-2026",
+   "permanent": true
+  },
+  {
+   "source": "/traditional-vs-virtual-real-estate-tours/",
+   "destination": "/insights/traditional-vs-virtual-real-estate-tours",
+   "permanent": true
+  },
+  {
+   "source": "/u-s-immigration-shifts-spark-surge-in-eb-5-interest-among-visa-holders/",
+   "destination": "/insights/u-s-immigration-shifts-spark-surge-in-eb-5-interest-among-visa-holders",
+   "permanent": true
+  },
+  {
+   "source": "/understanding-eb-5-investment-risks-and-security/",
+   "destination": "/insights/understanding-eb-5-investment-risks-and-security",
+   "permanent": true
+  },
+  {
+   "source": "/unlocking-profit-potential-key-strategies-for-property-investment/",
+   "destination": "/insights/unlocking-profit-potential-key-strategies-for-property-investment",
+   "permanent": true
+  },
+  {
+   "source": "/what-is-a-1031-exchange-real-estate-investor-guide/",
+   "destination": "/insights/what-is-a-1031-exchange-real-estate-investor-guide",
+   "permanent": true
+  },
+  {
+   "source": "/why-investors-are-targeting-mixed-use-properties-in-gunter-tx/",
+   "destination": "/insights/why-investors-are-targeting-mixed-use-properties-in-gunter-tx",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/video-testimonials/kiran/",
+   "destination": "/about/testimonials",
+   "permanent": true
+  },
+  {
+   "source": "/video-testimonials/ram-reddy/",
+   "destination": "/about/testimonials",
+   "permanent": true
+  },
+  {
+   "source": "/video-testimonials/srinivas-rao/",
+   "destination": "/about/testimonials",
+   "permanent": true
+  },
+  {
+   "source": "/%f0%9d%97%a6%f0%9d%97%94%f0%9d%97%95%f0%9d%97%94-%f0%9d%97%96%f0%9d%97%94%f0%9d%97%a7%f0%9d%97%94%f0%9d%97%9f%f0%9d%97%ac%f0%9d%97%a6%f0%9d%97%a7-%f0%9d%9f%ae%f0%9d%9f%ac%f0%9d%9f%ae%f0%9d%9f%b1/2/",
+   "destination": "/community/%f0%9d%97%a6%f0%9d%97%94%f0%9d%97%95%f0%9d%97%94-%f0%9d%97%96%f0%9d%97%94%f0%9d%97%a7%f0%9d%97%94%f0%9d%97%9f%f0%9d%97%ac%f0%9d%97%a6%f0%9d%97%a7-%f0%9d%9f%ae%f0%9d%9f%ac%f0%9d%9f%ae%f0%9d%9f%b1",
+   "permanent": true
+  },
+  {
+   "source": "/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/2025/12/18/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/2026/01/06/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/2026/01/07/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/2026/02/18/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/2026/02/23/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/2026/03/03/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/2026/03/06/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/2026/03/13/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/2026/03/20/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/2026/03/27/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/2026/04/02/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/24-7-access-how-tech-revolutionized-property-management/2/",
+   "destination": "/insights/24-7-access-how-tech-revolutionized-property-management",
+   "permanent": true
+  },
+  {
+   "source": "/about/2/",
+   "destination": "/about",
+   "permanent": true
+  },
+  {
+   "source": "/apartment-carousel/2/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/anvaya-lexington-park/2/",
+   "destination": "/invest/offerings/anvaya-lexington-park",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/bryson-ranch/2/",
+   "destination": "/invest/offerings/bryson-ranch",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/coit-main-2/2/",
+   "destination": "/properties/for-sale/coit-main",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/coit-main/2/",
+   "destination": "/properties/for-lease/coit-main",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/crooked-cross-tract-1-2/2/",
+   "destination": "/invest/offerings/crooked-cross-tract-1-2",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/custer-main-business-park/2/",
+   "destination": "/properties/for-lease/custer-main-business-park",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/custer-main-park-2/2/",
+   "destination": "/properties/for-sale/custer-main-park",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/custer-main-park/2/",
+   "destination": "/invest/offerings/custer-main-park",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/deluxe-apartment/2/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/gates-of-tioga/2/",
+   "destination": "/invest/offerings/gates-of-tioga",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/grove-phase-2/2/",
+   "destination": "/invest/offerings/grove-phase-2",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/lakefront-at-little-elm/2/",
+   "destination": "/invest/offerings/little-elm-lake-front",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/lexington-park_medical-office/2/",
+   "destination": "/properties/for-sale/lexington-park_medical-office",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/lexington-park_restaurant/2/",
+   "destination": "/properties/for-sale/lexington-park_restaurant",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/lexington-park_retail/2/",
+   "destination": "/properties/for-sale/lexington-park_retail",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/lexington-phase-1/2/",
+   "destination": "/invest/offerings/lexington-phase-1",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/lexington-phase-2/2/",
+   "destination": "/invest/offerings/lexington-phase-2",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/lexington-phase-3/2/",
+   "destination": "/invest/offerings/lexington-phase-3",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/little-elm-lake-front/2/",
+   "destination": "/invest/offerings/little-elm-lake-front",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/luxury-apartment/2/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/one-room-apartment/2/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/page/2/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/page/3/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/page/4/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/page/5/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/platinum-ranch-tract-2/2/",
+   "destination": "/invest/offerings/platinum-ranch-tract-2",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/platinum-ranch/2/",
+   "destination": "/invest/offerings/platinum-ranch",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/sea-view-apartment/2/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/stacy-alma-lease/2/",
+   "destination": "/properties/for-lease/stacy-alma",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/stacy-alma/2/",
+   "destination": "/properties/for-lease/stacy-alma",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/studio-apartment/2/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartment/vintage-apartment/2/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartments-2/2/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/apartments/2/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/best-time-buy-or-sell-property-dallas/2/",
+   "destination": "/insights/best-time-buy-or-sell-property-dallas",
+   "permanent": true
+  },
+  {
+   "source": "/building-wealth-through-private-equity-real-estate-what-investors-need-to-know/2/",
+   "destination": "/insights/building-wealth-through-private-equity-real-estate-what-investors-need-to-know",
+   "permanent": true
+  },
+  {
+   "source": "/buyer-services/2/",
+   "destination": "/services/buyer",
+   "permanent": true
+  },
+  {
+   "source": "/cat_apartment/for-investment/page/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/cat_apartment/for-sale/page/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/centurion-american-announces-expansive-new-gunter-development/2/",
+   "destination": "/insights/centurion-american-announces-expansive-new-gunter-development",
+   "permanent": true
+  },
+  {
+   "source": "/client-reviews/2/",
+   "destination": "/about/testimonials",
+   "permanent": true
+  },
+  {
+   "source": "/coit-main/2/",
+   "destination": "/properties/for-lease/coit-main",
+   "permanent": true
+  },
+  {
+   "source": "/collaboration/2/",
+   "destination": "/invest/self-directed-ira",
+   "permanent": true
+  },
+  {
+   "source": "/common-hidden-costs-commercial-leasing/2/",
+   "destination": "/insights/common-hidden-costs-commercial-leasing",
+   "permanent": true
+  },
+  {
+   "source": "/contact-us/2/",
+   "destination": "/contact",
+   "permanent": true
+  },
+  {
+   "source": "/cultural-and-professional-opportunities-for-eb-5-investors/2/",
+   "destination": "/insights/cultural-and-professional-opportunities-for-eb-5-investors",
+   "permanent": true
+  },
+  {
+   "source": "/custer-main-park/2/",
+   "destination": "/properties/for-sale/custer-main-park",
+   "permanent": true
+  },
+  {
+   "source": "/custome_category/eb5/page/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/custome_category/eb5/page/3/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/custome_category/for-investment/page/10/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/custome_category/for-investment/page/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/custome_category/for-lease/page/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/custome_category/for-lease/page/4/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/custome_category/for-sale/page/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/custome_category/for-sale/page/6/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/dara-picnic-2025/2/",
+   "destination": "/community/dara-picnic-2025",
+   "permanent": true
+  },
+  {
+   "source": "/debt-vs-equity-real-estate-investing/2/",
+   "destination": "/insights/debt-vs-equity-real-estate-investing",
+   "permanent": true
+  },
+  {
+   "source": "/diversified-fixed-income-portfolio-real-estate-investment-funds/2/",
+   "destination": "/insights/diversified-fixed-income-portfolio-real-estate-investment-funds",
+   "permanent": true
+  },
+  {
+   "source": "/eb-5-investments-secure-your-u-s-green-card-today/2/",
+   "destination": "/insights/eb-5-investments-secure-your-u-s-green-card-today",
+   "permanent": true
+  },
+  {
+   "source": "/eb-5-networking-opportunities-for-entrepreneurs/2/",
+   "destination": "/insights/eb-5-networking-opportunities-for-entrepreneurs",
+   "permanent": true
+  },
+  {
+   "source": "/eb5-form-i526-filing-guide/2/",
+   "destination": "/insights/eb5-form-i526-filing-guide",
+   "permanent": true
+  },
+  {
+   "source": "/eb5-investment-visa-us-the-ultimate-guide-2025-with-srini-mupparaju-rakesh-patel/2/",
+   "destination": "/insights/eb5-investment-visa-us-the-ultimate-guide-2025-with-srini-mupparaju-rakesh-patel",
+   "permanent": true
+  },
+  {
+   "source": "/eb5-visa-faqs-for-prospective-investors/2/",
+   "destination": "/insights/eb5-visa-faqs-for-prospective-investors",
+   "permanent": true
+  },
+  {
+   "source": "/eb5/2/",
+   "destination": "/invest/eb5",
+   "permanent": true
+  },
+  {
+   "source": "/expediting-the-eb5-visa-process-for-indian-nationals/2/",
+   "destination": "/insights/expediting-the-eb5-visa-process-for-indian-nationals",
+   "permanent": true
+  },
+  {
+   "source": "/faqs/2/",
+   "destination": "/invest/faqs",
+   "permanent": true
+  },
+  {
+   "source": "/fixed-income-fund/2/",
+   "destination": "/invest/fixed-income-fund",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment-demo/2/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/anvaya-lexington-park/2/",
+   "destination": "/invest/offerings/anvaya-lexington-park",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/bryson-ranch/2/",
+   "destination": "/invest/offerings/bryson-ranch",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/coit-380/2/",
+   "destination": "/invest/offerings/coit-380",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/crooked-cross-tract-1-2/2/",
+   "destination": "/invest/offerings/crooked-cross-tract-1-2",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/custer-main-park/2/",
+   "destination": "/invest/offerings/custer-main-park",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/gates-of-tioga/2/",
+   "destination": "/invest/offerings/gates-of-tioga",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/grove-phase-2/2/",
+   "destination": "/invest/offerings/grove-phase-2",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/gunter-pride-estates/2/",
+   "destination": "/invest/offerings/gunter-pride-estates",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/lexington-phase-1/2/",
+   "destination": "/invest/offerings/lexington-phase-1",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/lexington-phase-2/2/",
+   "destination": "/invest/offerings/lexington-phase-2",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/lexington-phase-3/2/",
+   "destination": "/invest/offerings/lexington-phase-3",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/little-elm-lake-front/2/",
+   "destination": "/invest/offerings/little-elm-lake-front",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/platinum-ranch-tract-2/2/",
+   "destination": "/invest/offerings/platinum-ranch-tract-2",
+   "permanent": true
+  },
+  {
+   "source": "/for-investment/platinum-ranch/2/",
+   "destination": "/invest/offerings/platinum-ranch",
+   "permanent": true
+  },
+  {
+   "source": "/for-lease/coit-main/2/",
+   "destination": "/properties/for-lease/coit-main",
+   "permanent": true
+  },
+  {
+   "source": "/for-lease/custer-main-business-park/2/",
+   "destination": "/properties/for-lease/custer-main-business-park",
+   "permanent": true
+  },
+  {
+   "source": "/for-lease/realone-square-coit-380/2/",
+   "destination": "/properties/for-lease/realone-square-coit-380",
+   "permanent": true
+  },
+  {
+   "source": "/for-lease/stacy-alma/2/",
+   "destination": "/properties/for-lease/stacy-alma",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/bryson-ranch/2/",
+   "destination": "/properties/for-sale/bryson-ranch",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/coit-main/2/",
+   "destination": "/properties/for-sale/coit-main",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/custer-main-park/2/",
+   "destination": "/properties/for-sale/custer-main-park",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/lexington-park_medical-office/2/",
+   "destination": "/properties/for-sale/lexington-park_medical-office",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/lexington-park_restaurant/2/",
+   "destination": "/properties/for-sale/lexington-park_restaurant",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/lexington-park_retail/2/",
+   "destination": "/properties/for-sale/lexington-park_retail",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/platinum-ranch-tract-2/2/",
+   "destination": "/properties/for-sale/platinum-ranch-tract-2",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/platinum-ranch-tract-6/2/",
+   "destination": "/properties/for-sale/platinum-ranch-tract-6",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/realone-square/2/",
+   "destination": "/properties/for-sale/realone-square",
+   "permanent": true
+  },
+  {
+   "source": "/for-sale/stacy-alma/2/",
+   "destination": "/properties/for-sale/stacy-alma",
+   "permanent": true
+  },
+  {
+   "source": "/from-vision-to-venture-the-inspiring-journey-of-srini-mupparaju/2/",
+   "destination": "/insights/from-vision-to-venture-the-inspiring-journey-of-srini-mupparaju",
+   "permanent": true
+  },
+  {
+   "source": "/fund-overview-copy/2/",
+   "destination": "/invest/funds",
+   "permanent": true
+  },
+  {
+   "source": "/fund-overview/2/",
+   "destination": "/invest/funds",
+   "permanent": true
+  },
+  {
+   "source": "/ganesh-utsav-2025/2/",
+   "destination": "/community/ganesh-utsav-2025",
+   "permanent": true
+  },
+  {
+   "source": "/high-quality-effective-inspiring-built-space/2/",
+   "destination": "/insights/high-quality-effective-inspiring-built-space",
+   "permanent": true
+  },
+  {
+   "source": "/home-1-v1/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/home-1/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/home-2/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/home-3/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/home-new/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/how-eb-5-funds-are-reshaping-americas-real-estate-landscape/2/",
+   "destination": "/insights/how-eb-5-funds-are-reshaping-americas-real-estate-landscape",
+   "permanent": true
+  },
+  {
+   "source": "/how-investors-earn-passive-income-through-realone-invest/2/",
+   "destination": "/insights/how-investors-earn-passive-income-through-realone-invest",
+   "permanent": true
+  },
+  {
+   "source": "/how-it-works-2/2/",
+   "destination": "/invest/how-it-works",
+   "permanent": true
+  },
+  {
+   "source": "/how-it-works-demo/2/",
+   "destination": "/invest/how-it-works",
+   "permanent": true
+  },
+  {
+   "source": "/how-it-works/2/",
+   "destination": "/invest/how-it-works",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-analyze-investment-properties-a-complete-investors-guide/2/",
+   "destination": "/insights/how-to-analyze-investment-properties-a-complete-investors-guide",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-evaluate-large-acreage-land-opportunities-in-north-texas/2/",
+   "destination": "/insights/how-to-evaluate-large-acreage-land-opportunities-in-north-texas",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-sell-your-investment-property-without-paying-taxes-immediately/2/",
+   "destination": "/insights/how-to-sell-your-investment-property-without-paying-taxes-immediately",
+   "permanent": true
+  },
+  {
+   "source": "/how-u-s-elections-affect-your-eb-5-investment-strategy/2/",
+   "destination": "/insights/how-u-s-elections-affect-your-eb-5-investment-strategy",
+   "permanent": true
+  },
+  {
+   "source": "/immigration-by-investment-guide-to-the-us-eb-5-investor-visa/2/",
+   "destination": "/insights/immigration-by-investment-guide-to-the-us-eb-5-investor-visa",
+   "permanent": true
+  },
+  {
+   "source": "/investment-advice/2/",
+   "destination": "/services/investment-advice",
+   "permanent": true
+  },
+  {
+   "source": "/investment-opportunities-loans-direct-investments/2/",
+   "destination": "/insights/investment-opportunities-loans-direct-investments",
+   "permanent": true
+  },
+  {
+   "source": "/investors-benefits/2/",
+   "destination": "/invest/investor-benefits",
+   "permanent": true
+  },
+  {
+   "source": "/it-serv-2k25/2/",
+   "destination": "/community/it-serv-2k25",
+   "permanent": true
+  },
+  {
+   "source": "/learn-the-truth-about-real-estate-industry/2/",
+   "destination": "/insights/learn-the-truth-about-real-estate-industry",
+   "permanent": true
+  },
+  {
+   "source": "/leasing-a-commercial-space-in-lexington-tx-process-for-business-owners/2/",
+   "destination": "/insights/leasing-a-commercial-space-in-lexington-tx-process-for-business-owners",
+   "permanent": true
+  },
+  {
+   "source": "/leasing-vs-buying-commercial-property-little-elm/2/",
+   "destination": "/insights/leasing-vs-buying-commercial-property-little-elm",
+   "permanent": true
+  },
+  {
+   "source": "/lets-understand-the-types-of-luxury-spaces/2/",
+   "destination": "/insights/lets-understand-the-types-of-luxury-spaces",
+   "permanent": true
+  },
+  {
+   "source": "/lexington-frisco-your-gateway-to-eb-5-success/2/",
+   "destination": "/insights/lexington-frisco-your-gateway-to-eb-5-success",
+   "permanent": true
+  },
+  {
+   "source": "/lexington-phase-23/2/",
+   "destination": "/invest/offerings/lexington-phase-2",
+   "permanent": true
+  },
+  {
+   "source": "/listing/anvaya-lexington-park/2/",
+   "destination": "/invest/offerings/anvaya-lexington-park",
+   "permanent": true
+  },
+  {
+   "source": "/listing/bryson-ranch/2/",
+   "destination": "/invest/offerings/bryson-ranch",
+   "permanent": true
+  },
+  {
+   "source": "/listing/coit-main-2/2/",
+   "destination": "/properties/for-sale/coit-main",
+   "permanent": true
+  },
+  {
+   "source": "/listing/coit-main/2/",
+   "destination": "/properties/for-lease/coit-main",
+   "permanent": true
+  },
+  {
+   "source": "/listing/crooked-cross-tract-1-2/2/",
+   "destination": "/invest/offerings/crooked-cross-tract-1-2",
+   "permanent": true
+  },
+  {
+   "source": "/listing/custer-main-business-park/2/",
+   "destination": "/properties/for-lease/custer-main-business-park",
+   "permanent": true
+  },
+  {
+   "source": "/listing/custer-main-park-2/2/",
+   "destination": "/properties/for-sale/custer-main-park",
+   "permanent": true
+  },
+  {
+   "source": "/listing/custer-main-park/2/",
+   "destination": "/invest/offerings/custer-main-park",
+   "permanent": true
+  },
+  {
+   "source": "/listing/gates-of-tioga/2/",
+   "destination": "/invest/offerings/gates-of-tioga",
+   "permanent": true
+  },
+  {
+   "source": "/listing/grove-phase-2/2/",
+   "destination": "/invest/offerings/grove-phase-2",
+   "permanent": true
+  },
+  {
+   "source": "/listing/gunter-pride-estates/2/",
+   "destination": "/invest/offerings/gunter-pride-estates",
+   "permanent": true
+  },
+  {
+   "source": "/listing/lakefront-at-littleelm/2/",
+   "destination": "/invest/offerings/little-elm-lake-front",
+   "permanent": true
+  },
+  {
+   "source": "/listing/lexington-park/2/",
+   "destination": "/invest/offerings/anvaya-lexington-park",
+   "permanent": true
+  },
+  {
+   "source": "/listing/lexington-park_medical-office/2/",
+   "destination": "/properties/for-sale/lexington-park_medical-office",
+   "permanent": true
+  },
+  {
+   "source": "/listing/lexington-park_restaurant/2/",
+   "destination": "/properties/for-sale/lexington-park_restaurant",
+   "permanent": true
+  },
+  {
+   "source": "/listing/lexington-park_retail/2/",
+   "destination": "/properties/for-sale/lexington-park_retail",
+   "permanent": true
+  },
+  {
+   "source": "/listing/lexington-phase-1/2/",
+   "destination": "/invest/offerings/lexington-phase-1",
+   "permanent": true
+  },
+  {
+   "source": "/listing/lexington-phase-2/2/",
+   "destination": "/invest/offerings/lexington-phase-2",
+   "permanent": true
+  },
+  {
+   "source": "/listing/lexington-phase-3/2/",
+   "destination": "/invest/offerings/lexington-phase-3",
+   "permanent": true
+  },
+  {
+   "source": "/listing/little-elm-lake-front/2/",
+   "destination": "/invest/offerings/little-elm-lake-front",
+   "permanent": true
+  },
+  {
+   "source": "/listing/platinum-ranch-tract-2/2/",
+   "destination": "/invest/offerings/platinum-ranch-tract-2",
+   "permanent": true
+  },
+  {
+   "source": "/listing/platinum-ranch/2/",
+   "destination": "/invest/offerings/platinum-ranch",
+   "permanent": true
+  },
+  {
+   "source": "/listing/stacy-alma-2/2/",
+   "destination": "/properties/for-sale/stacy-alma",
+   "permanent": true
+  },
+  {
+   "source": "/listing/stacy-alma/2/",
+   "destination": "/properties/for-lease/stacy-alma",
+   "permanent": true
+  },
+  {
+   "source": "/little-elm-lake-front/2/",
+   "destination": "/invest/offerings/little-elm-lake-front",
+   "permanent": true
+  },
+  {
+   "source": "/mahaa-icon-srini-mupparaju-realone-ceo-exclusive-interview-eb5-real-estate-in-usa-dallas/2/",
+   "destination": "/insights/mahaa-icon-srini-mupparaju-realone-ceo-exclusive-interview-eb5-real-estate-in-usa-dallas",
+   "permanent": true
+  },
+  {
+   "source": "/maximize-returns-proven-strategies-for-property-investment/2/",
+   "destination": "/insights/maximize-returns-proven-strategies-for-property-investment",
+   "permanent": true
+  },
+  {
+   "source": "/maximizing-roi-in-eb-5-proven-strategies-for-u-s-success/2/",
+   "destination": "/insights/maximizing-roi-in-eb-5-proven-strategies-for-u-s-success",
+   "permanent": true
+  },
+  {
+   "source": "/news/2/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/news/page/187/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/news/page/2/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/our-agents/2/",
+   "destination": "/about",
+   "permanent": true
+  },
+  {
+   "source": "/our-faqs/2/",
+   "destination": "/invest/faqs",
+   "permanent": true
+  },
+  {
+   "source": "/our-services/2/",
+   "destination": "/services/investment-advice",
+   "permanent": true
+  },
+  {
+   "source": "/platinum-ranch-project-set-to-break-ground-in-late-2025/2/",
+   "destination": "/insights/platinum-ranch-project-set-to-break-ground-in-late-2025",
+   "permanent": true
+  },
+  {
+   "source": "/platinum-ranch-tract-2/2/",
+   "destination": "/invest/offerings/platinum-ranch-tract-2",
+   "permanent": true
+  },
+  {
+   "source": "/premium-commercial-spaces-in-frisco-tx-main-custer-ready-by-q1-2027/2/",
+   "destination": "/insights/premium-commercial-spaces-in-frisco-tx-main-custer-ready-by-q1-2027",
+   "permanent": true
+  },
+  {
+   "source": "/price-your-property-correctly-todays-market/2/",
+   "destination": "/insights/price-your-property-correctly-todays-market",
+   "permanent": true
+  },
+  {
+   "source": "/privacy-policy/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/real-estate-investment-trusts-reits-passive-income-guide/2/",
+   "destination": "/insights/real-estate-investment-trusts-reits-passive-income-guide",
+   "permanent": true
+  },
+  {
+   "source": "/real-estate-private-equity-fund-how-it-works/2/",
+   "destination": "/insights/real-estate-private-equity-fund-how-it-works",
+   "permanent": true
+  },
+  {
+   "source": "/realone-hub-old/2/",
+   "destination": "/community",
+   "permanent": true
+  },
+  {
+   "source": "/realonehub/2/",
+   "destination": "/community",
+   "permanent": true
+  },
+  {
+   "source": "/realoneinvest-helps-buyers-save-time-and-money/2/",
+   "destination": "/insights/realoneinvest-helps-buyers-save-time-and-money",
+   "permanent": true
+  },
+  {
+   "source": "/retail-leasing-tips-for-salon-spa-owners-in-lexington/2/",
+   "destination": "/insights/retail-leasing-tips-for-salon-spa-owners-in-lexington",
+   "permanent": true
+  },
+  {
+   "source": "/retail-space-opportunity-at-stacy-rd-alma-dr-mckinney-tx-delivering-q1-2026/2/",
+   "destination": "/insights/retail-space-opportunity-at-stacy-rd-alma-dr-mckinney-tx-delivering-q1-2026",
+   "permanent": true
+  },
+  {
+   "source": "/revolutionizing-real-estate-investment-how-realoneinvest-brings-wealth-to-your-fingertips/2/",
+   "destination": "/insights/revolutionizing-real-estate-investment-how-realoneinvest-brings-wealth-to-your-fingertips",
+   "permanent": true
+  },
+  {
+   "source": "/rising-gas-prices-impact-us-economy-investors/2/",
+   "destination": "/insights/rising-gas-prices-impact-us-economy-investors",
+   "permanent": true
+  },
+  {
+   "source": "/s-post/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/sample/2/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/school-event/2/",
+   "destination": "/community/school-event",
+   "permanent": true
+  },
+  {
+   "source": "/seller-services-copy/2/",
+   "destination": "/services/seller",
+   "permanent": true
+  },
+  {
+   "source": "/seller-services/2/",
+   "destination": "/services/seller",
+   "permanent": true
+  },
+  {
+   "source": "/should-you-invest-in-a-fund-of-private-companies-what-smart-investors-need-to-know/2/",
+   "destination": "/insights/should-you-invest-in-a-fund-of-private-companies-what-smart-investors-need-to-know",
+   "permanent": true
+  },
+  {
+   "source": "/smart-property-investments-tips-for-today-market/2/",
+   "destination": "/insights/smart-property-investments-tips-for-today-market",
+   "permanent": true
+  },
+  {
+   "source": "/sri-balaji-temple-inauguration-frisco-coit-rd/2/",
+   "destination": "/insights/sri-balaji-temple-inauguration-frisco-coit-rd",
+   "permanent": true
+  },
+  {
+   "source": "/stacy-alma/2/",
+   "destination": "/properties/for-lease/stacy-alma",
+   "permanent": true
+  },
+  {
+   "source": "/step-by-step-guide-to-the-eb-5-visa-program-for-investors-u-s-real-estate-investment/2/",
+   "destination": "/insights/step-by-step-guide-to-the-eb-5-visa-program-for-investors-u-s-real-estate-investment",
+   "permanent": true
+  },
+  {
+   "source": "/tag/apartments/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/tag/bedrooms/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/tag/bedrooms/page/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/tag/buid/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/tag/development/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/tag/eb-5-eb-5-visa-program/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/tag/eb-5-investors-visa-program/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/tag/eb-5-visa-program-for-investors/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/tag/fund-of-private-companies/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/tag/how-to-analyze-investment-properties/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/tag/invest-in-fund/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/tag/invest-in-private-fund/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/tag/investment-properties/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/tag/luxury/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/targeted-employment-areas-eb5-program/2/",
+   "destination": "/insights/targeted-employment-areas-eb5-program",
+   "permanent": true
+  },
+  {
+   "source": "/tech-transforming-real-estate-sales/2/",
+   "destination": "/insights/tech-transforming-real-estate-sales",
+   "permanent": true
+  },
+  {
+   "source": "/terms-and-conditions/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/test-sections/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/the-building/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/the-future-of-eb-5-what-changes-could-mean-for-investors/2/",
+   "destination": "/insights/the-future-of-eb-5-what-changes-could-mean-for-investors",
+   "permanent": true
+  },
+  {
+   "source": "/top-target-commercial-real-estate-investments-in-dallas-tx-for-2026/2/",
+   "destination": "/insights/top-target-commercial-real-estate-investments-in-dallas-tx-for-2026",
+   "permanent": true
+  },
+  {
+   "source": "/traditional-vs-virtual-real-estate-tours/2/",
+   "destination": "/insights/traditional-vs-virtual-real-estate-tours",
+   "permanent": true
+  },
+  {
+   "source": "/u-s-immigration-shifts-spark-surge-in-eb-5-interest-among-visa-holders/2/",
+   "destination": "/insights/u-s-immigration-shifts-spark-surge-in-eb-5-interest-among-visa-holders",
+   "permanent": true
+  },
+  {
+   "source": "/understanding-eb-5-investment-risks-and-security/2/",
+   "destination": "/insights/understanding-eb-5-investment-risks-and-security",
+   "permanent": true
+  },
+  {
+   "source": "/unlocking-profit-potential-key-strategies-for-property-investment/2/",
+   "destination": "/insights/unlocking-profit-potential-key-strategies-for-property-investment",
+   "permanent": true
+  },
+  {
+   "source": "/video-testimonials/kiran/2/",
+   "destination": "/about/testimonials",
+   "permanent": true
+  },
+  {
+   "source": "/video-testimonials/ram-reddy/2/",
+   "destination": "/about/testimonials",
+   "permanent": true
+  },
+  {
+   "source": "/video-testimonials/srinivas-rao/2/",
+   "destination": "/about/testimonials",
+   "permanent": true
+  },
+  {
+   "source": "/what-is-a-1031-exchange-real-estate-investor-guide/2/",
+   "destination": "/insights/what-is-a-1031-exchange-real-estate-investor-guide",
+   "permanent": true
+  },
+  {
+   "source": "/why-investors-are-targeting-mixed-use-properties-in-gunter-tx/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/why-investors-are-targeting-mixed-use-properties-in-gunter-tx//2/2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/category/blogs/",
+   "destination": "/insights?type=guides",
+   "permanent": true
+  },
+  {
+   "source": "/category/brochure/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/category/event/",
+   "destination": "/community",
+   "permanent": true
+  },
+  {
+   "source": "/category/news/",
+   "destination": "/insights?type=news",
+   "permanent": true
+  },
+  {
+   "source": "/category/uncategorized/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/category/video/",
+   "destination": "/insights?type=video",
+   "permanent": true
+  },
+  {
+   "source": "/category/webinar/",
+   "destination": "/insights?type=webinar",
+   "permanent": true
+  },
+  {
+   "source": "/privacy-policy/",
+   "destination": "/privacy",
+   "permanent": true
+  },
+  {
+   "source": "/terms-and-conditions/",
+   "destination": "/terms",
+   "permanent": true
+  },
+  {
+   "source": "/cat_apartment/complex-apartment/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/cat_apartment/for-investment/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/cat_apartment/for-lease/",
+   "destination": "/properties/for-lease",
+   "permanent": true
+  },
+  {
+   "source": "/cat_apartment/for-sale/",
+   "destination": "/properties/for-sale",
+   "permanent": true
+  },
+  {
+   "source": "/cat_apartment/single-property/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/custome_category/eb5/",
+   "destination": "/invest/eb5",
+   "permanent": true
+  },
+  {
+   "source": "/custome_category/for-investment/",
+   "destination": "/invest/offerings",
+   "permanent": true
+  },
+  {
+   "source": "/custome_category/for-lease/",
+   "destination": "/properties/for-lease",
+   "permanent": true
+  },
+  {
+   "source": "/custome_category/for-sale/",
+   "destination": "/properties/for-sale",
+   "permanent": true
+  },
+  {
+   "source": "/ova_framework_hf_el/footer-new/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/ova_framework_hf_el/footer/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/ova_framework_hf_el/header-banner-copy/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/ova_framework_hf_el/header-banner/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/ova_framework_hf_el/header/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/tag/apartments/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/tag/bedrooms/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/tag/buid/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/tag/development/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/tag/eb-5-eb-5-visa-program/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/tag/eb-5-investors-visa-program/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/tag/eb-5-visa-program-for-investors/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/tag/fund-of-private-companies/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/tag/how-to-analyze-investment-properties/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/tag/invest-in-fund/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/tag/invest-in-private-fund/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/tag/investment-properties/",
+   "destination": "/insights",
+   "permanent": true
+  },
+  {
+   "source": "/tag/luxury/",
+   "destination": "/insights",
+   "permanent": true
+  }
+ ],
+ "gone410": [
+  "/category/bahis/2/",
+  "/category/bh-main/2/",
+  "/category/bh/2/",
+  "/category/blog-at/2/",
+  "/category/blogs/2/",
+  "/category/brochure/2/",
+  "/category/bt/2/",
+  "/category/canli/2/",
+  "/category/ch/2/",
+  "/category/event/2/",
+  "/category/lina-steiner/2/",
+  "/category/news/2/",
+  "/category/pb/2/",
+  "/category/pc-main/2/",
+  "/category/pc/2/",
+  "/category/prod/2/",
+  "/category/pu-main/2/",
+  "/category/rb-main/2/",
+  "/category/s/2/",
+  "/category/sb-main/2/",
+  "/category/sb/2/",
+  "/category/slot/2/",
+  "/category/uncategorized/2/",
+  "/category/video/2/",
+  "/category/webinar/2/",
+  "/category/bahis/",
+  "/category/bh-main/",
+  "/category/bh/",
+  "/category/blog-at/",
+  "/category/bt/",
+  "/category/canli/",
+  "/category/ch/",
+  "/category/lina-steiner/",
+  "/category/pb/",
+  "/category/pc-main/",
+  "/category/pc/",
+  "/category/prod/",
+  "/category/pu-main/",
+  "/category/rb-main/",
+  "/category/s/",
+  "/category/sb-main/",
+  "/category/sb/",
+  "/category/slot/",
+  "/0007-bet-app-no-brasil-guia-completo-de-cadastro-bonus-e-pagamentos/",
+  "/0007-bet-login-entrar-passo-a-passo-bonus-de-boas-vindas-e-metodos-de-pagamento/",
+  "/0007bet-paga-guia-completo-do-app-e-experiencia-mobile/",
+  "/10-luchshih-kazino-onlayn-2026-sravnenie-platform-i-bonusnyh-programm-2/",
+  "/10-luchshih-kazino-onlayn-2026-sravnenie-platform-i-bonusnyh-programm/",
+  "/10cric-privacy-policy-what-indian-players-need-to-know/",
+  "/1win-aviator-signals-in-bangladesh-complete-guide-for-players/",
+  "/1win-azerbaijan-idman-m-rcl-ri-v-casino-sayti/",
+  "/1win-azerbaycan-bukmeker-r-smi-veb-sayti-2/",
+  "/1win-azerbaycan-bukmeker-r-smi-veb-sayti-3/",
+  "/1win-azerbaycan-bukmeker-r-smi-veb-sayti/",
+  "/1win-bukmekerskaya-kontora-1vin/",
+  "/1win-casino-fast-payouts-and-secure-payments/",
+  "/1win-giris-turkiye-de-online-casino/",
+  "/1win-oficialnyy-sayt-bukmekerskoy-kontory-1vin/",
+  "/1win-online-casino-in-india-platform-overview/",
+  "/1win-online-casino-in-india-registration-and-login-2/",
+  "/1win-online-casino-in-india-registration-and-login/",
+  "/1win-online-casino-in-india-upi-and-local-payments/",
+  "/1win-sign-up-with-email-and-password-what-you-need-to-know/",
+  "/1xbet-app-download-guide-features-bonuses-payments-security/",
+  "/1xbet-app-ios-download-overview-and-options-for-bangladeshi-players/",
+  "/1xbet-bonus-v-mongolii-polnoe-rukovodstvo-po-polucheniyu-usloviyam-otygrysha-i-vyvodu-vyigryshey/",
+  "/1xbet-oficialnyy-sayt-i-rabochee-zerkalo-vhod-na-1hbet/",
+  "/1xbet-prilozhenie-v-rossii-polnoe-rukovodstvo/",
+  "/1xbet-promo-code-today-apk-egypt-full-review-for-bangladeshi-players/",
+  "/1xbet-registraciya-rukovodstvo-po-bezopasnosti/",
+  "/1xbet-tunisie-apk-guide-complet-de-l-app-mobile-installation-bonus-et-securite/",
+  "/2026-deneme-bonusu-veren-siteler-cevrimsiz-bahis-bonuslari/",
+  "/714891271791430812-2/",
+  "/723221241790851456-2/",
+  "/723221241790851456-3/",
+  "/7slots-casino-canli-casino-deneyimi-2/",
+  "/7slots-casino-canli-casino-deneyimi/",
+  "/account-verification-and-smooth-e-wallet-payouts-at-rolletto-on-smartphone-tablet-and-pc-10694/",
+  "/account-verification-and-smooth-e-wallet-payouts-at-rolletto-starting-from-20-gbp-deposit-7922/",
+  "/account-verification-and-smooth-e-wallet-payouts-at-rolletto-tested-in-real-sessions-2840/",
+  "/account-verification-and-smooth-e-wallet-payouts-at-rolletto-with-fast-e-wallet-cashouts-5262/",
+  "/account-verification-and-smooth-e-wallet-payouts-at-tangobet-with-clear-rollover-terms-628/",
+  "/alle-fakten-zu-casinoly-rund-um-einzahlung-und-abhebung-auf-smartphone-tablet-und-desktop/",
+  "/alle-fakten-zu-winshark-rund-um-einzahlung-und-abhebung-an-video-slots-und-live-tischen-1227/",
+  "/alle-fakten-zu-winshark-rund-um-einzahlung-und-abhebung-auf-smartphone-tablet-und-desktop-8939/",
+  "/alle-fakten-zu-winshark-rund-um-einzahlung-und-abhebung-mit-klaren-fristen-und-limits-6587/",
+  "/alle-fakten-zu-winshark-rund-um-einzahlung-und-abhebung-mit-sepa-klarna-und-e-wallets-4203/",
+  "/alle-fakten-zu-winshark-rund-um-einzahlung-und-abhebung-ohne-zusatzliche-kontogebuhren-7963/",
+  "/alle-online-casinos-2026-die-bestenliste-5/",
+  "/alvynn-app-guide-bonus-zahlung-sicherheit-und-mobiles-casino-erlebnis/",
+  "/aphrodite-casino-bonus-de-bienvenue-conditions-de-mise-et-retraits/",
+  "/aphrodite-promotions-en-france-guide-complet-des-bonus-cash-back-et-offres-hebdomadaires/",
+  "/apostou-carro-passos-e-metodos-para-apostar-em-corridas/",
+  "/apostou-e-perdeu-guia-completo-causas-solucoes-e-opcoes/",
+  "/article-1632/",
+  "/article-3506/",
+  "/article-3613-2/",
+  "/article-4092-2/",
+  "/article-4092/",
+  "/article-480/",
+  "/asiakaspalvelu-ja-tili-asetukset-sivustolla-ritzo-testissa-nopeilla-euromaaraisilla-nostoilla-10317/",
+  "/avis-betify-etapes-et-methodes-pour-bien-demarrer/",
+  "/awintura-casino-revision-bonos-pagos-y-registro-en-argentina/",
+  "/baba88-online-steps-and-methods/",
+  "/bahis-aktivitelerinde-taktik-ve-baar-9/",
+  "/baji555-aphisiy-aal-oy-ebsaaitt-pementt-methdds-gaaidd-drut-ddipojitt-o-uithddry-aal-apshn/",
+  "/basaribet-casino-ya-giris-resmi-siteye-kayit/",
+  "/bbb-24-bet-passos-e-metodos-para-cadastro-bonus-e-pagamentos/",
+  "/bdbajee-official-website-overview-and-options-2026-guide/",
+  "/best-onlyfans-france-guide-how-to-find-top-french-creators/",
+  "/best-slots-at-patrick-spins-casino-top-uk-online-casino-games/",
+  "/betano-app-guia-pratico-para-baixar-registrar-e-jogar-no-brasil/",
+  "/betano-cassino-guia-completo-do-app-e-uso-mobile/",
+  "/betano-promocoes-como-se-cadastrar-e-garantir-o-bonus-de-boas-vindas/",
+  "/betify-2-guia-paso-a-paso-para-registrarse-en-panama/",
+  "/betify-apk-en-panama-guia-completa-de-descarga-registro-y-bonos/",
+  "/betify-casino-en-ligne-guide-complet-des-fonctionnalites-et-avantages/",
+  "/betify-crear-cuenta-guia-paso-a-paso-bonos-de-bienvenida-y-metodos-de-pago-en-panama/",
+  "/betify-promotions-en-france-guide-complet-des-bonus-exigences-de-mise-et-retraits/",
+  "/betify-vip-guia-de-registro-y-verificacion-para-jugadores-de-panama/",
+  "/betmode-bonus-bez-depozytu-kroki-i-metody/",
+  "/betpark-online-casino-turkiye-kayit-olma-rehberi/",
+  "/betrepublic-bonus-vollstandiger-guide-fur-deutsche-spieler/",
+  "/bhai88-bangladesh-complete-guide-to-sign-up-bonuses-payments-mobile-app-support/",
+  "/big-bass-splash-slot-bonus-features/",
+  "/big-clash-casino-login-guide-d-inscription-et-de-connexion-pas-a-pas/",
+  "/big-clash-casino-no-deposit-bonus-guide-complet-conditions-et-astuces/",
+  "/bizzo-casino-bezpecne-platby-a-rychle-vybery/",
+  "/blaze-app-guia-completo-de-cadastro-bonus-e-jogos/",
+  "/blaze-avaliacao-guia-completo-para-jogadores-brasileiros-2026/",
+  "/bono-zoccer-app-y-movil-guia-paso-a-paso-para-registrar-y-usar-tu-bono/",
+  "/bonus-1win-como-usarlo-en-venezuela-paso-a-paso/",
+  "/bonus-betify-2025-guide-complet-types-exigences-de-mise-et-comment-en-profiter/",
+  "/bonus-mystake-tours-gratuits-et-conditions-de-mise-detaillees-en-france-en-2026-dans-notre-dossier/",
+  "/bonusbedingungen-und-einsatzlimits-bei-gamblezen-im-check-an-video-slots-und-live-tischen-109/",
+  "/bonusbedingungen-und-einsatzlimits-bei-gamblezen-im-check-direkt-im-mobilen-html5-browser-2509/",
+  "/bonusbedingungen-und-einsatzlimits-bei-gamblezen-im-check-mit-fokus-auf-schnelle-euro-wege-6077/",
+  "/bonusbedingungen-und-einsatzlimits-bei-gamblezen-im-check-mit-klaren-fristen-und-limits-7709/",
+  "/bonusbedingungen-und-einsatzlimits-bei-vegasino-im-check-auf-smartphone-tablet-und-desktop-fur-einsteiger/",
+  "/bonusfalk-casino-bonus-schritt-fur-schritt-zur-registrierung/",
+  "/booms-bet-casino-review-licentie-welkomstbonus-betaalmethoden-mobiele-app/",
+  "/booms-bet-gids-registratie-bonus-betaalmethoden-en-mobiel/",
+  "/booms-bet-spam-betaalmethoden-opnames-en-tips-voor-nederlandse-spelers/",
+  "/boomsbet-alles-wat-je-moet-weten-registratie-bonussen-betaalmethoden-veiligheid/",
+  "/boostwin-kazino-depozity-vyvod-i-metody-oplaty/",
+  "/calculate-gates-of-olympus-feature-costs-south-african-bonus-guide/",
+  "/caposino-revision-completa-y-guia-practica-para-jugadores-argentinos/",
+  "/cashback-juegalo-en-chile-guia-completa-requisitos-y-como-reclamar/",
+  "/cashed-casino-avis-complet-bonus-paiements-et-securite-pour-les-joueurs-francais/",
+  "/cashed-casino-en-ligne-guide-complet-de-la-verification-de-compte/",
+  "/casino-aktivitelerinde-plan-ile-zafer-5/",
+  "/casino-aktivitelerinde-strateji-ile-baar/",
+  "/casino-casongo-guia-completa-de-bonos-y-promociones/",
+  "/casino-del-kun-aguero-metodos-de-pago-y-velocidad-de-retiros-en-argentina/",
+  "/casino-dorado-en-peru-guia-completa-de-bonos-pagos-y-app-movil/",
+  "/casino-dorado-peru-guia-completa-de-registro-bonos-y-retiros/",
+  "/casino-el-dorado-callao-guia-completa-de-verificacion-de-cuenta/",
+  "/casino-elencelerinde-yaklam-ve-zafer-2/",
+  "/casino-mekanlarnda-ans-ile-strateji-2/",
+  "/casino-mekanlarnda-baht-ve-strateji-68/",
+  "/casino-mekanlarnda-ksmet-ile-planlama-6/",
+  "/casino-mekanlarnda-talih-ile-planlama-14/",
+  "/casino-mit-handyrechnung-ubersicht-der-besten-anbieter-in-osterreich/",
+  "/casino-musabakalarnda-plan-ve-ustunluk-3/",
+  "/casino-musabakalarnda-plan-ve-zafer-15/",
+  "/casino-musabakalarnda-yaklam-ile-zafer-34/",
+  "/casino-musabakalarnda-yontem-ve-ustunluk-8/",
+  "/casino-nano-juegos-en-chile-guia-completa-de-nano-casino/",
+  "/casino-oyunlarnda-strateji-ve-kazanc-6/",
+  "/casino-rioplay-pasos-y-metodos-para-registrarte-activar-bonos-y-retirar-ganancias/",
+  "/casino-west-ace-w-polsce-jak-zalozyc-konto-i-rozpoczac-gre/",
+  "/casino-winebet-lo-que-debes-saber-en-argentina/",
+  "/cassino-online-blaze-guia-completo-de-bonus-pagamentos-e-seguranca/",
+  "/ck444-aphisiy-aal-oy-ebsaaitt-yaa-jaanaa-drkaar-smpuurnn-gaaidd-o-ribhiu/",
+  "/ck444-app-review-bonuses-mobile-play-and-betting-overview/",
+  "/ck444-official-website-account-verification-guide/",
+  "/ck4444-app-security-guide-for-bangladeshi-players-safe-play-and-licensing-overview/",
+  "/ck4444-bangladesh-guide-bonuses-payments-mobile-withdrawal-details/",
+  "/code-promo-betify-methodes-de-paiement-bonus-et-retraits-rapides/",
+  "/codigo-juegalo-en-chile-guia-completa-de-bonos-registro-y-pagos/",
+  "/codigo-promocional-zeroum-bet-hoje-passo-a-passo-para-resgatar-o-bonus/",
+  "/como-depositar-en-sportbet-desde-ecuador-guia-paso-a-paso-y-bonos/",
+  "/como-se-registrar-no-novibet-online-casino-passo-a-passo-para-jogadores-brasileiros/",
+  "/como-verificar-sua-conta-no-game-88bet-passo-a-passo-completo/",
+  "/comparing-reload-offers-spin-bundles-and-vip-tiers-at-marakumi-bet-with-fast-e-wallet-cashouts-at-a-glance/",
+  "/complete-freshbet-guide-from-first-deposit-to-fast-cashout-with-practical-bankroll-tips-at-a-glance/",
+  "/corgi-bet-avis-ce-qu-il-faut-savoir-avant-de-jouer-en-2025/",
+  "/corgibet-casino-avis-decryptage-complet-du-bonus-de-bienvenue-et-des-promotions/",
+  "/corgibet-mon-compte-ce-qu-il-faut-savoir/",
+  "/corgibet-site-officiel-guide-complet-pour-les-joueurs-francais/",
+  "/crash-duel-2026-registration-steps-how-to-sign-up-verify-start-playing/",
+  "/crickex-affiliate-login-overview-and-options-for-bangladeshi-partners/",
+  "/crickex-affiliate-login-what-bangladeshi-partners-need-to-know/",
+  "/cryptoboss-onlayn-kazino-usloviya-ispolzovaniya/",
+  "/crystal-roll-casino-app-beveiligingsgids-voor-nederlandse-spelers/",
+  "/crystal-roll-casino-legaal-in-nederland-alles-over-de-welkomstbonus-en-voorwaarden/",
+  "/crystal-roll-casino-no-deposit-bonus-code-wat-je-moet-weten/",
+  "/cv66-app-steps-and-methods-for-bangladeshi-players/",
+  "/cv66-online-steps-and-methods-bangladeshi-player-guide/",
+  "/cv66-payment-methods-guide-for-bangladeshi-players/",
+  "/cv666-app-steps-and-methods-for-bangladeshi-players/",
+  "/cvc666-app-security-guide-for-bangladeshi-players/",
+  "/cxcricket-bangladesh-registration-steps-complete-guide-for-bangladeshi-players/",
+  "/descargar-mxwin-guia-completa-de-bonos-y-promociones-para-jugadores-mexicanos/",
+  "/dice-palace-bonus-umfassender-review-und-guide-fur-deutsche-spieler/",
+  "/dinero-gratis-1win-pasos-y-metodos-para-obtenerlo-en-venezuela/",
+  "/dlyl-1xbet-rhn-bdwn-mkhtr-khtwt-ltsjyl-laarwd-wtrq-ldfaa-fy-lmrt/",
+  "/dlyl-mn-ttbyq-shhn-1xbet-fy-lmrt/",
+  "/donald-bet-quanto-tempo-demora-para-cair-na-conta-passos-e-metodos-para-saque-rapido/",
+  "/donald-bet-suporte-tudo-o-que-voce-precisa-saber/",
+  "/dono-da-donaldbet-descubra-quem-e-eduardo-silva-martins-e-como-isso-afeta-seu-cadastro/",
+  "/dono-da-novibet-conheca-o-grupo-betsson-e-o-processo-de-verificacao-de-conta/",
+  "/dudespin-casino-login-in-deutschland-schritt-fur-schritt-anleitung/",
+  "/dudespin-casino-no-deposit-bonus-codes-auszahlung-beantragen/",
+  "/duel-com-clips-reddit-guide-how-to-find-verify-and-play-safely/",
+  "/early-win-novibet-como-funciona-passos-e-metodos/",
+  "/eksklyuzivnyy-reyting-kazino-onlayn-2026-gde-poluchit-samye-krupnye-vyigryshi/",
+  "/emperia-app-betaalmethoden-en-snelle-uitbetalingen-voor-nederlandse-spelers/",
+  "/energia-bet-br-e-confiavel-tudo-o-que-voce-precisa-saber/",
+  "/energia-bet-donos-guia-completo-para-entender-a-plataforma-e-ganhar/",
+  "/estrategia-aviator-1win-guia-practica-y-completa-para-jugadores-venezolanos/",
+  "/f999-official-website-payment-methods-guide-for-bangladesh-players/",
+  "/f9999-official-website-registration-steps-complete-guide-for-bangladeshi-players/",
+  "/fenixcasino-zerkalo-obzor-sposoby-dostupa-bonusy-i-bezopasnost/",
+  "/fenixcasino-zerkalo-rukovodstvo-po-bezopasnosti/",
+  "/finest-onlyfans-verified-security-and-reliability-overview/",
+  "/flamenguista-que-apostou-a-vida-guia-completo-de-cadastro-bonus-e-apostas-no-flamengo/",
+  "/fonctionnalites-mobiles-filtres-et-ergonomie-du-portail-viper-royale-avec-reperes-chiffres-clairs-5345/",
+  "/forbet-servicio-al-cliente-en-venezuela-guia-practica-y-opiniones-de-usuarios/",
+  "/fraga-casino-n-dir-bu-onlayn-kazinonun-sas-xususiyy-tl-ri/",
+  "/fraga-casino-od-nis-usullari-depozit-v-v-sait-cixarisi/",
+  "/free-onlyfans-accounts-without-credit-card-security-and-reliability-overview/",
+  "/fresh-bet-bonus-code-security-guide/",
+  "/fresh-bet-promo-code-free-spins-uk-complete-guide-to-claim-play/",
+  "/freshbet-promo-code-2025-complete-uk-guide-bonus-terms-claim-steps/",
+  "/freshbet-promo-code-existing-customers-uk-overview-and-options/",
+  "/gamblezen-erfahrungen-zu-kasse-tempo-und-spielauswahl-vom-ersten-start-bis-zur-abhebung-kompakt-erklart/",
+  "/gaming-club-names-guide-choose-the-best-nz-brand-for-your-casino/",
+  "/genel-bilgiler-ve-ozellikler-bahiscom-hakkinda/",
+  "/get-x-oficialnyy-sayt-get-iks-kazino-zerkalo/",
+  "/getx-oficialnyy-sayt-bonusnyy-paket-usloviya-i-kak-poluchit-100-do-10-000-50-besplatnyh-vrashcheniy/",
+  "/gg-bet-casino-w-polsce-jak-dziala-kasyno-online-i-dostepne-opcje-gry/",
+  "/godzz-kompletny-przewodnik-po-kasynie-online-dla-polskich-graczy/",
+  "/grand-mondial-casino-app-download-nz-payment-methods-fast-withdrawals/",
+  "/grand-mondial-casino-free-spins-what-new-zealand-players-need-to-know/",
+  "/grand-mondial-fake-how-nz-players-can-spot-scams-verify-sites-play-safely/",
+  "/grand-mondial-free-bonus-codes-steps-and-methods-for-nz-players/",
+  "/grand-mondial-reviews-security-licensing-fair-play-guide-for-new-zealand/",
+  "/gratuit-bonus-1xbet-benin-etapes-et-methodes-pour-les-joueurs-algeriens/",
+  "/gravira-casino-bonusovy-pruvodce-podrobny-rozpis-uvitacich-nabidek/",
+  "/guia-completo-do-bonus-lotus-bet-como-aproveitar-ao-maximo/",
+  "/guia-de-bonos-de-playuzu-apuestas-deportivas-todo-lo-que-necesitas-saber/",
+  "/guia-de-bonos-del-id-de-referencia-sportbet-para-jugadores-en-ecuador/",
+  "/guia-de-bonus-da-energia-bet-tudo-o-que-voce-precisa-saber/",
+  "/guia-de-seguridad-de-casino-awintura/",
+  "/guia-de-seguridad-de-casino-el-dorado-villa-el-salvador-casino-dorado/",
+  "/guia-de-seguridad-de-mxwin-casino-es-confiable-para-jugadores-mexicanos/",
+  "/guia-de-seguridad-del-bono-cumpleanos-juegalo-en-chile/",
+  "/guia-de-seguridad-del-forbet-app-para-usuarios-en-venezuela/",
+  "/guia-de-seguridad-para-registrarse-en-nano-casino-y-proteger-tu-cuenta-en-chile/",
+  "/guide-complet-1xbet-inscription-bonus-paiements-et-retraits/",
+  "/guide-complet-de-l-application-officielle-1xbet-belgique-pour-les-joueurs-algeriens/",
+  "/guide-d-inscription-aux-aphrodite-jeux-etapes-simples-pour-creer-votre-compte/",
+  "/guide-du-bonus-officiel-1xbet-aviator-gabon-conditions-mise-et-gains/",
+  "/guide-du-bonus-shuffle-mobile-conditions-exigences-de-mise-et-astuces-gagnantes/",
+  "/guide-pratique-viper-royale-2026-pour-bien-gerer-son-budget-de-jeu-pour-debutants-et-habitues-cote-joueur/",
+  "/guide-securite-du-retrait-big-clash-tout-ce-qu-il-faut-savoir/",
+  "/harry-casino-bonus-free-spins-and-wagering-rules-explained-tested-in-real-sessions-from-a-player-view/",
+  "/hellobashi-app-in-deutschland-vollstandiger-guide-zu-registrierung-bonus-zahlungen-mobile-casino/",
+  "/hellohashi-bonus-kontoverifizierung-leicht-erklart/",
+  "/hellohashi-bonus-registrierung-und-verifizierung-leicht-erklart/",
+  "/hibajee-app-and-mobile-guide-for-bangladeshi-players/",
+  "/honeybetz-bonus-codes-konto-verifizierung-leicht-erklart/",
+  "/honeybetz-casino-registrierung-schritt-fur-schritt-anleitung-fur-deutsche-spieler/",
+  "/horus-casino-konto-verifizierung-schritt-fur-schritt-zum-sicheren-zugang/",
+  "/how-bet9ja-performs-on-mobile-browsers-and-live-streams-tested-in-real-sessions-in-full-detail/",
+  "/how-rolletto-performs-on-mobile-browsers-and-live-streams-backed-by-24-7-live-chat-from-a-player-view/",
+  "/how-tangobet-performs-on-mobile-browsers-and-live-streams-on-smartphone-tablet-and-pc-step-by-step/",
+  "/how-to-register-with-freshbet-promo-code-2024-step-by-step-guide-for-uk-players/",
+  "/ice-fishing-casino-show-game-by-evolution-betting-options-and-payout-system/",
+  "/jackpot-raider-app-download-guide-install-register-play-for-uk-users/",
+  "/jackpot-raider-bonus-code-free-play-payment-methods-withdrawal-guide/",
+  "/jackpot-raider-casino-review-uk-guide-bonuses-payments-mobile/",
+  "/jackpot-raider-sister-sites-mobile-guide-uk-app-tablet-experience/",
+  "/jackpot-raider-withdrawal-time-guide-fastest-methods-for-uk-players/",
+  "/jak-ice-casino-dziala-w-przegladarce-mobilnej-i-podczas-transmisji-live-dla-nowych-oraz-stalych-graczy-2768/",
+  "/jak-ice-casino-dziala-w-przegladarce-mobilnej-i-podczas-transmisji-live-z-szybkimi-przelewami-na-portfele-cyfrowe-6604/",
+  "/jak-ice-casino-dziala-w-przegladarce-mobilnej-i-podczas-transmisji-live-z-szybkimi-przelewami-na-portfele-cyfrowe-9964/",
+  "/jak-nv-casino-dziala-w-przegladarce-mobilnej-i-podczas-transmisji-live-na-smartfonie-tablecie-i-komputerze-czytelnie-opisane/",
+  "/jeetbuzz123-aphisiy-aal-oy-ebsaaitt-bonaas-gaaidd-sbaagt-bonaas-kyaashbyaak-o-oy-ejaarej-rikoy-aarmentt/",
+  "/jelly-express-demo-controls-explained-south-african-bonus-guide/",
+  "/jetton-casino-onlayn-sloty-krash-igry-i-drugie-razvlecheniya/",
+  "/jojobet-giris-genel-bakis-ve-secenekler/",
+  "/jojobet-promosyon-adimlari-bonuslar-kayit-ve-cekim-yontemleri/",
+  "/jojobet-tr-guvenlik-rehberi-ssl-sifreleme-curacao-lisansi-ve-guvenli-oyun/",
+  "/juegalo-online-guia-practica-para-jugadores-chilenos/",
+  "/jw8-app-payment-methods-for-bangladeshi-players/",
+  "/jw8-bonaas-gaaidd-sbaagtm-bonaas-o-oy-ejaarin-shrtaabli-bishd-bishlessnn/",
+  "/jw8-guide-for-bangladesh-register-claim-bonuses-deposit-withdraw-play-on-mobile/",
+  "/jw8-online-app-and-mobile-guide-for-bangladeshi-players/",
+  "/kasyno-luckera-dostepne-w-polsce-dostawcy-gier-i-kategorie-casino/",
+  "/kasyno-online-pistolo-gra-mobilna-na-smartfonach-i-tabletach/",
+  "/katalog-gier-ice-casino-automaty-wideo-jackpoty-i-stoly-na-zywo-z-szybkimi-przelewami-na-portfele-cyfrowe-krok-po-kroku/",
+  "/kattava-opas-sivustoon-ritzo-ensitallettajan-tarkistuslistalla-20-euron-minimitalletuksella-2038/",
+  "/kattava-opas-sivustoon-ritzo-ensitallettajan-tarkistuslistalla-nopeilla-euromaaraisilla-nostoilla-4600/",
+  "/kattava-opas-sivustoon-ritzo-ensitallettajan-tarkistuslistalla-op-n-ja-nordean-asiakkaille-7148/",
+  "/kazino-atom-interfeys-i-udobstvo-igry-v-onlayn-kazino/",
+  "/kazino-onlayn-2026-s-bystroy-registraciey-i-udobnym-interfeysom/",
+  "/kazino-onlayn-2026-samye-perspektivnye-ploshchadki-dlya-lyubiteley-azartnyh-igr/",
+  "/kent-onlayn-kazino-vhod-v-lichnyy-kabinet-i-vosstanovlenie-dostupa/",
+  "/king-spin-login-registration-steps-simple-sign-up-guide-for-spin-king-uk/",
+  "/krikya-ayaap-ayaakaauntt-bheriphikeshn-gaaidd/",
+  "/krikya-official-website-in-bangladesh-complete-guide/",
+  "/krikya11-official-website-review-full-guide-for-bangladeshi-players/",
+  "/ku99-online-review-bonuses-payments-mobile-app-security-for-bangladeshi-players/",
+  "/kumar-salonlarnda-ans-ile-strateji-301/",
+  "/kumarhane-elencelerinde-taktik-ile-kazanc-2/",
+  "/kumarhane-oyunlarnda-yaklam-ve-baarm-4/",
+  "/kumarhanelerde-ans-ile-taktik-3/",
+  "/kumarhanelerde-baht-ile-yontem-51-2/",
+  "/kumarhanelerde-baht-ile-yontem-51/",
+  "/kumarhanelerde-talih-ve-taktik-292/",
+  "/lemon-casino-w-polsce-recenzja-i-ocena/",
+  "/letsgiveitaspin-bonus-sa-far-du-ut-mest-av-valkomstbonusen/",
+  "/lizaro-bonus-free-spins-and-wagering-rules-explained-with-fast-e-wallet-cashouts/",
+  "/luckykaro-bonus-mobile-nutzung-und-app-guide-fur-deutsche-spieler/",
+  "/lumi-kasinon-livekasino-ja-123-pelin-valikoima-ehtojen-tarkistamisen-jalkeen/",
+  "/lumi-kasinon-livepelivalikoima-tutun-pelin-etsijalle-20-euron-ensitalletuksella/",
+  "/lumi-kasinon-mobiilipelaaminen-ja-seitseman-paivan-talletusrajat-aktian-ja-saastopankin-asiakkaille/",
+  "/lumi-kasinon-pelivalmistajat-ja-tutut-pelistudiot-op-ja-nordea-tunnuksilla/",
+  "/lumi-kasinon-reactoonz-osana-kolikkopelivalikoimaa-40x-kierratyksen-nakokulmasta/",
+  "/mafia-casino-app-dla-polskich-graczy-zalety-gry-mobilnej-w-kasynie-online/",
+  "/mangodorado-casino-guia-completa-bonos-pagos-y-opciones-de-juego/",
+  "/mejor-casino-online-argentina-guia-completa-2024-con-bonos-pagos-rapidos-y-apps-moviles/",
+  "/melbet-app-bd-download-mobile-guide-bonuses-fast-withdrawals/",
+  "/melbet-app-not-working-today-verify-account-fix-issues/",
+  "/mellstroy-kazino-shagi-i-metody-dlya-registracii-bonusov-i-bystryh-vyvodov/",
+  "/mellstroy-skachat-poshagovaya-registraciya-bonusy-i-bystryy-vyvod-v-kazino/",
+  "/metodos-de-pagamento-da-superbet-opcoes-rapidez-e-seguranca/",
+  "/millioner-casino-test-vollstandiger-guide-fur-osterreichische-spieler-registrierung-bonus-zahlungen-mobile/",
+  "/mino-casino-bonus-konto-verifizieren-und-bonus-sichern-in-osterreich/",
+  "/mostbet-az-bukmeker-ve-kazino-mostbet-giris-r-smi-sayt/",
+  "/mostbet-az-rbaycan-haqqinda-trafli-icmal/",
+  "/mostbet-az-rbaycan-must-ri-d-st-yi-v-istifad-ci-xidm-tl-ri/",
+  "/mostbet-az-rbaycan-platformanin-ustunlukl-ri/",
+  "/mostbet-bonus-powitalny-darmowe-spiny-i-warunki-obrotu-dla-nowych-oraz-stalych-graczy-czytelnie-opisane/",
+  "/mostbet-bukmekerskaya-kontora-i-kazino-onlayn-mostbet-2/",
+  "/mostbet-bukmekerskaya-kontora-i-kazino-onlayn-mostbet/",
+  "/mostbet-casino-login-in-bangladesh-official-website-online-casino/",
+  "/mostbet-casino-pt-login-no-casino-most-bet-portugal/",
+  "/mostbet-hungary-hivatalos-sportfogadasi-es-kaszino/",
+  "/mr-beast-casino-app-guide-features-bonuses-payments-security/",
+  "/mrbeast-casino-review-bonuses-payment-options-mobile-app-us-player-guide/",
+  "/mrluckcasinohintsnz-app-overview-and-options/",
+  "/mxwin-descargar-todo-lo-que-debes-saber-para-jugar-en-mexico/",
+  "/mxwin-es-confiable-guia-completa-de-la-app-movil-y-registro-para-mexico/",
+  "/n-yaxsi-az-rbaycan-kazinolari-2026-bonuslar-v-aksiyalar/",
+  "/nagad88-official-website-steps-and-methods-for-bangladeshi-players/",
+  "/najlepsze-polskie-kasyno-online-z-blik-kompleksowy-przewodnik/",
+  "/nano-casino-guia-de-seguridad-y-confiabilidad-para-jugadores-chilenos/",
+  "/nano-casino-online-guia-completa-y-opciones-para-jugadores-en-chile/",
+  "/naobet-casino-offizielle-website-alles-was-osterreichische-spieler-wissen-mussen/",
+  "/navar-bonus-kak-poluchit-aktivirovat-i-vyvesti-vyigrysh/",
+  "/nbajee-official-website-bonus-guide-for-bangladeshi-players/",
+  "/nbajee-online-registration-steps-for-bangladeshi-players/",
+  "/nbajee-what-bangladeshi-players-need-to-know/",
+  "/nejlepsi-zahranicni-online-casino-srovnani-popularnich-hernich-platforem/",
+  "/novibet-casino-registration-passos-e-metodos-para-se-cadastrar/",
+  "/novibet-deposito-minimo-visao-geral-e-avaliacao-completa/",
+  "/novibet-download-apk-guia-completo-bonus-de-boas-vindas-e-seguranca-no-brasil/",
+  "/nv-casino-login-w-polsce-bezpieczne-logowanie-do-konta-kasyna-online/",
+  "/o-cara-que-apostou-no-botafogo-passos-e-metodos/",
+  "/odds96-bonus-guide-indian-players-welcome-package-explained/",
+  "/old-waliya-bet-security-guide/",
+  "/on-x-kazino-live-kazino-s-realnymi-dilerami-i-onlayn-igrami/",
+  "/onlayn-kazino-dragon-money-dragon-mani-2026-akcii-i-promokody/",
+  "/online-casino-erfahrungen-osterreich/",
+  "/online-casino-handyrechnung-so-funktioniert-die-zahlung-per-mobiltelefon-in-osterreich/",
+  "/online-casino-testberichte-in-osterreich/",
+  "/online-glucksspiel-welche-regeln-gelten-in-osterreich/",
+  "/oversigt-over-casinoer-uden-dansk-spillelicens/",
+  "/oyun-aktivitelerinde-plan-ile-baarm-7/",
+  "/oyun-aktivitelerinde-yaklam-ve-zafer-2/",
+  "/oyun-elencelerinde-taktik-ve-zafer-3/",
+  "/oyun-elencelerinde-yaklam-ve-baarm-2/",
+  "/oyun-musabakalarnda-yaklam-ile-zafer-12/",
+  "/oyun-oyunlarnda-plan-ve-baar-6/",
+  "/oyun-oyunlarnda-yaklam-ve-kazanc-43/",
+  "/oyunhanelerde-rastlant-ve-taktik-5/",
+  "/painel-donald-bet-passos-e-metodos/",
+  "/paras-nettikasino-suomessa-bonukset-ja-kampanjat-pelaajille-2/",
+  "/paras-nettikasino-suomessa-bonukset-ja-kampanjat-pelaajille/",
+  "/parhaat-kasinot-suomessa-vertailu-suosituista-nettikasinoista/",
+  "/pin-ap-kazino-igrat-v-onlayn-pin-up-casino-oficialnyy-sayt/",
+  "/pin-ap-kazino-oficialnyy-sayt-pin-up-casino-igrat-onlayn-vhod-zerkalo/",
+  "/pin-ap-kazino-oficialnyy-sayt-pin-up-casino-vhodi-i-igray-2/",
+  "/pin-ap-kazino-oficialnyy-sayt-pin-up-casino-vhodi-i-igray/",
+  "/pin-ap-kazino-oficialnyy-sayt-pin-up-igrat-onlayn-zerkalo-i-vhod/",
+  "/pin-up-casino-az-rbaycan-platformaya-umumi-baxis-2/",
+  "/pin-up-casino-az-rbaycan-platformaya-umumi-baxis/",
+  "/pin-up-casino-az-rbaycan-t-hluk-sizlik-v-lisenziya/",
+  "/pin-up-kazino-oficialnyy-sayt-pin-ap-vhod-na-zerkalo/",
+  "/pinco-casino-az-rbaycan-bonuslar-v-kampaniyalar/",
+  "/pinco-casino-az-rbaycanda-nec-isl-yir/",
+  "/pinco-casino-turkiye-de-guvenlik-ve-lisans-bilgileri/",
+  "/pinco-casino-turkiye-de-oyun-secenekleri-2/",
+  "/pinco-casino-turkiye-de-oyun-secenekleri/",
+  "/pinco-kazino-oficialnyy-sayt-pinko-vhod-na-zerkalo/",
+  "/pinco-online-kazino-2026-bonuslar-v-aksiyalar-pinko-kazino-onlayn-2/",
+  "/pinco-online-kazino-2026-bonuslar-v-aksiyalar-pinko-kazino-onlayn/",
+  "/pinco-online-kazino-pinko-2026-qaydalar-v-s-rtl-r-uzr-b-l-dci/",
+  "/pinko-kazino-igrat-v-onlayn-pinco-casino-oficialnyy-sayt-2/",
+  "/pinko-kazino-igrat-v-onlayn-pinco-casino-oficialnyy-sayt-3/",
+  "/pinko-kazino-igrat-v-onlayn-pinco-casino-oficialnyy-sayt-4/",
+  "/pinko-kazino-igrat-v-onlayn-pinco-casino-oficialnyy-sayt/",
+  "/pinko-kazino-oficialnyy-sayt-pinco-igrat-onlayn-zerkalo-i-vhod/",
+  "/pirots-slot-provider-guide-for-malaysian-players/",
+  "/pirots-slot-provider-security-guide-ssl-encryption-audits-kyc/",
+  "/pistolo-casino-greece-odigos-epalitheysis-logariasmoy/",
+  "/plataforma-0007-bet-e-confiavel-o-que-voce-precisa-saber/",
+  "/plataforma-energia-bet-como-fazer-a-verificacao-de-conta-passo-a-passo/",
+  "/plataforma-zeroum-bet-e-confiavel-guia-completo-bonus-pagamentos-e-seguranca/",
+  "/playing-sportybet-on-mobile-ios-and-android-without-downloads-directly-in-mobile-html5-browsers-5408/",
+  "/playing-sportybet-on-mobile-ios-and-android-without-downloads-starting-from-20-eur-deposit-354/",
+  "/playuzu-bingo-guia-completa-de-registro-bonos-y-retiros-en-argentina/",
+  "/playuzu-bono-registro-argentina-guia-paso-a-paso-requisitos-y-metodos-de-pago/",
+  "/playuzu-descargar-apk-guia-de-seguridad-completa/",
+  "/pokerdom-oficialnyy-sayt-onlayn-kazino-i-poker-rum-vhod/",
+  "/pokerdom-onlayn-kazino-i-poker-rum-2/",
+  "/pokerdom-onlayn-kazino-i-poker-rum-3/",
+  "/pokerdom-onlayn-kazino-i-poker-rum/",
+  "/pos-leitoyrgoyn-ta-vimata-sto-fish-road-mponoys-katatheseis-kai-analipseis/",
+  "/practise-fish-road-with-virtual-credits-registration-steps-for-romanian-players/",
+  "/praxisratgeber-zu-winshark-fur-einsteiger-und-stammspieler-fur-kurze-wege-an-der-kasse-auf-einen-blick/",
+  "/prince-casino-przewodnik-po-aplikacji-i-wersji-mobilnej/",
+  "/prince-online-sportsbook-w-polsce-praktyczny-przewodnik-po-zakladach-sportowych-i-kasynie/",
+  "/prominente-aus-osterreich-ein-uberblick-nach/",
+  "/pusulabet-canli-casino-genel-bakis-ve-secenekler/",
+  "/read-the-rules-on-sweet-bonanza-mobile-guide-for-south-african-players/",
+  "/retrait-julius-casino-en-euros-delais-reels-et-plafonds-hebdomadaires-sans-frais-de-caisse-internes-sans-detour/",
+  "/retrait-viper-royale-en-euros-delais-reels-et-plafonds-hebdomadaires-et-support-francophone-continu-647/",
+  "/reysur-casino-online-guia-completa-para-jugadores-argentinos/",
+  "/rico-bet-online-casino-guia-de-seguranca/",
+  "/ringospin-bonus-codes-so-gelingt-die-konto-verifizierung-schnell-und-sicher/",
+  "/ringospin-casino-online-der-komplette-guide-fur-deutsche-spieler/",
+  "/riobet-zerkalo-2026-riobet-oficialnyy-sayt-kazino-2/",
+  "/riobet-zerkalo-2026-riobet-oficialnyy-sayt-kazino-3/",
+  "/riobet-zerkalo-2026-riobet-oficialnyy-sayt-kazino/",
+  "/ritzo-arvostelu-kassan-peliaulan-ja-asiakastuen-osalta-20-euron-minimitalletuksella-693/",
+  "/robocat-spielangebot-mit-slots-jackpots-und-live-tischen-fur-ubersichtliche-bankroll-planung-742/",
+  "/royal-slots-osterreich-anleitung-zur-konto-verifizierung/",
+  "/s-post/",
+  "/samye-populyarnye-kazino-onlayn-2026-poluchite-nezabyvaemye-vpechatleniya/",
+  "/securite-du-depot-winwinbet-maroc-guide-complet/",
+  "/seguranca-em-cassinos-online-metodos-de-pagamento-confiaveis-no-brasil/",
+  "/shuffle-bonus-sans-depot-guide-complet-pour-l-app-mobile/",
+  "/shuffle-jackpot-tout-sur-la-verification-du-compte-et-les-exigences/",
+  "/sky-crown-casino-australia-online/",
+  "/slotboxcasinohintsuk-bonus-what-you-need-to-know/",
+  "/sorte-24-bet-metodos-de-pagamento-e-saques-rapidos/",
+  "/spin-king-of-india-security-guide/",
+  "/spin-king-review-payment-methods-fast-deposits-quick-withdrawals-for-uk-players/",
+  "/spin-king-slots-guide-uk-player-s-practical-overview/",
+  "/spin-maya-app-in-nederland-gids-voor-registratie-bonussen-en-mobiel-casino/",
+  "/spin-maya-review-overzicht-en-opties-voor-nederlandse-spelers/",
+  "/spinbara-bonus-und-200-freispiele-mit-klaren-vorgaben-zum-5-euro-maximaleinsatz-in-der-aktuellen-detailanalyse/",
+  "/spinfin-casino-withdrawal-times-a-guide-to-fast-payouts-when-you-play-casino-online/",
+  "/spininio-casino-konto-verifizierung-schritt-fur-schritt/",
+  "/spinpanda-bonuscode-2024-overzicht-voorwaarden-en-snelle-uitbetaling/",
+  "/spinpanda-casino-login-stap-voor-stap-registratie-en-tips-voor-nederlandse-spelers/",
+  "/spinpanda-login-bij-spinpanda-casino-wat-je-moet-weten/",
+  "/spinpanda-no-deposit-bonus-code-complete-gids-voor-nederlandse-spelers/",
+  "/spinpanda-no-deposit-bonus-wat-je-moet-weten/",
+  "/spinpanda-trustpilot-welkomstbonus-en-bonusgids-voor-nederlandse-spelers/",
+  "/spinsy-casino-france-interface-du-casino-et-experience-utilisateur-complete/",
+  "/sportbet-apuestas-lo-que-debes-saber-en-ecuador/",
+  "/sportbet-promo-en-ecuador-guia-completa-de-bonos-registro-y-retiros/",
+  "/sportybet-bonus-free-spins-and-wagering-rules-explained-directly-in-mobile-html5-browsers-3054/",
+  "/sportybet-customer-support-tested-via-24-7-live-chat-and-faq-starting-from-20-eur-deposit-3550/",
+  "/sportybet-login-and-fast-account-registration-step-by-step-backed-by-24-7-live-chat/",
+  "/superbet-casino-o-que-voce-precisa-saber/",
+  "/superbet-slots-passos-e-metodos-para-comecar-a-jogar/",
+  "/telecharger-1xbet-guide-complet-de-verification-de-compte-et-demarrage-rapide/",
+  "/telecharger-l-application-1xbet-sur-mobile-guide-complet-et-astuces-pratiques/",
+  "/telecharger-premier-bet-benin-apercu-et-options/",
+  "/test-post-6e47210f-3456-4827-afef-00d644efdfe9-09f00450cd289983/",
+  "/test-post-99693b1c-9e6e-4447-a471-57277fcf5d3f-09f00450cd289983/",
+  "/tk666-bangladesh-what-you-need-to-know-about-bonuses-payments-mobile-app-more/",
+  "/tk999-online-security-guide/",
+  "/top-online-casinos-that-accept-google-pay/",
+  "/tudo-sobre-o-7games-bonus-guia-completo-requisitos-de-apostas-e-dicas-praticas/",
+  "/ulasan-lengkap-1xbet-apk-indonesia-panduan-praktis-2026/",
+  "/ultrabet-casino-bonus-rehberi-100-hos-geldin-bonusu-ve-wagering-sartlari/",
+  "/ultrapari-bet-onlayn-kazinoda-m-rc-v-oyun-seciml-ri/",
+  "/vavada-casino-deposits-and-withdrawals-at-the-online-casino/",
+  "/vavada-kazino-oficialnyy-sayt-vavada-casino/",
+  "/vavada-kazino-vavada-zerkalo-vhod-na-oficialnyy-sayt-2026/",
+  "/vavada-kazino-vavada-zerkalo-vhod-na-oficialnyy-sayt/",
+  "/vavada-online-casino-u-hrvatskoj-bonus-dobrodoslice-i-uvjeti-koristenja/",
+  "/vavada-online-kazino-latvijdgj-klientu-atbalsts-un-sazie-as-kandgjli/",
+  "/vegashero-review-kompletter-uberblick-fur-deutsche-online-casino-spieler/",
+  "/velobet-payment-methods-from-20-gbp-and-banking-speed-starting-from-20-gbp-deposit-with-key-metrics/",
+  "/verde-casino-spielangebot-mit-slots-jackpots-und-live-tischen-an-video-slots-und-live-tischen-fur-einsteiger/",
+  "/verificacion-de-cuenta-en-awintura-guia-paso-a-paso-para-jugadores-argentinos/",
+  "/verificacion-de-cuenta-en-la-app-de-forbet-guia-paso-a-paso/",
+  "/verywell-customer-support-tested-via-24-7-live-chat-and-faq-with-clear-rollover-terms-in-full-detail/",
+  "/vipganer-2-lo-que-debes-saber-para-jugar-en-mexico/",
+  "/vipganer-35-guia-paso-a-paso-para-registrarte-y-comenzar-a-jugar/",
+  "/vipganer-6-pasos-y-metodos-para-registrarte-obtener-bonos-y-retirar-ganancias/",
+  "/vybiraem-top-kazino-onlayn-2026-s-momentalnymi-vyplatami-i-shchedrymi-akciyami/",
+  "/waliya-bet-app-download-apk-payment-methods-guide-for-ethiopia/",
+  "/waliya-betting-sign-up-in-ethiopia-step-by-step-registration-guide/",
+  "/waliya-sport-betting-today-what-you-need-to-know-about-waliya-bet-in-ethiopia/",
+  "/walya-bet-account-verification-for-ethiopian-players/",
+  "/wie-robocat-beim-mobilen-spiel-ohne-download-abschneidet-an-video-slots-und-live-tischen-3244/",
+  "/wie-robocat-beim-mobilen-spiel-ohne-download-abschneidet-direkt-im-mobilen-html5-browser-aus-spielersicht/",
+  "/wie-robocat-beim-mobilen-spiel-ohne-download-abschneidet-im-aktuellen-vergleich-2026-12/",
+  "/wie-robocat-beim-mobilen-spiel-ohne-download-abschneidet-mit-klaren-fristen-und-limits-4348/",
+  "/wild-robin-bonus-guide-complet-conditions-de-mise-et-comment-le-reclamer/",
+  "/wild-robin-promotions-comment-s-inscrire-et-profiter-du-bonus-de-bienvenue-en-france/",
+  "/wincity-zerkalo-rukovodstvo-po-bezopasnosti/",
+  "/winmx-mx-apk-guia-completa-bonos-metodos-de-pago-y-seguridad-en-mexico/",
+  "/winspirit-online-casino-australia-bonuses/",
+  "/wintomic-casino-online-guia-completa-para-jugadores-argentinos/",
+  "/wintomic-casino-vision-general-y-opciones-para-jugadores-argentinos/",
+  "/wintomic-pasos-y-metodos-guia-completa-para-apostar-en-argentina/",
+  "/winwin-bet-casino-fy-lmgrb-dlyl-shml-lltsjyl-lbwns-wldfaa/",
+  "/winwinbet-casino-ethiopia-review-bonuses-payments-mobile-play/",
+  "/winwinbet-casino-review-overview-bonuses-payments-safe-play-for-ethiopian-players/",
+  "/winwinbet-casino-review-overview-for-ethiopian-players/",
+  "/winwinbet-ethiopia-login-step-by-step-registration-guide/",
+  "/winwinbet-ethiopia-sports-betting-complete-guide-for-ethiopian-players/",
+  "/zeroum-conecta-guia-completo-de-seguranca-para-jogadores/",
+  "/zeroum-um-bet-jogos-bonus-de-boas-vindas-requisitos-de-aposta-e-dicas-para-aproveitar/",
+  "/zooma-kazino-proverka-akkaunta-i-bystryy-process-verifikacii/"
+ ]
+}

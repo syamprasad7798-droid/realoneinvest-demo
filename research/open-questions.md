@@ -1,0 +1,110 @@
+# Open questions for Srini
+
+Everything here needs a decision or content from you before or during Phase 2. Items are grouped by topic and numbered so you can answer by number. Where I recommend something, the recommendation comes first; nothing is dropped until you approve it.
+
+## A. Urgent (live site, outside the rebuild)
+
+1. **Spam hack clean-up.** 491 spam posts are live (see `02-current-site-audit.md §0`). Who looks after the WordPress site? They need to:
+   - reset all passwords and enable 2FA;
+   - review the 5 user accounts, especially user IDs 3 and 11;
+   - update or remove plugins and run a malware scan;
+   - delete the spam posts and spam categories;
+   - check Google Search Console.
+
+   Do you want me to write a step-by-step checklist for them?
+2. **Who controls the domain/DNS and Hostinger?** The cutover in Phase 2 needs DNS access, and the staging domain `navajowhite-mule-160607.hostingersite.com` must stay up until its 25 assets (PDF brochures) are moved.
+
+## B. Pages: approve keep / merge / drop
+
+Full list with reasons in `url-map.csv`; the new home for every URL is in `05-url-mapping.csv`.
+
+3. **Drop these draft/duplicate/theme-demo pages** (301 to the nearest live page). Recommend: approve all.
+   - Home 1, Home 2, Home 3, Home new, Home 1-v1, Home New (old copy)
+   - Test Sections, How It Works 2, How It Works demo, For Investment demo
+   - FUND OVERVIEW – Copy, Seller Services – Copy, RealOne Hub Old
+   - Apartments, Apartments 2, Apartment Carousel, listing
+   - Our agents, Our faqs, Our services, The building, News (theme demo with spam)
+   - The 6 theme demo listings (Luxury / Studio / Deluxe / One room / Vintage / Sea view apartment)
+4. **Merge the duplicate property post types.** `/listing/*` (24) and `/apartment/*` (22 real ones) duplicate `/for-investment/`, `/for-sale/` and `/for-lease/`. Recommend: one property record per asset, with old URLs 301'd. Where the copies disagree, which is right? See section D.
+5. **`/fund-overview/`.** Keep it as a "Funds" overview page? It introduces a "RealOne Diversified Fund" (see 16).
+6. **`/seller-services/`** isn't in the nav (only in the hidden footer list). Keep it under Services? Recommend: yes.
+7. **`/investment-advice/` vs "Real Estate Investment" service.** Keep it as a service page? Recommend: keep it as `/services/investment-advice`.
+8. **Community/events ("Realonehub").** School Event, SABA CATALYST 2025, Ganesh Utsav 2025, IT SERV 2k25, DARA Picnic 2025 and the Sri Balaji Temple inauguration video. Recommend: keep them as `/community`, which is a strong trust signal for the NRI audience.
+9. **Spam URLs** (535 posts, categories and archives) return **410 Gone** instead of redirecting. Approve?
+10. **Brochure posts** (Lexington Phase 2&3, Platinum Ranch Tract 2, Little Elm Lake front, Stacy/Alma, Custer/Main Park, Coit/Main) become downloads on the property page. "Sample" is dropped. Approve?
+
+## C. Numbers we must not invent
+
+11. **Headline stats.** The current counters say:
+   - 250 M+ Portfolio Under Management
+   - 15 Number of Projects
+   - 600+ Investor Partnered
+   - 9 Ongoing Projects
+   - 6 Projects Completed
+
+   Are these current? What's the source, and what "as of" date should we show? Top competitors footnote every stat with a date.
+12. **Track record.** Can we show realised results for completed projects (exit date, actual return)? Today only projected figures appear. If not, we show "Fully Funded" only.
+13. **Offering status** for each investment. Today Lexington Phase 1/2/3 and Custer Main Park show "EB5" as their status, and Gunter Pride Estates shows "Close". What's the real status (Open / Fully funded / Closed / Exited)? Realone Square (Coit 380) is "Open" but has no raise, shares, return or term. What are they?
+14. **Return figures.** Are "70% - 80%", "75% - 80%" and "100%" (Lexington Phase 2) total returns over the term, or annual? Gross or net? Projected? Same question for "25% AAR", what AAR stands for, and "≈20% IRR" (Gunter Pride Estates). They need consistent labels and a basis note, and they go through legal review (see section F).
+15. **Minimum investment and cost per share** for each offering. Platinum Ranch shows "$100K Cost Per Share"; most others don't show one.
+16. **RealOne Diversified Fund** (mentioned on `/fund-overview/`). Is it real and open? If so, we need its terms. If not, we drop the mention.
+
+## D. Conflicting content (which version is right?)
+
+17. Stacy/Alma lease: "Upon Request" (its page) or "$40 - $43/Sq.Ft" (related cards and `/listing/stacy-alma-2/`)? Size: "1,500 - 10,000 Sq.Ft" or "4,000 sq ft"?
+18. Stacy/Alma sale: "$470/Sq.Ft", 10,000–12,000 Sq.Ft. Still for sale while also for lease?
+19. Coit/Main: lease at "$43 - $45/Sq.Ft"; sale is "Upon Request". Both current?
+20. Bryson Ranch location: "Gunter, TX" (investment) or "Mobberly Rd & Hames Rd, Pilot Point, TX 76258" (sale)?
+21. Lexington Phase 1/2/3: the legacy `/listing/` pages show prices ("$17.5/Sq.Ft", "$15.40/Sq.Ft", "$17.20/Sq.Ft") that the current pages don't. Keep or drop?
+22. Lexington Phase 1 is also listed for sale as "Lexington Park_Restaurant" at "$520/Sq.Ft". Is it the same building?
+23. Realone Square (Coit 380) appears as an investment, for sale and for lease at once. Which is it now?
+24. Address: "10030 Coit Rd, Suite 200" (header) or "Suite #200" (contact page)? Recommend: "Suite 200" everywhere.
+
+## E. Missing content
+
+25. **Team.** Only the founder is shown, with no photo on About. Do we have other team members, advisors, or partners (legal, CPA, custodian Inspira Financial) to show? Do we have a professional headshot of you?
+26. **Testimonials.**
+   - Do we have written consent and real photos for Kiran, Ram Reddy, Srinivas Rao, Suneetha M, Sharath, Venkateswara Rao K, Harish G and Srinivas Rao G? Today they show placeholders.
+   - Are "Srinivas Rao" and "Srinivas Rao G" the same person?
+   - Which YouTube video belongs to whom? I matched q5ceEhTjp-g to Ram Reddy, SbeVNKCGZcU to Kiran and BIBouhKGufk to Srinivas Rao by slider order; please confirm.
+27. **Press and media.** You've been interviewed (Mahaa ICON, "From Vision to Venture"). Any other press, awards or associations (DARA, SABA, ITServe) we can show as logos?
+28. **EB-5 specifics.**
+   - Are Lexington Phase 1–3 and Custer Main Park actual EB-5 projects?
+   - Which regional center are they with, and what are their I-956F / I-526E statuses?
+   - What's the TEA type and the investment amount ($800K TEA / $1.05M)?
+   - Who is the immigration counsel?
+29. **NRI investors.** Can non-US residents invest in your offerings, and on what terms? Is there India-side help (an LRS/FEMA guide, a partner, WhatsApp support)? Should we add Telugu or Hindi content? A dedicated "Investing from India" page is a big opportunity (see Raveum and EB5 United).
+30. **Lease/sale details.** For each listing:
+   - availability by suite (size, use, rate, NNN/gross)
+   - a flyer PDF
+   - the leasing contact (name, phone)
+   - delivery date (e.g. Stacy/Alma "Estimated Completion – Q1 2026": is that still right?)
+31. **Videos.**
+   - Keep the hero background video (youtube `EJljmLZaG_w`)?
+   - We recommend a still image or a short self-hosted MP4 for speed.
+   - Do you have the original files?
+
+## F. Compliance (NEEDS LEGAL REVIEW)
+
+32. A risk disclaimer is required on every offering page, the EB-5 page, the Fixed Income Fund page and the site-wide footer. Who is your securities counsel? I'll draft placeholders marked `NEEDS LEGAL REVIEW`; the final wording must come from them.
+33. Offerings are marketed publicly. Are all individual offerings 506(c) (general solicitation allowed, verified accredited investors only), like the Fixed Income Fund? If any is 506(b), its details can't be public, and we'd put them behind a login or questionnaire.
+34. The FAQ says "assured timely rental returns" and "grade-A and bluechip properties". Remove or reword? Recommend: remove.
+35. The Fixed Income Fund page shows an internal editing note ("Keep the existing investment tier table. Replace the explanatory paragraph with:"). Recommend: remove it from the new site and fix it on the live site now. Also, "Operational Risk" names "Sridhana Ventures LLC". Is that the correct manager entity?
+
+## G. Brand and assets
+
+36. Logo files (SVG, plus reversed/white versions), brand colours and fonts, if any are fixed. The current site's computed colours are teal `#3A9886`, orange `#FB8500` (buttons), mint `#E0FFF9` (panels) and grey body text `#7C7C7C`, set in Nunito Sans. The logo uses the same teal and orange. I couldn't find a brand guide.
+37. High-resolution originals of the property renderings, aerials and site plans. Many current images are web-compressed. Any drone footage?
+38. Do you want to keep the "RealOne Invest" vs "RealOneInvest" spelling consistent? Recommend: "RealOne Invest".
+
+## H. Integrations and tech
+
+39. **LeadConnector forms.** Three forms are embedded:
+   - `Hc3yxusjWOPRIC3zR6Pw` (site-wide)
+   - `OfSHZszwTctELCerwTYd` (blog posts)
+   - `zMKCoj7GjVOvKfCtNItE` (contact)
+
+   Which are current, and what does each one feed in the CRM? Should property inquiries go to a separate form/pipeline?
+40. Is GA4 `G-2KKPQXEN5J` the property you use? Do you also use Google Ads, given that DoubleClick loads? Which conversions matter (portal click, form submit, booked call)?
+41. Each funded offering has its own cashflowportal offering URL (`/offering/<id>`). Should "Invest Now" on closed deals point there, to the portal login, or nowhere (show "Fully funded")?
+42. **CMS choice** (see `07-tech-recommendation.md`). Who will update properties, news and testimonials, and how often? This decides between a headless CMS and in-repo content.
