@@ -20,7 +20,10 @@ await Promise.all(
       try {
         await p.goto(base + path, { waitUntil: "load", timeout: 30000 });
         await p.evaluate(async () => {
-          for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); }
+          for (let y = 0; y < document.body.scrollHeight; y += 700) {
+            window.scrollTo(0, y);
+            await new Promise((r) => setTimeout(r, 40));
+          }
           window.scrollTo(0, 0);
         });
         await p.waitForTimeout(600);
