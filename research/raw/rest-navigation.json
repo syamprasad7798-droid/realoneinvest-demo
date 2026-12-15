@@ -1,0 +1,65 @@
+[
+ {
+  "id": 4,
+  "date": "2025-12-02T10:56:11",
+  "date_gmt": "2025-12-02T10:56:11",
+  "guid": {
+   "rendered": "https://navajowhite-mule-160607.hostingersite.com/navigation/"
+  },
+  "modified": "2025-12-02T10:56:11",
+  "modified_gmt": "2025-12-02T10:56:11",
+  "slug": "navigation",
+  "status": "publish",
+  "type": "wp_navigation",
+  "link": "https://realoneinvest.com/navigation/",
+  "title": {
+   "rendered": "Navigation"
+  },
+  "content": {
+   "rendered": "<ul class=\"wp-block-page-list\"><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/about/\">About</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/apartment-carousel/\">Apartment Carousel</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/apartments/\">Apartments</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/apartments-2/\">Apartments 2</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/buyer-services/\">Buyer services</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/client-reviews/\">Client-Reviews</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/collaboration/\">Collaboration</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/contact-us/\">Contact Us</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/eb5/\">EB5</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/faqs/\">Faqs</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/fixed-income-fund/\">FIXED INCOME FUND</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/for-investment/\">For Investment</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/for-investment-demo/\">For Investment demo</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/for-lease/\">For Lease</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/for-sale/\">For Sale</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/fund-overview/\">FUND OVERVIEW</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/fund-overview-copy/\">FUND OVERVIEW &#8211; Copy</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/home-1/\">Home 1</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/home-1-v1/\">Home 1-v1</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/home-2/\">Home 2</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/home-3/\">Home 3</a></li><li class=\"wp-block-pages-list__item menu-item-home\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/\">Home New</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/home-new/\">Home new</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/how-it-works/\">How It Works</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/how-it-works-2/\">How It Works 2</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/how-it-works-demo/\">How It Works demo</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/investment-advice/\">INVESTMENT ADVICE</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/investors-benefits/\">Investors Benefits</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/listing/\">listing</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/news/\">News</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/our-agents/\">Our agents</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/our-faqs/\">Our faqs</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/our-services/\">Our services</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/privacy-policy/\">Privacy Policy</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/realone-hub-old/\">RealOne  Hub Old</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/realonehub/\">Realonehub</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/seller-services/\">Seller  Services</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/seller-services-copy/\">Seller  Services &#8211; Copy</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/terms-and-conditions/\">Terms and Conditions</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/test-sections/\">Test Sections</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://realoneinvest.com/the-building/\">The building</a></li></ul>",
+   "protected": false
+  },
+  "template": "",
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://realoneinvest.com/wp-json/wp/v2/navigation/4",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://realoneinvest.com/wp-json/wp/v2/navigation"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://realoneinvest.com/wp-json/wp/v2/types/wp_navigation"
+    }
+   ],
+   "version-history": [
+    {
+     "count": 0,
+     "href": "https://realoneinvest.com/wp-json/wp/v2/navigation/4/revisions"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://realoneinvest.com/wp-json/wp/v2/media?parent=4"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]

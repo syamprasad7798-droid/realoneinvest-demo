@@ -1,0 +1,63 @@
+{
+ "posts": 560,
+ "pages": 41,
+ "media": 550,
+ "_errors": [
+  [
+   "menu-items",
+   401,
+   "{\"code\":\"rest_cannot_view\",\"message\":\"Sorry, you are not allowed to view menu items.\",\"data\":{\"status\":401}}"
+  ],
+  [
+   "templates",
+   401,
+   "{\"code\":\"rest_cannot_manage_templates\",\"message\":\"Sorry, you are not allowed to access the templates on this site.\",\"data\":{\"status\":401}}"
+  ],
+  [
+   "template-parts",
+   401,
+   "{\"code\":\"rest_cannot_manage_templates\",\"message\":\"Sorry, you are not allowed to access the templates on this site.\",\"data\":{\"status\":401}}"
+  ],
+  [
+   "global-styles",
+   404,
+   "{\"code\":\"rest_no_route\",\"message\":\"No route was found matching the URL and request method.\",\"data\":{\"status\":404}}"
+  ],
+  [
+   "font-families",
+   401,
+   "{\"code\":\"rest_cannot_read\",\"message\":\"Sorry, you are not allowed to access font families.\",\"data\":{\"status\":401}}"
+  ],
+  [
+   "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   404,
+   "{\"code\":\"rest_no_route\",\"message\":\"No route was found matching the URL and request method.\",\"data\":{\"status\":404}}"
+  ],
+  [
+   "elementor_library",
+   401,
+   "{\"code\":\"rest_forbidden\",\"message\":\"Sorry, you are not allowed to do that.\",\"data\":{\"status\":401}}"
+  ],
+  [
+   "menus",
+   401,
+   "{\"code\":\"rest_cannot_view\",\"message\":\"Sorry, you are not allowed to view menus.\",\"data\":{\"status\":401}}"
+  ],
+  [
+   "menu-items",
+   401,
+   "{\"code\":\"rest_cannot_view\",\"message\":\"Sorry, you are not allowed to view menu items.\",\"data\":{\"status\":401}}"
+  ]
+ ],
+ "navigation": 1,
+ "for-investment": 14,
+ "for-lease": 4,
+ "for-sale": 10,
+ "listing": 24,
+ "video-testimonials": 3,
+ "apartment": 28,
+ "categories": 25,
+ "tags": 13,
+ "users": 5,
+ "taxonomies": 1
+}
