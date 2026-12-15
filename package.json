@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "qa:shots": "node scripts/qa/shoot.mjs",
+    "qa:redirects": "node scripts/qa/redirects.mjs",
+    "qa:axe": "node scripts/qa/axe.mjs",
+    "qa:parity": "python3 scripts/qa/parity.py",
+    "redirects:build": "python3 scripts/redirects/build.py"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
