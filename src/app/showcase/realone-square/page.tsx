@@ -8,6 +8,7 @@ import { TimeOfDayHero } from "@/components/showcase/time-of-day-hero";
 import { BlueprintSlider } from "@/components/showcase/blueprint-slider";
 import { SiteHotspots, type Hotspot } from "@/components/showcase/site-hotspots";
 import { ProximityRings } from "@/components/showcase/proximity-rings";
+import { Site3D } from "@/components/showcase/site-3d";
 import { LeadForm } from "@/components/content/lead-form";
 import { RiskDisclaimer } from "@/components/content/disclaimer";
 
@@ -76,10 +77,10 @@ export default function RealoneSquareShowcase() {
               Enquire about space <ArrowRight className="size-4" aria-hidden />
             </a>
             <a
-              href="#plan"
+              href="#explore-3d"
               className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3.5 font-semibold text-white backdrop-blur transition hover:bg-white/10"
             >
-              From plan to place <ArrowDown className="size-4" aria-hidden />
+              Explore in 3D <ArrowDown className="size-4" aria-hidden />
             </a>
           </div>
         </Container>
@@ -101,6 +102,24 @@ export default function RealoneSquareShowcase() {
               </div>
             ))}
           </dl>
+        </Container>
+      </section>
+
+      {/* 3D */}
+      <section id="explore-3d" className="scroll-mt-20 bg-brand-950 py-20 text-white sm:py-28">
+        <Container>
+          <div className="rsq-rise grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div>
+              <Eyebrow className="text-orange-soft">Step inside</Eyebrow>
+              <h2 className="mt-3 max-w-2xl text-4xl sm:text-5xl">Fly around it in 3D.</h2>
+            </div>
+            <p className="max-w-md text-white/80">
+              Drag to orbit, pinch or scroll to zoom. Drop to street level, stroll the lakeside, and watch the lights come on at night.
+            </p>
+          </div>
+          <div className="mt-10">
+            <Site3D poster={RENDER_B} />
+          </div>
         </Container>
       </section>
 
