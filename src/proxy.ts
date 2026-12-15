@@ -37,7 +37,10 @@ export function proxy(request: NextRequest) {
   if (pathname.length > 1 && pathname.endsWith("/")) {
     return NextResponse.redirect(new URL(pathname.replace(/\/+$/, "") + search, request.url), 308);
   }
-  return NextResponse.next();
+  const res = NextResponse.next();
+  // Keep preview hosts (*.vercel.app) out of search results; only realoneinvest.com is indexed.
+  if (!/(^|\.)realoneinvest\.com$/.test(request.nextUrl.hostname)) res.headers.set("x-robots-tag", "noindex");
+  return res;
 }
 
 export const config = {
