@@ -85,7 +85,7 @@ export type Post = {
   sourceUrl: string;
 };
 
-export type Faq = { group: string; question: string; answer: string; sourceUrl: string };
+export type Faq = { group: string; question: string; answer: string | string[]; sourceUrl: string };
 export type Testimonial = {
   name: string;
   label: string | null;

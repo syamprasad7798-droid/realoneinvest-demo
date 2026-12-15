@@ -30,6 +30,15 @@ export const site = {
     newsletter: "https://api.leadconnectorhq.com/widget/form/Hc3yxusjWOPRIC3zR6Pw",
   },
   ga4: "G-2KKPQXEN5J",
+  /** New on this site (Srini, 2026-12-15). Details still TODO(content): research/open-questions.md #43. */
+  plaza: {
+    name: "RealOne Plaza",
+    address: "10202–10426 Coit Rd, Frisco, TX 75035",
+    lat: 33.16214,
+    lng: -96.767962,
+    lookAround: "https://maps.apple/la/kxDuVmU8swpVE6",
+    googleMaps: "https://www.google.com/maps/search/?api=1&query=33.162140,-96.767962",
+  },
 } as const;
 
 export type NavItem = { label: string; href: string; description?: string };

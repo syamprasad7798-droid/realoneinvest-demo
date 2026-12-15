@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FaqList } from "@/components/content/faq-list";
 import Link from "next/link";
 import { ArrowRight, Landmark, Building2, Plane, Coins } from "lucide-react";
 import { offerings, listings, inPageOrder, faqs, testimonials, posts } from "@/lib/content";
@@ -8,7 +9,6 @@ import { StatBand } from "@/components/content/stat-band";
 import { OfferingCard, ListingCard } from "@/components/content/cards";
 import { ConnectBlock } from "@/components/content/cta";
 import { MicroDisclaimer } from "@/components/content/disclaimer";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PostCard } from "@/components/content/post-card";
 
@@ -196,14 +196,7 @@ export default function Home() {
             <h2 className="mt-3 text-4xl font-semibold">Questions? Start here.</h2>
             <Link href="/invest/faqs" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brand-700">All FAQs <ArrowRight className="size-4" aria-hidden /></Link>
           </div>
-          <Accordion type="single" collapsible className="rounded-2xl bg-white px-6 ring-1 ring-border">
-            {generalFaqs.map((f) => (
-              <AccordionItem key={f.question} value={f.question}>
-                <AccordionTrigger className="text-left text-base font-semibold">{f.question}</AccordionTrigger>
-                <AccordionContent className="text-[15px] leading-relaxed text-muted-ink">{f.answer}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <FaqList items={generalFaqs} />
         </Container>
       </section>
 

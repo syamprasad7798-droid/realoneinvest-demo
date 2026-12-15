@@ -51,7 +51,7 @@ export function SiteFooter() {
           <p className="text-sm">{site.founder.title}</p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed">{site.founder.line}</p>
           <address className="mt-6 space-y-1.5 text-sm not-italic">
-            <p>10030 Coit Rd, Suite #200, Frisco, TX 75035</p>
+            <p>{site.address}</p>
             <p>
               <a className="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>
             </p>

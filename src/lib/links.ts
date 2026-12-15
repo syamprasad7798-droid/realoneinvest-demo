@@ -29,3 +29,7 @@ export function mapHref(href: string): string {
 export function localImage(src?: string | null): string | null {
   return src && src.startsWith("/media/") ? src : null;
 }
+
+export function youTubeId(url: string) {
+  return url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)?.[1] ?? null;
+}
