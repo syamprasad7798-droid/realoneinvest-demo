@@ -97,7 +97,7 @@ export default function Home() {
               At RealOne Invest, we don’t just focus on building wealth, we focus on building legacies. Founded by Srinivasulu Mupparaju, our vision is to unlock the potential of real estate through innovative investment strategies that create consistent, long-term growth. Our mission is simple: provide investors with solid, high-yield opportunities that generate passive income and financial freedom. With a portfolio valued at over $250M, we are dedicated to bringing together industry leaders, syndicators, and investors in a collaborative space that fuels growth and fosters trust. Our journey is driven by transparency, integrity, and a relentless pursuit of excellence in every deal.
             </p>
             <Link href="/about" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:text-brand-900">
-              Learn More <ArrowRight className="size-4" aria-hidden />
+              Learn More<span className="sr-only"> about RealOne Invest</span> <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
           <figure className="rounded-3xl bg-paper p-8 sm:p-12">

@@ -20,6 +20,10 @@ export function cleanWpHtml(html: string) {
     allowedIframeHostnames: ["www.youtube.com", "www.youtube-nocookie.com"],
     transformTags: {
       h1: "h2",
+      // WordPress posts skip levels (h2 → h4); keep the outline sequential.
+      h4: "h3",
+      h5: "h4",
+      h6: "h4",
       a: (tagName, attribs) => ({ tagName, attribs: { ...attribs, href: mapHref(attribs.href ?? "") } }),
       img: (tagName, attribs) => ({ tagName, attribs: { ...attribs, loading: "lazy", decoding: "async" } }),
       iframe: (tagName, attribs) => ({ tagName, attribs: { ...attribs, loading: "lazy", title: attribs.title || "Embedded video" } }),
