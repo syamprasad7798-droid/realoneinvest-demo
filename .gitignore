@@ -16,3 +16,16 @@ research/tools/*.log
 *.png
 !public/**/*.png
 !src/app/*.png
+# from main
+dist/
+.vercel/
+.env
+.env.local
+.env.*.local
+Thumbs.db
+.vscode/
+.idea/
+playwright-report/
+test-results/
+.lighthouseci/
+research/assets/originals/
