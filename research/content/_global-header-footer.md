@@ -1,0 +1,231 @@
+# Global header and footer (captured from /about/; identical on every inner page)
+
+## Header
+
+- +1 (469)-649-1614  → tel:+1 (469)-649-1614
+- info@realoneinvest.com  → mailto:info@realoneinvest.com
+- 10030 Coit Rd, Suite 200, Frisco, TX 75035
+- Facebook  → https://www.facebook.com/RealoneInvest/
+- Instagram  → https://www.instagram.com/realoneinvest/?igsh=bjhjdmUxdHloMzJw
+- X-twitter  → https://x.com/RealOneInvest?t=71EiKBGIjVNKRW03lw6QAg&s=08
+- Linkedin  → https://www.linkedin.com/company/realoneinvest/?viewAsMember=true
+- Youtube  → https://www.youtube.com/@realoneinvest
+- Whatsapp  → https://wa.me/14694301699
+- Menu  _(hidden: dropdown/mobile)_
+- Home  → https://realoneinvest.com/
+- About  → https://realoneinvest.com/about/
+- Properties  → https://realoneinvest.com/about/#
+- For Investment  → https://realoneinvest.com/for-investment/  _(hidden: dropdown/mobile)_
+- For Lease  → https://realoneinvest.com/for-lease/  _(hidden: dropdown/mobile)_
+- For Sale  → https://realoneinvest.com/for-sale/  _(hidden: dropdown/mobile)_
+- Services  → https://realoneinvest.com/about/#
+- Buyer services  → https://realoneinvest.com/buyer-services/  _(hidden: dropdown/mobile)_
+- EB5  → https://realoneinvest.com/eb5/  _(hidden: dropdown/mobile)_
+- FIXED INCOME FUND  → https://realoneinvest.com/fixed-income-fund/  _(hidden: dropdown/mobile)_
+- INVESTMENT ADVICE  → https://realoneinvest.com/investment-advice/  _(hidden: dropdown/mobile)_
+- Resources  → https://realoneinvest.com/about/#
+- Realonehub  → https://realoneinvest.com/realonehub/  _(hidden: dropdown/mobile)_
+- How It Works  → https://realoneinvest.com/how-it-works/  _(hidden: dropdown/mobile)_
+- Faqs  → https://realoneinvest.com/faqs/  _(hidden: dropdown/mobile)_
+- Investors Benefits  → https://realoneinvest.com/investors-benefits/  _(hidden: dropdown/mobile)_
+- Contact Us  → https://realoneinvest.com/contact-us/
+- Home  → https://realoneinvest.com/  _(hidden: dropdown/mobile)_
+- About  → https://realoneinvest.com/about/  _(hidden: dropdown/mobile)_
+- Properties  → https://realoneinvest.com/about/#  _(hidden: dropdown/mobile)_
+- For Investment  → https://realoneinvest.com/for-investment/  _(hidden: dropdown/mobile)_
+- For Lease  → https://realoneinvest.com/for-lease/  _(hidden: dropdown/mobile)_
+- For Sale  → https://realoneinvest.com/for-sale/  _(hidden: dropdown/mobile)_
+- Services  → https://realoneinvest.com/about/#  _(hidden: dropdown/mobile)_
+- Buyer services  → https://realoneinvest.com/buyer-services/  _(hidden: dropdown/mobile)_
+- EB5  → https://realoneinvest.com/eb5/  _(hidden: dropdown/mobile)_
+- FIXED INCOME FUND  → https://realoneinvest.com/fixed-income-fund/  _(hidden: dropdown/mobile)_
+- INVESTMENT ADVICE  → https://realoneinvest.com/investment-advice/  _(hidden: dropdown/mobile)_
+- Resources  → https://realoneinvest.com/about/#  _(hidden: dropdown/mobile)_
+- Realonehub  → https://realoneinvest.com/realonehub/  _(hidden: dropdown/mobile)_
+- How It Works  → https://realoneinvest.com/how-it-works/  _(hidden: dropdown/mobile)_
+- Faqs  → https://realoneinvest.com/faqs/  _(hidden: dropdown/mobile)_
+- Investors Benefits  → https://realoneinvest.com/investors-benefits/  _(hidden: dropdown/mobile)_
+- Contact Us  → https://realoneinvest.com/contact-us/  _(hidden: dropdown/mobile)_
+- Sign In  → https://realoneinvest.cashflowportal.com/accounts/login
+
+## Footer
+
+- 2  → https://realoneinvest.com/about/2  _(hidden)_
+- Srinivasulu Mupparaju
+- Founder & Visionary CEO, RealOneInvest
+- Building structured pathways to lasting financial freedom through strategic real estate investing.
+- Invest Now  → https://realoneinvest.cashflowportal.com/accounts/login
+- Newsletter
+- Subscribe to our newsletter
+- Explore
+- Home  → https://realoneinvest.com/home-1/  _(hidden)_
+- About  → https://realoneinvest.com/about/
+- Contact Us  → https://realoneinvest.com/contact-us/
+- Properties
+- About  → https://realoneinvest.com/about/  _(hidden)_
+- Apartment Carousel  → https://realoneinvest.com/apartment-carousel/  _(hidden)_
+- Apartments  → https://realoneinvest.com/apartments/  _(hidden)_
+- Apartments 2  → https://realoneinvest.com/apartments-2/  _(hidden)_
+- Buyer services  → https://realoneinvest.com/buyer-services/  _(hidden)_
+- Client-Reviews  → https://realoneinvest.com/client-reviews/  _(hidden)_
+- Collaboration  → https://realoneinvest.com/collaboration/  _(hidden)_
+- Contact Us  → https://realoneinvest.com/contact-us/  _(hidden)_
+- EB5  → https://realoneinvest.com/eb5/  _(hidden)_
+- Faqs  → https://realoneinvest.com/faqs/  _(hidden)_
+- FIXED INCOME FUND  → https://realoneinvest.com/fixed-income-fund/  _(hidden)_
+- For Investment  → https://realoneinvest.com/for-investment/  _(hidden)_
+- For Investment demo  → https://realoneinvest.com/for-investment-demo/  _(hidden)_
+- For Lease  → https://realoneinvest.com/for-lease/  _(hidden)_
+- For Sale  → https://realoneinvest.com/for-sale/  _(hidden)_
+- FUND OVERVIEW  → https://realoneinvest.com/fund-overview/  _(hidden)_
+- FUND OVERVIEW – Copy  → https://realoneinvest.com/fund-overview-copy/  _(hidden)_
+- Home 1  → https://realoneinvest.com/home-1/  _(hidden)_
+- Home 1-v1  → https://realoneinvest.com/home-1-v1/  _(hidden)_
+- Home 2  → https://realoneinvest.com/home-2/  _(hidden)_
+- Home 3  → https://realoneinvest.com/home-3/  _(hidden)_
+- Home New  → https://realoneinvest.com/  _(hidden)_
+- Home new  → https://realoneinvest.com/home-new/  _(hidden)_
+- How It Works  → https://realoneinvest.com/how-it-works/  _(hidden)_
+- How It Works 2  → https://realoneinvest.com/how-it-works-2/  _(hidden)_
+- How It Works demo  → https://realoneinvest.com/how-it-works-demo/  _(hidden)_
+- INVESTMENT ADVICE  → https://realoneinvest.com/investment-advice/  _(hidden)_
+- Investors Benefits  → https://realoneinvest.com/investors-benefits/  _(hidden)_
+- listing  → https://realoneinvest.com/listing/  _(hidden)_
+- News  → https://realoneinvest.com/news/  _(hidden)_
+- Our agents  → https://realoneinvest.com/our-agents/  _(hidden)_
+- Our faqs  → https://realoneinvest.com/our-faqs/  _(hidden)_
+- Our services  → https://realoneinvest.com/our-services/  _(hidden)_
+- Privacy Policy  → https://realoneinvest.com/privacy-policy/  _(hidden)_
+- RealOne Hub Old  → https://realoneinvest.com/realone-hub-old/  _(hidden)_
+- Realonehub  → https://realoneinvest.com/realonehub/  _(hidden)_
+- Seller Services  → https://realoneinvest.com/seller-services/  _(hidden)_
+- Seller Services – Copy  → https://realoneinvest.com/seller-services-copy/  _(hidden)_
+- Terms and Conditions  → https://realoneinvest.com/terms-and-conditions/  _(hidden)_
+- Test Sections  → https://realoneinvest.com/test-sections/  _(hidden)_
+- The building  → https://realoneinvest.com/the-building/  _(hidden)_
+- For Investement  → https://realoneinvest.com/for-investment/
+- For Sale  → https://realoneinvest.com/for-sale/
+- For Lease  → https://realoneinvest.com/for-lease/
+- Contact
+- 10030 Coit Rd, Suite #200, Frisco, TX 75035
+- info@realoneinvest.com  → mailto:info@realoneinvest.com
+- +1 (469)-649-1614  → tel:+1 (469)-649-1614
+- +1 (469) 430-1699  → https://wa.me/14694301699
+- All Rights Reserved © Realoneinvest 2026
+- Privacy Policy  → https://realoneinvest.com/privacy-policy/
+- Terms of Use  → https://realoneinvest.com/terms-and-conditions/
+- Facebook  → https://www.facebook.com/RealoneInvest/
+- Instagram  → https://www.instagram.com/realoneinvest/?igsh=bjhjdmUxdHloMzJw
+- X-twitter  → https://x.com/RealOneInvest?t=71EiKBGIjVNKRW03lw6QAg&s=08
+- Linkedin  → https://www.linkedin.com/company/realoneinvest/?viewAsMember=true
+- Youtube  → https://www.youtube.com/@realoneinvest
+- Whatsapp  → https://wa.me/14694301699
+- Srinivasulu Mupparaju  _(hidden)_
+- Founder & Visionary CEO, RealOneInvest  _(hidden)_
+- One of Texas’ largest commercial property platform built by local syndicators for syndicators to simplify real estate investing.  _(hidden)_
+- Invest Now  → https://realoneinvest.cashflowportal.com/accounts/login  _(hidden)_
+- Home  → https://realoneinvest.com/home-1/  _(hidden)_
+- Properties  _(hidden)_
+- About  → https://realoneinvest.com/about/  _(hidden)_
+- Apartment Carousel  → https://realoneinvest.com/apartment-carousel/  _(hidden)_
+- Apartments  → https://realoneinvest.com/apartments/  _(hidden)_
+- Apartments 2  → https://realoneinvest.com/apartments-2/  _(hidden)_
+- Buyer services  → https://realoneinvest.com/buyer-services/  _(hidden)_
+- Client-Reviews  → https://realoneinvest.com/client-reviews/  _(hidden)_
+- Collaboration  → https://realoneinvest.com/collaboration/  _(hidden)_
+- Contact Us  → https://realoneinvest.com/contact-us/  _(hidden)_
+- EB5  → https://realoneinvest.com/eb5/  _(hidden)_
+- Faqs  → https://realoneinvest.com/faqs/  _(hidden)_
+- FIXED INCOME FUND  → https://realoneinvest.com/fixed-income-fund/  _(hidden)_
+- For Investment  → https://realoneinvest.com/for-investment/  _(hidden)_
+- For Investment demo  → https://realoneinvest.com/for-investment-demo/  _(hidden)_
+- For Lease  → https://realoneinvest.com/for-lease/  _(hidden)_
+- For Sale  → https://realoneinvest.com/for-sale/  _(hidden)_
+- FUND OVERVIEW  → https://realoneinvest.com/fund-overview/  _(hidden)_
+- FUND OVERVIEW – Copy  → https://realoneinvest.com/fund-overview-copy/  _(hidden)_
+- Home 1  → https://realoneinvest.com/home-1/  _(hidden)_
+- Home 1-v1  → https://realoneinvest.com/home-1-v1/  _(hidden)_
+- Home 2  → https://realoneinvest.com/home-2/  _(hidden)_
+- Home 3  → https://realoneinvest.com/home-3/  _(hidden)_
+- Home New  → https://realoneinvest.com/  _(hidden)_
+- Home new  → https://realoneinvest.com/home-new/  _(hidden)_
+- How It Works  → https://realoneinvest.com/how-it-works/  _(hidden)_
+- How It Works 2  → https://realoneinvest.com/how-it-works-2/  _(hidden)_
+- How It Works demo  → https://realoneinvest.com/how-it-works-demo/  _(hidden)_
+- INVESTMENT ADVICE  → https://realoneinvest.com/investment-advice/  _(hidden)_
+- Investors Benefits  → https://realoneinvest.com/investors-benefits/  _(hidden)_
+- listing  → https://realoneinvest.com/listing/  _(hidden)_
+- News  → https://realoneinvest.com/news/  _(hidden)_
+- Our agents  → https://realoneinvest.com/our-agents/  _(hidden)_
+- Our faqs  → https://realoneinvest.com/our-faqs/  _(hidden)_
+- Our services  → https://realoneinvest.com/our-services/  _(hidden)_
+- Privacy Policy  → https://realoneinvest.com/privacy-policy/  _(hidden)_
+- RealOne Hub Old  → https://realoneinvest.com/realone-hub-old/  _(hidden)_
+- Realonehub  → https://realoneinvest.com/realonehub/  _(hidden)_
+- Seller Services  → https://realoneinvest.com/seller-services/  _(hidden)_
+- Seller Services – Copy  → https://realoneinvest.com/seller-services-copy/  _(hidden)_
+- Terms and Conditions  → https://realoneinvest.com/terms-and-conditions/  _(hidden)_
+- Test Sections  → https://realoneinvest.com/test-sections/  _(hidden)_
+- The building  → https://realoneinvest.com/the-building/  _(hidden)_
+- Contact  _(hidden)_
+- 10030 Coit Rd, Suite 200, Frisco, TX 75035  _(hidden)_
+- info@navajowhite-mule-160607.hostingersite.com  → mailto:needinfo@navajowhite-mule-160607.hostingersite.comhelp@company.com  _(hidden)_
+- +1 (469)-649-1614  → tel:+1 (469)-649-1614  _(hidden)_
+- Newsletter  _(hidden)_
+- Subscribe to our weekly Newsletter and receive updates via email.  _(hidden)_
+- [forminator_form id="12885"]  _(hidden)_
+- Email  _(hidden)_
+- Submit  _(hidden)_
+- All Rights Reserved © Realoneinvest 2026  _(hidden)_
+- Privacy Policy  → https://realoneinvest.com/privacy-policy/  _(hidden)_
+- Terms of Use  → https://realoneinvest.com/terms-and-conditions/  _(hidden)_
+- Facebook  → https://www.facebook.com/RealoneInvest/  _(hidden)_
+- Instagram  → https://www.instagram.com/realoneinvest/?igsh=bjhjdmUxdHloMzJw  _(hidden)_
+- X-twitter  → https://x.com/RealOneInvest?t=71EiKBGIjVNKRW03lw6QAg&s=08  _(hidden)_
+- Linkedin  → https://www.linkedin.com/company/realoneinvest/?viewAsMember=true  _(hidden)_
+- Youtube  → https://www.youtube.com/@realoneinvest  _(hidden)_
+
+## Header/footer forms
+
+
+## Scripts
+
+- https://realoneinvest.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1
+- https://realoneinvest.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1
+- https://realoneinvest.com/wp-content/plugins/elementor/assets/lib/font-awesome/js/v4-shims.min.js?ver=4.0.6
+- https://beta.leadconnectorhq.com/loader.js
+- https://www.googletagmanager.com/gtag/js?id=G-2KKPQXEN5J
+-    window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date());   gtag('config', 'G-2KKPQXEN5J'); 
+- https://realoneinvest.com/wp-includes/js/wp-emoji-release.min.js?ver=7.0.9
+- https://widgets.leadconnectorhq.com/chat-widget/chat-widget.esm.js?v=1797324717135
+- https://widgets.leadconnectorhq.com/chat-widget/chat-widget.js
+- https://stcdn.leadconnectorhq.com/libphonenumber/1.12.41/libphonenumber-js.min.js
+- https://realoneinvest.com/wp-content/plugins/ova-apartment/assets/js/script-elementor.js?ver=7.0.9
+- https://realoneinvest.com/wp-content/plugins/elementskit-lite/widgets/init/assets/js/widget-scripts.js?ver=3.9.3
+- https://widgets.leadconnectorhq.com/loader.js?ver=4.0.4
+- https://realoneinvest.com/wp-content/plugins/ova-apartment/assets/js/script.js?ver=7.0.9
+- https://realoneinvest.com/wp-content/plugins/royal-elementor-addons/assets/js/lib/particles/particles.js?ver=3.0.6
+- https://realoneinvest.com/wp-content/plugins/royal-elementor-addons/assets/js/lib/jarallax/jarallax.min.js?ver=1.12.7
+- https://realoneinvest.com/wp-content/plugins/royal-elementor-addons/assets/js/lib/parallax/parallax.min.js?ver=1.0
+- https://realoneinvest.com/wp-content/themes/prooty/assets/libs/carousel/owl.carousel.min.js
+- https://realoneinvest.com/wp-includes/js/imagesloaded.min.js?ver=5.0.0
+- https://realoneinvest.com/wp-includes/js/masonry.min.js?ver=4.2.2
+- https://realoneinvest.com/wp-content/themes/prooty/assets/js/script.js
+- https://realoneinvest.com/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=4.0.6
+- https://realoneinvest.com/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=4.0.6
+- https://realoneinvest.com/wp-includes/js/jquery/ui/core.min.js?ver=1.13.3
+- https://realoneinvest.com/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=4.0.6
+- https://realoneinvest.com/wp-content/plugins/elementor/assets/lib/jquery-numerator/jquery-numerator.min.js?ver=0.2.1
+- https://realoneinvest.com/wp-content/plugins/essential-addons-for-elementor-lite/assets/front-end/js/view/general.min.js?ver=6.6.3
+- https://realoneinvest.com/wp-content/plugins/premium-addons-for-elementor/assets/frontend/min-js/elements-handler.min.js?ver=4.11.75
+- https://realoneinvest.com/wp-content/themes/prooty/assets/js/elementor/ova-search-popup.js?ver=7.0.9
+- https://realoneinvest.com/wp-content/themes/prooty/assets/js/elementor/menu-canvas.js?ver=7.0.9
+- https://realoneinvest.com/wp-content/plugins/royal-elementor-addons/assets/js/lib/perfect-scrollbar/perfect-scrollbar.min.js?ver=0.4.9
+- https://realoneinvest.com/wp-content/plugins/pro-elements/assets/js/webpack-pro.runtime.min.js?ver=3.35.0
+- https://realoneinvest.com/wp-includes/js/dist/hooks.min.js?ver=7496969728ca0f95732d
+- https://realoneinvest.com/wp-includes/js/dist/i18n.min.js?ver=781d11515ad3d91786ec
+- https://realoneinvest.com/wp-content/plugins/pro-elements/assets/js/frontend.min.js?ver=3.35.0
+- https://realoneinvest.com/wp-content/plugins/pro-elements/assets/js/elements-handlers.min.js?ver=3.35.0
+- https://realoneinvest.com/wp-content/plugins/royal-elementor-addons/assets/js/frontend.min.js?ver=1.7.1058
+- https://realoneinvest.com/wp-content/plugins/royal-elementor-addons/assets/js/modal-popups.min.js?ver=1.7.1058
+- https://realoneinvest.com/wp-content/plugins/elementskit-lite/widgets/init/assets/js/elementor.js?ver=3.9.3
