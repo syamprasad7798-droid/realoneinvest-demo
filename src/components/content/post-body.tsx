@@ -1,0 +1,36 @@
+import sanitizeHtml from "sanitize-html";
+import { mapHref } from "@/lib/links";
+
+/** WordPress post HTML, sanitized at build time, with old links rewritten and missing images dropped. */
+export function cleanWpHtml(html: string) {
+  return sanitizeHtml(html, {
+    allowedTags: [
+      "h2", "h3", "h4", "h5", "h6", "p", "a", "ul", "ol", "li", "strong", "b", "em", "i", "blockquote",
+      "figure", "figcaption", "img", "table", "thead", "tbody", "tr", "th", "td", "br", "hr", "span", "iframe",
+    ],
+    allowedAttributes: {
+      a: ["href", "title"],
+      img: ["src", "alt", "width", "height"],
+      iframe: ["src", "title", "allow", "allowfullscreen"],
+      th: ["colspan", "rowspan"],
+      td: ["colspan", "rowspan"],
+    },
+    allowedIframeHostnames: ["www.youtube.com", "www.youtube-nocookie.com"],
+    transformTags: {
+      h1: "h2",
+      a: (tagName, attribs) => ({ tagName, attribs: { ...attribs, href: mapHref(attribs.href ?? "") } }),
+      img: (tagName, attribs) => ({ tagName, attribs: { ...attribs, loading: "lazy", decoding: "async" } }),
+      iframe: (tagName, attribs) => ({ tagName, attribs: { ...attribs, loading: "lazy", title: attribs.title || "Embedded video" } }),
+    },
+    exclusiveFilter: (frame) => (frame.tag === "img" && !String(frame.attribs.src || "").startsWith("/media/")) || (frame.tag === "p" && !frame.text.trim() && !frame.mediaChildren.length),
+  });
+}
+
+export function PostBody({ html }: { html: string }) {
+  return (
+    <div
+      className="prose prose-lg mt-6 max-w-none prose-headings:font-serif prose-headings:font-semibold prose-a:text-brand-700 prose-img:rounded-xl"
+      dangerouslySetInnerHTML={{ __html: cleanWpHtml(html) }}
+    />
+  );
+}

@@ -1,0 +1,81 @@
+/** Site-wide facts, copied verbatim from the current site's header/footer (research/content/_global-header-footer.md). */
+export const site = {
+  name: "RealOne Invest",
+  url: "https://realoneinvest.com",
+  phone: "+1 (469)-649-1614",
+  phoneHref: "tel:+14696491614",
+  whatsappDisplay: "+1 (469) 430-1699",
+  whatsappHref: "https://wa.me/14694301699",
+  email: "info@realoneinvest.com",
+  address: "10030 Coit Rd, Suite 200, Frisco, TX 75035",
+  mapsHref: "https://maps.app.goo.gl/doLSyKJJeGSHyuqNA",
+  portalLogin: "https://realoneinvest.cashflowportal.com/accounts/login",
+  bookCall: "https://go.realoneinvest.com/book-now/",
+  founder: {
+    name: "Srinivasulu Mupparaju",
+    title: "Founder & Visionary CEO, RealOneInvest",
+    line: "Building structured pathways to lasting financial freedom through strategic real estate investing.",
+  },
+  social: [
+    { network: "Facebook", href: "https://www.facebook.com/RealoneInvest/" },
+    { network: "Instagram", href: "https://www.instagram.com/realoneinvest/?igsh=bjhjdmUxdHloMzJw" },
+    { network: "X", href: "https://x.com/RealOneInvest?t=71EiKBGIjVNKRW03lw6QAg&s=08" },
+    { network: "LinkedIn", href: "https://www.linkedin.com/company/realoneinvest/?viewAsMember=true" },
+    { network: "YouTube", href: "https://www.youtube.com/@realoneinvest" },
+    { network: "WhatsApp", href: "https://wa.me/14694301699" },
+  ],
+  /** LeadConnector forms (kept from the current site). */
+  forms: {
+    contact: "https://api.leadconnectorhq.com/widget/form/zMKCoj7GjVOvKfCtNItE",
+    newsletter: "https://api.leadconnectorhq.com/widget/form/Hc3yxusjWOPRIC3zR6Pw",
+  },
+  ga4: "G-2KKPQXEN5J",
+} as const;
+
+export type NavItem = { label: string; href: string; description?: string };
+export type NavGroup = { label: string; href?: string; items?: NavItem[] };
+
+/** Proposed IA (research/05-proposed-sitemap.md). Every old menu link is reachable here. */
+export const nav: NavGroup[] = [
+  {
+    label: "Invest",
+    href: "/invest",
+    items: [
+      { label: "Offerings", href: "/invest/offerings", description: "DFW land, retail and mixed-use projects" },
+      { label: "Fixed Income Fund", href: "/invest/fixed-income-fund", description: "Steady income from real estate lending" },
+      { label: "Fund Overview", href: "/invest/funds" },
+      { label: "EB-5", href: "/invest/eb5", description: "U.S. residency through investment" },
+      { label: "How It Works", href: "/invest/how-it-works" },
+      { label: "Investor Benefits", href: "/invest/investor-benefits" },
+      { label: "Self-Directed IRA", href: "/invest/self-directed-ira" },
+      { label: "FAQs", href: "/invest/faqs" },
+    ],
+  },
+  {
+    label: "Properties",
+    href: "/properties",
+    items: [
+      { label: "For Lease", href: "/properties/for-lease" },
+      { label: "For Sale", href: "/properties/for-sale" },
+    ],
+  },
+  {
+    label: "Services",
+    items: [
+      { label: "Buyer Services", href: "/services/buyer" },
+      { label: "Seller Services", href: "/services/seller" },
+      { label: "Investment Advice", href: "/services/investment-advice" },
+    ],
+  },
+  {
+    label: "About",
+    href: "/about",
+    items: [
+      { label: "About RealOne", href: "/about" },
+      { label: "Testimonials", href: "/about/testimonials" },
+      { label: "Community (RealOne Hub)", href: "/community" },
+    ],
+  },
+  { label: "Insights", href: "/insights" },
+  { label: "Contact", href: "/contact" },
+];
