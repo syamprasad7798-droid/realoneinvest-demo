@@ -41,7 +41,8 @@ export function Blocks({ blocks, className }: { blocks: Block[]; className?: str
       );
     } else if (b.type === "img") {
       const src = localImage(b.src);
-      if (src)
+      // WordPress placeholder icons (e.g. the neighbourhood map pins) carry no content.
+      if (src && !/placeholder/i.test(src))
         out.push(
           <div key={i} className="relative my-6 aspect-[16/10] overflow-hidden rounded-xl bg-paper">
             <Image src={src} alt={b.alt || ""} fill sizes="(min-width: 1024px) 720px, 100vw" className="object-contain" />
