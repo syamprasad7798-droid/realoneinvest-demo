@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarDays, FileText, MapPin } from "lucide-react";
@@ -20,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/invest/offerings/[slug]">): Promise<Metadata> {
   const o = offering((await params).slug);
   if (!o) return {};
-  return { title: o.seo.title ?? o.name, description: o.seo.description ?? undefined, alternates: { canonical: `/invest/offerings/${o.slug}` } };
+  return seoMeta(o.seo, { fallbackTitle: o.name, path: `/invest/offerings/${o.slug}`, blocks: o.overview, image: o.gallery?.[0] });
 }
 
 const SECTIONS = [

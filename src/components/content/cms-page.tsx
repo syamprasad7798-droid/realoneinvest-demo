@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cleanDescription, seoMeta } from "@/lib/seo";
 import type { Block } from "@/lib/content";
 import { page } from "@/lib/content";
 import { PageHero, ConnectBlock } from "./cta";
@@ -6,7 +7,7 @@ import { RichPage, cleanBlocks } from "./rich-page";
 
 export function cmsMetadata(key: string, path: string, fallbackTitle: string): Metadata {
   const seo = page(key).seo;
-  return { title: seo.title ?? fallbackTitle, description: seo.description ?? undefined, alternates: { canonical: path } };
+  return seoMeta(seo, { fallbackTitle, path, key, blocks: page(key).blocks });
 }
 
 /** Blocks of an old page, cleaned, with the trailing "Let’s Connect" block removed (rendered by ConnectBlock). */
@@ -36,7 +37,7 @@ export function CmsPage({
   after?: React.ReactNode;
 }) {
   const b = blocks ?? pageBlocks(pageKey);
-  const lead = page(pageKey).seo.description ?? undefined;
+  const lead = cleanDescription(page(pageKey).seo.description, pageKey);
   return (
     <>
       <PageHero eyebrow={eyebrow} title={title} lead={lead} crumbs={crumbs} />

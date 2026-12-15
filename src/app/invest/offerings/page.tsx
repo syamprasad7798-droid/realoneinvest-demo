@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoMeta } from "@/lib/seo";
 import { offerings, inPageOrder, page } from "@/lib/content";
 import { Container } from "@/components/site/container";
 import { PageHero, ConnectBlock } from "@/components/content/cta";
@@ -6,7 +7,7 @@ import { OfferingCard } from "@/components/content/cards";
 import { MicroDisclaimer } from "@/components/content/disclaimer";
 
 const seo = page("for-investment").seo;
-export const metadata: Metadata = { title: seo.title ?? "For Investment", description: seo.description ?? undefined, alternates: { canonical: "/invest/offerings" } };
+export const metadata: Metadata = seoMeta(seo, { fallbackTitle: "For Investment", path: "/invest/offerings" });
 
 export default function OfferingsPage() {
   const all = inPageOrder("for-investment", offerings());

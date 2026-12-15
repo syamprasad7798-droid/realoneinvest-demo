@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import { SiteHeader } from "@/components/site/header";
+import { OrgJsonLd } from "@/components/site/org-jsonld";
 import { SiteFooter } from "@/components/site/footer";
 import { DeferredWidgets } from "@/components/site/deferred-widgets";
 import "./globals.css";
@@ -14,7 +15,6 @@ export const metadata: Metadata = {
   description:
     "RealOne Invest: commercial real estate investment, EB-5, a Fixed Income Fund, and commercial properties for lease and sale in Dallas–Fort Worth.",
   openGraph: { siteName: "RealOne Invest", type: "website", locale: "en_US" },
-  icons: { icon: "/favicon.ico" },
 };
 
 export const viewport: Viewport = { themeColor: "#0f4c45" };
@@ -26,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="sr-only z-50 rounded bg-white p-3 focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
           Skip to content
         </a>
+        <OrgJsonLd />
         <SiteHeader />
         <main id="main" className="flex-1">
           {children}

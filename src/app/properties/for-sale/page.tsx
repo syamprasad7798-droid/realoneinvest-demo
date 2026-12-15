@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoMeta } from "@/lib/seo";
 import { listings, inPageOrder, page } from "@/lib/content";
 import { Container } from "@/components/site/container";
 import { PageHero, ConnectBlock } from "@/components/content/cta";
@@ -6,7 +7,7 @@ import { ListingCard } from "@/components/content/cards";
 import { PropertyTabs } from "@/components/content/property-tabs";
 
 const seo = page("for-sale").seo;
-export const metadata: Metadata = { title: seo.title ?? "For Sale", description: seo.description ?? undefined, alternates: { canonical: "/properties/for-sale" } };
+export const metadata: Metadata = seoMeta(seo, { fallbackTitle: "For Sale", path: "/properties/for-sale" });
 
 export default function ForSalePage() {
   const items = inPageOrder("for-sale", listings("sale"));

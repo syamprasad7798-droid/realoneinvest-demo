@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { listing, listings } from "@/lib/content";
 import { ListingDetail } from "@/components/content/listing-detail";
@@ -10,7 +11,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/properties/for-lease/[slug]">): Promise<Metadata> {
   const l = listing("lease", (await params).slug);
   if (!l) return {};
-  return { title: l.seo.title ?? l.name, description: l.seo.description ?? undefined, alternates: { canonical: `/properties/for-lease/${l.slug}` } };
+  return seoMeta(l.seo, { fallbackTitle: l.name, path: `/properties/for-lease/${l.slug}`, blocks: l.description, image: l.gallery?.[0] });
 }
 
 export default async function Page({ params }: PageProps<"/properties/for-lease/[slug]">) {
