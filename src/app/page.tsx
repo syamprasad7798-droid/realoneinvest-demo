@@ -8,6 +8,8 @@ import { Container, Eyebrow } from "@/components/site/container";
 import { StatBand } from "@/components/content/stat-band";
 import { OfferingCard, ListingCard } from "@/components/content/cards";
 import { ConnectBlock } from "@/components/content/cta";
+import { VideoFacade } from "@/components/content/video-facade";
+import { LeadForm } from "@/components/content/lead-form";
 import { MicroDisclaimer } from "@/components/content/disclaimer";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PostCard } from "@/components/content/post-card";
@@ -206,6 +208,24 @@ export default function Home() {
           <Eyebrow>checkout news feed</Eyebrow>
           <h2 className="mt-3 text-4xl font-semibold">Latest news updates &amp; articles</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">{latest.map((p) => <PostCard key={p.slug} p={p} />)}</div>
+        </Container>
+      </section>
+
+      {/* The old home ran this video as the hero background and had the newsletter form below it. */}
+      <section className="py-20">
+        <Container className="grid items-start gap-10 lg:grid-cols-2">
+          <div>
+            <h2 className="text-3xl font-semibold">RealOne Invest</h2>
+            <div className="mt-6">
+              <VideoFacade id="EJljmLZaG_w" title="RealOne Invest" />
+            </div>
+          </div>
+          <div>
+            <h2 className="text-3xl font-semibold">Newsletter</h2>
+            <div className="mt-6 rounded-2xl bg-white p-2 ring-1 ring-border">
+              <LeadForm src={site.forms.newsletter} title="Newsletter" height={420} />
+            </div>
+          </div>
         </Container>
       </section>
 

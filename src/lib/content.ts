@@ -116,7 +116,7 @@ export const testimonials = () => readJson<Testimonial[]>("testimonials.json");
 export const stats = () => readJson<Stat[]>("stats.json");
 export const team = () => readJson<Person[]>("team.json");
 export const page = (key: string) => readJson<PageContent>(`pages/${key}.json`);
-export const legal = () => readJson<{ title: string; sourceUrl: string; text: string }[]>("legal.json");
+export const legal = () => readJson<{ title: string; sourceUrl: string; text: string[] }[]>("legal.json");
 
 export function headlineValue(items: LabelValue[], ...labels: string[]) {
   const want = labels.map((l) => l.toLowerCase());
