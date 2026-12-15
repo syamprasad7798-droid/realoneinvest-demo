@@ -1,0 +1,13 @@
+URL: https://www.brookfieldproperties.com/
+FINAL: https://www.bgre.com/
+STATUS: 403
+TITLE: Just a moment...
+
+www.bgre.com
+Performing security verification
+
+This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.
+
+Ray ID: a6a441da1c446197
+Performance and Security by Cloudflare
+Privacy

@@ -1,0 +1,13 @@
+URL: https://www.blackstone.com/our-businesses/real-estate/
+FINAL: https://www.blackstone.com/our-businesses/real-estate/
+STATUS: 403
+TITLE: Just a moment...
+
+www.blackstone.com
+Performing security verification
+
+This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.
+
+Ray ID: a6a44085bddf1153
+Performance and Security by Cloudflare
+Privacy

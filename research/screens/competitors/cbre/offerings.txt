@@ -1,0 +1,13 @@
+URL: https://www.cbre.com/properties/properties-for-lease
+FINAL: https://www.cbre.com/properties/properties-for-lease
+STATUS: 403
+TITLE: Just a moment...
+
+www.cbre.com
+Performing security verification
+
+This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.
+
+Ray ID: a6a440a06b97c9f2
+Performance and Security by Cloudflare
+Privacy
