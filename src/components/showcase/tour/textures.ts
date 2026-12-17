@@ -60,18 +60,6 @@ export function brick(base = [74, 62, 56]) {
   return finish(c);
 }
 
-/** Broom-finished concrete with saw-cut joints; 1 repeat = 4.5 m. */
-export function concrete(color = "#cbc7be") {
-  const [c, g] = canvas(256);
-  g.fillStyle = color;
-  g.fillRect(0, 0, 256, 256);
-  noise(g, 256, 256, 16, 7);
-  g.strokeStyle = "rgba(90,85,78,0.45)";
-  g.lineWidth = 2;
-  g.strokeRect(0, 0, 256, 256);
-  return finish(c);
-}
-
 /** Red/brown clay pavers in herringbone; 1 repeat = 1.2 m. */
 export function pavers() {
   const [c, g] = canvas(256);
@@ -94,69 +82,100 @@ export function pavers() {
   return finish(c);
 }
 
-/** Red-and-white striped awning fabric; 1 repeat = 1 m across. */
-export function awning(red = "#8f1f2c") {
-  const [c, g] = canvas(64);
-  g.fillStyle = red;
-  g.fillRect(0, 0, 64, 64);
-  g.fillStyle = "rgba(0,0,0,0.18)";
-  for (let x = 0; x < 64; x += 16) g.fillRect(x, 0, 8, 64);
+export function sample(photo: HTMLImageElement, x: number, y: number, w: number, h: number) {
+  const [c, g] = canvas(w, h);
+  g.drawImage(photo, x, y, w, h, 0, 0, w, h);
   return finish(c);
 }
 
-/** Parking-lot paving with white stall lines; 1 repeat = one 2.75 m stall, 5.5 m deep. */
-export function stalls(color = "#c4c0b7") {
-  const [c, g] = canvas(128, 256);
-  g.fillStyle = color;
-  g.fillRect(0, 0, 128, 256);
-  noise(g, 128, 256, 14, 11);
-  g.fillStyle = "rgba(255,255,255,0.92)";
-  g.fillRect(0, 0, 4, 256);
+export function weathered(base: string, strength = 1) {
+  const [c, g] = canvas(1024);
+  g.fillStyle = base;
+  g.fillRect(0, 0, 1024, 1024);
+  for (const size of [8, 32, 128, 512]) {
+    const [layer, ctx] = canvas(size);
+    ctx.fillStyle = "#888";
+    ctx.fillRect(0, 0, size, size);
+    noise(ctx, size, size, 170, size * 13);
+    g.globalAlpha = 0.18 * strength;
+    g.globalCompositeOperation = "overlay";
+    for (let x = -1; x < 2; x++) for (let y = -1; y < 2; y++) g.drawImage(layer, 1024 * x - 512, 1024 * y - 512, 1024, 1024);
+  }
+  noise(g, 1024, 1024, 26 * strength, 13);
   return finish(c);
 }
-
-/** Asphalt road; 1 repeat = 8 m. */
-export function asphalt() {
-  const [c, g] = canvas(256);
-  g.fillStyle = "#55575a";
-  g.fillRect(0, 0, 256, 256);
-  noise(g, 256, 256, 26, 13);
-  return finish(c);
-}
-
-/** Bark mulch for planting beds. */
-export function mulch() {
+export function contact() {
   const [c, g] = canvas(128);
-  g.fillStyle = "#4b3326";
+  const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grad.addColorStop(0, "rgba(16,11,7,.78)");
+  grad.addColorStop(0.52, "rgba(22,16,9,.44)");
+  grad.addColorStop(1, "rgba(25,16,9,0)");
+  g.fillStyle = grad;
   g.fillRect(0, 0, 128, 128);
-  noise(g, 128, 128, 40, 17);
   return finish(c);
 }
 
-/** Soft round light pool, for fake lamp light on the ground at night. */
-export function glow() {
-  const [c, g] = canvas(128);
-  const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  grd.addColorStop(0, "rgba(255,214,160,0.9)");
-  grd.addColorStop(0.4, "rgba(255,200,140,0.35)");
-  grd.addColorStop(1, "rgba(255,200,140,0)");
-  g.fillStyle = grd;
-  g.fillRect(0, 0, 128, 128);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
-}
-
-/** Big address numerals, white on transparent. */
-export function label(text: string, color = "#f5f3ee") {
-  const [c, g] = canvas(256, 96);
-  g.clearRect(0, 0, 256, 96);
-  g.fillStyle = color;
-  g.font = "600 72px Inter, Helvetica, Arial, sans-serif";
+export function sign(text: string) {
+  const [c, g] = canvas(256, 64);
+  g.font = "500 54px Arial";
   g.textAlign = "center";
   g.textBaseline = "middle";
-  g.fillText(text, 128, 52);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
+  g.fillStyle = "white";
+  g.fillText(text, 128, 32);
+  return finish(c);
+}
+// Crossed cutouts retain the branching silhouette at street level.
+export function tree(seed: number, leaves: boolean) {
+  const [c, g] = canvas(512, 640);
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  function branch(x: number, y: number, length: number, a: number, depth: number) {
+    const u = x + Math.sin(a) * length,
+      v = y - Math.cos(a) * length;
+    g.lineWidth = 0.46 + depth ** 2 * 0.185;
+    g.strokeStyle = depth < 4 ? "#776250" : "#57463a";
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(u, v);
+    g.stroke();
+    if (depth > 0) {
+      for (const k of [-1, 0, 1])
+        if (depth > 4 || rand() > 0.12) branch(u, v, length * (0.6 + rand() * 0.24), a + k * (0.24 + rand() * 0.45) + rand() * 0.36 - 0.18, depth - 1);
+    } else if (leaves && rand() > 0.23) {
+      g.fillStyle = ["#777739", "#586128", "#3e4b25", "#9e9a50", "#87944e"][Math.floor(rand() * 5)];
+      for (let i = 0; i < 5; i++) g.fillRect(u + rand() * 23 - 11, v + rand() * 21 - 10, 2 + rand() * 4, 2 + rand() * 3);
+    }
+  }
+  branch(256, 640, 149, 0, 7);
+  return finish(c);
+}
+
+export function sky(photo: HTMLImageElement) {
+  const [c, g] = canvas(2048, 1024);
+  const grad = g.createLinearGradient(0, 210, 0, 520);
+  grad.addColorStop(0, "#497fae");
+  grad.addColorStop(0.5, "#83b3d5");
+  grad.addColorStop(0.92, "#d1e2eb");
+  grad.addColorStop(1, "#fff0dc");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, c.width, c.height);
+  const [wisps, ctx] = canvas(2048, 220);
+  ctx.drawImage(photo, 0, 0, 1600, 71, 0, 0, 2048, 220);
+  ctx.globalCompositeOperation = "destination-in";
+  const fade = ctx.createLinearGradient(0, 0, 0, 220);
+  fade.addColorStop(0, "transparent");
+  fade.addColorStop(0.65, "rgba(0,0,0,.36)");
+  fade.addColorStop(1, "transparent");
+  ctx.fillStyle = fade;
+  ctx.fillRect(0, 0, 2048, 220);
+  g.drawImage(wisps, 0, 286);
+  return finish(c);
+}
+export function spotlight() {
+  const [c, g] = canvas(128);
+  const gradient = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gradient.addColorStop(0, "rgba(255,255,225,.35)");
+  gradient.addColorStop(1, "rgba(255,224,152,0)");
+  g.fillStyle = gradient;
+  g.fillRect(0, 0, 128, 128);
+  return finish(c);
 }

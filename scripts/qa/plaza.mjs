@@ -1,0 +1,108 @@
+// BASE=http://localhost:3000 CHANNEL=chrome node scripts/qa/plaza.mjs
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { chromium } from "playwright";
+const url = (process.env.BASE ?? "http://localhost:3000") + "/showcase/realone-plaza";
+const out = process.env.OUT ?? "test-results/plaza";
+fs.mkdirSync(out, { recursive: true });
+const browser = await chromium.launch({ channel: process.env.CHANNEL });
+try {
+  for (const width of [1440, 390]) {
+    const mobile = width === 390;
+    const p = await browser.newPage({ viewport: { width, height: mobile ? 844 : 900 }, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: 1 });
+    const errors = [];
+    p.on("pageerror", (error) => errors.push(error.message));
+    const button = (name) => p.getByRole("button", { name, exact: true });
+    const shot = async (name) => {
+      await p.waitForTimeout(320);
+      await p.screenshot({ path: out + "/" + name + "-" + width + ".jpg", quality: 94 });
+    };
+    await p.goto(url, { waitUntil: "domcontentloaded" });
+    await p.locator("h1").waitFor();
+    await p.evaluate(() => document.fonts.ready);
+    assert.equal(await p.locator("canvas").count(), 0);
+    await shot("cover");
+    const start = Date.now();
+    await button("Explore in 3D").click();
+    await button("Skip intro").waitFor();
+    const ready = Date.now() - start;
+    // Count animation callbacks during the continuous fly-in, excluding setup and capture.
+    console.log({
+      width,
+      ready,
+      ...(await p.evaluate(async () => {
+        const gl = document.querySelector("canvas").getContext("webgl2");
+        const gpu = gl.getExtension("WEBGL_debug_renderer_info");
+        const samples = [];
+        await new Promise((resolve) =>
+          requestAnimationFrame(function tick(t) {
+            samples.push(t);
+            if (t - samples[0] >= 5000) resolve();
+            else requestAnimationFrame(tick);
+          }),
+        );
+        const gaps = samples
+          .slice(1)
+          .map((v, i) => v - samples[i])
+          .sort((a, b) => a - b);
+        return {
+          gpu: gpu && gl.getParameter(gpu.UNMASKED_RENDERER_WEBGL),
+          fps: Math.round((gaps.length * 10000) / (samples.at(-1) - samples[0])) / 10,
+          p95ms: gaps[Math.floor(0.95 * gaps.length)],
+        };
+      })),
+    });
+    await button("Skip intro").click();
+    await shot("overview");
+    await p.emulateMedia({ reducedMotion: "reduce" });
+    for (const name of ["frontage", "corner", "paseo", "storefronts", "towers", "parking", "plan"]) {
+      await button("Next view").click();
+      await shot(name);
+    }
+    await button("Reset view").click();
+    await button("Labels").click();
+    await shot("labels");
+    await button("Corner tower").click();
+    await button("Step forward").click();
+    await button("Reset view").click();
+    await button("Labels").click();
+    await button("Settings").click();
+    await p.getByLabel("Lighting").selectOption("Evening");
+    await p.getByLabel("Quality").selectOption("Balanced");
+    await button("Settings").click();
+    await shot("evening");
+    await button("Compare photograph").click();
+    await shot("compare");
+    await button("Return to 3D").click();
+    await button("Fullscreen").click();
+    await button("Exit fullscreen").click();
+    await button("Guided tour").click();
+    await button("Pause tour").click();
+    const canvas = p.locator("canvas");
+    await canvas.press("ArrowLeft");
+    await canvas.press("Home");
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
+    await button("Exit tour").click();
+    assert.equal(await canvas.count(), 0);
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+    await button("Explore in 3D").click();
+    await button("Next view").waitFor({ timeout: 5000 });
+    assert.equal(await button("Skip intro").count(), 0);
+    await button("Exit tour").click();
+    assert.deepEqual(errors, []);
+    await p.close();
+  }
+  const page = await browser.newPage();
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return type === "webgl2" ? null : get.call(this, type, ...args);
+    };
+  });
+  await page.goto(url, { waitUntil: "domcontentloaded" });
+  await page.getByText("Explore in 3D").click();
+  await page.getByText("Retry 3D").waitFor();
+  console.log("WebGL fallback passed");
+} finally {
+  await browser.close();
+}

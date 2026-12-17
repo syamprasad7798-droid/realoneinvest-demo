@@ -1,410 +1,388 @@
-/**
- * Browser 3D tour engine: a "dollhouse" overview (orbit) and a first-person walk mode
- * (drag to look, WASD / arrows / on-screen joystick to move, click the ground to walk there),
- * a mini-map, and day / sunset / night lighting. Site geometry comes from a builder (BuiltSite).
- */
-import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { Sky } from "three/examples/jsm/objects/Sky.js";
-import type { BuiltSite, Rect } from "./site-types";
+import * as T from "three";
+import type { Property, Site } from "./site-types";
+export function mountTour(el: HTMLElement, property: Property, site: Site, hooks: Hooks) {
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("webgl2", { antialias: true, powerPreference: "high-performance", alpha: false });
+  if (!context) {
+    disposeSite(site);
+    throw new Error("WebGL 2 unavailable");
+  }
+  const renderer = new T.WebGLRenderer({ canvas, context, antialias: true });
+  const scene = new T.Scene(),
+    camera = new T.PerspectiveCamera(38, 1, 0.12, 1150);
 
-export type Mood = "day" | "sunset" | "night";
-export type Mode = "overview" | "walk";
-
-export type TourEvents = { onMode?: (m: Mode) => void };
-
-const EYE = 1.7;
-
-export function mountTour(container: HTMLElement, build: () => BuiltSite, events: TourEvents = {}) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(container.clientWidth, container.clientHeight);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  el.append(canvas);
+  renderer.toneMapping = T.AgXToneMapping;
+  renderer.toneMappingExposure = 1.08;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.domElement.style.touchAction = "none";
-  renderer.domElement.style.cursor = "grab";
-  container.appendChild(renderer.domElement);
-
-  const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0xd6dde2, 550, 1900);
-  const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.4, 5000);
-
-  const site = build();
-  scene.add(site.root);
-
-  // ---------- sky and light ----------
-  const sky = new Sky();
-  sky.scale.setScalar(4500);
-  scene.add(sky);
-  const su = sky.material.uniforms;
-  su.mieCoefficient.value = 0.005;
-  su.mieDirectionalG.value = 0.8;
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  let envRT: THREE.WebGLRenderTarget | null = null;
-
-  const sun = new THREE.DirectionalLight(0xffffff, 3);
+  renderer.shadowMap.type = T.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  const sun = new T.DirectionalLight(0xffedd4, 4.05);
+  sun.target.position.set(0, 0, -41);
+  sun.position.set(...property.sun).add(sun.target.position);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(4096, 4096);
-  const sc = sun.shadow.camera;
-  sc.left = -170;
-  sc.right = 170;
-  sc.top = 150;
-  sc.bottom = -150;
-  sc.near = 10;
-  sc.far = 900;
-  sun.shadow.bias = -0.0003;
-  sun.shadow.normalBias = 0.4;
-  sun.target.position.set(0, 0, 40);
-  scene.add(sun, sun.target);
-  const hemi = new THREE.HemisphereLight(0xe3eeff, 0x5d5a4c, 0.5);
-  scene.add(hemi);
-
-  const starPos: number[] = [];
-  for (let i = 0; i < 1600; i++) {
-    const v = new THREE.Vector3().setFromSphericalCoords(2200, Math.acos(Math.random() * 0.95), Math.random() * Math.PI * 2);
-    starPos.push(v.x, v.y, v.z);
-  }
-  const starGeo = new THREE.BufferGeometry();
-  starGeo.setAttribute("position", new THREE.Float32BufferAttribute(starPos, 3));
-  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 1.8, sizeAttenuation: false, fog: false }));
-  scene.add(stars);
-
-  function setMood(m: Mood) {
-    const elev = m === "day" ? 48 : m === "sunset" ? 4 : -8;
-    const azim = m === "day" ? 200 : 255;
-    const dir = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - elev), THREE.MathUtils.degToRad(azim));
-    su.sunPosition.value.copy(dir);
-    su.turbidity.value = m === "sunset" ? 8 : 4;
-    su.rayleigh.value = m === "sunset" ? 2.8 : m === "night" ? 0.3 : 1.2;
-    sun.position.copy(dir).multiplyScalar(500).add(sun.target.position);
-    sun.color.set(m === "sunset" ? 0xffa86a : m === "night" ? 0x9db2e0 : 0xfff6ea);
-    sun.intensity = m === "day" ? 3.2 : m === "sunset" ? 2.2 : 0.18;
-    hemi.intensity = m === "night" ? 0.25 : m === "sunset" ? 0.5 : 0.75;
-    renderer.toneMappingExposure = m === "night" ? 0.95 : m === "sunset" ? 0.75 : 0.72;
-    scene.fog!.color.set(m === "night" ? 0x0c1525 : m === "sunset" ? 0xe3ad86 : 0xd6dde2);
-    sky.visible = m !== "night";
-    stars.visible = m === "night";
-    scene.background = m === "night" ? new THREE.Color(0x0c1525) : null;
-    for (const g of site.nightGlow) g.mat.emissiveIntensity = m === "night" ? g.night : m === "sunset" ? g.dusk : 0;
-    for (const p of site.lightPools) p.visible = m === "night";
-    envRT?.dispose();
-    const envScene = new THREE.Scene();
-    if (m === "night") envScene.background = new THREE.Color(0x15203a);
-    else envScene.add(sky.clone());
-    envRT = pmrem.fromScene(envScene);
-    scene.environment = envRT.texture;
-    scene.environmentIntensity = m === "night" ? 0.3 : m === "sunset" ? 0.22 : 0.14;
-  }
-
-  // ---------- controls ----------
-  const orbit = new OrbitControls(camera, renderer.domElement);
-  orbit.enableDamping = true;
-  orbit.dampingFactor = 0.07;
-  orbit.maxPolarAngle = Math.PI / 2 - 0.08;
-  orbit.minDistance = 25;
-  orbit.maxDistance = 500;
-  orbit.target.set(...site.overview.target);
-  camera.position.set(...site.overview.pos);
-  orbit.autoRotate = true;
-  orbit.autoRotateSpeed = 0.3;
-  orbit.addEventListener("start", () => (orbit.autoRotate = false));
-
-  let mode: Mode = "overview";
-  let yaw = 0;
-  let pitch = 0;
-  const pos = new THREE.Vector3();
-  const keys = new Set<string>();
-  const stick = { x: 0, y: 0 };
-  let walkTarget: THREE.Vector3 | null = null;
-  let fly: { from: THREE.Vector3; to: THREE.Vector3; qFrom: THREE.Quaternion; qTo: THREE.Quaternion; t0: number; dur: number; then?: () => void } | null = null;
-
-  const blocked = (x: number, z: number, r: Rect[] = site.colliders) => r.some((c) => x > c.x0 && x < c.x1 && z > c.z0 && z < c.z1);
-  const clampBounds = (v: THREE.Vector3) => {
-    const b = site.walkBounds;
-    v.x = THREE.MathUtils.clamp(v.x, b.x0, b.x1);
-    v.z = THREE.MathUtils.clamp(v.z, b.z0, b.z1);
-    return v;
-  };
-  /** Nudge a point out of any building, toward the street side. */
-  const freeSpot = (x: number, z: number) => {
-    const c = site.colliders.find((r) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1);
-    if (!c) return new THREE.Vector3(x, EYE, z);
-    return new THREE.Vector3(x, EYE, c.z0 - 1.5);
-  };
-
-  function lookQuat(from: THREE.Vector3, lx: number, lz: number) {
-    const m = new THREE.Matrix4().lookAt(from, new THREE.Vector3(lx, EYE, lz), new THREE.Vector3(0, 1, 0));
-    return new THREE.Quaternion().setFromRotationMatrix(m);
-  }
-
-  function enterWalk(x = site.spawn.x, z = site.spawn.z, lookX = site.spawn.lookX, lookZ = site.spawn.lookZ) {
-    const to = freeSpot(x, z);
-    const qTo = lookQuat(to, lookX, lookZ);
-    orbit.enabled = false;
-    orbit.autoRotate = false;
-    fly = {
-      from: camera.position.clone(),
-      to,
-      qFrom: camera.quaternion.clone(),
-      qTo,
-      t0: performance.now(),
-      dur: 1800,
-      then: () => {
-        const e = new THREE.Euler().setFromQuaternion(qTo, "YXZ");
-        yaw = e.y;
-        pitch = e.x;
-        pos.copy(to);
-        mode = "walk";
-        renderer.domElement.style.cursor = "crosshair";
-        events.onMode?.("walk");
-      },
-    };
-  }
-
-  function enterOverview() {
-    mode = "overview";
-    walkTarget = null;
-    const to = new THREE.Vector3(...site.overview.pos);
-    const tgt = new THREE.Vector3(...site.overview.target);
-    const m = new THREE.Matrix4().lookAt(to, tgt, new THREE.Vector3(0, 1, 0));
-    fly = {
-      from: camera.position.clone(),
-      to,
-      qFrom: camera.quaternion.clone(),
-      qTo: new THREE.Quaternion().setFromRotationMatrix(m),
-      t0: performance.now(),
-      dur: 1600,
-      then: () => {
-        orbit.target.copy(tgt);
-        orbit.enabled = true;
-        renderer.domElement.style.cursor = "grab";
-        events.onMode?.("overview");
-      },
-    };
-  }
-
-  // Pointer: drag to look (walk) / orbit (overview); a click without dragging walks to the ground point.
-  const ray = new THREE.Raycaster();
-  let down: { x: number; y: number; yaw: number; pitch: number } | null = null;
-  let dragged = false;
-  const el = renderer.domElement;
-  const groundPoint = (cx: number, cy: number) => {
-    const r = el.getBoundingClientRect();
-    ray.setFromCamera(new THREE.Vector2(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1), camera);
-    const hit = ray.intersectObject(site.floor, false)[0];
-    return hit?.point;
-  };
-  el.addEventListener("pointerdown", (e) => {
-    down = { x: e.clientX, y: e.clientY, yaw, pitch };
-    dragged = false;
-    if (mode === "walk") el.setPointerCapture(e.pointerId);
-  });
-  el.addEventListener("pointermove", (e) => {
-    if (!down) return;
-    const dx = e.clientX - down.x;
-    const dy = e.clientY - down.y;
-    if (Math.hypot(dx, dy) > 5) dragged = true;
-    if (mode === "walk" && dragged) {
-      yaw = down.yaw + dx * 0.0042;
-      pitch = THREE.MathUtils.clamp(down.pitch + dy * 0.0036, -1.2, 1.2);
+  Object.assign(sun.shadow.camera, { left: -115, right: 115, top: 115, bottom: -115, near: 1, far: 320 });
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.mapSize.setScalar(2048);
+  sun.shadow.normalBias = 0.028;
+  sun.shadow.bias = -0.00005;
+  sun.shadow.radius = 2;
+  renderer.shadowMap.needsUpdate = true;
+  const fill = new T.HemisphereLight(0xd1e1ff, 0xffe0bc, 0.87);
+  scene.add(site.root, sun, sun.target, fill);
+  scene.background = new T.Color(0x8cb9df);
+  scene.fog = new T.FogExp2(0xe0e4ec, 0.00245);
+  const env = new T.WebGLCubeRenderTarget(256, { generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
+  const probe = new T.CubeCamera(0.2, 600, env);
+  probe.position.set(0, 3, 7);
+  probe.update(renderer, scene);
+  renderer.shadowMap.needsUpdate = true;
+  scene.environment = env.texture;
+  scene.environmentIntensity = 0.33;
+  const media = matchMedia("(prefers-reduced-motion: reduce)");
+  const abort = new AbortController();
+  const { signal } = abort;
+  const { clamp, lerp } = T.MathUtils;
+  const aim = new T.Vector3();
+  const turn = new T.Spherical();
+  const eye = camera.position;
+  let frame = 0,
+    walk = false,
+    index = 0,
+    free = false;
+  const quality: Quality = matchMedia("(pointer:coarse)").matches ? "Mobile" : navigator.hardwareConcurrency <= 4 ? "Balanced" : "High";
+  let height = 0,
+    width = 0;
+  let flight: ((time: number) => void) | null = null;
+  const pointers = new Map<number, T.Vector2>();
+  const pins = Array.from(el.parentElement!.querySelectorAll<HTMLElement>("[data-pin]"));
+  const direction = new T.Vector3();
+  const point = new T.Vector3();
+  const bound = property.bounds;
+  let ratio = 1,
+    slow = 0,
+    previous = 0;
+  function draw(time: number) {
+    frame = 0;
+    if (flight) {
+      flight(time);
+      if (time - previous > 38 && time - previous < 400 && ++slow > 9 && ratio > 0.8) {
+        ratio = Math.max(0.8, ratio * 0.78);
+        renderer.setPixelRatio(ratio);
+        slow = 0;
+      }
+      previous = time;
     }
-  });
-  el.addEventListener("pointerup", (e) => {
-    const wasDrag = dragged;
-    down = null;
-    if (wasDrag || fly) return;
-    const p = groundPoint(e.clientX, e.clientY);
-    if (!p) return;
-    if (mode === "overview") {
-      const c = new THREE.Vector3(...site.overview.target);
-      enterWalk(p.x, p.z, c.x, c.z);
-    } else {
-      walkTarget = clampBounds(freeSpot(p.x, p.z));
-    }
-  });
-  const onKey = (e: KeyboardEvent, on: boolean) => {
-    if (mode !== "walk") return;
-    const k = e.key.toLowerCase();
-    if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright", "shift"].includes(k)) {
-      if (on) keys.add(k);
-      else keys.delete(k);
-      if (k.startsWith("arrow")) e.preventDefault();
-      walkTarget = null;
-    }
-  };
-  const kd = (e: KeyboardEvent) => onKey(e, true);
-  const ku = (e: KeyboardEvent) => onKey(e, false);
-  window.addEventListener("keydown", kd);
-  window.addEventListener("keyup", ku);
-
-  // ---------- mini-map ----------
-  const mb = site.walkBounds;
-  function drawMap(ctx: CanvasRenderingContext2D, w: number, h: number) {
-    const s = Math.min(w / (mb.x1 - mb.x0), h / (mb.z1 - mb.z0));
-    const ox = (w - (mb.x1 - mb.x0) * s) / 2;
-    const oy = (h - (mb.z1 - mb.z0) * s) / 2;
-    // North-up: the street (low z) at the bottom.
-    const X = (x: number) => ox + (x - mb.x0) * s;
-    const Y = (z: number) => h - (oy + (z - mb.z0) * s);
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "rgba(10,51,46,0.82)";
-    ctx.fillRect(0, 0, w, h);
-    const fills: Record<string, string> = {
-      road: "#3a3d40",
-      parking: "#6d746f",
-      walk: "#a9aea8",
-      green: "#4f6b3a",
-      paseo: "#a0624f",
-      building: "#f1ead9",
-    };
-    for (const k of ["road", "parking", "walk", "green", "paseo", "building"] as const) {
-      ctx.fillStyle = fills[k];
-      for (const r of site.map.filter((m) => m.kind === k)) ctx.fillRect(X(r.x0), Y(r.z1), (r.x1 - r.x0) * s, (r.z1 - r.z0) * s);
-    }
-    const p = mode === "walk" ? pos : camera.position;
-    const dir = new THREE.Vector3();
-    camera.getWorldDirection(dir);
-    const ang = Math.atan2(-dir.z, dir.x);
-    const px = X(THREE.MathUtils.clamp(p.x, mb.x0, mb.x1));
-    const py = Y(THREE.MathUtils.clamp(p.z, mb.z0, mb.z1));
-    ctx.fillStyle = "rgba(255,177,94,0.35)";
-    ctx.beginPath();
-    ctx.moveTo(px, py);
-    ctx.arc(px, py, 26, ang - 0.55, ang + 0.55);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = "#fb8500";
-    ctx.strokeStyle = "#fff";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(px, py, 5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    return { X, Y, s, ox, oy };
-  }
-  function mapClick(u: number, v: number, w: number, h: number) {
-    const s = Math.min(w / (mb.x1 - mb.x0), h / (mb.z1 - mb.z0));
-    const ox = (w - (mb.x1 - mb.x0) * s) / 2;
-    const oy = (h - (mb.z1 - mb.z0) * s) / 2;
-    const x = mb.x0 + (u - ox) / s;
-    const z = mb.z0 + (h - v - oy) / s;
-    if (mode === "overview") enterWalk(x, z, x, z + 20);
-    else walkTarget = clampBounds(freeSpot(x, z));
-  }
-
-  // ---------- loop ----------
-  const resize = () => {
-    const { clientWidth: w, clientHeight: h } = container;
-    if (!w || !h) return;
-    renderer.setSize(w, h);
-    camera.aspect = w / h;
+    // Keep the distant horizon above the ground, fading it out near vertical.
+    const pitch = (eye.y - aim.y) / eye.distanceTo(aim);
+    site.skyline.opacity = 1 - clamp((pitch - 0.83) / 0.14, 0, 1);
+    site.ring.scale.y = 1 + Math.max(0, eye.y - 23) * 0.014;
+    site.ring.position.y = 11 * site.ring.scale.y - 1;
+    site.skyline.visible = site.skyline.opacity > 0;
+    camera.lookAt(aim);
     camera.updateProjectionMatrix();
-  };
-  const ro = new ResizeObserver(resize);
-  ro.observe(container);
-  let visible = true;
-  const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
-  io.observe(container);
-
-  let last = performance.now();
-  let raf = 0;
-  const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
-  const tick = (t: number) => {
-    raf = requestAnimationFrame(tick);
-    const dt = Math.min(0.05, (t - last) / 1000);
-    last = t;
-    if (!visible) return;
-    if (fly) {
-      const k = Math.min(1, (t - fly.t0) / fly.dur);
-      const e = ease(k);
-      // Arc through the air so the move reads as a "drop in".
-      camera.position.lerpVectors(fly.from, fly.to, e);
-      camera.position.y += Math.sin(Math.PI * e) * 10 * (fly.from.y > fly.to.y ? 0.2 : 1);
-      camera.quaternion.slerpQuaternions(fly.qFrom, fly.qTo, e);
-      if (k === 1) {
-        const then = fly.then;
-        fly = null;
-        then?.();
-      }
-    } else if (mode === "walk") {
-      const run = keys.has("shift") ? 2.2 : 1;
-      const speed = 4.2 * run;
-      const fwd = (keys.has("w") || keys.has("arrowup") ? 1 : 0) - (keys.has("s") || keys.has("arrowdown") ? 1 : 0) + -stick.y;
-      const side = (keys.has("d") ? 1 : 0) - (keys.has("a") ? 1 : 0) + stick.x;
-      const turn = (keys.has("arrowleft") ? 1 : 0) - (keys.has("arrowright") ? 1 : 0);
-      yaw += turn * dt * 1.6;
-      const mv = new THREE.Vector3();
-      if (fwd || side) {
-        mv.set(-Math.sin(yaw) * fwd + Math.cos(yaw) * side, 0, -Math.cos(yaw) * fwd - Math.sin(yaw) * side);
-        if (mv.lengthSq() > 1) mv.normalize();
-        mv.multiplyScalar(speed * dt);
-      } else if (walkTarget) {
-        const d = new THREE.Vector3(walkTarget.x - pos.x, 0, walkTarget.z - pos.z);
-        const dist = d.length();
-        if (dist < 0.3) walkTarget = null;
-        else {
-          mv.copy(d.normalize().multiplyScalar(Math.min(dist, 7 * dt)));
-          // Turn gently toward the direction of travel.
-          const want = Math.atan2(-d.x, -d.z);
-          let diff = want - yaw;
-          diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-          yaw += diff * Math.min(1, dt * 3);
-        }
-      }
-      if (mv.lengthSq()) {
-        const nx = pos.x + mv.x;
-        const nz = pos.z + mv.z;
-        if (!blocked(nx, pos.z)) pos.x = nx;
-        if (!blocked(pos.x, nz)) pos.z = nz;
-        if (blocked(nx, nz) && walkTarget) walkTarget = null;
-        clampBounds(pos);
-      }
-      camera.position.set(pos.x, EYE + Math.sin(t / 160) * (mv.lengthSq() ? 0.03 : 0), pos.z);
-      camera.quaternion.setFromEuler(new THREE.Euler(pitch, yaw, 0, "YXZ"));
-    } else {
-      orbit.update();
-    }
     renderer.render(scene, camera);
-  };
-
-  setMood("day");
-  raf = requestAnimationFrame(tick);
-
-  return {
-    setMood,
-    enterWalk: () => enterWalk(),
-    enterOverview,
-    setStick: (x: number, y: number) => {
-      stick.x = x;
-      stick.y = y;
-      if (x || y) walkTarget = null;
-    },
-    drawMap,
-    mapClick,
-    getMode: () => mode,
-    dispose() {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      io.disconnect();
-      window.removeEventListener("keydown", kd);
-      window.removeEventListener("keyup", ku);
-      orbit.dispose();
-      envRT?.dispose();
-      pmrem.dispose();
-      scene.traverse((o) => {
-        const m = o as THREE.Mesh;
-        m.geometry?.dispose();
-        const mats = Array.isArray(m.material) ? m.material : m.material ? [m.material] : [];
-        mats.forEach((mat) => {
-          (mat as THREE.MeshStandardMaterial).map?.dispose();
-          mat.dispose();
-        });
+    for (const pin of pins) {
+      const anchor = property.views[Number(pin.dataset.pin)].pin!;
+      point.set(...anchor).project(camera);
+      pin.hidden = walk || !!flight || point.z > 1 || point.z < 0 || Math.abs(point.x) > 0.91 || Math.abs(point.y) > 0.72;
+      pin.style.left = (point.x + 1) * 50 + "%";
+      pin.style.top = (1 - point.y) * 50 + "%";
+    }
+    if (flight) invalidate();
+  }
+  function invalidate() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+  function resize() {
+    width = el.clientWidth || 1;
+    height = el.clientHeight || 1;
+    camera.aspect = width / height;
+    renderer.setSize(width, height);
+    if (!free) go(index, true);
+    invalidate();
+  }
+  function preset(value: Quality) {
+    const [dpr, shadow] = presets[value];
+    ratio = Math.min(window.devicePixelRatio, dpr);
+    renderer.setPixelRatio(ratio);
+    sun.shadow.mapSize.setScalar(Math.min(shadow, renderer.capabilities.maxTextureSize));
+    renderer.shadowMap.needsUpdate = true;
+    invalidate();
+  }
+  function mood(value: Mood) {
+    const late = value === "Evening",
+      day = value === "Day";
+    sun.intensity = day ? 3.6 : late ? 0.25 : 4.05;
+    sun.position.set(...property.sun);
+    if (day) sun.position.y *= 2.6;
+    sun.position.add(sun.target.position);
+    fill.intensity = late ? 0.47 : day ? 1.4 : 0.87;
+    fill.color.setHex(late ? 0x8195ca : 0xd1e1ff);
+    scene.environmentIntensity = late ? 0.095 : 0.33;
+    scene.fog = new T.FogExp2(late ? 0x465370 : 0xe0e4ec, 0.00245);
+    site.sky.color.setHex(late ? 0x576891 : 0xffffff);
+    site.skyline.color.copy(site.sky.color);
+    site.glass.forEach((mat) => (mat.emissiveIntensity = late ? 1.18 : 0));
+    site.lamps.emissiveIntensity = late ? 4 : 0;
+    site.spill.visible = late;
+    renderer.shadowMap.needsUpdate = true;
+    invalidate();
+  }
+  function go(id: number, instant = false, intro = false) {
+    const v = property.views[id];
+    index = id;
+    free = false;
+    const target = new T.Vector3(...v.aim);
+    const dest = new T.Vector3(...v.eye);
+    const portrait = clamp((1.4 - camera.aspect) / 0.85, 0, 1);
+    if (!v.walk && id < 2) {
+      dest.y += portrait * 59;
+      dest.z += portrait * 16;
+      dest.x *= 1 - portrait * 0.73;
+    }
+    if (v.plan) {
+      target.z = dest.z;
+      dest.z += 0.02;
+    }
+    if (v.portraitAim) target.lerp(new T.Vector3(...v.portraitAim), portrait);
+    const fov = v.fov + portrait * (v.walk ? 19 : v.plan ? 23 : 32);
+    const from = eye.clone(),
+      focus = aim.clone(),
+      initial = camera.fov;
+    const path = intro
+      ? new T.CatmullRomCurve3(
+          property.intro.map((p, i) => {
+            const pt = new T.Vector3(...p);
+            pt.y += portrait * 59;
+            pt.z += portrait * 16;
+            pt.x *= 1 - portrait * 0.73;
+            return i === property.intro.length - 1 ? dest : pt;
+          }),
+        )
+      : null;
+    // Delay lateral travel on obstructed paths. Raise the camera before
+    // it crosses a footprint and settle only after clearing the last one.
+    const low = Math.min(from.y, dest.y) < 12;
+    const ray = new T.Ray(from, dest.clone().sub(from).normalize());
+    const crossing =
+      low &&
+      site.walls.some((w) => {
+        const box = new T.Box3(new T.Vector3(w.x0, 0, w.z0), new T.Vector3(w.x1, 12, w.z1));
+        const hit = ray.intersectBox(box, new T.Vector3());
+        return hit && hit.distanceTo(from) < dest.distanceTo(from);
       });
+    const duration = intro ? 7800 : crossing ? 3100 : 2100;
+    let start = -1;
+    walk = !!v.walk;
+    const finish = () => {
+      flight = null;
+      eye.copy(dest);
+      aim.copy(target);
+      camera.fov = fov;
+      hooks.view(id, false);
+    };
+    if (instant || media.matches) finish();
+    else {
+      hooks.view(id, intro);
+      flight = (time) => {
+        if (start === -1) start = time;
+        const t = clamp((time - start) / duration, 0, 1);
+        const k = t * t * (3 - 2 * t);
+        if (path) {
+          path.getPointAt(k, eye);
+          aim.copy(target);
+          camera.fov = fov + 6 * (1 - k);
+        } else {
+          const travel = crossing ? T.MathUtils.smoothstep(t, from.y < 12 ? 0.23 : 0, dest.y < 12 ? 0.77 : 1) : k;
+          eye.lerpVectors(from, dest, travel);
+          if (crossing) {
+            const up = T.MathUtils.smoothstep(t, 0, 0.32);
+            const down = T.MathUtils.smoothstep(t, 0.68, 1);
+            const safe = lerp(lerp(from.y, Math.max(14, from.y), up), Math.max(14, dest.y), travel);
+            eye.y = lerp(safe, dest.y, down);
+          }
+          aim.lerpVectors(focus, target, travel);
+          camera.fov = lerp(initial, fov, k);
+        }
+        if (t === 1) finish();
+      };
+    }
+    invalidate();
+  }
+  function interrupt() {
+    if (free) return;
+    if (flight) {
+      walk = eye.y < 3;
+      if (!walk) eye.y = Math.max(12.5, eye.y);
+    }
+    free = true;
+    flight = null;
+    hooks.free(walk);
+  }
+  function translate(right: number, forward: number) {
+    direction.subVectors(aim, eye).setY(0).normalize();
+    const dx = right * -direction.z + forward * direction.x,
+      dz = right * direction.x + forward * direction.z;
+    if (walk) {
+      const x = clamp(eye.x + clamp(dx, -0.7, 0.7), bound.x0, bound.x1),
+        z = clamp(eye.z + clamp(dz, -0.7, 0.7), bound.z0, bound.z1);
+      if (site.walls.some((w) => x > w.x0 && x < w.x1 && z > w.z0 && z < w.z1)) return;
+      aim.x += x - eye.x;
+      aim.z += z - eye.z;
+      eye.x = x;
+      eye.z = z;
+    } else {
+      const x = clamp(aim.x + dx, bound.x0, bound.x1) - aim.x,
+        z = clamp(aim.z + dz, bound.z0, bound.z1) - aim.z;
+      aim.x += x;
+      aim.z += z;
+      eye.x += x;
+      eye.z += z;
+    }
+  }
+  function input(dx: number, dy: number, scale = 1, pan = false) {
+    interrupt();
+    if (pan) translate(dx, dy);
+    else if (walk) {
+      turn.setFromVector3(direction.subVectors(aim, eye));
+      turn.theta -= dx;
+      turn.phi = clamp(turn.phi + dy, 0.27, 2.65);
+      aim.setFromSpherical(turn).add(eye);
+      if (scale !== 1) translate(0, clamp(6 * (1 - scale), -0.7, 0.7));
+    } else {
+      turn.setFromVector3(direction.subVectors(eye, aim));
+      turn.theta -= dx;
+      turn.phi = clamp(turn.phi - dy, 0.001, 1.48);
+      turn.radius = clamp(turn.radius * scale, 13, 210);
+      eye.setFromSpherical(turn).add(aim);
+      eye.y = Math.max(eye.y, 12.5);
+    }
+    if (!walk) {
+      direction.copy(eye);
+      direction.y = 0;
+      direction.z += 30;
+      if (direction.length() > 125) {
+        direction.setLength(125);
+        eye.x = direction.x;
+        eye.z = direction.z - 30;
+      }
+    }
+    invalidate();
+  }
+  canvas.tabIndex = 0;
+  canvas.setAttribute("aria-label", "Interactive plaza. Arrow keys turn, plus and minus zoom, W A S D move, Home resets.");
+  canvas.style.touchAction = "none";
+  canvas.addEventListener("contextmenu", (e) => e.preventDefault(), { signal });
+  canvas.addEventListener(
+    "pointerdown",
+    (e) => {
+      canvas.focus({ preventScroll: true });
+      canvas.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, new T.Vector2(e.clientX, e.clientY));
+      interrupt();
+    },
+    { signal },
+  );
+  canvas.addEventListener("lostpointercapture", (e) => pointers.delete(e.pointerId), { signal });
+  canvas.addEventListener(
+    "pointermove",
+    (e) => {
+      const prev = pointers.get(e.pointerId);
+      if (!prev) return;
+      const pos = new T.Vector2(e.clientX, e.clientY),
+        dx = pos.x - prev.x,
+        dy = pos.y - prev.y;
+      const other = [...pointers.values()].find((p) => p !== prev);
+      if (other) {
+        input(0, 0, prev.distanceTo(other) / Math.max(1, pos.distanceTo(other)));
+        input(-dx * 0.025, dy * 0.025, 1, true);
+      } else if (e.buttons === 2 || e.shiftKey) input(-dx * 0.065, dy * 0.065, 1, true);
+      else input(dx * 0.004, dy * 0.004);
+      prev.copy(pos);
+    },
+    { signal },
+  );
+  canvas.addEventListener(
+    "wheel",
+    (e) => {
+      e.preventDefault();
+      input(0, 0, Math.exp(clamp(e.deltaY * 0.0015, -0.25, 0.25)));
+    },
+    { passive: false, signal },
+  );
+  canvas.addEventListener(
+    "keydown",
+    (e) => {
+      const key = e.key.toLowerCase();
+      const actions: Record<string, () => void> = {
+        home: () => go(0),
+        arrowleft: () => input(-0.09, 0),
+        arrowright: () => input(0.09, 0),
+        arrowup: () => input(0, 0.07),
+        arrowdown: () => input(0, -0.07),
+        "+": () => input(0, 0, 0.9),
+        "=": () => input(0, 0, 0.9),
+        "-": () => input(0, 0, 1.1),
+        a: () => input(-0.55, 0, 1, true),
+        d: () => input(0.55, 0, 1, true),
+        w: () => input(0, 0.55, 1, true),
+        s: () => input(0, -0.55, 1, true),
+      };
+      if (Object.hasOwn(actions, key)) {
+        e.preventDefault();
+        actions[key]();
+      }
+    },
+    { signal },
+  );
+  canvas.addEventListener("webglcontextlost", hooks.lost, { signal });
+  media.addEventListener(
+    "change",
+    () => {
+      if (media.matches && flight) go(index, true);
+    },
+    { signal },
+  );
+  preset(quality);
+  resize();
+  cancelAnimationFrame(frame);
+  draw(performance.now());
+  const observer = new ResizeObserver(() => {
+    if (width !== el.clientWidth || height !== el.clientHeight) resize();
+  });
+  observer.observe(el);
+  return {
+    go,
+    input,
+    preset,
+    mood,
+    quality,
+    dispose() {
+      abort.abort();
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      canvas.remove();
+      sun.shadow.dispose();
+      env.dispose();
+      disposeSite(site);
       renderer.dispose();
-      el.remove();
     },
   };
 }
-
+export function disposeSite(site: Site) {
+  const resources = new Set<T.BufferGeometry | T.Material | T.Texture>();
+  site.root.traverse((node) => {
+    if (node instanceof T.Mesh) {
+      resources.add(node.geometry);
+      resources.add(node.material);
+      for (const value of Object.values(node.material)) if (value instanceof T.Texture) resources.add(value);
+    }
+  });
+  resources.forEach((resource) => resource.dispose());
+}
+const presets = { Mobile: [1, 1024], Balanced: [1.2, 1536], High: [1.6, 2048], Ultra: [2, 4096] };
+export type Quality = keyof typeof presets;
+export type Mood = "Day" | "Afternoon" | "Evening";
+type Hooks = { view: (index: number, intro: boolean) => void; free: (walk: boolean) => void; lost: () => void };
 export type Tour = ReturnType<typeof mountTour>;

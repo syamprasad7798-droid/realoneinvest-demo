@@ -1,245 +1,364 @@
 "use client";
-
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { Expand, Footprints, Loader2, Map as MapIcon, Moon, Move3d, Shrink, Sun, Sunset } from "lucide-react";
-import { cn } from "@/lib/utils";
-import type { Mode, Mood, Tour } from "./engine";
+import { useRef, useEffect, useState } from "react";
+import {
+  ArrowUpRight,
+  ArrowDown,
+  ArrowUp,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Expand,
+  Shrink,
+  Camera,
+  MapPin,
+  Play,
+  Pause,
+  SlidersHorizontal,
+  RotateCcw,
+  X,
+  Plus,
+  Minus,
+  Box,
+  LoaderCircle,
+} from "lucide-react";
+import type { Tour, Mood, Quality } from "./engine";
+import type { Property, Site } from "./site-types";
+import styles from "./tour.module.css";
+const builders: Record<string, () => Promise<(path: string) => Promise<Site>>> = {
+  lexington: async () => (await import("./realone-plaza")).buildRealonePlaza,
+};
 
-const moods: { id: Mood; label: string; Icon: typeof Sun }[] = [
-  { id: "day", label: "Day", Icon: Sun },
-  { id: "sunset", label: "Sunset", Icon: Sunset },
-  { id: "night", label: "Night", Icon: Moon },
-];
-
-/** Click-to-load 3D tour. `site` picks the builder; three.js downloads only when the visitor starts the tour. */
-export function SiteTour({ site, poster, note }: { site: "realone-plaza"; poster: string; note: string }) {
-  const wrap = useRef<HTMLDivElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<HTMLCanvasElement>(null);
+export function SiteTour({ property: p }: { property: Property }) {
+  const stage = useRef<HTMLDivElement>(null),
+    wrap = useRef<HTMLElement>(null);
   const tour = useRef<Tour | null>(null);
-  const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("idle");
-  const [mood, setMood] = useState<Mood>("day");
-  const [mode, setMode] = useState<Mode>("overview");
-  const [full, setFull] = useState(false);
-  const [showMap, setShowMap] = useState(true);
-
+  const [state, status] = useState<"idle" | "loading" | "ready" | "fallback">("idle");
+  const [index, select] = useState(0),
+    [intro, fly] = useState(false),
+    [auto, guide] = useState(false);
+  const [menu, open] = useState<"" | "views" | "settings">("");
+  const [compare, photo] = useState(false),
+    [labels, pins] = useState(false),
+    [full, expand] = useState(false);
+  const [free, explore] = useState(false),
+    [walking, walk] = useState(false);
+  const [quality, preset] = useState<Quality>("High"),
+    [light, mood] = useState<Mood>("Afternoon");
+  const view = p.views[index];
+  const ready = state === "ready";
+  const choose = (i: number, instant = false) => {
+    open("");
+    photo(false);
+    guide(false);
+    tour.current?.go(i, instant);
+  };
+  function close() {
+    if (document.fullscreenElement === wrap.current) void document.exitFullscreen();
+    tour.current?.dispose();
+    tour.current = null;
+    expand(false);
+    guide(false);
+    photo(false);
+    open("");
+    pins(false);
+    status("idle");
+  }
+  function fullscreen() {
+    if (document.fullscreenElement === wrap.current) void document.exitFullscreen();
+    else if (full) expand(false);
+    else if (wrap.current?.requestFullscreen) wrap.current.requestFullscreen().catch(() => expand(true));
+    else expand(true);
+  }
+  useEffect(() => {
+    const change = () => expand(document.fullscreenElement === wrap.current);
+    const escape = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (compare) photo(false);
+      else if (menu) open("");
+      else if (intro) tour.current?.go(0, true);
+      else if (auto) guide(false);
+      else if (!document.fullscreenElement) expand(false);
+    };
+    document.addEventListener("fullscreenchange", change);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("fullscreenchange", change);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [menu, compare, intro, auto]);
+  useEffect(() => {
+    if (!auto) return;
+    const timer = setTimeout(() => {
+      if (index === p.views.length - 1) guide(false);
+      else tour.current?.go(index + 1);
+    }, 6400);
+    return () => clearTimeout(timer);
+  }, [index, auto, p]);
+  useEffect(
+    () => () => {
+      tour.current?.dispose();
+      tour.current = null;
+    },
+    [],
+  );
   async function start() {
-    setState("loading");
+    status("loading");
+    const lost = () => {
+      close();
+      status("fallback");
+    };
     try {
-      const [{ mountTour }, builder] = await Promise.all([import("./engine"), import("./realone-plaza")]);
-      if (!stage.current) return;
-      void site;
-      tour.current = mountTour(stage.current, builder.buildRealonePlaza, { onMode: setMode });
-      setState("ready");
-    } catch (e) {
-      console.error(e);
-      setState("error");
+      const [engine, build] = await Promise.all([import("./engine"), builders[p.id]()]);
+      const site = await build(p.assets);
+      if (!stage.current) {
+        engine.disposeSite(site);
+        return;
+      }
+      const t = engine.mountTour(stage.current, p, site, {
+        lost,
+        view: (i, intro) => {
+          select(i);
+          fly(intro);
+          walk(!!p.views[i].walk);
+          explore(false);
+        },
+        free: (walking) => {
+          explore(true);
+          fly(false);
+          guide(false);
+          walk(walking);
+          open("");
+        },
+      });
+      tour.current = t;
+      preset(t.quality);
+      mood("Afternoon");
+      status("ready");
+      stage.current.querySelector("canvas")?.focus({ preventScroll: true });
+      try {
+        const key = "tour:" + p.id;
+        if (!localStorage.getItem(key) && !matchMedia("(prefers-reduced-motion: reduce)").matches) t.go(0, false, true);
+        localStorage.setItem(key, "seen");
+      } catch {
+        /* Private browsing can disable storage. */
+      }
+    } catch {
+      lost();
     }
   }
-
-  useEffect(() => () => tour.current?.dispose(), []);
-  useEffect(() => {
-    const onFs = () => setFull(document.fullscreenElement === wrap.current);
-    document.addEventListener("fullscreenchange", onFs);
-    return () => document.removeEventListener("fullscreenchange", onFs);
-  }, []);
-
-  // Mini-map refresh (~12 fps).
-  useEffect(() => {
-    if (state !== "ready" || !showMap) return;
-    const id = window.setInterval(() => {
-      const c = mapRef.current;
-      const t = tour.current;
-      if (!c || !t) return;
-      const dpr = Math.min(window.devicePixelRatio, 2);
-      const w = c.clientWidth;
-      const h = c.clientHeight;
-      if (c.width !== w * dpr) {
-        c.width = w * dpr;
-        c.height = h * dpr;
-      }
-      const ctx = c.getContext("2d")!;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      t.drawMap(ctx, w, h);
-    }, 80);
-    return () => window.clearInterval(id);
-  }, [state, showMap]);
-
-  // Touch joystick for walk mode.
-  const stickBase = useRef<HTMLDivElement>(null);
-  const [knob, setKnob] = useState({ x: 0, y: 0 });
-  const moveStick = (e: React.PointerEvent) => {
-    const b = stickBase.current!.getBoundingClientRect();
-    let x = (e.clientX - (b.left + b.width / 2)) / (b.width / 2);
-    let y = (e.clientY - (b.top + b.height / 2)) / (b.height / 2);
-    const l = Math.hypot(x, y);
-    if (l > 1) {
-      x /= l;
-      y /= l;
-    }
-    setKnob({ x, y });
-    tour.current?.setStick(x, y);
-  };
-  const endStick = () => {
-    setKnob({ x: 0, y: 0 });
-    tour.current?.setStick(0, 0);
-  };
-
-  const pill = "flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors";
-  const glass = "rounded-full bg-brand-950/70 backdrop-blur-md";
-
   return (
-    <div
-      ref={wrap}
-      className={cn("relative overflow-hidden bg-brand-950 shadow-2xl shadow-brand-950/30", full ? "h-full" : "h-[78svh] min-h-[460px] rounded-3xl")}
-    >
-      <div ref={stage} className="absolute inset-0" />
-
-      {state !== "ready" && (
-        <div className="absolute inset-0">
-          <Image src={poster} alt="" fill sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/50 to-brand-950/10" />
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center text-white">
-            {state === "error" ? (
-              <p className="max-w-sm">This device couldn&rsquo;t start the 3D tour. Try a recent version of Chrome, Safari or Edge.</p>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={start}
-                  disabled={state === "loading"}
-                  className="inline-flex items-center gap-2 rounded-full bg-orange px-7 py-4 text-lg font-semibold text-ink shadow-xl transition hover:bg-orange-soft disabled:opacity-80"
-                >
-                  {state === "loading" ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Move3d className="size-5" aria-hidden />}
-                  {state === "loading" ? "Building the plaza…" : "Start the 3D tour"}
-                </button>
-                <p className="max-w-sm text-sm text-white/85">Fly over the plaza, then click anywhere to drop in and walk it at eye level.</p>
-              </>
-            )}
-          </div>
-        </div>
-      )}
-
-      {state === "ready" && (
+    <section ref={wrap} className={styles.tour} data-full={full} data-active={ready} aria-label={p.name + " interactive tour"}>
+      <div className="absolute inset-0" ref={stage} onPointerDown={() => open("")} />
+      {!ready && (
         <>
-          {/* Top bar */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap items-start justify-between gap-2 p-3 sm:p-4">
-            <div className={cn("pointer-events-auto flex p-1", glass)} role="group" aria-label="View">
-              <button
-                type="button"
-                aria-pressed={mode === "overview"}
-                onClick={() => tour.current?.enterOverview()}
-                className={cn(pill, mode === "overview" ? "bg-white text-ink" : "text-white/85 hover:text-white")}
-              >
-                <Move3d className="size-3.5" aria-hidden /> Overview
+          <Image
+            src={p.assets + "drone-corner.jpg"}
+            alt="Oblique aerial of the plaza from Coit Road"
+            fill
+            unoptimized
+            preload
+            className="object-cover object-[54%_center]"
+          />
+          <div className={styles.cover}>
+            <p className="mb-4 text-xs font-medium tracking-[.18em] uppercase">{p.location}</p>
+            <h1 className="max-w-[14ch] text-[clamp(3rem,6vw,6.6rem)] leading-[.99] font-normal">{p.name}</h1>
+            {state === "fallback" && (
+              <p className="mt-4 max-w-md">
+                3D is unavailable on this device. Explore the plaza in the{" "}
+                <a href="#photos" className="underline">
+                  photo gallery
+                </a>
+                .
+              </p>
+            )}
+            <button onClick={start} disabled={state === "loading"} className={styles.start}>
+              {state === "loading" ? (
+                <>
+                  <LoaderCircle className="animate-spin" />
+                  Preparing the tour…
+                </>
+              ) : (
+                <>
+                  <Box />
+                  {state === "fallback" ? "Retry 3D" : "Explore in 3D"}
+                  <ArrowUpRight />
+                </>
+              )}
+            </button>
+          </div>
+        </>
+      )}
+      <div hidden={!ready || !labels || compare} className={styles.pins}>
+        {p.views.map(
+          (v, i) =>
+            v.pin && (
+              <button key={v.name} data-pin={i} onClick={() => choose(i)}>
+                {v.name}
               </button>
-              <button
-                type="button"
-                aria-pressed={mode === "walk"}
-                onClick={() => tour.current?.enterWalk()}
-                className={cn(pill, mode === "walk" ? "bg-white text-ink" : "text-white/85 hover:text-white")}
-              >
-                <Footprints className="size-3.5" aria-hidden /> Walk
-              </button>
+            ),
+        )}
+      </div>
+      {ready && (
+        <>
+          <h1 className="sr-only">{p.name}</h1>
+          {compare && (
+            <div className={styles.compare}>
+              <Image src={p.assets + view.photo + ".jpg"} alt={view.detail} fill unoptimized className="object-contain" />
             </div>
-            <div className="pointer-events-auto flex gap-2">
-              <button
-                type="button"
-                onClick={() => setShowMap((v) => !v)}
-                aria-pressed={showMap}
-                aria-label="Mini-map"
-                className={cn("flex size-9 items-center justify-center text-white hover:bg-brand-950", glass)}
-              >
-                <MapIcon className="size-4" />
+          )}
+          <div className={styles.shade} />
+          <div className={styles.top}>
+            <div>
+              <p className="font-serif text-lg leading-tight sm:text-2xl">{p.name}</p>
+              <p className="mt-1 text-xs">{compare ? "RealOne photograph · January 2025" : "3D illustration · Approximate layout"}</p>
+            </div>
+            <div className={styles.group}>
+              {!compare && (
+                <>
+                  <button title="Reset view" aria-label="Reset view" onClick={() => choose(0)}>
+                    <RotateCcw />
+                  </button>
+                  <button title="Labels" aria-label="Labels" aria-pressed={labels} onClick={() => pins(!labels)}>
+                    <MapPin />
+                  </button>
+                  <button
+                    title="Settings"
+                    aria-label="Settings"
+                    aria-expanded={menu === "settings"}
+                    onClick={() => open(menu === "settings" ? "" : "settings")}
+                  >
+                    <SlidersHorizontal />
+                  </button>
+                </>
+              )}
+              <button title="Exit tour" aria-label="Exit tour" onClick={close}>
+                <X />
               </button>
-              <button
-                type="button"
-                onClick={() => (full ? document.exitFullscreen() : wrap.current?.requestFullscreen?.())}
-                aria-label={full ? "Exit full screen" : "Full screen"}
-                className={cn("flex size-9 items-center justify-center text-white hover:bg-brand-950", glass)}
-              >
-                {full ? <Shrink className="size-4" /> : <Expand className="size-4" />}
+              <button aria-label={full ? "Exit fullscreen" : "Fullscreen"} title="Fullscreen" onClick={fullscreen}>
+                {full ? <Shrink /> : <Expand />}
               </button>
             </div>
           </div>
-
-          {/* Mini-map */}
-          {showMap && (
-            <canvas
-              ref={mapRef}
-              aria-label="Mini-map: click to go there"
-              onClick={(e) => {
-                const r = e.currentTarget.getBoundingClientRect();
-                tour.current?.mapClick(e.clientX - r.left, e.clientY - r.top, r.width, r.height);
-              }}
-              className="absolute top-16 right-3 h-24 w-32 cursor-pointer rounded-xl ring-1 ring-white/20 sm:right-4 sm:h-40 sm:w-56"
-            />
-          )}
-
-          {/* Hint */}
-          <p
-            className={cn(
-              "pointer-events-none absolute top-16 left-3 max-w-[9.5rem] px-3 py-1.5 text-[11px] text-white/90 sm:left-4 sm:max-w-[14rem]",
-              "rounded-xl bg-brand-950/60 backdrop-blur-md",
-            )}
-          >
-            {mode === "overview" ? (
-              <>
-                <span className="sm:hidden">Drag to orbit · tap the ground to drop in</span>
-                <span className="hidden sm:inline">Drag to orbit · click the ground to drop in</span>
-              </>
-            ) : (
-              <>
-                <span className="sm:hidden">Drag to look · joystick or tap to walk</span>
-                <span className="hidden sm:inline">Drag to look · WASD / arrows or click to walk</span>
-              </>
-            )}
-          </p>
-
-          {/* Joystick (touch / walk) */}
-          {mode === "walk" && (
-            <div
-              ref={stickBase}
-              onPointerDown={(e) => {
-                e.currentTarget.setPointerCapture(e.pointerId);
-                moveStick(e);
-              }}
-              onPointerMove={(e) => e.buttons && moveStick(e)}
-              onPointerUp={endStick}
-              onPointerCancel={endStick}
-              aria-hidden
-              className="absolute bottom-16 left-4 size-28 touch-none rounded-full border border-white/30 bg-brand-950/40 backdrop-blur-sm sm:bottom-20"
-            >
-              <span
-                className="absolute top-1/2 left-1/2 size-12 rounded-full bg-white/85 shadow-lg"
-                style={{ transform: `translate(calc(-50% + ${knob.x * 34}px), calc(-50% + ${knob.y * 34}px))` }}
-              />
+          {menu === "settings" && (
+            <div className={styles.settings}>
+              <label>
+                Lighting
+                <select
+                  value={light}
+                  onChange={(e) => {
+                    const v = e.target.value as Mood;
+                    mood(v);
+                    tour.current?.mood(v);
+                  }}
+                >
+                  {["Day", "Afternoon", "Evening"].map((v) => (
+                    <option key={v}>{v}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Quality
+                <select
+                  value={quality}
+                  onChange={(e) => {
+                    const v = e.target.value as Quality;
+                    preset(v);
+                    tour.current?.preset(v);
+                  }}
+                >
+                  {["Ultra", "High", "Balanced", "Mobile"].map((v) => (
+                    <option key={v}>{v}</option>
+                  ))}
+                </select>
+              </label>
+              <p>Drag to look around. Pinch or scroll to move. Pan with two fingers or a right drag. Use arrow keys to turn and WASD to move.</p>
+              <button
+                onClick={() => {
+                  open("");
+                  guide(false);
+                  tour.current?.go(0, false, true);
+                }}
+              >
+                <Play /> Replay introduction
+              </button>
             </div>
           )}
-
-          {/* Bottom bar */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 p-3 sm:p-4">
-            <p className="rounded-full bg-brand-950/70 px-3 py-1.5 text-[11px] text-white/85 backdrop-blur-md">{note}</p>
-            <div className={cn("pointer-events-auto flex p-1", glass)} role="group" aria-label="Lighting">
-              {moods.map(({ id, label, Icon }) => (
-                <button
-                  key={id}
-                  type="button"
-                  aria-pressed={mood === id}
-                  onClick={() => {
-                    setMood(id);
-                    tour.current?.setMood(id);
-                  }}
-                  className={cn(pill, mood === id ? "bg-white text-ink" : "text-white/85 hover:text-white")}
-                >
-                  <Icon className="size-3.5" aria-hidden /> {label}
+          {!compare && !intro && (
+            <div className={styles.zoom}>
+              <button aria-label={walking ? "Step forward" : "Zoom in"} onClick={() => tour.current?.input(0, 0, 0.84)}>
+                {walking ? <ArrowUp /> : <Plus />}
+              </button>
+              <button aria-label={walking ? "Step back" : "Zoom out"} onClick={() => tour.current?.input(0, 0, 1.16)}>
+                {walking ? <ArrowDown /> : <Minus />}
+              </button>
+            </div>
+          )}
+          {menu === "views" && (
+            <div className={styles.views}>
+              {p.views.map((v, i) => (
+                <button key={v.name} aria-pressed={!free && i === index} onClick={() => choose(i)}>
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  {v.name}
                 </button>
               ))}
+            </div>
+          )}
+          <div className={styles.bottom} aria-live="polite">
+            {!intro && !free && !compare && <p className="mb-4 max-w-lg text-center text-sm max-sm:px-5 max-sm:text-xs">{view.detail}</p>}
+            <div className={styles.group}>
+              {intro ? (
+                <button onClick={() => choose(0, true)}>
+                  Skip intro <ChevronRight />
+                </button>
+              ) : compare ? (
+                <button onClick={() => photo(false)}>
+                  <X />
+                  Return to 3D
+                </button>
+              ) : (
+                <>
+                  <button aria-label="Previous view" onClick={() => choose((index + p.views.length - 1) % p.views.length)}>
+                    <ChevronLeft />
+                  </button>
+                  <button aria-expanded={menu === "views"} onClick={() => open(menu === "views" ? "" : "views")} className={styles.switcher}>
+                    {free ? "Free view" : view.name}
+                    <ChevronDown />
+                  </button>
+                  <button aria-label="Next view" onClick={() => choose((index + 1) % p.views.length)}>
+                    <ChevronRight />
+                  </button>
+                  {view.photo && (
+                    <button
+                      title="Compare photograph"
+                      aria-label="Compare photograph"
+                      onClick={() => {
+                        choose(index, true);
+                        photo(true);
+                      }}
+                    >
+                      <Camera />
+                      <span className="max-sm:hidden">Photo</span>
+                    </button>
+                  )}
+                  <button
+                    title="Guided tour"
+                    aria-label={auto ? "Pause tour" : "Guided tour"}
+                    onClick={() => {
+                      open("");
+                      if (!auto) tour.current?.go(0);
+                      guide(!auto);
+                    }}
+                  >
+                    {auto ? <Pause /> : <Play />}
+                    <span className="max-sm:hidden">{auto ? "Pause" : "Guided tour"}</span>
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </>
       )}
-    </div>
+    </section>
   );
 }
