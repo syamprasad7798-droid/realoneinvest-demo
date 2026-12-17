@@ -64,6 +64,8 @@ export function grounds(m: Model, aerial: HTMLImageElement, lamps: T.MeshStandar
       box(slab, 0xe8e3da, x, 0.09, 21.8, 1.72, 0.18, 0.19);
       for (const dir of [-1, 1]) box(matte, 0x8b8176, x + dir * 0.58, 0.18, 21.8, 0.055, 0.02, 0.06);
     }
+  const grass = surface({ map: tex.grasses(), alphaTest: 0.34, side: T.DoubleSide });
+  const mulch = surface({ map: tex.weathered("#443729", 3) }, [0.7]);
   const pavers = surface({ map: tex.pavers() }, [1.45]);
   for (const z of [-35.5, -77]) floor(pavers, 0xefe2d4, 0, z, 3.2, 25, 0.025);
   floor(pavers, 0xf4e5da, 4.1, 12, 2, 16, 0.024);
@@ -85,21 +87,62 @@ export function grounds(m: Model, aerial: HTMLImageElement, lamps: T.MeshStandar
       for (const z of [front + 2, front - depth]) {
         bed(x, z, 2.65, 3, 0.18);
       }
-      for (let i = 0; i < 4; i++) {
-        const x = k * (i === 0 ? 3 : 6 + i * 8.25);
-        floor(matte, 0x4d4138, x, front + 2.65, 1.1, 1.1, 0.175);
-        plant(x, front + 2.65, 3.2 + random() * 1.5, 0.18, 1);
-        floor(shadow, white, x, front + 0.42, 15, 2.6, 0.19);
+      for (const offset of [4, 13, 22, 31]) {
+        floor(shadow, white, k * offset, front + 0.42, 12, 2.6, 0.19);
+        if (front === 0 && offset !== 4) {
+          floor(mulch, white, k * offset, 2.97, 1.4, 1.42, 0.175);
+          plant(k * offset, 2.97, 3.4, 0.18, 1);
+        }
+      }
+      // Leave a clear centre path and gaps for the shop entrances.
+      const inner = front === 0 ? 1.17 : front === -48 ? 1.95 : 1.29;
+      const outer = front === 0 ? 1.96 : front === -48 ? 4.96 : 2.96;
+      for (const [start, end] of [
+        [0.15, depth * 0.61],
+        [depth * 0.73, depth - 0.35],
+      ]) {
+        bed((k * (inner + outer)) / 2, front - (start + end) / 2, outer - inner, end - start, 0.158);
+      }
+      if (front === -48) {
+        bed(k * 3.79, front + 5.2, 3.38, 4, 0.018);
+        plant(k * 3.83, front + 4.98, 3.6, 0.07, 1);
+        box(matte, 0xb74733, k * 3.79, 0.085, front + 7.24, 3.38, 0.165, 0.1);
+        for (const z of [-50, -51, -52]) {
+          m.add(new T.TorusGeometry(0.42, 0.033, 7, 24, Math.PI), metal, dark, k * 2.62, 0.65, z);
+          for (const dx of [-0.42, 0.42]) pole(metal, dark, k * 2.62 + dx, 0.4, z, 0.035, 0.51);
+        }
       }
     }
-    for (let z = front - 3; z > front - depth; z -= 6) for (const k of [-1, 1]) bed(k * (front === -48 ? 3.4 : 1.59), z, 1.12, 3, 0.18);
   }
   function bed(x: number, z: number, w: number, d: number, y: number) {
-    box(matte, 0xc3b7a1, x, y, z, w + 0.2, 0.2, d + 0.2);
-    floor(soil, 0x695142, x, z, w, d, y + 0.111);
-    for (let j = 0; j < w * d * 1.4; j++) plant(x + (random() - 0.5) * w, z + (random() - 0.5) * d, 0.5 + random() * 0.65, y + 0.12, 2);
+    const raised = y < 0.15;
+    if (raised) box(slab, 0xf6f2eb, x, 0.07, z, w + 0.18, 0.14, d + 0.18);
+    const soilTop = raised ? 0.155 : y + 0.008;
+    floor(mulch, white, x, z, w, d, soilTop);
+    walls.push({ x0: x - w / 2 - 0.07, x1: x + w / 2 + 0.07, z0: z - d / 2 - 0.07, z1: z + d / 2 + 0.07 });
+    const columns = Math.max(1, Math.round(w / 1.1));
+    for (let i = 0; i < columns; i++)
+      for (let j = 0.53; j < d - 0.24; j += 1.06) {
+        const px = x + w * ((i + 0.35 + random() * 0.3) / columns - 0.5);
+        const pz = z - d / 2 + j + random() * 0.17;
+        const h = (!raised && w < 1 ? 0.17 : 0.23) + random() * 0.23;
+        const yaw = random() * Math.PI;
+        for (let n = 0; n < 3; n++)
+          sheet(grass, !raised && w < 1 ? 0x588045 : n === 1 ? 0xccc99d : white, px, soilTop + h / 2, pz, h * 1.53, h, 0, yaw + (n * Math.PI) / 3);
+        floor(shadow, white, px, pz, h * 1.7, h * 1.42, soilTop + 0.01);
+      }
   }
+  // Yellow hydrant by the first crossing, visible looking east.
+  m.at([-2.42, 0, -41.3], 0, () => {
+    pole(metal, 0xe6dacc, 0, 0.28, 0, 0.143, 0.37);
+    pole(metal, 0xefba25, 0, 0.66, 0, 0.129, 0.46);
+    for (const y of [0.46, 0.83]) pole(metal, 0xffc525, 0, y, 0, 0.165, 0.047);
+    pole(metal, 0xf8bf20, 0, 0.7, 0, 0.079, 0.49, Math.PI / 2);
+    m.add(new T.SphereGeometry(0.132, 16, 10), metal, 0xf7bc22, 0, 0.85, 0);
+    pole(metal, 0xffce33, 0, 0.99, 0, 0.049, 0.066);
+  });
   for (const x of [2, 6.2]) bed(x, 7.5, 1.65, 5.4, 0.08);
+  walls.push({ x0: 23.96, x1: 38.25, z0: -14.3, z1: 0.28 });
   floor(slab, 0x946f57, 31, -7, 13, 14, 0.18);
   for (let x = 25; x < 38; x += 0.19) box(metal, dark, x, 0.78, 0, 0.025, 1.2, 0.026);
   for (let z = -13; z <= 0; z += 0.19) box(metal, dark, 38, 0.78, z, 0.025, 1.2, 0.026);
@@ -179,7 +222,7 @@ export function grounds(m: Model, aerial: HTMLImageElement, lamps: T.MeshStandar
         } else if (!rear && (i === 4 || i === 6)) {
           floor(paint, 0x3175aa, cx, z + 2, 1.25, 1.22, 0.037);
           floor(access, white, cx, z + 2, 4, 1, 0.041);
-        } else if (random() < 0.24 && !(z === 7.45 && k > 0) && !(k < 0 && (z === -28.5 || z === -40.5)) && !(k > 0 && (z === -67.5 || z === -82.5)))
+        } else if (random() < 0.23 && (z === 20 || z === -114 || (z === 7.45 && Math.abs(cx) > 24) || (z < 0 && Math.abs(cx) > 31)))
           vehicle(cx, z, (rear ? Math.PI : 0) + (random() - 0.5) * 0.064);
       }
       floor(paint, 0x9b4039, k * (begin + count * 1.39), z + (rear ? -2.86 : 2.86), count * 2.78, 0.106, 0.03);

@@ -1,3 +1,4 @@
+import { walkingControls } from "./walking";
 import * as T from "three";
 import type { Property, Site } from "./site-types";
 export function mountTour(el: HTMLElement, property: Property, site: Site, hooks: Hooks) {
@@ -13,11 +14,11 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
 
   el.append(canvas);
   renderer.toneMapping = T.AgXToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.21;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
-  const sun = new T.DirectionalLight(0xffedd4, 4.05);
+  const sun = new T.DirectionalLight(0xfff3db, 5.35);
   sun.target.position.set(0, 0, -41);
   sun.position.set(...property.sun).add(sun.target.position);
   sun.castShadow = true;
@@ -26,9 +27,9 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   sun.shadow.mapSize.setScalar(2048);
   sun.shadow.normalBias = 0.028;
   sun.shadow.bias = -0.00005;
-  sun.shadow.radius = 2;
+  sun.shadow.radius = 1.25;
   renderer.shadowMap.needsUpdate = true;
-  const fill = new T.HemisphereLight(0xd1e1ff, 0xffe0bc, 0.87);
+  const fill = new T.HemisphereLight(0xc6deff, 0xffe0bc, 0.87);
   scene.add(site.root, sun, sun.target, fill);
   scene.background = new T.Color(0x8cb9df);
   scene.fog = new T.FogExp2(0xe0e4ec, 0.00245);
@@ -38,6 +39,11 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   probe.update(renderer, scene);
   renderer.shadowMap.needsUpdate = true;
   scene.environment = env.texture;
+  // Give glazing its own reflection strength independent of the diffuse fill.
+  for (const mat of site.glass) {
+    mat.envMap = env.texture;
+    mat.envMapIntensity = 0.94;
+  }
   scene.environmentIntensity = 0.33;
   const media = matchMedia("(prefers-reduced-motion: reduce)");
   const abort = new AbortController();
@@ -62,8 +68,10 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   let ratio = 1,
     slow = 0,
     previous = 0;
+  const walking = walkingControls(canvas, camera, aim, scene, bound, site.walls, signal, () => walk, interrupt, invalidate);
   function draw(time: number) {
     frame = 0;
+    walking.tick(time);
     if (flight) {
       flight(time);
       if (time - previous > 38 && time - previous < 400 && ++slow > 9 && ratio > 0.8) {
@@ -76,7 +84,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
     // Keep the distant horizon above the ground, fading it out near vertical.
     const pitch = (eye.y - aim.y) / eye.distanceTo(aim);
     site.skyline.opacity = 1 - clamp((pitch - 0.83) / 0.14, 0, 1);
-    site.ring.scale.y = 1 + Math.max(0, eye.y - 23) * 0.014;
+    site.ring.scale.y = 0.34 + 0.66 * T.MathUtils.smoothstep(eye.y, 2, 23) + Math.max(0, eye.y - 23) * 0.014;
     site.ring.position.y = 11 * site.ring.scale.y - 1;
     site.skyline.visible = site.skyline.opacity > 0;
     camera.lookAt(aim);
@@ -113,23 +121,27 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   function mood(value: Mood) {
     const late = value === "Evening",
       day = value === "Day";
-    sun.intensity = day ? 3.6 : late ? 0.25 : 4.05;
+    sun.intensity = day ? 3.6 : late ? 0.25 : 5.35;
     sun.position.set(...property.sun);
     if (day) sun.position.y *= 2.6;
     sun.position.add(sun.target.position);
     fill.intensity = late ? 0.47 : day ? 1.4 : 0.87;
-    fill.color.setHex(late ? 0x8195ca : 0xd1e1ff);
+    fill.color.setHex(late ? 0x8195ca : 0xc6deff);
     scene.environmentIntensity = late ? 0.095 : 0.33;
     scene.fog = new T.FogExp2(late ? 0x465370 : 0xe0e4ec, 0.00245);
     site.sky.color.setHex(late ? 0x576891 : 0xffffff);
     site.skyline.color.copy(site.sky.color);
-    site.glass.forEach((mat) => (mat.emissiveIntensity = late ? 1.18 : 0));
+    site.glass.forEach((mat) => {
+      mat.emissiveIntensity = late ? 1.18 : 0;
+      mat.envMapIntensity = late ? 0.18 : 0.94;
+    });
     site.lamps.emissiveIntensity = late ? 4 : 0;
     site.spill.visible = late;
     renderer.shadowMap.needsUpdate = true;
     invalidate();
   }
   function go(id: number, instant = false, intro = false) {
+    walking.clear();
     const v = property.views[id];
     index = id;
     free = false;
@@ -212,9 +224,12 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   }
   function interrupt() {
     if (free) return;
-    if (flight) {
-      walk = eye.y < 3;
-      if (!walk) eye.y = Math.max(12.5, eye.y);
+    if (flight && walk) {
+      // If a visitor starts walking during descent, finish at the safe landing.
+      go(index, true);
+    } else if (flight) {
+      walk = false;
+      eye.y = Math.max(12.5, eye.y);
     }
     free = true;
     flight = null;
@@ -225,13 +240,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
     const dx = right * -direction.z + forward * direction.x,
       dz = right * direction.x + forward * direction.z;
     if (walk) {
-      const x = clamp(eye.x + clamp(dx, -0.7, 0.7), bound.x0, bound.x1),
-        z = clamp(eye.z + clamp(dz, -0.7, 0.7), bound.z0, bound.z1);
-      if (site.walls.some((w) => x > w.x0 && x < w.x1 && z > w.z0 && z < w.z1)) return;
-      aim.x += x - eye.x;
-      aim.z += z - eye.z;
-      eye.x = x;
-      eye.z = z;
+      walking.step(clamp(right, -0.65, 0.65), clamp(forward, -0.65, 0.65));
     } else {
       const x = clamp(aim.x + dx, bound.x0, bound.x1) - aim.x,
         z = clamp(aim.z + dz, bound.z0, bound.z1) - aim.z;
@@ -242,12 +251,13 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
     }
   }
   function input(dx: number, dy: number, scale = 1, pan = false) {
+    if (walk && scale !== 1) walking.clear();
     interrupt();
     if (pan) translate(dx, dy);
     else if (walk) {
       turn.setFromVector3(direction.subVectors(aim, eye));
       turn.theta -= dx;
-      turn.phi = clamp(turn.phi + dy, 0.27, 2.65);
+      turn.phi = clamp(turn.phi - dy, 0.27, 2.65);
       aim.setFromSpherical(turn).add(eye);
       if (scale !== 1) translate(0, clamp(6 * (1 - scale), -0.7, 0.7));
     } else {
@@ -271,7 +281,10 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
     invalidate();
   }
   canvas.tabIndex = 0;
-  canvas.setAttribute("aria-label", "Interactive plaza. Arrow keys turn, plus and minus zoom, W A S D move, Home resets.");
+  canvas.setAttribute(
+    "aria-label",
+    "Interactive plaza. Drag to look around. In Walk, tap clear ground or use up and down to walk, left and right to turn. In Aerial, plus and minus zoom, W A S D move, Home resets.",
+  );
   canvas.style.touchAction = "none";
   canvas.addEventListener("contextmenu", (e) => e.preventDefault(), { signal });
   canvas.addEventListener(
@@ -280,7 +293,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
       canvas.focus({ preventScroll: true });
       canvas.setPointerCapture(e.pointerId);
       pointers.set(e.pointerId, new T.Vector2(e.clientX, e.clientY));
-      interrupt();
+      if (!walk || flight) interrupt();
     },
     { signal },
   );
@@ -314,6 +327,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   canvas.addEventListener(
     "keydown",
     (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       const key = e.key.toLowerCase();
       const actions: Record<string, () => void> = {
         home: () => go(0),
@@ -354,6 +368,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   observer.observe(el);
   return {
     go,
+    walking,
     input,
     preset,
     mood,

@@ -152,9 +152,9 @@ export function tree(seed: number, leaves: boolean) {
 export function sky(photo: HTMLImageElement) {
   const [c, g] = canvas(2048, 1024);
   const grad = g.createLinearGradient(0, 210, 0, 520);
-  grad.addColorStop(0, "#497fae");
-  grad.addColorStop(0.5, "#83b3d5");
-  grad.addColorStop(0.92, "#d1e2eb");
+  grad.addColorStop(0, "#184987");
+  grad.addColorStop(0.5, "#367fc5");
+  grad.addColorStop(0.92, "#84b8e6");
   grad.addColorStop(1, "#fff0dc");
   g.fillStyle = grad;
   g.fillRect(0, 0, c.width, c.height);
@@ -177,5 +177,29 @@ export function spotlight() {
   gradient.addColorStop(1, "rgba(255,224,152,0)");
   g.fillStyle = gradient;
   g.fillRect(0, 0, 128, 128);
+  return finish(c);
+}
+
+// Crossed sprays of winter grasses. Fine blades use an alpha cutout so
+// the silhouettes cast shadows and render in the same batch in every bed.
+export function grasses() {
+  const [c, g] = canvas(256, 192);
+  let seed = 72;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 320; i++) {
+    const bend = (random() - 0.5) * 218;
+    const x = 128 + (random() - 0.5) * 64;
+    const y = 10 + random() * 98 + Math.abs(bend) * 0.42;
+    const gradient = g.createLinearGradient(0, 192, 0, y);
+    gradient.addColorStop(0, "#30291d");
+    gradient.addColorStop(0.5, random() > 0.45 ? "#777440" : "#9d925a");
+    gradient.addColorStop(1, random() > 0.45 ? "#c4b574" : "#aaa760");
+    g.fillStyle = gradient;
+    g.beginPath();
+    g.moveTo(x, 192);
+    g.quadraticCurveTo(x + bend * 0.25, y - 14, 128 + bend, y);
+    g.quadraticCurveTo(x + bend * 0.25 + 4, y - 10, x + 4, 192);
+    g.fill();
+  }
   return finish(c);
 }

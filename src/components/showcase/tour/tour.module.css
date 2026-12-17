@@ -1,9 +1,10 @@
 .tour {
   position: relative;
   isolation: isolate;
+  overflow-anchor: none;
   overflow: hidden;
   height: calc(100svh - 109px);
-  min-height: 490px;
+  min-height: min(490px, 100svh - 65px);
   background: #0b302c;
   color: white;
 }
@@ -276,4 +277,185 @@
 .tour canvas:focus-visible {
   outline: 3px solid #ffb15e;
   outline-offset: -3px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+.tour .actions .start {
+  margin: 0;
+}
+.tour .startWalk {
+  padding: 0 22px;
+  min-height: 54px;
+  font-size: 16px;
+  background: #0a332ee8;
+  border: 1px solid #ffffff70;
+}
+.tour .startWalk:hover {
+  background: #15564d;
+}
+.modes {
+  display: flex;
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 40px;
+  background: #082e2bf2;
+  box-shadow: 0 4px 24px #09232c22;
+  padding: 4px;
+}
+.tour .modes button {
+  min-height: 40px;
+  padding: 0 17px;
+}
+.tour .modes button[aria-pressed="true"] {
+  background: #fff;
+  color: #0b3933;
+}
+.hint {
+  margin-bottom: 14px;
+  font-size: 14px;
+  text-shadow: 0 1px 6px #000;
+}
+.pad {
+  position: absolute;
+  bottom: max(30px, env(safe-area-inset-bottom));
+  left: 3%;
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  grid-template-rows: repeat(3, 44px);
+  background: #082e2be8;
+  border: 1px solid #ffffff36;
+  border-radius: 50%;
+  box-shadow: 0 4px 18px #001c1933;
+  place-items: center;
+  touch-action: none;
+  user-select: none;
+}
+.pad > svg {
+  grid-area: 2/2;
+  color: #9dccc2;
+}
+.tour .pad button {
+  min-width: 44px;
+  min-height: 44px;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.pad button:active {
+  background: #fff;
+  color: #103e37;
+}
+.pad button svg {
+  pointer-events: none;
+  width: 20px;
+  height: 20px;
+}
+.pad button[data-step="forward"] {
+  grid-area: 1/2;
+}
+.pad button[data-step="left"] {
+  grid-area: 2/1;
+}
+.pad button[data-step="back"] {
+  grid-area: 3/2;
+}
+.pad button[data-step="right"] {
+  grid-area: 2/3;
+}
+@media (max-width: 960px) {
+  .modes {
+    top: 88px;
+    left: 3%;
+    transform: none;
+  }
+  .pad {
+    bottom: 126px;
+    left: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .modes {
+    top: 70px;
+    left: 12px;
+  }
+  .tour .modes button {
+    min-height: 42px;
+    padding: 0 10px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .top {
+    padding: 12px;
+    gap: 12px;
+  }
+  .top .group {
+    margin-top: 3px;
+  }
+  .tour .top button {
+    min-width: 38px;
+  }
+  .hint {
+    font-size: 12px;
+  }
+  .actions {
+    gap: 10px;
+  }
+  .tour .startWalk,
+  .tour .actions .start {
+    font-size: 14px;
+    min-height: 48px;
+    padding: 0 14px;
+    gap: 7px;
+  }
+}
+@media (max-width: 390px) {
+  .tour .modes svg {
+    display: none;
+  }
+  .modes {
+    left: 8px;
+  }
+  .tour .modes button {
+    padding: 0 8px;
+  }
+  .top {
+    padding-inline: 8px;
+  }
+  .tour .top button {
+    min-width: 35px;
+  }
+}
+@media (max-height: 500px) {
+  .modes {
+    top: 70px;
+    left: 14px;
+    transform: none;
+  }
+  .pad {
+    bottom: 75px;
+  }
+  .top .group {
+    margin-top: 0;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .tour[data-active="true"] {
+    height: 100dvh;
+  }
+  .top > div:first-child {
+    visibility: hidden;
+  }
+  .modes {
+    top: 10px;
+  }
+  .pad {
+    bottom: 12px;
+  }
 }

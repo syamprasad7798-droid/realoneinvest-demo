@@ -15,8 +15,11 @@ const photos = [
   ["drone-side.jpg", "Drone view along the side drive, with parking between the building rows."],
   ["corner-tower.jpg", "The cream corner tower at address 9964 with two-storey glazing."],
   ["paseo.jpg", "The paver paseo between the brick towers."],
+  ["front-10030.jpg", "Three awnings beside the brick tower at 10030 Coit Road."],
+  ["front-9984.jpg", "Entrance to 9984 Coit Road on the opposite side of the paseo."],
+  ["front-10050.jpg", "Brick tower flanked by red awnings at 10050 Coit Road."],
   ["towers.jpg", "Brick towers with dark caps and red awnings over the storefronts."],
-  ["storefronts-10030.jpg", "Storefronts at 10030 with brick pilasters between bays."],
+  ["storefronts-10030.jpg", "Rear entrances at 10030 with brick pilasters between bays."],
 ] as const;
 
 export default function RealonePlazaTour() {

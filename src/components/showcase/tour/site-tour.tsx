@@ -3,6 +3,10 @@ import Image from "next/image";
 import { useRef, useEffect, useState } from "react";
 import {
   ArrowUpRight,
+  Footprints,
+  Orbit,
+  ArrowLeft,
+  ArrowRight,
   ArrowDown,
   ArrowUp,
   ChevronDown,
@@ -22,6 +26,7 @@ import {
   Box,
   LoaderCircle,
 } from "lucide-react";
+import type { Move } from "./walking";
 import type { Tour, Mood, Quality } from "./engine";
 import type { Property, Site } from "./site-types";
 import styles from "./tour.module.css";
@@ -45,13 +50,26 @@ export function SiteTour({ property: p }: { property: Property }) {
     [walking, walk] = useState(false);
   const [quality, preset] = useState<Quality>("High"),
     [light, mood] = useState<Mood>("Afternoon");
+  const entrance = p.views.findIndex((v) => v.walk);
   const view = p.views[index];
+  const directions: [Move, typeof ArrowUp, number, number][] = [
+    ["forward", ArrowUp, 0, 0.48],
+    ["left", ArrowLeft, -0.48, 0],
+    ["right", ArrowRight, 0.48, 0],
+    ["back", ArrowDown, 0, -0.48],
+  ];
+  function hold(move: Move) {
+    const t = tour.current;
+    if (!t) return;
+    t.walking.press(move);
+  }
   const ready = state === "ready";
   const choose = (i: number, instant = false) => {
     open("");
     photo(false);
     guide(false);
     tour.current?.go(i, instant);
+    stage.current?.querySelector("canvas")?.focus({ preventScroll: true });
   };
   function close() {
     if (document.fullscreenElement === wrap.current) void document.exitFullscreen();
@@ -102,8 +120,9 @@ export function SiteTour({ property: p }: { property: Property }) {
     },
     [],
   );
-  async function start() {
+  async function start(onFoot = false) {
     status("loading");
+    wrap.current?.scrollIntoView({ block: "end", behavior: "instant" });
     const lost = () => {
       close();
       status("fallback");
@@ -136,9 +155,10 @@ export function SiteTour({ property: p }: { property: Property }) {
       mood("Afternoon");
       status("ready");
       stage.current.querySelector("canvas")?.focus({ preventScroll: true });
+      if (onFoot) t.go(entrance, true);
       try {
         const key = "tour:" + p.id;
-        if (!localStorage.getItem(key) && !matchMedia("(prefers-reduced-motion: reduce)").matches) t.go(0, false, true);
+        if (!onFoot && !localStorage.getItem(key) && !matchMedia("(prefers-reduced-motion: reduce)").matches) t.go(0, false, true);
         localStorage.setItem(key, "seen");
       } catch {
         /* Private browsing can disable storage. */
@@ -172,20 +192,28 @@ export function SiteTour({ property: p }: { property: Property }) {
                 .
               </p>
             )}
-            <button onClick={start} disabled={state === "loading"} className={styles.start}>
-              {state === "loading" ? (
-                <>
-                  <LoaderCircle className="animate-spin" />
-                  Preparing the tour…
-                </>
-              ) : (
-                <>
-                  <Box />
-                  {state === "fallback" ? "Retry 3D" : "Explore in 3D"}
-                  <ArrowUpRight />
-                </>
+            <div className={styles.actions}>
+              <button onClick={() => start()} disabled={state === "loading"} className={styles.start}>
+                {state === "loading" ? (
+                  <>
+                    <LoaderCircle className="animate-spin" />
+                    Preparing the tour…
+                  </>
+                ) : (
+                  <>
+                    <Box />
+                    {state === "fallback" ? "Retry 3D" : "Explore in 3D"}
+                    <ArrowUpRight />
+                  </>
+                )}
+              </button>
+              {state === "idle" && entrance >= 0 && (
+                <button className={styles.startWalk} onClick={() => start(true)}>
+                  <Footprints />
+                  Start walking
+                </button>
               )}
-            </button>
+            </div>
           </div>
         </>
       )}
@@ -211,7 +239,7 @@ export function SiteTour({ property: p }: { property: Property }) {
           <div className={styles.top}>
             <div>
               <p className="font-serif text-lg leading-tight sm:text-2xl">{p.name}</p>
-              <p className="mt-1 text-xs">{compare ? "RealOne photograph · January 2025" : "3D illustration · Approximate layout"}</p>
+              <p className="mt-1 text-xs">{compare ? "RealOne reference photograph" : "3D illustration · Approximate layout"}</p>
             </div>
             <div className={styles.group}>
               {!compare && (
@@ -219,14 +247,19 @@ export function SiteTour({ property: p }: { property: Property }) {
                   <button title="Reset view" aria-label="Reset view" onClick={() => choose(0)}>
                     <RotateCcw />
                   </button>
-                  <button title="Labels" aria-label="Labels" aria-pressed={labels} onClick={() => pins(!labels)}>
-                    <MapPin />
-                  </button>
+                  {!walking && (
+                    <button title="Labels" aria-label="Labels" aria-pressed={labels} onClick={() => pins(!labels)}>
+                      <MapPin />
+                    </button>
+                  )}
                   <button
                     title="Settings"
                     aria-label="Settings"
                     aria-expanded={menu === "settings"}
-                    onClick={() => open(menu === "settings" ? "" : "settings")}
+                    onClick={() => {
+                      tour.current?.walking.clear();
+                      open(menu === "settings" ? "" : "settings");
+                    }}
                   >
                     <SlidersHorizontal />
                   </button>
@@ -240,6 +273,18 @@ export function SiteTour({ property: p }: { property: Property }) {
               </button>
             </div>
           </div>
+          {!compare && !intro && entrance >= 0 && (
+            <div className={styles.modes} role="group" aria-label="Explore the property">
+              <button aria-pressed={!walking} onClick={() => choose(0)}>
+                <Orbit />
+                Aerial
+              </button>
+              <button aria-pressed={walking} onClick={() => choose(entrance)}>
+                <Footprints />
+                Walk
+              </button>
+            </div>
+          )}
           {menu === "settings" && (
             <div className={styles.settings}>
               <label>
@@ -272,7 +317,9 @@ export function SiteTour({ property: p }: { property: Property }) {
                   ))}
                 </select>
               </label>
-              <p>Drag to look around. Pinch or scroll to move. Pan with two fingers or a right drag. Use arrow keys to turn and WASD to move.</p>
+              <p>
+                In Walk, drag to look around. Tap clear ground to move there, or hold the arrows or WASD. In Aerial, drag to orbit and pinch or scroll to zoom.
+              </p>
               <button
                 onClick={() => {
                   open("");
@@ -284,20 +331,51 @@ export function SiteTour({ property: p }: { property: Property }) {
               </button>
             </div>
           )}
-          {!compare && !intro && (
-            <div className={styles.zoom}>
-              <button aria-label={walking ? "Step forward" : "Zoom in"} onClick={() => tour.current?.input(0, 0, 0.84)}>
-                {walking ? <ArrowUp /> : <Plus />}
-              </button>
-              <button aria-label={walking ? "Step back" : "Zoom out"} onClick={() => tour.current?.input(0, 0, 1.16)}>
-                {walking ? <ArrowDown /> : <Minus />}
-              </button>
-            </div>
-          )}
+          {!compare &&
+            !intro &&
+            (!walking ? (
+              <div className={styles.zoom}>
+                <button aria-label="Zoom in" onClick={() => tour.current?.input(0, 0, 0.84)}>
+                  <Plus />
+                </button>
+                <button aria-label="Zoom out" onClick={() => tour.current?.input(0, 0, 1.16)}>
+                  <Minus />
+                </button>
+              </div>
+            ) : (
+              !menu && (
+                <div className={styles.pad} role="group" aria-label="Walking controls">
+                  {directions.map(([move, Icon, right, ahead]) => (
+                    <button
+                      key={move}
+                      data-step={move}
+                      aria-label={"Step " + move}
+                      onPointerDown={(e) => {
+                        if (e.button !== 0) return;
+                        e.preventDefault();
+                        e.currentTarget.setPointerCapture(e.pointerId);
+                        stage.current?.querySelector("canvas")?.focus({ preventScroll: true });
+                        hold(move);
+                      }}
+                      onPointerUp={() => tour.current?.walking.release(move)}
+                      onPointerCancel={() => tour.current?.walking.clear()}
+                      onLostPointerCapture={() => tour.current?.walking.release(move)}
+                      onContextMenu={(e) => e.preventDefault()}
+                      onClick={(e) => {
+                        if (e.detail === 0) tour.current?.input(right, ahead, 1, true);
+                      }}
+                    >
+                      <Icon />
+                    </button>
+                  ))}
+                  <Footprints aria-hidden />
+                </div>
+              )
+            ))}
           {menu === "views" && (
             <div className={styles.views}>
               {p.views.map((v, i) => (
-                <button key={v.name} aria-pressed={!free && i === index} onClick={() => choose(i)}>
+                <button key={v.name} aria-label={"Go to " + v.name} aria-pressed={!free && i === index} onClick={() => choose(i)}>
                   <span>{String(i + 1).padStart(2, "0")}</span>
                   {v.name}
                 </button>
@@ -305,7 +383,8 @@ export function SiteTour({ property: p }: { property: Property }) {
             </div>
           )}
           <div className={styles.bottom} aria-live="polite">
-            {!intro && !free && !compare && <p className="mb-4 max-w-lg text-center text-sm max-sm:px-5 max-sm:text-xs">{view.detail}</p>}
+            {walking && !intro && !compare && !auto && !free && !menu && <p className={styles.hint}>Drag to look · Tap the ground or hold an arrow</p>}
+            {!intro && !free && !compare && (!walking || auto) && <p className="mb-4 max-w-lg text-center text-sm max-sm:px-5 max-sm:text-xs">{view.detail}</p>}
             <div className={styles.group}>
               {intro ? (
                 <button onClick={() => choose(0, true)}>
@@ -321,14 +400,21 @@ export function SiteTour({ property: p }: { property: Property }) {
                   <button aria-label="Previous view" onClick={() => choose((index + p.views.length - 1) % p.views.length)}>
                     <ChevronLeft />
                   </button>
-                  <button aria-expanded={menu === "views"} onClick={() => open(menu === "views" ? "" : "views")} className={styles.switcher}>
-                    {free ? "Free view" : view.name}
+                  <button
+                    aria-expanded={menu === "views"}
+                    onClick={() => {
+                      tour.current?.walking.clear();
+                      open(menu === "views" ? "" : "views");
+                    }}
+                    className={styles.switcher}
+                  >
+                    {free ? "Viewpoints" : view.name}
                     <ChevronDown />
                   </button>
                   <button aria-label="Next view" onClick={() => choose((index + 1) % p.views.length)}>
                     <ChevronRight />
                   </button>
-                  {view.photo && (
+                  {view.photo && !free && (
                     <button
                       title="Compare photograph"
                       aria-label="Compare photograph"

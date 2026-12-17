@@ -55,7 +55,7 @@ try {
     await button("Skip intro").click();
     await shot("overview");
     await p.emulateMedia({ reducedMotion: "reduce" });
-    for (const name of ["frontage", "corner", "paseo", "storefronts", "towers", "parking", "plan"]) {
+    for (const name of ["frontage", "entrance", "corner", "paseo", "storefronts", "9984", "rear", "10050", "towers", "parking", "plan"]) {
       await button("Next view").click();
       await shot(name);
     }
@@ -63,7 +63,20 @@ try {
     await button("Labels").click();
     await shot("labels");
     await button("Corner tower").click();
+    await button("Walk").click();
     await button("Step forward").click();
+    await button("Viewpoints").waitFor({ timeout: 3000 });
+    // Check an actual short step while the HUD stays unchanged.
+    const ground = p.locator("canvas");
+    const beforeStep = await ground.screenshot();
+    if (mobile) await button("Step forward").tap();
+    else await button("Step forward").click();
+    await p.waitForTimeout(160);
+    assert.ok(!beforeStep.equals(await ground.screenshot()), "Short press should move the view");
+    await button("Viewpoints").click();
+    await button("Go to Paseo").click();
+    await button("Paseo").waitFor();
+    await button("Aerial").click();
     await button("Reset view").click();
     await button("Labels").click();
     await button("Settings").click();
@@ -89,6 +102,29 @@ try {
     await button("Next view").waitFor({ timeout: 5000 });
     assert.equal(await button("Skip intro").count(), 0);
     await button("Exit tour").click();
+    await button("Start walking").click();
+    await button("Step forward").waitFor();
+    await p.waitForTimeout(150);
+    const bounds = await canvas.boundingBox();
+    console.log("walk canvas", bounds);
+    assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= p.viewportSize().height + 1);
+    const x = bounds.x + bounds.width / 2,
+      y = bounds.y + bounds.height * 0.77;
+    if (mobile) await p.touchscreen.tap(x, y);
+    else await p.mouse.click(x, y);
+    await button("Viewpoints").waitFor({ timeout: 3000 });
+    await p.waitForTimeout(1200);
+    await shot("walk");
+    await canvas.focus();
+    const beforeMove = await canvas.screenshot();
+    await p.keyboard.down("w");
+    await p.waitForTimeout(950);
+    await p.keyboard.up("w");
+    await shot("along");
+    assert.ok(!beforeMove.equals(await canvas.screenshot()), "Held movement should move the camera");
+    await button("Aerial").click();
+    await button("Zoom in").waitFor();
+    await button("Exit tour").click();
     assert.deepEqual(errors, []);
     await p.close();
   }
@@ -99,8 +135,9 @@ try {
       return type === "webgl2" ? null : get.call(this, type, ...args);
     };
   });
-  await page.goto(url, { waitUntil: "domcontentloaded" });
-  await page.getByText("Explore in 3D").click();
+  await page.goto(url, { waitUntil: "load" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.getByRole("button", { name: "Explore in 3D" }).click();
   await page.getByText("Retry 3D").waitFor();
   console.log("WebGL fallback passed");
 } finally {
