@@ -11,6 +11,9 @@ try {
     const mobile = width === 390;
     const p = await browser.newPage({ viewport: { width, height: mobile ? 844 : 900 }, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: 1 });
     const errors = [];
+    p.on("console", (msg) => {
+      if (/Shader Error|GL_INVALID|feedback loop|WebGL: INVALID/i.test(msg.text())) errors.push(msg.text());
+    });
     p.on("pageerror", (error) => errors.push(error.message));
     const button = (name) => p.getByRole("button", { name, exact: true });
     const shot = async (name) => {
@@ -27,10 +30,8 @@ try {
     await button("Skip intro").waitFor();
     const ready = Date.now() - start;
     // Count animation callbacks during the continuous fly-in, excluding setup and capture.
-    console.log({
-      width,
-      ready,
-      ...(await p.evaluate(async () => {
+    const measure = () =>
+      p.evaluate(async () => {
         const gl = document.querySelector("canvas").getContext("webgl2");
         const gpu = gl.getExtension("WEBGL_debug_renderer_info");
         const samples = [];
@@ -50,12 +51,26 @@ try {
           fps: Math.round((gaps.length * 10000) / (samples.at(-1) - samples[0])) / 10,
           p95ms: gaps[Math.floor(0.95 * gaps.length)],
         };
-      })),
-    });
+      });
+    console.log({ width, ready, stage: "intro", ...(await measure()) });
     await button("Skip intro").click();
     await shot("overview");
     await p.emulateMedia({ reducedMotion: "reduce" });
-    for (const name of ["frontage", "entrance", "corner", "paseo", "storefronts", "9984", "rear", "10050", "towers", "parking", "plan"]) {
+    for (const name of [
+      "frontage",
+      "entrance",
+      "corner",
+      "paseo",
+      "storefronts",
+      "9984",
+      "rear",
+      "10050",
+      "towers",
+      "curbside",
+      "rear-path",
+      "parking",
+      "plan",
+    ]) {
       await button("Next view").click();
       await shot(name);
     }
@@ -122,6 +137,24 @@ try {
     await p.keyboard.up("w");
     await shot("along");
     assert.ok(!beforeMove.equals(await canvas.screenshot()), "Held movement should move the camera");
+    await p.keyboard.down("w");
+    console.log({ width, stage: "walk", ...(await measure()) });
+    await p.keyboard.up("w");
+    await p.waitForTimeout(500);
+    await shot("passage");
+    await p.mouse.move(x, y - 130);
+    await p.mouse.down();
+    await p.mouse.move(x + width * 0.21, y - 130, { steps: 12 });
+    await p.mouse.up();
+    await p.waitForTimeout(390);
+    await shot("glass");
+    const still = await canvas.screenshot();
+    await p.waitForTimeout(200);
+    assert.ok(still.equals(await canvas.screenshot()), "Camera should settle after the drag");
+    await button("Viewpoints").click();
+    await button("Go to Curbside").click();
+    await p.waitForTimeout(800);
+    assert.equal(await canvas.evaluate((c) => getComputedStyle(c).opacity), "1");
     await button("Aerial").click();
     await button("Zoom in").waitFor();
     await button("Exit tour").click();

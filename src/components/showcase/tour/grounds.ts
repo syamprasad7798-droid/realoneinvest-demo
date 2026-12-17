@@ -1,3 +1,5 @@
+import { neighbourhood } from "./neighbourhood";
+import { parkingFleet } from "./vehicles";
 import * as T from "three";
 import { Model, surface } from "./geometry";
 import * as tex from "./textures";
@@ -149,64 +151,7 @@ export function grounds(m: Model, aerial: HTMLImageElement, lamps: T.MeshStandar
   box(metal, dark, 31.5, 1.4, 0, 13, 0.05, 0.05);
   box(metal, dark, 38, 1.4, -6.5, 0.05, 0.05, 13);
   // Parking is laid out by aisle to preserve the drives and crossings.
-  const body = surface({ metalness: 0.44, roughness: 0.24 });
-  const windshield = surface({ metalness: 0.7, roughness: 0.16 });
-  function vehicle(x: number, z: number, yaw: number) {
-    const color = [0xeeeae2, 0x353537, 0xb7b7ba, 0x253249, 0xf8f8f8, 0x752f27][Math.floor(random() * 6)];
-    const suv = random() > 0.55;
-    walls.push({ x0: x - 1.09, x1: x + 1.09, z0: z - 2.4, z1: z + 2.4 });
-    m.at([x, 0, z], yaw, () => {
-      floor(shadow, white, 0, 0, 3.6, 7, 0.062);
-      // Loft cross sections from tail to hood, with separate glazing and roof.
-      const profile = new T.Shape();
-      profile.moveTo(-0.92, 0.36);
-      profile.lineTo(-0.91, 0.8);
-      profile.lineTo(-0.78, 0.97);
-      profile.lineTo(0.78, 0.97);
-      profile.lineTo(0.91, 0.8);
-      profile.lineTo(0.92, 0.36);
-      profile.closePath();
-      const hull = new T.ExtrudeGeometry(profile, { depth: 4.19, bevelThickness: 0.14, bevelSize: 0.075, bevelSegments: 2 });
-      const g = new T.BufferGeometry().copy(hull);
-      g.setIndex(Array.from({ length: g.attributes.position.count }, (_, i) => i));
-      const hullPos = g.attributes.position;
-      for (let i = 0; i < hullPos.count; i++) {
-        const z = hullPos.getZ(i),
-          edge = Math.max(0, Math.abs(z - 2.09) - 1.3);
-        hullPos.setX(i, hullPos.getX(i) * (1 - 0.135 * edge ** 2));
-        hullPos.setY(i, hullPos.getY(i) - 0.12 * edge ** 2);
-      }
-      g.computeVertexNormals();
-      m.add(g, body, color, 0, 0, -2.095);
-      const h = suv ? 1.64 : 1.45;
-      const cab = new T.BoxGeometry(1.76, h - 1, 3.22);
-      const p = cab.attributes.position;
-      for (let i = 0; i < p.count; i++)
-        if (p.getY(i) > 0) {
-          p.setX(i, p.getX(i) * 0.82);
-          p.setZ(i, p.getZ(i) > 0 ? 0.65 : suv ? -1.46 : -1.05);
-        }
-      cab.computeVertexNormals();
-      m.add(cab, windshield, 0x263444, 0, h / 2 + 0.5, -0.24);
-      box(body, color, 0, h, -0.24 - (suv ? 0.4 : 0.2), 1.46, 0.067, suv ? 2.16 : 1.76);
-      for (const k of [-1, 1]) {
-        for (const end of [-1, 1]) {
-          m.add(new T.CylinderGeometry(0.34, 0.34, 0.24, 14), matte, 0x171819, 0.89 * k, 0.35, end * 1.4, 0, 0, Math.PI / 2);
-          m.add(new T.CylinderGeometry(0.214, 0.214, 0.25, 12), metal, 0x989996, 0.91 * k, 0.35, end * 1.4, 0, 0, Math.PI / 2);
-          box(metal, end === 1 ? 0xdee1e2 : 0x982124, k * 0.61, 0.742, end * 2.217, 0.45, 0.138, 0.069);
-        }
-        for (const e of [-1, 1]) {
-          for (let i = 0; i < 6; i++) box(metal, 0x4e5255, 1.044 * k, 0.35, 1.4 * e, 0.018, 0.36, 0.034, i * 0.524);
-          box(metal, 0x444447, k * 0.993, 0.74, e * 0.61, 0.025, 0.04, 0.18);
-        }
-        box(metal, dark, k * 0.986, 0.325, 0, 0.05, 0.11, 2.23);
-        box(body, color, k * 0.96, 1.1, 0.62, 0.22, 0.12, 0.18);
-        box(metal, dark, k * 0.815, (h + 1) / 2, -0.4, 0.066, h - 1, 0.11, 0, 0, k * 0.27);
-      }
-      box(matte, dark, 0, 0.6, 2.25, 0.79, 0.28, 0.03);
-      box(matte, 0xe2e0db, 0, 0.61, -2.25, 0.34, 0.16, 0.035);
-    });
-  }
+  const vehicle = parkingFleet(m, walls, shadow);
   for (const z of [7.45, 20, -28.5, -40.5, -67.5, -82.5, -114]) {
     const rear = [20, -28.5, -67.5, -114].includes(z);
     for (const k of [-1, 1]) {
@@ -222,8 +167,11 @@ export function grounds(m: Model, aerial: HTMLImageElement, lamps: T.MeshStandar
         } else if (!rear && (i === 4 || i === 6)) {
           floor(paint, 0x3175aa, cx, z + 2, 1.25, 1.22, 0.037);
           floor(access, white, cx, z + 2, 4, 1, 0.041);
-        } else if (random() < 0.23 && (z === 20 || z === -114 || (z === 7.45 && Math.abs(cx) > 24) || (z < 0 && Math.abs(cx) > 31)))
-          vehicle(cx, z, (rear ? Math.PI : 0) + (random() - 0.5) * 0.064);
+        } else if (
+          (z === 7.45 && k < 0 && (i === 0 || i === 1 || i === 3)) ||
+          (random() < 0.23 && (z === 20 || z === -114 || (z === 7.45 && Math.abs(cx) > 26) || (z < 0 && Math.abs(cx) > 31)))
+        )
+          vehicle(cx, z, ((z === 7.45 ? i % 2 === 1 : rear) ? Math.PI : 0) + (random() - 0.5) * 0.064);
       }
       floor(paint, 0x9b4039, k * (begin + count * 1.39), z + (rear ? -2.86 : 2.86), count * 2.78, 0.106, 0.03);
     }
@@ -240,10 +188,21 @@ export function grounds(m: Model, aerial: HTMLImageElement, lamps: T.MeshStandar
       bed(x, z, 5, 2, 0.07);
     }
   }
+  // Guards for the street lights and tree wells beside the storefronts.
+  for (const x of [-49, -23, 30, 55]) {
+    walls.push({ x0: x - 0.4, x1: x + 0.4, z0: 23.6, z1: 24.4 });
+    pole(slab, 0xb3aba4, x, 0.38, 24, 0.27, 0.76);
+  }
+  for (const k of [-1, 1])
+    for (const offset of [13, 22, 31]) {
+      const x = k * offset;
+      walls.push({ x0: x - 0.73, x1: x + 0.73, z0: 2.24, z1: 3.71 });
+    }
   // Masonry boundary and residential backdrop. The skyline is sampled from RealOne's drone frame.
   const fence = surface({ map: tex.brick() }, [1.5, 0.85]);
   box(fence, white, 0, 1.42, -127, 141, 2.84, 0.32);
   box(fence, white, 62, 1.42, -52, 0.34, 2.84, 155);
+  neighbourhood(m);
   // A cylindrical skirt avoids seams between the distant streets. Keep
   // the photo above the ground plane, below the horizon in the skyline.
   const panorama = tex.sample(aerial, 0, 81, 1600, 188);
@@ -253,12 +212,13 @@ export function grounds(m: Model, aerial: HTMLImageElement, lamps: T.MeshStandar
   const ring = new T.Mesh(new T.CylinderGeometry(178, 145, 22, 128, 1, true, Math.PI * 0.75), skyline);
   ring.position.set(0, 10, -30);
   m.root.add(ring);
-  for (let i = 0; i < 92; i++) {
+  for (let i = 0; i < 56; i++) {
     const x = random() * 255 - 134;
-    plant(x, -128 - random() * 2, 3 + random() * 5, 0, i % 3);
-    plant(64 + random() * 61, -128 + random() * 200, 4 + random() * 5, 0, i % 3);
+    if (Math.abs(x) > 5) plant(x, -128 - random() * 2, 2 + random() * 4, 0, i % 3);
+    plant(64 + random() * 2, -128 + random() * 200, 2 + random() * 5, 0, i % 3);
   }
   floor(soil, 0x987957, -97, -49, 69, 143, -0.025);
+  for (let i = -5; i <= 5; i++) plant(i * 1.42, -124, 1.5 + random() * 0.95, 0.03, 0);
   for (let i = 0; i < 60; i++) plant(-145 + random() * 24, random() * 325 - 183, 4 + random() * 10, 0, i % 3);
   const sky = new T.MeshBasicMaterial({ map: tex.sky(aerial), fog: false, side: T.BackSide, toneMapped: false });
   const dome = new T.Mesh(new T.SphereGeometry(570, 64, 40), sky);

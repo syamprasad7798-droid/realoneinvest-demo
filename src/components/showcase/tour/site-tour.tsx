@@ -318,7 +318,8 @@ export function SiteTour({ property: p }: { property: Property }) {
                 </select>
               </label>
               <p>
-                In Walk, drag to look around. Tap clear ground to move there, or hold the arrows or WASD. In Aerial, drag to orbit and pinch or scroll to zoom.
+                In Walk, drag to look around. Tap the chevron or clear ground to move. Hold the arrows or WASD to walk, and use the mouse wheel for small steps.
+                In Aerial, drag to orbit and pinch or scroll to zoom.
               </p>
               <button
                 onClick={() => {
@@ -383,7 +384,7 @@ export function SiteTour({ property: p }: { property: Property }) {
             </div>
           )}
           <div className={styles.bottom} aria-live="polite">
-            {walking && !intro && !compare && !auto && !free && !menu && <p className={styles.hint}>Drag to look · Tap the ground or hold an arrow</p>}
+            {walking && !intro && !compare && !auto && !free && !menu && <p className={styles.hint}>Drag to look · Tap clear ground to move</p>}
             {!intro && !free && !compare && (!walking || auto) && <p className="mb-4 max-w-lg text-center text-sm max-sm:px-5 max-sm:text-xs">{view.detail}</p>}
             <div className={styles.group}>
               {intro ? (

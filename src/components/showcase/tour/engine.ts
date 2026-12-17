@@ -1,3 +1,4 @@
+import { storefrontReflections } from "./reflections";
 import { walkingControls } from "./walking";
 import * as T from "three";
 import type { Property, Site } from "./site-types";
@@ -39,12 +40,22 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   probe.update(renderer, scene);
   renderer.shadowMap.needsUpdate = true;
   scene.environment = env.texture;
+  const finishes: T.MeshStandardMaterial[] = [];
+  site.root.traverse((obj) => {
+    if (obj instanceof T.Mesh && obj.material.userData.clearFinish) {
+      obj.material.envMap = env.texture;
+      obj.material.envMapIntensity = 1.6;
+      finishes.push(obj.material);
+    }
+  });
   // Give glazing its own reflection strength independent of the diffuse fill.
   for (const mat of site.glass) {
     mat.envMap = env.texture;
     mat.envMapIntensity = 0.94;
   }
   scene.environmentIntensity = 0.33;
+  const reflections = storefrontReflections(renderer, scene, site);
+  let mirrorSize = 0;
   const media = matchMedia("(prefers-reduced-motion: reduce)");
   const abort = new AbortController();
   const { signal } = abort;
@@ -71,7 +82,6 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   const walking = walkingControls(canvas, camera, aim, scene, bound, site.walls, signal, () => walk, interrupt, invalidate);
   function draw(time: number) {
     frame = 0;
-    walking.tick(time);
     if (flight) {
       flight(time);
       if (time - previous > 38 && time - previous < 400 && ++slow > 9 && ratio > 0.8) {
@@ -81,6 +91,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
       }
       previous = time;
     }
+    if (!flight) walking.tick(time);
     // Keep the distant horizon above the ground, fading it out near vertical.
     const pitch = (eye.y - aim.y) / eye.distanceTo(aim);
     site.skyline.opacity = 1 - clamp((pitch - 0.83) / 0.14, 0, 1);
@@ -89,6 +100,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
     site.skyline.visible = site.skyline.opacity > 0;
     camera.lookAt(aim);
     camera.updateProjectionMatrix();
+    reflections.update(camera, mirrorSize);
     renderer.render(scene, camera);
     for (const pin of pins) {
       const anchor = property.views[Number(pin.dataset.pin)].pin!;
@@ -112,6 +124,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   }
   function preset(value: Quality) {
     const [dpr, shadow] = presets[value];
+    mirrorSize = { Mobile: 384, Balanced: 512, High: 832, Ultra: 1280 }[value];
     ratio = Math.min(window.devicePixelRatio, dpr);
     renderer.setPixelRatio(ratio);
     sun.shadow.mapSize.setScalar(Math.min(shadow, renderer.capabilities.maxTextureSize));
@@ -135,12 +148,38 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
       mat.emissiveIntensity = late ? 1.18 : 0;
       mat.envMapIntensity = late ? 0.18 : 0.94;
     });
+    finishes.forEach((mat) => (mat.envMapIntensity = late ? 0.26 : 1.6));
     site.lamps.emissiveIntensity = late ? 4 : 0;
     site.spill.visible = late;
     renderer.shadowMap.needsUpdate = true;
     invalidate();
   }
+  // Cross-fade distant ground viewpoints while keeping the destination
+  // interactive. Snapshot once, then let the compositor fade the previous frame.
+  let overlay: HTMLCanvasElement | undefined;
+  function clearOverlay() {
+    overlay?.remove();
+    overlay = undefined;
+  }
+  function dissolve() {
+    const layer = document.createElement("canvas");
+    layer.width = canvas.width;
+    layer.height = canvas.height;
+    const copy = layer.getContext("2d");
+    if (!copy) return;
+    renderer.render(scene, camera);
+    copy.drawImage(canvas, 0, 0);
+    layer.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none";
+    layer.ariaHidden = "true";
+    el.append(layer);
+    overlay = layer;
+    const fade = layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 390, easing: "ease-in-out", fill: "forwards" });
+    fade.onfinish = () => {
+      if (overlay === layer) clearOverlay();
+    };
+  }
   function go(id: number, instant = false, intro = false) {
+    clearOverlay();
     walking.clear();
     const v = property.views[id];
     index = id;
@@ -184,7 +223,10 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
         const hit = ray.intersectBox(box, new T.Vector3());
         return hit && hit.distanceTo(from) < dest.distanceTo(from);
       });
-    const duration = intro ? 7800 : crossing ? 3100 : 2100;
+    const onFoot = walk && v.walk && from.y < 3;
+    const distance = from.distanceTo(dest);
+    const jump = onFoot && (crossing || distance > 14);
+    const duration = intro ? 7800 : onFoot ? Math.min(1300, 450 + distance * 78) : crossing ? 3100 : 2100;
     let start = -1;
     walk = !!v.walk;
     const finish = () => {
@@ -195,7 +237,10 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
       hooks.view(id, false);
     };
     if (instant || media.matches) finish();
-    else {
+    else if (jump) {
+      dissolve();
+      finish();
+    } else {
       hooks.view(id, intro);
       flight = (time) => {
         if (start === -1) start = time;
@@ -224,6 +269,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   }
   function interrupt() {
     if (free) return;
+    clearOverlay();
     if (flight && walk) {
       // If a visitor starts walking during descent, finish at the safe landing.
       go(index, true);
@@ -251,15 +297,11 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
     }
   }
   function input(dx: number, dy: number, scale = 1, pan = false) {
-    if (walk && scale !== 1) walking.clear();
     interrupt();
     if (pan) translate(dx, dy);
     else if (walk) {
-      turn.setFromVector3(direction.subVectors(aim, eye));
-      turn.theta -= dx;
-      turn.phi = clamp(turn.phi - dy, 0.27, 2.65);
-      aim.setFromSpherical(turn).add(eye);
-      if (scale !== 1) translate(0, clamp(6 * (1 - scale), -0.7, 0.7));
+      if (dx || dy) walking.pan(dx, dy);
+      if (scale !== 1) walking.wheel(clamp(5 * (1 - scale), -0.58, 0.58));
     } else {
       turn.setFromVector3(direction.subVectors(eye, aim));
       turn.theta -= dx;
@@ -310,8 +352,11 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
       if (other) {
         input(0, 0, prev.distanceTo(other) / Math.max(1, pos.distanceTo(other)));
         input(-dx * 0.025, dy * 0.025, 1, true);
-      } else if (e.buttons === 2 || e.shiftKey) input(-dx * 0.065, dy * 0.065, 1, true);
-      else input(dx * 0.004, dy * 0.004);
+      } else if (e.buttons === 2 || e.shiftKey) input(-dx * 0.025, dy * 0.025, 1, true);
+      else if (walk) {
+        const radians = (2 * Math.tan(T.MathUtils.degToRad(camera.fov / 2))) / height;
+        input(dx * radians, dy * radians);
+      } else input(dx * 0.004, dy * 0.004);
       prev.copy(pos);
     },
     { signal },
@@ -354,7 +399,11 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   media.addEventListener(
     "change",
     () => {
-      if (media.matches && flight) go(index, true);
+      if (media.matches) {
+        clearOverlay();
+        walking.clear();
+        if (flight) go(index, true);
+      }
     },
     { signal },
   );
@@ -377,8 +426,10 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
       abort.abort();
       observer.disconnect();
       cancelAnimationFrame(frame);
+      clearOverlay();
       canvas.remove();
       sun.shadow.dispose();
+      reflections.dispose();
       env.dispose();
       disposeSite(site);
       renderer.dispose();

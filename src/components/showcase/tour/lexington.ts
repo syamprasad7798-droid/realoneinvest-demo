@@ -101,6 +101,23 @@ export const lexington: Property = {
       detail: "Three brick towers face the drive aisle at the back of the plaza.",
     },
     {
+      name: "Curbside",
+      walk: true,
+      eye: [-4.2, 1.63, 13.5],
+      aim: [-10.3, 1.33, 7.55],
+      fov: 53,
+      detail: "Street-level view along the front parking row. Vehicles and parking positions are illustrative.",
+    },
+    {
+      name: "Rear path",
+      photo: "rear-path",
+      walk: true,
+      eye: [0, 1.74, -94],
+      aim: [0, 2.62, -109],
+      fov: 59,
+      detail: "The rear passage looks toward the boundary wall and neighboring roofs.",
+    },
+    {
       name: "Parking",
       eye: [70, 34, 1],
       aim: [9, 2, -45],

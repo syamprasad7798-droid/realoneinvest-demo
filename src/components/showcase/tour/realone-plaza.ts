@@ -52,6 +52,9 @@ export async function buildRealonePlaza(path: string): Promise<Site> {
     tex.sample(entrance, 1356, 575, 197, 415),
     tex.sample(entrance, 1321, 177, 189, 243),
   ].map((map) => surface({ map, metalness: 0.15, roughness: 0.1, envMapIntensity: 0.94, emissiveIntensity: 0, emissiveMap: map }));
+  // Broad, soft contact shading remains visible on the shaded walkways.
+  const shade = new T.MeshBasicMaterial({ map: tex.contact(), transparent: true, depthWrite: false, vertexColors: true, opacity: 0.69 });
+  shade.userData.shadow = false;
   const address = (x: number, y: number, z: number, name: string) => {
     const mat = surface({ map: tex.sign(name), alphaTest: 0.35 });
     sheet(mat, dark, x, y, z, 2.25, 0.55);
@@ -86,7 +89,13 @@ export async function buildRealonePlaza(path: string): Promise<Site> {
     }
   }
   function canopy(x: number, z: number, w: number, red: boolean, silver = false) {
+    sheet(shade, white, x, 3.27, z + 0.022, w * 1.39, 1.32);
     if (red) {
+      for (let i = -w / 2 + 0.08; i < w / 2; i += 0.92) {
+        box(metal, dark, x + i, 3.298, z + 0.47, 0.047, 0.05, 0.93);
+        box(metal, dark, x + i, 3.72, z + 0.019, 0.043, 0.889, 0.047);
+        box(metal, dark, x + i, 3.695, z + 0.435, 0.038, 0.048, 1.18, 0.69);
+      }
       box(metal, 0x82242b, x, 3.73, z + 0.45, w, 0.085, 1.21, 0.69);
       for (let i = -w / 2; i <= w / 2; i += 0.28) box(metal, 0x60171a, x + i, 3.78, z + 0.49, 0.029, 0.035, 1.2, 0.69);
       box(metal, 0x501419, x, 3.31, z + 0.92, w, 0.12, 0.07);
@@ -143,23 +152,47 @@ export async function buildRealonePlaza(path: string): Promise<Site> {
         if (!side) for (let i = 0; i < 3; i++) box(stucco, 0xc4ae94, mid, h - 0.09 - i * 0.18, 0.03, width, 0.16, 0.09);
         if ((run === "RbB" && side === 1) || (run === "bC" && side === 0)) continue;
         model.at([side * width, 0, -depth / 2], side ? Math.PI / 2 : -Math.PI / 2, () => {
+          for (let i = 0; i < 3; i++) box(stucco, 0xd8cbb9, 0, h - 0.09 - i * 0.18, 0.032, depth, 0.16, 0.089);
+          for (let i = -depth / 2 + 2.8; i < depth / 2; i += 4.5) {
+            box(stucco, 0xcac0af, i, 2.75, 0.003, 0.014, 5.5, 0.017);
+          }
           const towerSide = run[side ? run.length - 1 : 0] !== "b";
           if (towerSide) {
             if (depth > 13) bay((side ? 1 : -1) * depth * 0.31, 0, depth * 0.29, front === -90);
             if (front === 0) {
+              box(brick, white, 0, 0.655, 0.019, depth, 1.31, 0.028);
+              box(metal, 0x817268, 0, 1.324, 0.043, depth, 0.043, 0.066);
               const dir = side ? 1 : -1;
               for (const dx of [-0.66, 0, 0.66]) {
                 const pos = dir * 3 + dx;
                 pole(metal, 0x79787b, pos, 0.88, 0.31, 0.036, 1.46);
                 box(metal, 0x807e79, pos, 1.4, 0.32, 0.45, 0.53, 0.28);
                 pole(metal, 0x898c8a, pos, 1.74, 0.32, 0.055, 0.18);
-                box(metal, dark, pos, 1.47, 0.47, 0.25, 0.13, 0.02);
+                sheet(shade, white, pos, 1.25, 0.075, 1.45, 1.74);
+                box(metal, 0x514f4e, pos, 1.42, 0.474, 0.423, 0.48, 0.027);
+                box(metal, 0x8b8882, pos, 1.42, 0.496, 0.402, 0.459, 0.021);
+                model.add(new T.CylinderGeometry(0.099, 0.105, 0.081, 18), metal, 0x575456, pos, 1.49, 0.54, Math.PI / 2);
+                model.add(new T.CylinderGeometry(0.079, 0.08, 0.01, 18), matte, 0xd1cdbc, pos, 1.49, 0.586, Math.PI / 2);
+                box(metal, dark, pos, 1.49, 0.594, 0.09, 0.026, 0.009);
+                for (let j = 0; j < 4; j++) box(metal, 0x565555, pos, 1.255 + j * 0.029, 0.51, 0.26, 0.008, 0.014);
               }
               box(metal, 0x8c8c8c, dir * 3, 0.77, 0.33, 2.04, 0.063, 0.076);
               const offset = (side ? 1 : -1) * depth * -0.046;
               bay(offset, 0, depth * 0.235);
             }
-          } else for (const k of [-1, 1]) bay(k * depth * 0.21, 0, depth * 0.34);
+          } else {
+            if (front === -90 && side === 1) {
+              box(brick, white, 0, 0.66, 0.018, depth, 1.32, 0.03);
+              box(metal, 0x716662, 0, 1.33, 0.04, depth, 0.055, 0.083);
+              bay(-depth * 0.21, 0, depth * 0.34, true);
+              bay(depth * 0.21, 0, depth * 0.34, true);
+              for (const dx of [-0.4, 0.4]) {
+                pole(metal, 0x6c6a67, dx, 1.35, 0.16, 0.045, 2.37);
+                box(metal, 0x888880, dx, 1.55, 0.21, 0.59, 0.83, 0.21);
+                box(metal, dark, dx, 1.76, 0.32, 0.13, 0.09, 0.019);
+              }
+            } else for (const k of [-1, 1]) bay(k * depth * 0.21, 0, depth * 0.34);
+          }
         });
       }
       // The far elevations of 10030 and 9984 have single doors and
