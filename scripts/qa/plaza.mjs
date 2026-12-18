@@ -22,13 +22,8 @@ try {
       await p.waitForTimeout(320);
       await p.screenshot({ path: out + "/" + name + "-" + width + ".jpg", quality: 94 });
     };
-    await p.goto(original, { waitUntil: "domcontentloaded" });
-    if (north) {
-      await p.getByRole("link", { name: "Phases 2 & 3", exact: true }).click();
-      await p.waitForURL(url);
-      await p.getByRole("link", { name: "Phase 1", exact: true }).waitFor();
-      assert.equal(await p.locator("#photos:visible li").count(), 6);
-    }
+    await p.goto(url, { waitUntil: "load" });
+    assert.equal(await p.locator("#photos:visible li").count(), 15);
     await p.locator("h1:visible").waitFor();
     await p.evaluate(() => document.fonts.ready);
     assert.equal(await p.locator("canvas").count(), 0);
@@ -64,6 +59,11 @@ try {
     await button("Skip intro").click();
     await shot("overview");
     await p.emulateMedia({ reducedMotion: "reduce" });
+    if (north) {
+      await button("Overview").click();
+      await button("Go to North aerial").click();
+      await shot("north-overview");
+    }
     for (const name of north
       ? [
           "frontage",
@@ -94,7 +94,10 @@ try {
       }
     }
     await button("Reset view").click();
-    if (!north) await button("Labels").click();
+    if (north) {
+      await button("Overview").click();
+      await button("Go to North aerial").click();
+    }
     await shot("labels");
     await button(north ? "Phase 2" : "Corner tower").click();
     await button("Walk").click();
@@ -176,15 +179,34 @@ try {
     assert.equal(await canvas.evaluate((c) => getComputedStyle(c).opacity), "1");
     await button("Aerial").click();
     await button("Zoom in").waitFor();
-    if (north) {
-      await button("Overview").click();
-      await p.getByRole("link", { name: "Explore Phase 1" }).click();
-      await p.waitForURL(original);
-      await p.getByRole("link", { name: "Phases 2 & 3", exact: true }).click();
-      await p.waitForURL(url);
-      await button("Start walking").waitFor();
-      assert.equal(await canvas.count(), 0);
-    } else await button("Exit tour").click();
+    await p.emulateMedia({ reducedMotion: "reduce" });
+    await button("All phases").click();
+    const originalCanvas = await canvas.elementHandle();
+    await shot("all-phases");
+    for (const name of ["Phase 1", "Phase 2", "Phase 3"]) {
+      await button(name).waitFor();
+    }
+    await button("Phase 1").click();
+    for (const number of [2, 3, 1]) {
+      await button("Walk to Phase " + number).click();
+      await button("Phase " + number).waitFor();
+      assert.equal(p.url(), url);
+      assert.ok(await originalCanvas.evaluate((el) => el === document.querySelector("canvas")));
+    }
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+    await button("Walk to Phase 2").click();
+    await button("Stop walking").waitFor({ timeout: 3000 });
+    await button("Slow pace").click();
+    assert.equal(await button("Slow pace").getAttribute("aria-pressed"), "true");
+    await p.waitForTimeout(1400);
+    await button("Stop walking").click();
+    await button("Walk to Phase 2").waitFor();
+    await button("Walk to Phase 2").click();
+    await p.waitForTimeout(800);
+    await canvas.press("w");
+    await button("Walk to Phase 2").waitFor();
+    await button("Exit tour").click();
+    assert.equal(await canvas.count(), 0);
     assert.deepEqual(errors, []);
     await p.close();
   }

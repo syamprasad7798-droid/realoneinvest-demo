@@ -6,7 +6,7 @@ Use Node 24 (tested with 24.24.0) and npm. Run `npm ci`, then `npm run dev -- --
 
 Choose **Explore in 3D**. Drag or touch to take over the 7.8-second flight. On subsequent visits, or with reduced motion enabled, the experience opens directly on the overview. The settings menu replays the introduction. Open the current view name to choose a camera. The camera button pairs a calibrated-by-eye perspective with a historical photograph. Framing differs, especially in portrait. Use the pin control for clickable locations, the play control for a guided sequence, and the circular arrow to reset.
 
-Choose **Start walking** to begin at the entrance between 10010 and 9964. In the tour, **Walk** returns to this entrance and **Aerial** returns to the overview. Drag to look around and tap the chevron or clear pavement. A tap moves up to 12 model metres in about a second. The camera keeps its heading unless you turn it. A second tap retargets the walk. The mouse wheel moves a short distance. Movement stops on blur, Escape or loss of visibility. Nearby ground views glide between positions when there is clearance. Longer or obstructed viewpoint changes crossfade at eye level. Reduced motion skips automated camera travel. Tap the lower-left arrows for a short step or hold them to keep moving. With the scene focused, WASD moves, up and down walk, left and right turn, and Home resets. In the aerial view drag to orbit, pinch or scroll to zoom and Shift-drag or use two fingers to pan. Select a named viewpoint to restore photo comparison after moving freely. Use the X to exit the tour and release graphics resources. Without WebGL 2 users keep the aerial and gallery.
+Choose **Start walking** to begin at the entrance between 10010 and 9964. In the tour, **Walk** enters the local frontage and **Aerial** returns to its overview. **All phases** shows the three destinations and the dotted route along Coit Road. Drag to look around and tap the chevron or clear pavement. A tap moves up to 12 model metres in about a second. The camera keeps its heading unless you turn it. A second tap retargets the walk. The mouse wheel moves a short distance. Movement stops on blur, Escape or loss of visibility. Nearby ground views glide between positions when there is clearance. Longer or obstructed changes between individual photographic viewpoints crossfade at eye level. The three phase destinations use continuous movement during a walk. Reduced motion skips automated camera travel. Tap the lower-left arrows for a short step or hold them to keep moving. With the scene focused, WASD moves, up and down walk, left and right turn, and Home resets. In the aerial view drag to orbit, pinch or scroll to zoom and Shift-drag or use two fingers to pan. Select a named viewpoint to restore photo comparison after moving freely. Use the X to exit the tour and release graphics resources. Without WebGL 2 users keep the aerial and gallery.
 
 ## Scope and sources
 
@@ -75,7 +75,15 @@ Nearby glass uses single-bounce reflections. Changes in the two selected reflect
 
 ## Lexington Phases 2 and 3 · 18 December 2026
 
-Open [Phases 2 and 3](http://127.0.0.1:3173/showcase/realone-plaza/phases-2-3) after starting the local server on port 3173. The original route retains the earlier plaza and links to this companion site. Switch sites on the cover or from the viewpoints menu. To walk straight to either new frontage, select the Phase 2 or Phase 3 pin on the overview. **Start walking** faces the central drive. The 16 viewpoints include six comparisons. The gallery links to the full reference images even when WebGL is unavailable.
+Both [the main address](http://127.0.0.1:3173/showcase/realone-plaza) and [the earlier Phases 2 and 3 link](http://127.0.0.1:3173/showcase/realone-plaza/phases-2-3) show the complete three-phase experience. Start the built server on port 3173 for these links. All 15 gallery images remain available without WebGL.
+
+### Walking the entire frontage
+
+Select **Start walking** at Phase 1. Under **Walk to**, select **2** to follow the front aisle out to the sidewalk, pass the Phase 3 frontage and stop facing 10402. Select **3** to walk back across the central drive. Choose **1** to reverse the route. **Slow** toggles a walking pace of about 1.8 model units per second. The default pace accelerates on long straight sections to shorten the trip. **Stop**, drag, tap, use the arrow pad or press a movement key to take over at the current position. A device requesting reduced motion goes directly to the selected destination. Free walking, including taps and keyboard controls, remains available across the whole frontage. The play button still runs the separate sequence of photographic viewpoints.
+
+The builder loads both layouts into one Three.js scene. Each site retains its own material batches for frustum culling. The northern site is translated with the same offset for vertices, lights, barriers, viewpoints, reflection planes and pins. Both areas use one camera, a common Coit Road, one sky and a shared set of collision rectangles. The component stays mounted when crossing between phases. The route follows the sidewalk anchors in `lexington.ts`. `walk-route.ts` checks each segment for obstructions, searches a half-unit grid when needed, rounds clear corners and rotates toward the destination. The dotted overview shows the main route and omits local detours.
+
+The photographs show an intervening parcel. Its width and landscape, the two sidewalk approaches, street furniture, background buildings and the alignment of the drives are approximations informed by the aerials and brochure page 5. The 300-unit drive separation is a modeling choice. This visualization does not establish a pedestrian right of way or provide real-world walking directions.
 
 ### Evidence and interpretation
 
@@ -92,15 +100,22 @@ RealOne supplied six aerial images in the combined “Phase 2 & 3” marketing f
 
 The northern four footprints match the orientation of the [Phase 2 preliminary plan](../public/media/2025/12/phase-2-map.png-2023-04-27-05-03-55-9279.png) rotated to put Coit along the bottom. The five southern footprints match the arrangement on page 6 of the [combined brochure](../public/media/2026/01/Laxington_Phase_broucher.pdf) after the same rotation. The phase names are wayfinding aids. The photographs take precedence over the early plans. No legal boundary, surveyed distance, current occupancy or completion date is implied.
 
-The two scenes load independently. The later site uses a separate footprint list, grounds, camera path, parking and collision layout. Both scenes reuse the same facade components, glass samples, residential house builder, vehicle meshes and lighting. The combined folder contains only aerials. Ground details, side and rear treatments, glazing reflections, plantings, vehicles and the surrounding neighborhood are illustrative. Temporary construction machinery has been omitted. The two sites do not share a continuous walking surface.
+The northern site uses a separate footprint list, grounds, parking and collision layout. Both sites reuse the same facade components, glass samples, residential house builder, vehicle meshes and lighting. The combined folder contains only aerials. Ground details, side and rear treatments, glazing reflections, plantings, vehicles and the surrounding neighborhood are illustrative. Temporary construction machinery has been omitted.
 
-Run both suites against the same built server. The second checks travel between routes in both directions.
+Run both suites against the same built server. The second starts at the previously shared address and checks the northern viewpoints. Both suites verify continuous canvas identity, stop and resume controls, and reduced motion.
 
 ```sh
+node scripts/qa/plaza-motion.mjs
 BASE=http://127.0.0.1:3173 CHANNEL=chrome node scripts/qa/plaza.mjs
 BASE=http://127.0.0.1:3173 CHANNEL=chrome PLAZA=north node scripts/qa/plaza.mjs
 ```
 
-### Phases 2 and 3 browser measurements
+### Historical measurements before connecting the phases
 
 In the 18 December local production run on an Apple M1, Chrome with ANGLE Metal reported 58.4 animation callbacks per second during the desktop intro and 60 while walking at 1440 × 900. At 390 × 844 with touch emulation the corresponding numbers were 60 and 59.8. The launch click to skip control took 1,044 ms and 919 ms respectively. These five-second samples use device scale 1 and do not measure physical phone performance. Measurements preceded a final adjustment to keep pin labels inside the viewport.
+
+### Connected tour verification
+
+In local Chrome on an Apple M1 using the optimized build, launch to the skip control took 1,316 ms at 1440 × 900 and 1,237 ms at 390 × 844 with touch emulation. Five-second samples recorded 60 animation callbacks per second while walking at each size. The 95th-percentile intervals were 16.8 ms and 16.7 ms respectively. The mobile result is an emulation on the Mac. Neither measurement demonstrates physical phone frame rates.
+
+The desktop and touch walkthrough checks traveled from Phase 1 to 2, then to 3, at normal motion settings. The first leg took about 36 seconds at the default pace. A separate simulation sampled the camera at 30 Hz against the generated collision rectangles. All 63 routes from 21 walking viewpoints to the three phase entrances completed without entering an obstacle. The browser checks also cover stopping, taking over with the keyboard and changing pace.

@@ -57,6 +57,7 @@ export function walkingControls(
   active: () => boolean,
   takeOver: () => void,
   redraw: () => void,
+  stopRoute?: () => void,
 ) {
   const eye = camera.position,
     forward = new T.Vector3(),
@@ -85,6 +86,7 @@ export function walkingControls(
   let tap: T.Vector2 | null = null;
   const cursor = new T.Vector2();
   function clear() {
+    stopRoute?.();
     held.clear();
     turns.clear();
     turn.set(0, 0);
@@ -245,6 +247,7 @@ export function walkingControls(
     "pointerdown",
     (e) => {
       if (!active()) return;
+      stopRoute?.();
       hover = false;
       tap = null;
       if (!held.size && e.isPrimary && e.button === 0 && !e.shiftKey) tap = new T.Vector2(e.clientX, e.clientY);

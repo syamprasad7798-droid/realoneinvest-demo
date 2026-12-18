@@ -1,3 +1,4 @@
+import { followWalk, planWalk } from "./walk-route";
 import { storefrontReflections } from "./reflections";
 import { walkingControls } from "./walking";
 import * as T from "three";
@@ -11,7 +12,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   }
   const renderer = new T.WebGLRenderer({ canvas, context, antialias: true });
   const scene = new T.Scene(),
-    camera = new T.PerspectiveCamera(38, 1, 0.12, 1150);
+    camera = new T.PerspectiveCamera(38, 1, 0.12, 1720);
 
   el.append(canvas);
   renderer.toneMapping = T.AgXToneMapping;
@@ -20,11 +21,12 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   renderer.shadowMap.type = T.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
   const sun = new T.DirectionalLight(0xfff3db, 5.35);
-  sun.target.position.set(0, 0, -41);
+  const centre = (property.bounds.x0 + property.bounds.x1) / 2;
+  sun.target.position.set(centre, 0, -41);
   sun.position.set(...property.sun).add(sun.target.position);
   sun.castShadow = true;
   const extent = Math.max(115, (property.bounds.x1 - property.bounds.x0) / 2 + 32);
-  Object.assign(sun.shadow.camera, { left: -extent, right: extent, top: extent, bottom: -extent, near: 1, far: 420 });
+  Object.assign(sun.shadow.camera, { left: -extent, right: extent, top: extent, bottom: -extent, near: 1, far: 620 });
   sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.mapSize.setScalar(2048);
   sun.shadow.normalBias = 0.028;
@@ -75,13 +77,25 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   let flight: ((time: number) => void) | null = null;
   const pointers = new Map<number, T.Vector2>();
   const pins = Array.from(el.parentElement!.querySelectorAll<HTMLElement>("[data-pin]"));
+  const line = el.parentElement!.querySelector<SVGPolylineElement>("[data-route]");
+  const phasePoints = property.views.filter((v) => v.phase);
+  const routePoints = [...phasePoints.map((v) => [v.eye[0], v.eye[2]]), ...(property.route ?? [])].sort((a, b) => a[0] - b[0]);
   const direction = new T.Vector3();
   const point = new T.Vector3();
   const bound = property.bounds;
   let ratio = 1,
     slow = 0,
     previous = 0;
-  const walking = walkingControls(canvas, camera, aim, scene, bound, site.walls, signal, () => walk, interrupt, invalidate);
+  let journey: ((now: number) => void) | null = null;
+  let lastArea = "",
+    slowPace = false;
+  function stopWalk() {
+    if (!journey) return;
+    journey = null;
+    hooks.route(null);
+    invalidate();
+  }
+  const walking = walkingControls(canvas, camera, aim, scene, bound, site.walls, signal, () => walk, interrupt, invalidate, stopWalk);
   function draw(time: number) {
     frame = 0;
     if (flight) {
@@ -93,28 +107,56 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
       }
       previous = time;
     }
-    if (!flight) walking.tick(time);
+    if (journey) journey(time);
+    else if (!flight) walking.tick(time);
+    if (walk && !flight && property.route) {
+      const entrance = property.views.find((v) => v.phase === 2)?.origin ?? 0;
+      const area = eye.x >= -61 ? "Phase 1" : eye.x > entrance + 117 ? "Coit Road" : eye.x < entrance ? "Phase 2" : "Phase 3";
+      if (area !== lastArea) {
+        lastArea = area;
+        hooks.area(area);
+      }
+    }
     // Keep the distant horizon above the ground, fading it out near vertical.
     const pitch = (eye.y - aim.y) / eye.distanceTo(aim);
     // Long camera distances on a portrait plan should not wash out the site.
     fog.density = 0.00245 / Math.max(1, eye.y / 140);
     site.skyline.opacity = 1 - clamp((pitch - 0.83) / 0.14, 0, 1);
     site.ring.scale.y = 0.34 + 0.66 * T.MathUtils.smoothstep(eye.y, 2, 23) + Math.max(0, eye.y - 23) * 0.014;
-    site.ring.position.y = 11 * site.ring.scale.y - 1;
-    site.skyline.visible = site.skyline.opacity > 0;
+    site.ring.position.y = 16 * site.ring.scale.y - 1;
+    site.skyline.visible = site.skyline.opacity > 0 && eye.y < 220;
     camera.lookAt(aim);
     camera.updateProjectionMatrix();
     reflections.update(camera, mirrorSize);
     renderer.render(scene, camera);
+    const wide = property.views[index].wide;
+    if (line) {
+      let visible = wide && !flight && !walk;
+      if (visible) {
+        const positions = routePoints.map(([x, z]) => {
+          point.set(x, 0.24, z).project(camera);
+          if (Math.abs(point.x) > 1 || Math.abs(point.y) > 1 || Math.abs(point.z) > 1) visible = false;
+          return ((point.x + 1) * width) / 2 + "," + ((1 - point.y) * height) / 2;
+        });
+        line.setAttribute("points", positions.join(" "));
+      }
+      line.style.display = visible ? "" : "none";
+    }
     for (const pin of pins) {
-      const anchor = property.views[Number(pin.dataset.pin)].pin!;
+      const v = property.views[Number(pin.dataset.pin)];
+      const anchor = v.pin!;
+
+      if ((wide && !v.phase) || (!wide && v.phase === 1)) {
+        pin.hidden = true;
+        continue;
+      }
       point.set(...anchor).project(camera);
       pin.hidden = walk || !!flight || point.z > 1 || point.z < 0 || Math.abs(point.x) > 0.91 || Math.abs(point.y) > 0.72;
       // Leave room for the entire touch target along narrow portrait edges.
       pin.style.left = clamp(((point.x + 1) * width) / 2, 56, width - 56) + "px";
       pin.style.top = (1 - point.y) * 50 + "%";
     }
-    if (flight) invalidate();
+    if (flight || journey) invalidate();
   }
   function invalidate() {
     if (!frame) frame = requestAnimationFrame(draw);
@@ -124,7 +166,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
     height = el.clientHeight || 1;
     camera.aspect = width / height;
     renderer.setSize(width, height);
-    if (!free) go(index, true);
+    if (!free && !journey) go(index, true);
     invalidate();
   }
   function preset(value: Quality) {
@@ -183,6 +225,41 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
       if (overlay === layer) clearOverlay();
     };
   }
+  function walkTo(id: number) {
+    const v = property.views[id];
+    if (!walk || media.matches || !v.walk) {
+      go(id, media.matches);
+      return;
+    }
+    if (flight) go(index, true);
+    walking.clear();
+    clearOverlay();
+    const waypoints = property.route ?? [];
+    const points = planWalk(new T.Vector2(eye.x, eye.z), new T.Vector2(v.eye[0], v.eye[2]), waypoints, bound, site.walls);
+    if (!points) {
+      hooks.route("blocked");
+      return;
+    }
+    const advance = followWalk(points, eye, aim, v);
+    const startFov = camera.fov;
+    const endFov = v.fov + 19 * clamp((1.4 - camera.aspect) / 0.85, 0, 1);
+    free = true;
+    hooks.free(true);
+    hooks.route(v.name);
+    let previous = performance.now(),
+      elapsed = 0;
+    journey = (now) => {
+      const dt = clamp((now - previous) / 1000, 0, 0.06);
+      elapsed += dt;
+      previous = now;
+      const { done, progress } = advance(dt, slowPace);
+      const travelFov = Math.max(startFov, endFov, 67);
+      camera.fov = lerp(lerp(startFov, travelFov, T.MathUtils.smoothstep(elapsed, 0, 1)), endFov, T.MathUtils.smoothstep(progress, 0.86, 1));
+      el.parentElement?.style.setProperty("--walk-progress", String(progress));
+      if (done) go(id, true);
+    };
+    invalidate();
+  }
   function go(id: number, instant = false, intro = false) {
     clearOverlay();
     walking.clear();
@@ -192,15 +269,24 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
     const target = new T.Vector3(...v.aim);
     const dest = new T.Vector3(...v.eye);
     const portrait = clamp((1.4 - camera.aspect) / 0.85, 0, 1);
-    if (!v.walk && id < 2) {
+    if (v.wide) {
+      // Rotate the long frontage up the screen on phones.
+      const portrait = camera.aspect < 1;
+      const tangent = Math.tan(T.MathUtils.degToRad(v.fov) / 2);
+      const extent = portrait ? Math.max(273, 115 / camera.aspect) : Math.max(151, 279 / camera.aspect);
+      dest.y = extent / tangent;
+      dest.z = target.z + (portrait ? 0 : dest.y * 0.53);
+      if (portrait) dest.x += dest.y * 0.12;
+    }
+    if (v.frontAerial) {
       dest.y += portrait * 59;
       dest.z += portrait * 16;
-      dest.x *= 1 - portrait * 0.73;
+      dest.x -= (dest.x - (v.origin ?? 0)) * portrait * 0.73;
     }
     if (v.plan) {
       target.z = dest.z;
       // Fit the full frontage even on a narrow phone.
-      const halfSpan = (bound.x1 - bound.x0) / 2 + 12;
+      const halfSpan = (v.span ?? bound.x1 - bound.x0) / 2;
       const vfov = T.MathUtils.degToRad(v.fov + portrait * 23);
       dest.y = Math.max(dest.y, halfSpan / (Math.max(0.3, camera.aspect) * Math.tan(vfov / 2)));
       dest.z += 0.02;
@@ -277,6 +363,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
     invalidate();
   }
   function interrupt() {
+    stopWalk();
     if (free) return;
     clearOverlay();
     if (flight && walk) {
@@ -315,18 +402,19 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
       turn.setFromVector3(direction.subVectors(eye, aim));
       turn.theta -= dx;
       turn.phi = clamp(turn.phi - dy, 0.001, 1.48);
-      turn.radius = clamp(turn.radius * scale, 13, property.views[index].plan ? 490 : 210);
+      turn.radius = clamp(turn.radius * scale, 13, property.views[index].plan || property.views[index].wide ? 720 : 285);
       eye.setFromSpherical(turn).add(aim);
       eye.y = Math.max(eye.y, 12.5);
     }
     if (!walk) {
       direction.copy(eye);
       direction.y = 0;
+      direction.x -= centre;
       direction.z += 30;
       const radius = Math.max(125, (bound.x1 - bound.x0) / 2 + 59);
       if (direction.length() > radius) {
         direction.setLength(radius);
-        eye.x = direction.x;
+        eye.x = direction.x + centre;
         eye.z = direction.z - 30;
       }
     }
@@ -427,6 +515,11 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   observer.observe(el);
   return {
     go,
+    walkTo,
+    stopWalk,
+    pace: (slow: boolean) => {
+      slowPace = slow;
+    },
     walking,
     input,
     preset,
@@ -460,5 +553,11 @@ export function disposeSite(site: Site) {
 const presets = { Mobile: [1, 1024], Balanced: [1.2, 1536], High: [1.6, 2048], Ultra: [2, 4096] };
 export type Quality = keyof typeof presets;
 export type Mood = "Day" | "Afternoon" | "Evening";
-type Hooks = { view: (index: number, intro: boolean) => void; free: (walk: boolean) => void; lost: () => void };
+type Hooks = {
+  route: (name: string | null) => void;
+  area: (name: string) => void;
+  view: (index: number, intro: boolean) => void;
+  free: (walk: boolean) => void;
+  lost: () => void;
+};
 export type Tour = ReturnType<typeof mountTour>;

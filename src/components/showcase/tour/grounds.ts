@@ -6,9 +6,9 @@ import { Model, surface } from "./geometry";
 import * as tex from "./textures";
 import type { Rect } from "./site-types";
 
-export function grounds(m: Model, aerial: HTMLImageElement, lamps: T.MeshStandardMaterial, walls: Rect[], northPhoto?: HTMLImageElement) {
+export function grounds(m: Model, lamps: T.MeshStandardMaterial, walls: Rect[], expanded: boolean) {
   const { floor, box, sheet, pole, random } = m;
-  const lights = northPhoto ? [-92, -49, -23, 30, 55, 94] : [-49, -23, 30, 55];
+  const lights = expanded ? [-92, -49, -23, 30, 55, 94] : [-49, -23, 30, 55];
   const white = 0xffffff,
     dark = 0x262529;
   const matte = surface(),
@@ -28,8 +28,8 @@ export function grounds(m: Model, aerial: HTMLImageElement, lamps: T.MeshStandar
     for (let i = 0; i < 3; i++) sheet(mat, i === 0 ? 0xc4c1a2 : white, x, h / 2 + y, z, h * 0.79, h, 0, a + i * 1.047);
     floor(shadow, white, x, z, h * 0.36, h * 0.36, y + 0.015);
   };
-  floor(soil, white, 0, -30, 900, 900, -0.09);
-  const lotWidth = northPhoto ? 234 : 122;
+
+  const lotWidth = expanded ? 234 : 122;
   floor(slab, white, 0, -52, lotWidth, 150, 0);
   for (let i = -lotWidth / 2 + 1; i < lotWidth / 2; i += 4.5) floor(joints, 0x847d73, i, -52, 0.024, 150, 0.008);
   for (let i = -126; i < 23; i += 4.5) floor(joints, 0x857e75, 0, i, lotWidth, 0.024, 0.008);
@@ -40,22 +40,6 @@ export function grounds(m: Model, aerial: HTMLImageElement, lamps: T.MeshStandar
     }
     for (let z = z0; z < z1; z += 3) for (const x of [x0 + 0.54, x1 - 0.54]) floor(shadow, white, x, z, 2.3, 6, 0.205);
   }
-  // Road, median, expansion joints and flared drive.
-  for (const z of [39, 57]) {
-    floor(slab, 0xdeddda, 0, z, 650, 13, 0.01);
-    for (const k of [-1, 1]) {
-      box(matte, 0xc7bcac, 0, 0.04, z + k * 6.5, 650, 0.16, 0.23);
-      for (let x = -140; x < 140; x += 10) floor(paint, 0xf0ebe0, x, z + k * 2, 3.6, 0.117, 0.025);
-    }
-    for (let x = -140; x < 140; x += 5) floor(joints, 0x776f64, x, z, 0.038, 13, 0.022);
-  }
-  floor(slab, white, 0, 30.6, 650, 2.05, 0.05);
-  floor(slab, white, 2, 28, 10, 10, 0.065);
-  for (const k of [-1, 1]) floor(slab, white, 2 + 5 * k, 31, 4.6, 4.6, 0.069, Math.PI / 4);
-  for (let x = -130; x < 130; x += 11) {
-    if (Math.abs(x - 2) > 7) plant(x, 26, 4 + random() * 3, 0, random() > 0.42 ? 0 : 1);
-    if (x % 2 === 0) plant(x, 47.6, 4 + random() * 3, 0, 2);
-  }
   for (const x of lights) {
     pole(metal, dark, x, 5.2, 24, 0.12, 10.4);
     box(metal, dark, x + 0.45, 10.2, 24, 1.26, 0.17, 0.34);
@@ -63,7 +47,7 @@ export function grounds(m: Model, aerial: HTMLImageElement, lamps: T.MeshStandar
   }
   const access = surface({ map: tex.sign("♿"), alphaTest: 0.3 });
   // Wheel stops on the perimeter row leave the paver crossing clear.
-  if (!northPhoto)
+  if (!expanded)
     for (const k of [-1, 1])
       for (let i = 0; i < 16; i++) {
         const x = k * (10.39 + i * 2.78);
@@ -91,7 +75,7 @@ export function grounds(m: Model, aerial: HTMLImageElement, lamps: T.MeshStandar
         floor(shadow, white, px, pz, h * 1.7, h * 1.42, soilTop + 0.01);
       }
   }
-  if (northPhoto) {
+  if (expanded) {
     northGrounds(m, walls, { slab, soil, matte, metal, paint, joints, access, pavers, shadow, lamps }, plant, bed);
   } else {
     for (const z of [-35.5, -77]) floor(pavers, 0xefe2d4, 0, z, 3.2, 25, 0.025);
@@ -201,7 +185,7 @@ export function grounds(m: Model, aerial: HTMLImageElement, lamps: T.MeshStandar
     walls.push({ x0: x - 0.4, x1: x + 0.4, z0: 23.6, z1: 24.4 });
     pole(slab, 0xb3aba4, x, 0.38, 24, 0.27, 0.76);
   }
-  if (!northPhoto)
+  if (!expanded)
     for (const k of [-1, 1])
       for (const offset of [13, 22, 31]) {
         const x = k * offset;
@@ -209,32 +193,15 @@ export function grounds(m: Model, aerial: HTMLImageElement, lamps: T.MeshStandar
       }
   // Masonry boundary and residential backdrop. The skyline is sampled from RealOne's drone frame.
   const fence = surface({ map: tex.brick() }, [1.5, 0.85]);
-  box(fence, white, 0, 1.42, -127, northPhoto ? 270 : 141, 2.84, 0.32);
-  if (!northPhoto) box(fence, white, 62, 1.42, -52, 0.34, 2.84, 155);
-  neighbourhood(m, !!northPhoto);
-  // A cylindrical skirt avoids seams between the distant streets. Keep
-  // the photo above the ground plane, below the horizon in the skyline.
-  const panorama = northPhoto ? tex.sample(northPhoto, 0, 40, 1917, 229) : tex.sample(aerial, 0, 81, 1600, 188);
-  panorama.wrapS = T.MirroredRepeatWrapping;
-  panorama.repeat.x = 4;
-  const skyline = new T.MeshBasicMaterial({ map: panorama, side: T.BackSide, toneMapped: false, fog: true, transparent: true });
-  const ring = new T.Mesh(new T.CylinderGeometry(178, 145, 22, 128, 1, true, Math.PI * 0.75), skyline);
-  ring.position.set(0, 10, -30);
-  if (northPhoto) ring.scale.set(1.55, 1, 1.55);
-  m.root.add(ring);
+  box(fence, white, 0, 1.42, -127, expanded ? 270 : 141, 2.84, 0.32);
+  if (!expanded) box(fence, white, 62, 1.42, -52, 0.34, 2.84, 155);
+  neighbourhood(m, expanded);
   for (let i = 0; i < 56; i++) {
     const x = random() * 255 - 134;
     if (Math.abs(x) > 5) plant(x, -128 - random() * 2, 2 + random() * 4, 0, i % 3);
-    if (!northPhoto) plant(64 + random() * 2, -128 + random() * 200, 2 + random() * 5, 0, i % 3);
+    if (!expanded) plant(64 + random() * 2, -128 + random() * 200, 2 + random() * 5, 0, i % 3);
   }
-  if (!northPhoto) {
-    floor(soil, 0x987957, -97, -49, 69, 143, -0.025);
+  if (!expanded) {
     for (let i = -5; i <= 5; i++) plant(i * 1.42, -124, 1.5 + random() * 0.95, 0.03, 0);
-    for (let i = 0; i < 60; i++) plant(-145 + random() * 24, random() * 325 - 183, 4 + random() * 10, 0, i % 3);
   }
-  const sky = new T.MeshBasicMaterial({ map: tex.sky(aerial), fog: false, side: T.BackSide, toneMapped: false });
-  const dome = new T.Mesh(new T.SphereGeometry(570, 64, 40), sky);
-  dome.position.y = 0;
-  m.root.add(dome);
-  return { sky, skyline, ring };
 }

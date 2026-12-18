@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+
 import Image from "next/image";
 import { useRef, useEffect, useState } from "react";
 import {
@@ -32,7 +32,6 @@ import type { Tour, Mood, Quality } from "./engine";
 import type { Property, Site } from "./site-types";
 import styles from "./tour.module.css";
 const builders: Record<string, () => Promise<(path: string) => Promise<Site>>> = {
-  "lexington-north": async () => (await import("./realone-plaza")).buildLexingtonNorth,
   lexington: async () => (await import("./realone-plaza")).buildRealonePlaza,
 };
 
@@ -52,6 +51,14 @@ export function SiteTour({ property: p }: { property: Property }) {
     [walking, walk] = useState(false);
   const [quality, preset] = useState<Quality>("High"),
     [light, mood] = useState<Mood>("Afternoon");
+  const [route, setRoute] = useState<string | null>(null);
+  const [area, setArea] = useState("Phase 1");
+  const destinations = p.views.filter((v) => v.phase).sort((a, b) => a.phase! - b.phase!);
+  const wide = p.views.findIndex((v) => v.wide);
+  const [slow, setSlow] = useState(false);
+  const northAerial = p.views.findIndex((v) => v.origin !== undefined && !v.walk);
+  const northWalk = p.views.findIndex((v) => v.origin !== undefined && v.walk);
+  const inNorth = walking ? area === "Phase 2" || area === "Phase 3" : p.views[index].origin !== undefined;
   const entrance = p.views.findIndex((v) => v.walk);
   const view = p.views[index];
   const directions: [Move, typeof ArrowUp, number, number][] = [
@@ -70,7 +77,9 @@ export function SiteTour({ property: p }: { property: Property }) {
     open("");
     photo(false);
     guide(false);
-    tour.current?.go(i, instant);
+    setRoute(null);
+    if (walking && p.views[i].phase && !instant && tour.current) tour.current.walkTo(i);
+    else tour.current?.go(i, instant);
     stage.current?.querySelector("canvas")?.focus({ preventScroll: true });
   };
   function close() {
@@ -78,6 +87,8 @@ export function SiteTour({ property: p }: { property: Property }) {
     tour.current?.dispose();
     tour.current = null;
     expand(false);
+    setRoute(null);
+    setSlow(false);
     guide(false);
     photo(false);
     open("");
@@ -138,6 +149,8 @@ export function SiteTour({ property: p }: { property: Property }) {
       }
       const t = engine.mountTour(stage.current, p, site, {
         lost,
+        area: setArea,
+        route: setRoute,
         view: (i, intro) => {
           select(i);
           fly(intro);
@@ -186,11 +199,10 @@ export function SiteTour({ property: p }: { property: Property }) {
           <div className={styles.cover}>
             <p className="mb-4 text-xs font-medium tracking-[.18em] uppercase">{p.location}</p>
             <h1 className="max-w-[14ch] text-[clamp(3rem,6vw,6.6rem)] leading-[.99] font-normal">{p.name}</h1>
-            {p.otherTour && (
-              <nav aria-label="Tour by phase" className={styles.phases} data-second={p.otherTour.before}>
-                <span aria-current="page">{p.phase}</span>
-                <Link href={p.otherTour.href}>{p.otherTour.label}</Link>
-              </nav>
+            {p.route && (
+              <p className={styles.phases}>
+                <Footprints /> Walk all three phases along Coit Road
+              </p>
             )}
             {state === "fallback" && (
               <p className="mt-4 max-w-md">
@@ -227,6 +239,11 @@ export function SiteTour({ property: p }: { property: Property }) {
         </>
       )}
       <div hidden={!ready || !labels || compare} className={styles.pins}>
+        {p.route && (
+          <svg className={styles.path} aria-hidden="true">
+            <polyline data-route="" />
+          </svg>
+        )}
         {p.views.map(
           (v, i) =>
             v.pin && (
@@ -247,7 +264,7 @@ export function SiteTour({ property: p }: { property: Property }) {
           <div className={styles.shade} />
           <div className={styles.top}>
             <div>
-              <p className="font-serif text-lg leading-tight sm:text-2xl">{p.phase ? "Lexington · " + p.phase : p.name}</p>
+              <p className="font-serif text-lg leading-tight sm:text-2xl">{p.phase ? "Lexington · " + (walking ? area : p.phase) : p.name}</p>
               <p className="mt-1 text-xs">{compare ? "RealOne reference photograph" : "3D illustration · Approximate layout"}</p>
             </div>
             <div className={styles.group}>
@@ -284,11 +301,27 @@ export function SiteTour({ property: p }: { property: Property }) {
           </div>
           {!compare && !intro && entrance >= 0 && (
             <div className={styles.modes} role="group" aria-label="Explore the property">
-              <button aria-pressed={!walking} onClick={() => choose(0)}>
+              {wide >= 0 && (
+                <button
+                  aria-pressed={!walking && index === wide}
+                  onClick={() => {
+                    pins(true);
+                    choose(wide);
+                  }}
+                >
+                  All phases
+                </button>
+              )}
+              <button aria-pressed={!walking && index !== wide} onClick={() => choose(inNorth && northAerial >= 0 ? northAerial : 0)}>
                 <Orbit />
                 Aerial
               </button>
-              <button aria-pressed={walking} onClick={() => choose(entrance)}>
+              <button
+                aria-pressed={walking}
+                onClick={() => {
+                  if (!walking) choose(inNorth && northWalk >= 0 ? northWalk : entrance);
+                }}
+              >
                 <Footprints />
                 Walk
               </button>
@@ -328,7 +361,8 @@ export function SiteTour({ property: p }: { property: Property }) {
               </label>
               <p>
                 In Walk, drag to look around. Tap the chevron or clear ground to move. Hold the arrows or WASD to walk, and use the mouse wheel for small steps.
-                In Aerial, drag to orbit and pinch or scroll to zoom.
+                Choose a phase under Walk to for a continuous street-level route. Drag or tap to take over. The connecting path is approximate. In Aerial, drag
+                to orbit and pinch or scroll to zoom.
               </p>
               <button
                 onClick={() => {
@@ -382,13 +416,52 @@ export function SiteTour({ property: p }: { property: Property }) {
                 </div>
               )
             ))}
+          {walking && !intro && !menu && !compare && !auto && destinations.length > 0 && (
+            <div className={styles.routes} role="group" aria-label="Walk between phases">
+              {route && route !== "blocked" ? (
+                <>
+                  <span aria-live="polite">To {route}</span>
+                  <div className={styles.stop}>
+                    <button
+                      aria-label="Slow pace"
+                      aria-pressed={slow}
+                      onPointerDown={(e) => e.preventDefault()}
+                      onClick={() => {
+                        setSlow(!slow);
+                        tour.current?.pace(!slow);
+                        stage.current?.querySelector("canvas")?.focus({ preventScroll: true });
+                      }}
+                    >
+                      Slow
+                    </button>
+                    <button onPointerDown={(e) => e.preventDefault()} onClick={() => tour.current?.stopWalk()} aria-label="Stop walking">
+                      <Pause />
+                      Stop
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <span>{route === "blocked" ? "Move to open ground" : "Walk to"}</span>
+                  <div>
+                    {destinations.map((v) => (
+                      <button
+                        key={v.name}
+                        aria-label={"Walk to " + v.name}
+                        title={"Walk to " + v.name}
+                        aria-current={area === v.name ? "location" : undefined}
+                        onClick={() => choose(p.views.indexOf(v))}
+                      >
+                        {v.phase}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
           {menu === "views" && (
             <div className={styles.views}>
-              {p.otherTour && (
-                <Link className={styles.otherTour} href={p.otherTour.href} onNavigate={close}>
-                  Explore {p.otherTour.label} <ArrowUpRight />
-                </Link>
-              )}
               {p.views.map((v, i) => (
                 <button key={v.name} aria-label={"Go to " + v.name} aria-pressed={!free && i === index} onClick={() => choose(i)}>
                   <span>{String(i + 1).padStart(2, "0")}</span>

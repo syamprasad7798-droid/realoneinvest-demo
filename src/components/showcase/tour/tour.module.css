@@ -463,34 +463,148 @@
 .phases {
   margin-top: 1.4rem;
   display: flex;
-  background: #052c29db;
-  padding: 4px;
-  border: 1px solid #ffffff55;
-  border-radius: 32px;
-  font-size: 15px;
-  font-weight: 500;
-}
-.phases > * {
-  padding: 11px 21px;
-  border-radius: inherit;
-}
-.phases span {
-  background: #fce5c5;
-  color: #103e37;
-}
-.phases a:hover,
-.otherTour:hover {
-  background: #ffffff21;
-}
-.otherTour {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 12px 16px;
+  gap: 10px;
+  font-size: clamp(14px, 1.4vw, 18px);
+  text-shadow: 0 1px 4px #09211fd9;
+}
+.phases svg {
   color: #ffcb98;
-  font-size: 14px;
-  border-bottom: 1px solid #ffffff38;
+  width: 22px;
+  height: 22px;
+}
+.routes {
+  position: absolute;
+  right: 3%;
+  bottom: max(32px, env(safe-area-inset-bottom));
+  text-align: center;
+  border-radius: 24px;
+  box-shadow: 0 3px 22px #05282030;
+  background: #082e2bf2;
+  padding: 5px;
+  border: 1px solid #ffffff36;
+}
+.routes > span {
+  display: block;
+  font-size: 13px;
+  padding: 5px 0;
+}
+.routes > div {
+  display: flex;
+  gap: 3px;
+}
+.tour .routes button {
+  background: #ffffff20;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 600;
+}
+.tour .routes button[aria-current],
+.tour .routes button:hover {
+  background: #fff;
+  color: #093933;
+}
+.tour .routes .stop {
+  position: relative;
+  padding-bottom: 4px;
+  gap: 5px;
+}
+.tour .stop button {
+  padding: 0 10px;
+  gap: 3px;
+  font-size: 13px;
+}
+.tour .stop button[aria-pressed="true"] {
+  background: #fce5c5;
+  color: #093933;
+}
+.stop::after {
+  content: "";
+  position: absolute;
+  left: 9%;
+  bottom: 0;
+  height: 3px;
+  width: 82%;
+  border-radius: 4px;
+  background: #ffbc76;
+  transform: scaleX(var(--walk-progress, 0));
+  transform-origin: left;
+}
+.tour .path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: #064d43;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 5 7;
+  filter: drop-shadow(0 0 2px #fff);
+}
+.views button {
+  flex-shrink: 0;
+}
+@media (max-width: 960px) {
+  .routes {
+    bottom: 126px;
+    right: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .tour .modes button {
+    padding: 0 9px;
+  }
+  .tour .modes svg {
+    display: none;
+  }
+  .modes {
+    top: 70px;
+  }
+  .top .group {
+    position: absolute;
+    top: 7px;
+    right: 9px;
+  }
+  .top > div:first-child {
+    max-width: calc(100% - 172px);
+  }
+  .top > div:first-child p:first-child {
+    font-size: 16px;
+  }
+  .top > div:first-child p + p {
+    font-size: 10px;
+  }
+}
+@media (max-width: 375px) {
+  .routes {
+    right: 6px;
+  }
+  .pad {
+    left: 4px;
+  }
+  .tour .top button {
+    min-width: 31px;
+  }
+  .top > div:first-child {
+    max-width: calc(100% - 154px);
+  }
+  .top > div:first-child p:first-child {
+    font-size: 14px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .routes {
+    bottom: 14px;
+    right: 8px;
+  }
+  .modes {
+    top: 10px;
+  }
+  .top .group {
+    position: static;
+  }
 }
 @media (max-height: 570px) {
   .cover {
@@ -509,9 +623,6 @@
   }
 }
 
-.phases[data-second="true"] span {
-  order: 1;
-}
 .tour .pins button {
   white-space: nowrap;
 }

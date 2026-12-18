@@ -5,8 +5,8 @@ import { SiteTour } from "@/components/showcase/tour/site-tour";
 
 import { lexington } from "@/components/showcase/tour/lexington";
 export const metadata: Metadata = {
-  title: "Lexington RealOne Plaza: 3D tour",
-  description: "Walk Lexington RealOne Plaza on Coit Rd in Frisco, TX, in 3D.",
+  title: "Lexington RealOne Plaza · Phases 1–3 in 3D",
+  description: "Walk between all three phases of Lexington RealOne Plaza along Coit Road in Frisco, Texas.",
   robots: { index: false, follow: false },
 };
 
@@ -20,6 +20,12 @@ const photos = [
   ["front-10050.jpg", "Brick tower flanked by red awnings at 10050 Coit Road."],
   ["towers.jpg", "Brick towers with dark caps and red awnings over the storefronts."],
   ["storefronts-10030.jpg", "Rear entrances at 10030 with brick pilasters between bays."],
+  ["north-overview.jpg", "The Coit frontage of Phases 2 and 3 and the homes beyond."],
+  ["north-plan.jpg", "Nine separate roofs, two brick crossings and the fenced basin."],
+  ["north-front.jpg", "View from the divided road toward the central drive."],
+  ["north-drive.jpg", "Looking east between the storefronts from above the entrance."],
+  ["north-crossings.jpg", "Glass corners and dark brick towers facing the two crossings."],
+  ["north-courts.jpg", "Parking and walkways between the northern rows."],
 ] as const;
 
 export default function RealonePlazaTour() {
@@ -45,8 +51,8 @@ export default function RealonePlazaTour() {
             ))}
           </ul>
           <p className="mt-6 text-xs text-muted-ink">
-            RealOne Invest photography, January 2025. The tour approximates the photographed plaza and its surroundings. Signs in these photographs do not
-            indicate current tenancy.
+            RealOne Invest photography from different stages of construction. Building details, distances and the connecting sidewalk are approximate. Phase
+            labels are for orientation. The images do not establish property boundaries or current tenancy.
           </p>
         </Container>
       </section>

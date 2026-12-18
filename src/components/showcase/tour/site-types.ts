@@ -12,6 +12,11 @@ export type View = {
   portraitAim?: Point;
   walk?: boolean;
   plan?: boolean;
+  origin?: number;
+  phase?: number;
+  span?: number;
+  wide?: boolean;
+  frontAerial?: boolean;
 };
 export type Property = {
   id: string;
@@ -21,7 +26,7 @@ export type Property = {
   poster?: string;
   phase?: string;
   showPins?: boolean;
-  otherTour?: { label: string; href: string; before?: boolean };
+  route?: [number, number][];
   views: View[];
   intro: Point[];
   sun: Point;

@@ -1,6 +1,7 @@
 // Node 24. Exercise real motion math without a renderer, browser or timer drift.
 import assert from "node:assert/strict";
 import * as THREE from "three";
+import { planWalk, followWalk } from "../../src/components/showcase/tour/walk-route.ts";
 import { walkingControls } from "../../src/components/showcase/tour/walking.ts";
 
 globalThis.window = new EventTarget();
@@ -93,3 +94,43 @@ motion.matches = true;
   close();
 }
 console.log("Walking speed, deceleration, clear and blocked taps, bounds, focus loss, reduced motion and cleanup passed.");
+
+// Walk both ways around a parked vehicle, with the two approaches joined
+// by a sidewalk. Check the entire track, including turns and the final yaw.
+for (const reverse of [true, false]) {
+  const wall = { x0: -9, x1: -5, z0: -2, z1: 2 };
+  const bounds = { x0: -22, x1: 22, z0: -9, z1: 9 };
+  const east = new THREE.Vector2(18, 0),
+    west = new THREE.Vector2(-18, 0);
+  const [start, end] = reverse ? [west, east] : [east, west];
+  const points = planWalk(
+    start,
+    end,
+    [
+      [5, 5],
+      [-3, 5],
+    ],
+    bounds,
+    [wall],
+  );
+  assert.ok(points);
+  const eye = new THREE.Vector3(start.x, 1.75, start.y);
+  const aim = eye.clone().add(new THREE.Vector3(0, 0, -10));
+  const dest = [end.x, 1.75, end.y];
+  const run = followWalk(points, eye, aim, { eye: dest, aim: [end.x, 3, -10] });
+  let arrived = false;
+  for (let frame = 0; frame < 1800; frame++) {
+    const before = eye.clone();
+    const { done } = run(1 / 60, frame > 200 && frame < 420);
+    assert.ok(eye.distanceTo(before) < 0.2);
+    assert.ok(Math.abs(eye.y - 1.75) < 1e-9);
+    assert.ok(eye.x <= wall.x0 || eye.x >= wall.x1 || eye.z <= wall.z0 || eye.z >= wall.z1);
+    if (done) {
+      arrived = true;
+      break;
+    }
+  }
+  assert.ok(arrived && eye.distanceTo(new THREE.Vector3(...dest)) < 0.001);
+  assert.equal(planWalk(start, end, [], bounds, [{ ...wall, z0: -12, z1: 12 }]), null);
+}
+console.log("Bidirectional sidewalk routes, obstacle avoidance, pace changes and unreachable destinations passed.");

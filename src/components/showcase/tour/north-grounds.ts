@@ -190,27 +190,6 @@ export function northGrounds(
     plant(x + 3, -207, 3 + random() * 3, 0, 1);
   }
   for (let i = 0; i < 30; i++) {
-    plant(121 + random() * 9, 16 - i * 4.65, 3.4 + random() * 3, 0, i % 3);
     plant(-138 + random() * 8, 18 - i * 4.3, 3 + random() * 4, 0, i % 3);
-  }
-  // Low distant buildings on the far side of the open lot.
-  for (const z of [-101, -54, -8]) {
-    floor(slab, white, 166, z, 76, 41, 0.02);
-    box(matte, 0xd5cabb, 170, 3.4, z, 55, 6.8, 22);
-    box(matte, 0xb5a999, 170, 6.53, z, 55.2, 0.3, 22.24);
-    for (let bay = 0; bay < 6; bay++) {
-      const x = 147 + 9 * bay;
-      const tower = bay === 0 || bay === 5;
-      box(matte, tower ? 0x675c55 : 0xe4d8c5, x, tower ? 4 : 3, z + 11, 8.95, tower ? 8 : 6, 2);
-      if (tower) box(metal, iron, x, 8.36, z + 10, 9.45, 0.72, 5);
-      box(metal, 0x263540, x, 2, z + 12, 6.2, 3.8, 0.21);
-      box(metal, tower ? iron : 0x852623, x, 4.16, z + 12.53, 6.8, 0.21, 1.38, tower ? 0 : 0.39);
-      for (let j = -2; j <= 2; j++) box(metal, iron, x + j * 1.1, 2, z + 12.13, 0.08, 3.8, 0.07);
-    }
-    box(matte, 0xe4e2dc, 170, 6.86, z, 55, 0.15, 22);
-    for (let i = -1; i <= 1; i++) {
-      box(matte, 0x625750, 142.5, 4, z + i * 7, 1.5, 8, 5.8);
-      box(metal, 0x37464e, 141.65, 2, z + i * 7, 0.21, 3.7, 4.65);
-    }
   }
 }
