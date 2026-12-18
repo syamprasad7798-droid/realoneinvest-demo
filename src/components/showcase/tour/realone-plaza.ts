@@ -9,7 +9,7 @@ import type { Rect, Site } from "./site-types";
 // b = awning, B = flush brick, C = capped brick, T = punched-window tower,
 // L/R = the two cream corners. The recessed patio wing is a separate run.
 type Block = [number, number, number, number, string];
-const blocks: Block[] = [
+const original: Block[] = [
   [-38, 0, 36, 23, "CbBbL"],
   [2, 0, 22, 23, "RbB"],
   [24, -14, 12, 9, "bC"],
@@ -18,9 +18,29 @@ const blocks: Block[] = [
   [-37, -90, 34, 20, "bbTbb"],
   [3, -90, 39, 20, "TbTbT"],
 ];
-export async function buildRealonePlaza(path: string): Promise<Site> {
-  const [aerial, corner, north, south, gateway, entrance] = await Promise.all(
-    ["drone-front", "corner-tower", "front-10030", "front-9984", "gateway", "entrance"].map((file) => new T.ImageLoader().loadAsync(path + file + ".jpg")),
+// Nine independent footprints traced from the overhead photograph, with the
+// drive at x=0. G/H are left/right glazed end towers, P a smaller corner.
+const extension: Block[] = [
+  [-95, 0, 12, 23, "bP"],
+  [-69, 0, 55, 20, "GbBBbH"],
+  [14, 0, 40, 19, "TbTbT"],
+  [61, 0, 52, 18, "GbBBbH"],
+  [-84, -48, 70, 17.5, "GbfBBfbH"],
+  [18, -48, 36, 18, "bbTbb"],
+  [61, -48, 36, 18, "bbTbb"],
+  [-66, -91, 52, 18, "GbBBbH"],
+  [12, -92, 21, 19, "Pfb"],
+];
+
+export const buildRealonePlaza = (path: string) => build(path, original);
+export const buildLexingtonNorth = (path: string) => build(path, extension);
+
+async function build(path: string, blocks: Block[]): Promise<Site> {
+  const expanded = blocks === extension;
+  const [aerial, corner, north, south, gateway, entrance, skylinePhoto] = await Promise.all(
+    ["drone-front", "corner-tower", "front-10030", "front-9984", "gateway", "entrance", ...(expanded ? ["north-overview"] : [])].map((file) =>
+      new T.ImageLoader().loadAsync(path + file + ".jpg"),
+    ),
   );
   const model = new Model();
   const { box, sheet, pole, random } = model;
@@ -137,7 +157,8 @@ export async function buildRealonePlaza(path: string): Promise<Site> {
     }
   }
   for (const [left, front, width, depth, run] of blocks) {
-    walls.push({ x0: left - 0.55, x1: left + width + 0.55, z0: front - depth - 0.6, z1: front + 1.25 });
+    const edge = expanded ? 1.05 : 0.55;
+    walls.push({ x0: left - edge, x1: left + width + edge, z0: front - depth - (expanded ? 1 : 0.6), z1: front + (expanded ? 1.85 : 1.25) });
     model.at([left, 0, front], 0, () => {
       const h = 6.48,
         mid = width / 2;
@@ -152,11 +173,29 @@ export async function buildRealonePlaza(path: string): Promise<Site> {
         if (!side) for (let i = 0; i < 3; i++) box(stucco, 0xc4ae94, mid, h - 0.09 - i * 0.18, 0.03, width, 0.16, 0.09);
         if ((run === "RbB" && side === 1) || (run === "bC" && side === 0)) continue;
         model.at([side * width, 0, -depth / 2], side ? Math.PI / 2 : -Math.PI / 2, () => {
-          for (let i = 0; i < 3; i++) box(stucco, 0xd8cbb9, 0, h - 0.09 - i * 0.18, 0.032, depth, 0.16, 0.089);
+          const endKind = run[side ? run.length - 1 : 0];
+          const trimInset = expanded && endKind !== "b" ? Math.min(9.5, depth * 0.56) : 0;
+          for (let i = 0; i < 3; i++) box(stucco, 0xd8cbb9, ((side ? 1 : -1) * trimInset) / 2, h - 0.09 - i * 0.18, 0.032, depth - trimInset, 0.16, 0.089);
           for (let i = -depth / 2 + 2.8; i < depth / 2; i += 4.5) {
             box(stucco, 0xcac0af, i, 2.75, 0.003, 0.014, 5.5, 0.017);
           }
-          const towerSide = run[side ? run.length - 1 : 0] !== "b";
+          if (expanded) {
+            const sign = side ? 1 : -1;
+            // Recessed side service bays leave the corner glass unobstructed.
+            box(brick, white, 0, 0.64, 0.02, depth, 1.28, 0.04);
+            if (run === "bP") {
+              for (const u of [-0.24, 0.08, 0.36]) bay(u * depth, 0, 6);
+            } else {
+              bay(sign * depth * 0.32, 0, 5.4);
+              for (const offset of [-0.31, 0.31]) {
+                pole(metal, 0x88847e, sign * 1.55 + offset, 1.18, 0.18, 0.046, 2.32);
+                box(metal, 0x948e84, sign * 1.55 + offset, 1.42, 0.21, 0.48, 0.66, 0.25);
+                box(metal, dark, sign * 1.55 + offset, 1.55, 0.35, 0.16, 0.07, 0.04);
+              }
+            }
+            return;
+          }
+          const towerSide = endKind !== "b";
           if (towerSide) {
             if (depth > 13) bay((side ? 1 : -1) * depth * 0.31, 0, depth * 0.29, front === -90);
             if (front === 0) {
@@ -199,9 +238,9 @@ export async function buildRealonePlaza(path: string): Promise<Site> {
       // paired sidelights. The rear two buildings have a central brick portal.
       const middle = front === -48,
         back = front === -90;
-      if (middle || back || run === "CbBbL" || run === "RbB") {
+      if (expanded || middle || back || run === "CbBbL" || run === "RbB") {
         model.at([width, 0, -depth], Math.PI, () => {
-          const count = back ? 5 : run === "RbB" ? 3 : 4;
+          const count = expanded ? Math.max(2, Math.round(width / 7.1)) : back ? 5 : run === "RbB" ? 3 : 4;
           const unit = width / count;
           for (let i = 0; i < count; i++) {
             const x = (i + 0.5) * unit;
@@ -216,7 +255,8 @@ export async function buildRealonePlaza(path: string): Promise<Site> {
             } else bay(x, 0, unit - 0.79, true);
             if (i && !back) box(brick, white, i * unit, 3.32, 0.1, 1.31, 6.64, 0.42);
           }
-          if (front !== 0) address(left < 0 ? width - 1.05 : 1.05, 5.56, 0.08, middle ? (left < 0 ? "10030" : "9984") : left < 0 ? "10050" : "10004");
+          if (!expanded && front !== 0)
+            address(left < 0 ? width - 1.05 : 1.05, 5.56, 0.08, middle ? (left < 0 ? "10030" : "9984") : left < 0 ? "10050" : "10004");
         });
       }
       if (front === 0)
@@ -225,8 +265,8 @@ export async function buildRealonePlaza(path: string): Promise<Site> {
           box(metal, 0x989792, x + 0.4, 1.26, -depth - 0.17, 0.47, 0.64, 0.28);
         }
       for (let i = 2; i < width; i += 2) box(matte, 0xbdbbb8, i, 5.62, -depth / 2, 0.021, 0.012, depth - 0.4);
-      for (let i = 0; i < Math.floor(width / 6.5); i++) {
-        const x = 2.8 + i * 6.5,
+      for (let i = 0; i < Math.floor(width / (expanded ? 18 : 6.5)); i++) {
+        const x = expanded ? 6 + i * 18 : 2.8 + i * 6.5,
           z = -depth + 1.9 + random() * 3;
         box(metal, 0x686765, x, 5.72, z, 1.67, 0.2, 1.25);
         box(matte, 0xc5c4be, x, 6.06, z, 1.58, 0.62, 1.18);
@@ -234,7 +274,8 @@ export async function buildRealonePlaza(path: string): Promise<Site> {
         for (let j = 0; j < 6; j++) box(metal, 0x626469, x, 5.88 + j * 0.065, z + 0.6, 1.41, 0.035, 0.025);
         if (run === "RbB") pole(metal, 0xb9c1c5, x, 6.95, z - 1, 0.34, 2.65);
       }
-      const weight = (s: string) => (s === "b" ? 1 : s === "T" ? 1.52 : s === "L" || s === "R" ? 1.37 : 1.07);
+      const weight = (s: string) =>
+        expanded && "GH".includes(s) ? 1.45 : expanded && s === "T" ? 1.28 : s === "b" ? 1 : s === "T" ? 1.52 : s === "L" || s === "R" ? 1.37 : 1.07;
       const unit = width / [...run].reduce((n, s) => n + weight(s), 0);
       let start = 0;
       for (const [index, kind] of [...run].entries()) {
@@ -242,6 +283,29 @@ export async function buildRealonePlaza(path: string): Promise<Site> {
           x = start + w / 2;
         if (kind === "b") {
           bay(x, 0, w);
+        } else if (kind === "G" || kind === "H" || kind === "P") {
+          const dir = index === 0 ? -1 : 1;
+          const h = kind === "P" ? 7.58 : 8.46;
+          const length = Math.min(9.4, w * 0.91);
+          const center = 0.68 - length / 2;
+          box(stucco, cream, x, h / 2, center, w, h, length);
+          box(metal, 0x201f20, x, h + 0.52, center, w + 1.18, 1.04, length + 1.18);
+          box(metal, 0x161519, x, h + 0.97, center, w + 1.3, 0.19, length + 1.3);
+          box(roof, white, x, h + 1.075, center, w + 0.94, 0.045, length + 0.94);
+          // The tall glazing turns the corner without a projecting canopy.
+          const wrap = (span: number, side: number) => {
+            const clear = span * 0.73;
+            const dx = side * (span / 2 - clear / 2 - 0.12);
+            windows(dx, 1.65, 0.06, clear, 3.08, false, 8);
+            windows(dx, 4.62, 0.06, clear, 2.65, true, 9);
+            box(metal, dark, dx, 3.25, 0.13, clear + 0.1, 0.15, 0.21);
+            box(metal, dark, side * (span / 2 - 0.055), 3.01, 0.12, 0.16, 6, 0.26);
+            box(metal, dark, -side * span * 0.39, 3.36, 0.09, 0.21, 0.27, 0.14);
+            box(lamps, white, -side * span * 0.39, 3.23, 0.12, 0.16, 0.035, 0.12);
+          };
+          model.at([x, 0, 0.68], 0, () => wrap(w, dir));
+          model.at([x + (dir * w) / 2, 0, center], (dir * Math.PI) / 2, () => wrap(length, -dir));
+          if (left === -69 && dir === 1) address(x + w / 2 - 1.4, 7.98, 0.74, "10402");
         } else {
           const corner = kind === "L" || kind === "R",
             tall = kind === "T",
@@ -283,8 +347,13 @@ export async function buildRealonePlaza(path: string): Promise<Site> {
               box(brick, white, x, 0.65, face + 0.109, w * 0.68, 1.3, 0.037);
               for (const k of [-1, 1]) box(brick, white, x + k * w * 0.418, 1.95, face + 0.11, w * 0.16, 3.9, 0.24);
               box(brick, white, x, 3.8, face + 0.11, w * 0.69, 0.25, 0.24);
-              for (const k of [-1, 0, 1]) box(glass, 0x475764, x + k * w * 0.19, 6.38, face + 0.055, 0.57, 0.58, 0.11);
-            } else windows(x, 4.83, face + 0.06, w * 0.65, 2.16, true);
+              for (const k of [-1, 0, 1]) {
+                const dx = x + k * w * 0.19;
+                box(metal, 0x282526, dx, 6.38, face + 0.045, 0.65, 0.66, 0.12);
+                box(glass, 0x283742, dx, 6.38, face + 0.11, 0.53, 0.54, 0.03);
+                box(metal, 0x92887b, dx, 6.05, face + 0.11, 0.7, 0.048, 0.17);
+              }
+            } else if (kind !== "f") windows(x, 4.83, face + 0.06, w * 0.65, 2.16, true);
             windows(x, 1.64, face + 0.14, w * (tall ? 0.49 : 0.65), 2.92, false, tall ? 7 : 0);
             canopy(x, face + 0.18, w * 0.78, false);
             for (const dir of [-1, 1]) {
@@ -299,6 +368,7 @@ export async function buildRealonePlaza(path: string): Promise<Site> {
         }
         start += w;
       }
+      if (expanded) return;
       if (run === "bbbT") address(1.04, 5.51, 0.09, "10030");
       if (run === "Tbbb") address(width - 1.04, 5.51, 0.09, "9984");
       if (run === "bbTbb") address(1.04, 5.51, 0.09, "10050");
@@ -310,7 +380,7 @@ export async function buildRealonePlaza(path: string): Promise<Site> {
       }
     });
   }
-  const { sky, skyline, ring } = grounds(model, aerial, lamps, walls);
+  const { sky, skyline, ring } = grounds(model, aerial, lamps, walls, skylinePhoto);
   const root = model.finish();
   const spill = new T.Group();
   const pool = new T.MeshBasicMaterial({ map: tex.spotlight(), transparent: true, blending: T.AdditiveBlending, depthWrite: false, color: 0xffbb66 });
@@ -321,7 +391,7 @@ export async function buildRealonePlaza(path: string): Promise<Site> {
       plane.position.set(left + i, 0.22, z + 1.35);
       spill.add(plane);
     }
-  for (const x of [-49, -23, 30, 55]) {
+  for (const x of expanded ? [-92, -49, -23, 30, 55, 94] : [-49, -23, 30, 55]) {
     const circle = new T.Mesh(new T.PlaneGeometry(19, 17), pool);
     circle.position.set(x, 0.2, 24);
     circle.rotation.x = -Math.PI / 2;

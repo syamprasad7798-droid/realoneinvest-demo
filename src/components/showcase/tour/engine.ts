@@ -23,7 +23,8 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   sun.target.position.set(0, 0, -41);
   sun.position.set(...property.sun).add(sun.target.position);
   sun.castShadow = true;
-  Object.assign(sun.shadow.camera, { left: -115, right: 115, top: 115, bottom: -115, near: 1, far: 320 });
+  const extent = Math.max(115, (property.bounds.x1 - property.bounds.x0) / 2 + 32);
+  Object.assign(sun.shadow.camera, { left: -extent, right: extent, top: extent, bottom: -extent, near: 1, far: 420 });
   sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.mapSize.setScalar(2048);
   sun.shadow.normalBias = 0.028;
@@ -33,7 +34,8 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   const fill = new T.HemisphereLight(0xc6deff, 0xffe0bc, 0.87);
   scene.add(site.root, sun, sun.target, fill);
   scene.background = new T.Color(0x8cb9df);
-  scene.fog = new T.FogExp2(0xe0e4ec, 0.00245);
+  const fog = new T.FogExp2(0xe0e4ec, 0.00245);
+  scene.fog = fog;
   const env = new T.WebGLCubeRenderTarget(256, { generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
   const probe = new T.CubeCamera(0.2, 600, env);
   probe.position.set(0, 3, 7);
@@ -94,6 +96,8 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
     if (!flight) walking.tick(time);
     // Keep the distant horizon above the ground, fading it out near vertical.
     const pitch = (eye.y - aim.y) / eye.distanceTo(aim);
+    // Long camera distances on a portrait plan should not wash out the site.
+    fog.density = 0.00245 / Math.max(1, eye.y / 140);
     site.skyline.opacity = 1 - clamp((pitch - 0.83) / 0.14, 0, 1);
     site.ring.scale.y = 0.34 + 0.66 * T.MathUtils.smoothstep(eye.y, 2, 23) + Math.max(0, eye.y - 23) * 0.014;
     site.ring.position.y = 11 * site.ring.scale.y - 1;
@@ -106,7 +110,8 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
       const anchor = property.views[Number(pin.dataset.pin)].pin!;
       point.set(...anchor).project(camera);
       pin.hidden = walk || !!flight || point.z > 1 || point.z < 0 || Math.abs(point.x) > 0.91 || Math.abs(point.y) > 0.72;
-      pin.style.left = (point.x + 1) * 50 + "%";
+      // Leave room for the entire touch target along narrow portrait edges.
+      pin.style.left = clamp(((point.x + 1) * width) / 2, 56, width - 56) + "px";
       pin.style.top = (1 - point.y) * 50 + "%";
     }
     if (flight) invalidate();
@@ -141,7 +146,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
     fill.intensity = late ? 0.47 : day ? 1.4 : 0.87;
     fill.color.setHex(late ? 0x8195ca : 0xc6deff);
     scene.environmentIntensity = late ? 0.095 : 0.33;
-    scene.fog = new T.FogExp2(late ? 0x465370 : 0xe0e4ec, 0.00245);
+    fog.color.setHex(late ? 0x465370 : 0xe0e4ec);
     site.sky.color.setHex(late ? 0x576891 : 0xffffff);
     site.skyline.color.copy(site.sky.color);
     site.glass.forEach((mat) => {
@@ -194,6 +199,10 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
     }
     if (v.plan) {
       target.z = dest.z;
+      // Fit the full frontage even on a narrow phone.
+      const halfSpan = (bound.x1 - bound.x0) / 2 + 12;
+      const vfov = T.MathUtils.degToRad(v.fov + portrait * 23);
+      dest.y = Math.max(dest.y, halfSpan / (Math.max(0.3, camera.aspect) * Math.tan(vfov / 2)));
       dest.z += 0.02;
     }
     if (v.portraitAim) target.lerp(new T.Vector3(...v.portraitAim), portrait);
@@ -306,7 +315,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
       turn.setFromVector3(direction.subVectors(eye, aim));
       turn.theta -= dx;
       turn.phi = clamp(turn.phi - dy, 0.001, 1.48);
-      turn.radius = clamp(turn.radius * scale, 13, 210);
+      turn.radius = clamp(turn.radius * scale, 13, property.views[index].plan ? 490 : 210);
       eye.setFromSpherical(turn).add(aim);
       eye.y = Math.max(eye.y, 12.5);
     }
@@ -314,8 +323,9 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
       direction.copy(eye);
       direction.y = 0;
       direction.z += 30;
-      if (direction.length() > 125) {
-        direction.setLength(125);
+      const radius = Math.max(125, (bound.x1 - bound.x0) / 2 + 59);
+      if (direction.length() > radius) {
+        direction.setLength(radius);
         eye.x = direction.x;
         eye.z = direction.z - 30;
       }

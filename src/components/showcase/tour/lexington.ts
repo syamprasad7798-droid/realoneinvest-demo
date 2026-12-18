@@ -4,6 +4,8 @@ export const lexington: Property = {
   name: "Lexington RealOne Plaza",
   location: "Coit Road · Frisco, Texas",
   assets: "/media/showcase/realone-plaza/",
+  phase: "Phase 1",
+  otherTour: { label: "Phases 2 & 3", href: "/showcase/realone-plaza/phases-2-3" },
   sun: [-84, 70, 55],
   bounds: { x0: -59, x1: 60, z0: -123, z1: 33 },
   intro: [

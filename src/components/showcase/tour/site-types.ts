@@ -18,6 +18,10 @@ export type Property = {
   name: string;
   location: string;
   assets: string;
+  poster?: string;
+  phase?: string;
+  showPins?: boolean;
+  otherTour?: { label: string; href: string; before?: boolean };
   views: View[];
   intro: Point[];
   sun: Point;

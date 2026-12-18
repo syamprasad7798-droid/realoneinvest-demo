@@ -459,3 +459,59 @@
     bottom: 12px;
   }
 }
+
+.phases {
+  margin-top: 1.4rem;
+  display: flex;
+  background: #052c29db;
+  padding: 4px;
+  border: 1px solid #ffffff55;
+  border-radius: 32px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.phases > * {
+  padding: 11px 21px;
+  border-radius: inherit;
+}
+.phases span {
+  background: #fce5c5;
+  color: #103e37;
+}
+.phases a:hover,
+.otherTour:hover {
+  background: #ffffff21;
+}
+.otherTour {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 16px;
+  color: #ffcb98;
+  font-size: 14px;
+  border-bottom: 1px solid #ffffff38;
+}
+@media (max-height: 570px) {
+  .cover {
+    padding-bottom: 5svh;
+  }
+  .cover h1 {
+    font-size: clamp(1.9rem, 7svh, 3rem);
+    max-width: 24ch;
+  }
+  .cover p {
+    margin-bottom: 6px;
+  }
+  .phases,
+  .actions {
+    margin-top: 12px;
+  }
+}
+
+.phases[data-second="true"] span {
+  order: 1;
+}
+.tour .pins button {
+  white-space: nowrap;
+}

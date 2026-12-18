@@ -167,6 +167,14 @@ export function sky(photo: HTMLImageElement) {
   fade.addColorStop(1, "transparent");
   ctx.fillStyle = fade;
   ctx.fillRect(0, 0, 2048, 220);
+  // Feather both edges so the sky meets itself at the sphere seam.
+  const edges = ctx.createLinearGradient(0, 0, 2048, 0);
+  edges.addColorStop(0, "transparent");
+  edges.addColorStop(0.18, "white");
+  edges.addColorStop(0.82, "white");
+  edges.addColorStop(1, "transparent");
+  ctx.fillStyle = edges;
+  ctx.fillRect(0, 0, 2048, 220);
   g.drawImage(wisps, 0, 286);
   return finish(c);
 }

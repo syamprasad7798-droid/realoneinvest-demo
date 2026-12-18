@@ -4,7 +4,7 @@ import { brick, weathered } from "./textures";
 
 // Near-field context only. These are variations on the hipped and gabled
 // rooflines visible across the boundary, not surveyed parcel footprints.
-export function neighbourhood(m: Model) {
+export function neighbourhood(m: Model, north = false) {
   const { box, random } = m;
   const tile = surface({ map: weathered("#989796", 1.6), side: T.DoubleSide }, [4, 3]);
   const masonry = surface({ map: brick([162, 141, 119]) }, [1.48, 0.8]);
@@ -67,6 +67,34 @@ export function neighbourhood(m: Model) {
       box(trim, 0x554f49, -w * 0.31, h + 2.14, -1.6, 1.11, 0.15, 0.88);
       for (let i = 0; i < 3; i++) m.pole(trim, 0x605955, random() * 6 - 3, h + 2.1, random() * 3, 0.105, 1.41);
     });
+  }
+  if (north) {
+    for (let i = -8; i <= 8; i++) house(i * 17.8, -144 - random() * 4, 0, i === 0);
+    // A second residential street bridges the gap to the aerial backdrop.
+    for (const z of [-162, -208]) {
+      box(trim, 0x98938a, 0, -0.045, z, 352, 0.12, 8.6);
+      for (const k of [-1, 1]) box(trim, 0xc9bdab, 0, 0.07, z + k * 4.3, 352, 0.14, 0.23);
+    }
+    for (let i = -9; i <= 9; i++) {
+      const x = i * 17.8;
+      box(trim, 0xbbb2a2, x, -0.02, -154, 4.6, 0.08, 8);
+      if (i === 0) continue;
+      for (const z of [-177, -194]) {
+        const h = random() > 0.45 ? 6.1 : 3.65;
+        const w = 12 + random() * 2.3;
+        box(masonry, 0xf1e2cf, x, h / 2, z, w, h, 10.4);
+        hip(x, h, z, w + 0.9, 11.2, 3 + random(), random() > 0.8 ? 0xb97854 : 0x706965);
+        box(trim, 0xc3baa9, x, 0, z + (z === -177 ? 8 : -8), 4.6, 0.05, 6.2);
+      }
+    }
+    box(trim, 0x918e88, 0, -0.03, -186, 8, 0.12, 47);
+    for (let i = 0; i < 8; i++) house(-155 + i * 5.5, -4 - i * 17.5, Math.PI / 2 - 0.31);
+    for (let x = -130; x < 135; x += 8.5) {
+      box(masonry, 0xa3968d, x, 1.49, -126.9, 0.51, 2.98, 0.52);
+      box(trim, 0xb6aaa0, x, 3, -126.9, 0.66, 0.14, 0.66);
+    }
+    box(trim, 0xa29483, 0, 2.86, -127, 270, 0.12, 0.46);
+    return;
   }
   for (let i = -4; i <= 4; i++) house(i * 17.8, -142 - random() * 3, 0, i === 0);
   for (let i = -4; i <= 4; i++) house(83 + random() * 5, -48 + i * 17.5, -Math.PI / 2);

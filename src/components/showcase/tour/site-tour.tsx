@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import Image from "next/image";
 import { useRef, useEffect, useState } from "react";
 import {
@@ -31,6 +32,7 @@ import type { Tour, Mood, Quality } from "./engine";
 import type { Property, Site } from "./site-types";
 import styles from "./tour.module.css";
 const builders: Record<string, () => Promise<(path: string) => Promise<Site>>> = {
+  "lexington-north": async () => (await import("./realone-plaza")).buildLexingtonNorth,
   lexington: async () => (await import("./realone-plaza")).buildRealonePlaza,
 };
 
@@ -151,6 +153,7 @@ export function SiteTour({ property: p }: { property: Property }) {
         },
       });
       tour.current = t;
+      pins(!!p.showPins);
       preset(t.quality);
       mood("Afternoon");
       status("ready");
@@ -173,7 +176,7 @@ export function SiteTour({ property: p }: { property: Property }) {
       {!ready && (
         <>
           <Image
-            src={p.assets + "drone-corner.jpg"}
+            src={p.assets + (p.poster ?? "drone-corner") + ".jpg"}
             alt="Oblique aerial of the plaza from Coit Road"
             fill
             unoptimized
@@ -183,6 +186,12 @@ export function SiteTour({ property: p }: { property: Property }) {
           <div className={styles.cover}>
             <p className="mb-4 text-xs font-medium tracking-[.18em] uppercase">{p.location}</p>
             <h1 className="max-w-[14ch] text-[clamp(3rem,6vw,6.6rem)] leading-[.99] font-normal">{p.name}</h1>
+            {p.otherTour && (
+              <nav aria-label="Tour by phase" className={styles.phases} data-second={p.otherTour.before}>
+                <span aria-current="page">{p.phase}</span>
+                <Link href={p.otherTour.href}>{p.otherTour.label}</Link>
+              </nav>
+            )}
             {state === "fallback" && (
               <p className="mt-4 max-w-md">
                 3D is unavailable on this device. Explore the plaza in the{" "}
@@ -238,7 +247,7 @@ export function SiteTour({ property: p }: { property: Property }) {
           <div className={styles.shade} />
           <div className={styles.top}>
             <div>
-              <p className="font-serif text-lg leading-tight sm:text-2xl">{p.name}</p>
+              <p className="font-serif text-lg leading-tight sm:text-2xl">{p.phase ? "Lexington · " + p.phase : p.name}</p>
               <p className="mt-1 text-xs">{compare ? "RealOne reference photograph" : "3D illustration · Approximate layout"}</p>
             </div>
             <div className={styles.group}>
@@ -375,6 +384,11 @@ export function SiteTour({ property: p }: { property: Property }) {
             ))}
           {menu === "views" && (
             <div className={styles.views}>
+              {p.otherTour && (
+                <Link className={styles.otherTour} href={p.otherTour.href} onNavigate={close}>
+                  Explore {p.otherTour.label} <ArrowUpRight />
+                </Link>
+              )}
               {p.views.map((v, i) => (
                 <button key={v.name} aria-label={"Go to " + v.name} aria-pressed={!free && i === index} onClick={() => choose(i)}>
                   <span>{String(i + 1).padStart(2, "0")}</span>

@@ -2,8 +2,10 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
-const url = (process.env.BASE ?? "http://localhost:3000") + "/showcase/realone-plaza";
-const out = process.env.OUT ?? "test-results/plaza";
+const north = process.env.PLAZA === "north";
+const original = (process.env.BASE ?? "http://localhost:3000") + "/showcase/realone-plaza";
+const url = original + (north ? "/phases-2-3" : "");
+const out = process.env.OUT ?? (north ? "test-results/plaza-north" : "test-results/plaza");
 fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ channel: process.env.CHANNEL });
 try {
@@ -20,8 +22,14 @@ try {
       await p.waitForTimeout(320);
       await p.screenshot({ path: out + "/" + name + "-" + width + ".jpg", quality: 94 });
     };
-    await p.goto(url, { waitUntil: "domcontentloaded" });
-    await p.locator("h1").waitFor();
+    await p.goto(original, { waitUntil: "domcontentloaded" });
+    if (north) {
+      await p.getByRole("link", { name: "Phases 2 & 3", exact: true }).click();
+      await p.waitForURL(url);
+      await p.getByRole("link", { name: "Phase 1", exact: true }).waitFor();
+      assert.equal(await p.locator("#photos:visible li").count(), 6);
+    }
+    await p.locator("h1:visible").waitFor();
     await p.evaluate(() => document.fonts.ready);
     assert.equal(await p.locator("canvas").count(), 0);
     await shot("cover");
@@ -56,28 +64,39 @@ try {
     await button("Skip intro").click();
     await shot("overview");
     await p.emulateMedia({ reducedMotion: "reduce" });
-    for (const name of [
-      "frontage",
-      "entrance",
-      "corner",
-      "paseo",
-      "storefronts",
-      "9984",
-      "rear",
-      "10050",
-      "towers",
-      "curbside",
-      "rear-path",
-      "parking",
-      "plan",
-    ]) {
+    for (const name of north
+      ? [
+          "frontage",
+          "drive",
+          "phase-2",
+          "corner",
+          "shop",
+          "crossings",
+          "north-court",
+          "rear",
+          "basin",
+          "south-court",
+          "phase-3",
+          "south-corner",
+          "courts",
+          "axis",
+          "plan",
+        ]
+      : ["frontage", "entrance", "corner", "paseo", "storefronts", "9984", "rear", "10050", "towers", "curbside", "rear-path", "parking", "plan"]) {
       await button("Next view").click();
       await shot(name);
+      if (north && ["frontage", "crossings", "courts", "axis", "plan"].includes(name)) {
+        await button("Compare photograph").click();
+        const frame = p.locator('section[aria-label*="interactive tour"]:visible img[src*="north-"]');
+        await frame.evaluate(async (img) => img.decode());
+        assert.ok((await frame.getAttribute("src")).includes("north-"));
+        await button("Return to 3D").click();
+      }
     }
     await button("Reset view").click();
-    await button("Labels").click();
+    if (!north) await button("Labels").click();
     await shot("labels");
-    await button("Corner tower").click();
+    await button(north ? "Phase 2" : "Corner tower").click();
     await button("Walk").click();
     await button("Step forward").click();
     await button("Viewpoints").waitFor({ timeout: 3000 });
@@ -89,8 +108,8 @@ try {
     await p.waitForTimeout(160);
     assert.ok(!beforeStep.equals(await ground.screenshot()), "Short press should move the view");
     await button("Viewpoints").click();
-    await button("Go to Paseo").click();
-    await button("Paseo").waitFor();
+    await button(north ? "Go to Phase 3" : "Go to Paseo").click();
+    await button(north ? "Phase 3" : "Paseo").waitFor();
     await button("Aerial").click();
     await button("Reset view").click();
     await button("Labels").click();
@@ -152,12 +171,20 @@ try {
     await p.waitForTimeout(200);
     assert.ok(still.equals(await canvas.screenshot()), "Camera should settle after the drag");
     await button("Viewpoints").click();
-    await button("Go to Curbside").click();
+    await button(north ? "Go to South corner" : "Go to Curbside").click();
     await p.waitForTimeout(800);
     assert.equal(await canvas.evaluate((c) => getComputedStyle(c).opacity), "1");
     await button("Aerial").click();
     await button("Zoom in").waitFor();
-    await button("Exit tour").click();
+    if (north) {
+      await button("Overview").click();
+      await p.getByRole("link", { name: "Explore Phase 1" }).click();
+      await p.waitForURL(original);
+      await p.getByRole("link", { name: "Phases 2 & 3", exact: true }).click();
+      await p.waitForURL(url);
+      await button("Start walking").waitFor();
+      assert.equal(await canvas.count(), 0);
+    } else await button("Exit tour").click();
     assert.deepEqual(errors, []);
     await p.close();
   }

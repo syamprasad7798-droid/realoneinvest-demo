@@ -2,7 +2,7 @@
 
 ## Review the local showcase
 
-Use Node 24 (tested with 24.24.0) and npm. Run `npm ci`, then `npm run dev -- --hostname 127.0.0.1 --port 3171`. Open [the showcase](http://127.0.0.1:3171/showcase/realone-plaza). For production testing use `npm run build` followed by `npm run start -- --hostname 127.0.0.1 --port 3172`. The existing site fetches Google fonts during build. No new dependency, API token, hosted service or public deployment is involved.
+Use Node 24 (tested with 24.24.0) and npm. Run `npm ci`, then `npm run dev -- --hostname 127.0.0.1 --port 3171`. Open [the showcase](http://127.0.0.1:3171/showcase/realone-plaza). For production testing use `npm run build` followed by `npm run start -- --hostname 127.0.0.1 --port 3172`. The existing site fetches Google fonts during build. No additional package or API token is required for local use.
 
 Choose **Explore in 3D**. Drag or touch to take over the 7.8-second flight. On subsequent visits, or with reduced motion enabled, the experience opens directly on the overview. The settings menu replays the introduction. Open the current view name to choose a camera. The camera button pairs a calibrated-by-eye perspective with a historical photograph. Framing differs, especially in portrait. Use the pin control for clickable locations, the play control for a guided sequence, and the circular arrow to reset.
 
@@ -72,3 +72,35 @@ Build, content resolution, typecheck and the scripted interaction checks passed.
 ### Limitations
 
 Nearby glass uses single-bounce reflections. Changes in the two selected reflection planes can be visible when turning. Photo textures retain some fixed highlights. Cars are stationary and their windshields share a reflection probe. The distant residential backdrop repeats as you orbit. Small fixtures and vegetation can still clip. This remains an approximate visual reconstruction with no Google imagery, measured depth or verified current tenancy. Physical iOS and Android testing, a survey and continuous overlapping walk and drone footage would help verify scale, surface detail and motion.
+
+## Lexington Phases 2 and 3 · 18 December 2026
+
+Open [Phases 2 and 3](http://127.0.0.1:3173/showcase/realone-plaza/phases-2-3) after starting the local server on port 3173. The original route retains the earlier plaza and links to this companion site. Switch sites on the cover or from the viewpoints menu. To walk straight to either new frontage, select the Phase 2 or Phase 3 pin on the overview. **Start walking** faces the central drive. The 16 viewpoints include six comparisons. The gallery links to the full reference images even when WebGL is unavailable.
+
+### Evidence and interpretation
+
+RealOne supplied six aerial images in the combined “Phase 2 & 3” marketing folder. JPEG copies reside in `public/media/showcase/realone-plaza`. The names below refer to files there. RealOne retains the original photography rights. No SharePoint access link or credentials are needed to view these assets.
+
+| File | Source and use |
+| --- | --- |
+| north-plan.jpg | Aerial Top view PNG. Nine footprints, two brick crossings, stall runs, sloped side road and fenced basin. |
+| north-front.jpg | Top view 4K Edited. Frontage, median and driveway. |
+| north-drive.jpg | Top view 2. Glazed corner volumes and the central axis. |
+| north-crossings.jpg | Left tilt. 10402, awning rhythm, tower caps and sidewalk fixtures. |
+| north-overview.jpg | Tilt zoom out. Site relationships, cover and residential horizon. |
+| north-courts.jpg | Tilt. Back row, connected aisles, corner glazing and planting strips. |
+
+The northern four footprints match the orientation of the [Phase 2 preliminary plan](../public/media/2025/12/phase-2-map.png-2023-04-27-05-03-55-9279.png) rotated to put Coit along the bottom. The five southern footprints match the arrangement on page 6 of the [combined brochure](../public/media/2026/01/Laxington_Phase_broucher.pdf) after the same rotation. The phase names are wayfinding aids. The photographs take precedence over the early plans. No legal boundary, surveyed distance, current occupancy or completion date is implied.
+
+The two scenes load independently. The later site uses a separate footprint list, grounds, camera path, parking and collision layout. Both scenes reuse the same facade components, glass samples, residential house builder, vehicle meshes and lighting. The combined folder contains only aerials. Ground details, side and rear treatments, glazing reflections, plantings, vehicles and the surrounding neighborhood are illustrative. Temporary construction machinery has been omitted. The two sites do not share a continuous walking surface.
+
+Run both suites against the same built server. The second checks travel between routes in both directions.
+
+```sh
+BASE=http://127.0.0.1:3173 CHANNEL=chrome node scripts/qa/plaza.mjs
+BASE=http://127.0.0.1:3173 CHANNEL=chrome PLAZA=north node scripts/qa/plaza.mjs
+```
+
+### Phases 2 and 3 browser measurements
+
+In the 18 December local production run on an Apple M1, Chrome with ANGLE Metal reported 58.4 animation callbacks per second during the desktop intro and 60 while walking at 1440 × 900. At 390 × 844 with touch emulation the corresponding numbers were 60 and 59.8. The launch click to skip control took 1,044 ms and 919 ms respectively. These five-second samples use device scale 1 and do not measure physical phone performance. Measurements preceded a final adjustment to keep pin labels inside the viewport.
