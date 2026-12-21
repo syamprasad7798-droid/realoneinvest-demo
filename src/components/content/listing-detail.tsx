@@ -7,6 +7,8 @@ import { Blocks } from "./blocks";
 import { StatusBadge } from "./status-badge";
 import { Gallery } from "./gallery";
 import { ConnectBlock, PageHero } from "./cta";
+import { ProjectVideos } from "./project-videos";
+import { projectVideos } from "@/lib/project-videos";
 import { JsonLd } from "@/components/site/jsonld";
 import { SectionHead } from "@/components/site/section-head";
 import { Crosshairs } from "@/components/fx/ornaments";
@@ -107,6 +109,8 @@ export function ListingDetail({ l }: { l: Listing }) {
           </div>
         </aside>
       </Container>
+
+      <ProjectVideos videos={projectVideos(l.slug)} />
 
       <section className="relative bg-paper py-16 sm:py-20">
         <Crosshairs />

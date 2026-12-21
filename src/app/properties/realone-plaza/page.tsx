@@ -14,6 +14,8 @@ import { SectionHead } from "@/components/site/section-head";
 import { JsonLd, breadcrumbJsonLd } from "@/components/site/jsonld";
 import { OfferingCard } from "@/components/content/cards";
 import { ConnectBlock } from "@/components/content/cta";
+import { ProjectVideos } from "@/components/content/project-videos";
+import { lexingtonVideos } from "@/lib/project-videos";
 import { MicroDisclaimer, RiskDisclaimer } from "@/components/content/disclaimer";
 import { RealOnePlaza } from "@/components/content/realone-plaza";
 import { Reveal } from "@/components/fx/reveal";
@@ -167,6 +169,8 @@ export default function RealOnePlazaPage() {
           <p className="mt-6 max-w-3xl text-xs leading-relaxed text-muted-ink">{plaza.note}</p>
         </Container>
       </section>
+
+      <ProjectVideos videos={lexingtonVideos} title="Lexington RealOne Plaza on video" className="bg-paper" />
 
       {/* ── 04 Location ── */}
       <RealOnePlaza

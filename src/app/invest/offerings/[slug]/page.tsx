@@ -11,6 +11,8 @@ import { StatusBadge } from "@/components/content/status-badge";
 import { MicroDisclaimer, RiskDisclaimer } from "@/components/content/disclaimer";
 import { Gallery, ImageStrip } from "@/components/content/gallery";
 import { ConnectBlock, PageHero } from "@/components/content/cta";
+import { ProjectVideos } from "@/components/content/project-videos";
+import { projectVideos } from "@/lib/project-videos";
 import { JsonLd } from "@/components/site/jsonld";
 import { SectionHead } from "@/components/site/section-head";
 import { Crosshairs } from "@/components/fx/ornaments";
@@ -186,6 +188,8 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
           </div>
         </aside>
       </Container>
+
+      <ProjectVideos videos={projectVideos(o.slug)} />
 
       {others.length > 0 && (
         <section className="relative bg-paper py-16 sm:py-20">

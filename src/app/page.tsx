@@ -5,6 +5,7 @@ import { offerings, listings, inPageOrder, faqs, testimonials, posts } from "@/l
 import { site } from "@/lib/site";
 import { hero, pillars, whoWeAre, services, why, founder, homeSummary } from "@/lib/home";
 import { youTubeId } from "@/lib/links";
+import { lexingtonFeature } from "@/lib/project-videos";
 import { Container } from "@/components/site/container";
 import { SectionHead } from "@/components/site/section-head";
 import { JsonLd } from "@/components/site/jsonld";
@@ -387,14 +388,20 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── Company film ── */}
+      {/* ── Featured video: Lexington RealOne Plaza ── */}
       <section className="bg-paper py-16 sm:py-20">
         <Container className="max-w-5xl">
-          <p className="lux-eyebrow text-center text-muted-ink">The company</p>
-          <h2 className="display-2 mt-3 text-center">RealOne Invest</h2>
+          <p className="lux-eyebrow text-center text-orange-ink">Featured project · Frisco, TX</p>
+          <h2 className="display-2 mt-3 text-center">Lexington RealOne Plaza</h2>
           <Reveal className="card-surface mt-10 overflow-hidden">
-            <VideoFacade id="EJljmLZaG_w" title="RealOne Invest" />
+            <VideoFacade id={lexingtonFeature.id} title={lexingtonFeature.title} />
           </Reveal>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Btn href="/properties/realone-plaza">Explore the plaza</Btn>
+            <Btn href="https://www.youtube.com/@RealOneInvest" variant="outline" external>
+              More videos on YouTube
+            </Btn>
+          </div>
         </Container>
       </section>
 
