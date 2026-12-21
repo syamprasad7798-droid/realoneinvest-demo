@@ -185,6 +185,7 @@
 }
 .tour .pins button {
   position: absolute;
+  z-index: 1100;
   transform: translate(-50%, -50%);
   background: white;
   color: #0a3029;
@@ -629,7 +630,6 @@
 /* Tenant names from the Lexington site plan, anchored above each storefront. */
 .tenant {
   position: absolute;
-  transform: translate(-50%, -100%);
   pointer-events: none;
   white-space: nowrap;
   background: white;

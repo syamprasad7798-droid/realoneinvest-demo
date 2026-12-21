@@ -110,6 +110,7 @@ function initialize(el: HTMLElement, property: Property, site: Site, hooks: Hook
   const pointers = new Map<number, T.Vector2>();
   const pins = Array.from(el.parentElement!.querySelectorAll<HTMLElement>("[data-pin]"));
   const tags = Array.from(el.parentElement!.querySelectorAll<HTMLElement>("[data-tenant]"));
+  const tagSize = new Map<HTMLElement, [number, number]>();
   const line = el.parentElement!.querySelector<SVGPolylineElement>("[data-route]");
   const phasePoints = property.views.filter((v) => v.phase);
   const routePoints = [...phasePoints.map((v) => [v.eye[0], v.eye[2]]), ...(property.route ?? [])].sort((a, b) => a[0] - b[0]);
@@ -194,16 +195,31 @@ function initialize(el: HTMLElement, property: Property, site: Site, hooks: Hook
       pin.style.top = (1 - point.y) * 50 + "%";
     }
     // Tenant names from RealOne's site plan: shown from the air within range,
-    // and on foot only for the storefronts close by.
+    // and on foot only for the storefronts close by. Nearer names win; a name
+    // that would cover another steps up above it, and is hidden after two steps.
+    const placed: { x: number; y: number; w: number; h: number }[] = [];
+    const shown: [HTMLElement, number, number, number][] = [];
     for (const tag of tags) {
       const at = property.tenants![Number(tag.dataset.tenant)].at;
       point.set(...at);
       const distance = point.distanceTo(eye);
       point.project(camera);
       tag.hidden = !!flight || distance > (walk ? 48 : 250) || point.z > 1 || point.z < 0 || Math.abs(point.x) > 0.96 || Math.abs(point.y) > 0.8;
-      if (tag.hidden) continue;
-      tag.style.left = ((point.x + 1) * width) / 2 + "px";
-      tag.style.top = (1 - point.y) * 50 + "%";
+      if (!tag.hidden) shown.push([tag, distance, ((point.x + 1) * width) / 2, ((1 - point.y) * height) / 2]);
+    }
+    shown.sort((a, b) => a[1] - b[1]);
+    for (const [tag, distance, x, y] of shown) {
+      let size = tagSize.get(tag);
+      if (!size) tagSize.set(tag, (size = [tag.offsetWidth, tag.offsetHeight]));
+      const [w, h] = size;
+      const spot = [0, 1, 2]
+        .map((step) => ({ x: x - w / 2, y: y - h - step * (h + 3), w, h }))
+        .find((r) => !placed.some((o) => r.x < o.x + o.w + 4 && o.x < r.x + r.w + 4 && r.y < o.y + o.h + 2 && o.y < r.y + r.h + 2));
+      tag.hidden = !spot;
+      if (!spot) continue;
+      placed.push(spot);
+      tag.style.left = spot.x + "px";
+      tag.style.top = spot.y + "px";
       tag.style.zIndex = String(1000 - Math.round(distance));
     }
     if (flight || journey) invalidate();
@@ -222,6 +238,7 @@ function initialize(el: HTMLElement, property: Property, site: Site, hooks: Hook
   function resize() {
     width = el.clientWidth || 1;
     height = el.clientHeight || 1;
+    tagSize.clear();
     camera.aspect = width / height;
     renderer.setSize(width, height);
     if (!free && !journey) go(index, true);
