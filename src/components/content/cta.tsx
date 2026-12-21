@@ -1,9 +1,13 @@
+import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, CalendarDays, MessageCircle, Phone } from "lucide-react";
 import { site } from "@/lib/site";
 import { Container } from "@/components/site/container";
+import { BeamDivider, Crosshairs } from "@/components/fx/ornaments";
+import { SplitHeading } from "@/components/fx/reveal";
+import { JsonLd, breadcrumbJsonLd, type Crumb } from "@/components/site/jsonld";
 
-/** "Connect with us" human block (EquityMultiple pattern). */
+/** "Connect with us" human block (EquityMultiple pattern), dark luxury band. */
 export function ConnectBlock({
   eyebrow = "Let’s Connect",
   title = "Ready to Take the Next Step?",
@@ -11,67 +15,129 @@ export function ConnectBlock({
   primary,
 }: { eyebrow?: string; title?: string; text?: string; primary?: { label: string; href: string } }) {
   return (
-    <section className="bg-brand-900 py-16 text-white sm:py-20">
-      <Container className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-orange-soft">{eyebrow}</p>
-          <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">{title}</h2>
-          <p className="mt-4 max-w-xl text-white/80">{text}</p>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-          {primary && (
-            <Link href={primary.href} className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3.5 font-semibold text-brand-900 hover:bg-brand-100">
-              {primary.label}
-            </Link>
-          )}
-          <a href={site.bookCall} className="inline-flex items-center justify-center gap-2 rounded-full bg-orange px-6 py-3.5 font-semibold text-ink hover:brightness-105">
-            <CalendarDays className="size-5" aria-hidden /> Book A Call Now
-          </a>
-          <a href={site.phoneHref} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3.5 font-semibold hover:bg-white/10">
-            <Phone className="size-5" aria-hidden /> {site.phone}
-          </a>
-          <a href={site.whatsappHref} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3.5 font-semibold hover:bg-white/10">
-            <MessageCircle className="size-5" aria-hidden /> WhatsApp
-          </a>
+    <section className="on-dark grain relative overflow-hidden bg-brand-990 py-20 text-white sm:py-28">
+      <div aria-hidden className="absolute -top-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-brand-700/30 blur-[120px]" />
+      <Container className="relative">
+        <BeamDivider className="mb-16" />
+        <div className="grid items-end gap-12 lg:grid-cols-[1.3fr_1fr]">
+          <div>
+            <p className="lux-eyebrow text-orange">{eyebrow}</p>
+            <SplitHeading text={title} className="display-2 mt-4 text-white" />
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">{text}</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {primary && (
+              <Link
+                href={primary.href}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-4 font-semibold text-brand-990 transition hover:bg-brand-100 sm:col-span-2"
+              >
+                {primary.label} <ArrowUpRight className="size-4" aria-hidden />
+              </Link>
+            )}
+            <a
+              href={site.bookCall}
+              className="sheen inline-flex items-center justify-center gap-2 rounded-full bg-orange px-6 py-4 font-semibold text-ink transition hover:brightness-105 sm:col-span-2"
+            >
+              <CalendarDays className="size-5" aria-hidden /> Book A Call Now
+            </a>
+            <a
+              href={site.phoneHref}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-4 font-medium whitespace-nowrap transition hover:bg-white/10"
+            >
+              <Phone className="size-4" aria-hidden /> {site.phone}
+            </a>
+            <a
+              href={site.whatsappHref}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-4 font-medium transition hover:bg-white/10"
+            >
+              <MessageCircle className="size-4" aria-hidden /> WhatsApp
+            </a>
+          </div>
         </div>
       </Container>
     </section>
   );
 }
 
+/**
+ * Inner-page hero: dark, editorial, with breadcrumb (+ BreadcrumbList JSON-LD), split heading and an
+ * optional answer-first summary for answer engines (AEO) and optional background image.
+ */
 export function PageHero({
   eyebrow,
   title,
   lead,
   children,
   crumbs,
+  image,
+  summary,
 }: {
   eyebrow?: string;
   title: string;
   lead?: string;
   children?: React.ReactNode;
-  crumbs?: { label: string; href?: string }[];
+  crumbs?: Crumb[];
+  image?: string | null;
+  /** 2–3 sentence answer-first summary built from published facts ("In short"). */
+  summary?: string;
 }) {
   return (
-    <section className="bg-paper">
-      <Container className="py-12 sm:py-16">
+    <section className="on-dark grain relative isolate overflow-hidden bg-brand-990 text-white">
+      {image && (
+        <>
+          <Image src={image} alt="" fill priority sizes="100vw" className="kenburns -z-20 object-cover opacity-45" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-990/70 via-brand-990/80 to-brand-990" />
+        </>
+      )}
+      {!image && <div aria-hidden className="absolute -top-48 -right-40 -z-10 h-[520px] w-[720px] rounded-full bg-brand-700/35 blur-[120px]" />}
+      <Crosshairs />
+      <Container className="fx-load relative pt-14 pb-16 sm:pt-20 sm:pb-24">
         {crumbs && (
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-ink">
-            <ol className="flex flex-wrap items-center gap-1.5">
-              <li><Link href="/" className="hover:text-ink">Home</Link></li>
-              {crumbs.map((c) => (
-                <li key={c.label} className="flex items-center gap-1.5">
-                  <span aria-hidden>/</span>
-                  {c.href ? <Link href={c.href} className="hover:text-ink">{c.label}</Link> : <span aria-current="page" className="text-ink">{c.label}</span>}
+          <>
+            <JsonLd data={breadcrumbJsonLd(crumbs)} />
+            <nav aria-label="Breadcrumb" className="mb-10 text-xs">
+              <ol className="lux-eyebrow flex flex-wrap items-center gap-3 text-white/55">
+                <li>
+                  <Link href="/" className="hover:text-white">
+                    Home
+                  </Link>
                 </li>
-              ))}
-            </ol>
-          </nav>
+                {crumbs.map((c) => (
+                  <li key={c.label} className="flex items-center gap-3">
+                    <span aria-hidden className="h-px w-6 bg-white/30" />
+                    {c.href ? (
+                      <Link href={c.href} className="hover:text-white">
+                        {c.label}
+                      </Link>
+                    ) : (
+                      <span aria-current="page" className="text-white/85">
+                        {c.label}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </>
         )}
-        {eyebrow && <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-700">{eyebrow}</p>}
-        <h1 className="mt-2 max-w-4xl text-4xl font-semibold text-ink sm:text-5xl">{title}</h1>
-        {lead && <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-ink">{lead}</p>}
-        {children}
+        <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+          <div>
+            {eyebrow && <p className="lux-eyebrow text-orange">{eyebrow}</p>}
+            <SplitHeading as="h1" text={title} className="display-1 mt-4 max-w-5xl text-white" />
+          </div>
+          {(lead || summary) && (
+            <div className="space-y-5 lg:pb-3" data-reveal="">
+              {summary && (
+                <p className="speakable border-l-2 border-orange pl-4 text-[15px] leading-relaxed text-white/85">
+                  <span className="lux-eyebrow mb-1.5 block text-white/50">In short</span>
+                  {summary}
+                </p>
+              )}
+              {lead && <p className="text-lg leading-relaxed text-white/75">{lead}</p>}
+            </div>
+          )}
+        </div>
+        {children && <div className="mt-10">{children}</div>}
       </Container>
     </section>
   );

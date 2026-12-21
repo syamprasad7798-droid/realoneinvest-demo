@@ -14,16 +14,30 @@ export function formatDate(d: string) {
 export function PostCard({ p }: { p: Post }) {
   const img = localImage(p.image);
   return (
-    <Link href={postHref(p)} className="group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-md">
-      <div className="relative aspect-[16/9] bg-paper-2">
-        {img && <Image src={img} alt={p.imageAlt ?? ""} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />}
+    <Link href={postHref(p)} className="group flex h-full flex-col">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-paper-2">
+        {img && (
+          <Image
+            src={img}
+            alt={p.imageAlt ?? ""}
+            fill
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="object-cover transition duration-[1200ms] ease-[var(--ease-lux)] group-hover:scale-[1.05]"
+          />
+        )}
+        {p.categories[0] && (
+          <span className="lux-eyebrow absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1.5 !text-[10px] text-ink backdrop-blur">{p.categories[0]}</span>
+        )}
       </div>
-      <div className="flex flex-1 flex-col p-5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-ink">
+      <div className="flex flex-1 flex-col pt-5">
+        <p className="lux-eyebrow text-muted-ink">
           <time dateTime={p.date}>{formatDate(p.date)}</time>
-          {p.categories[0] && <> · {p.categories[0]}</>}
         </p>
-        <h3 className="mt-2 text-lg font-semibold leading-snug group-hover:text-brand-700">{p.title}</h3>
+        <h3 className="mt-3 font-serif text-[1.4rem] leading-snug text-ink">
+          <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 group-hover:bg-[length:100%_1px]">
+            {p.title}
+          </span>
+        </h3>
         <span className="mt-auto pt-4 text-sm font-semibold text-brand-700">Learn More</span>
       </div>
     </Link>

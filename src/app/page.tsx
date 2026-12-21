@@ -1,65 +1,39 @@
 import Image from "next/image";
-import { FaqList } from "@/components/content/faq-list";
 import Link from "next/link";
-import { ArrowRight, Landmark, Building2, Plane, Coins } from "lucide-react";
+import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { offerings, listings, inPageOrder, faqs, testimonials, posts } from "@/lib/content";
 import { site } from "@/lib/site";
-import { Container, Eyebrow } from "@/components/site/container";
+import { hero, pillars, whoWeAre, services, why, placesMarquee, founder, homeSummary } from "@/lib/home";
+import { youTubeId } from "@/lib/links";
+import { Container } from "@/components/site/container";
+import { SectionHead } from "@/components/site/section-head";
+import { JsonLd } from "@/components/site/jsonld";
 import { StatBand } from "@/components/content/stat-band";
 import { OfferingCard, ListingCard } from "@/components/content/cards";
 import { ConnectBlock } from "@/components/content/cta";
 import { VideoFacade } from "@/components/content/video-facade";
-import { youTubeId } from "@/lib/links";
 import { MicroDisclaimer } from "@/components/content/disclaimer";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { FaqList, faqJsonLd } from "@/components/content/faq-list";
 import { PostCard } from "@/components/content/post-card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Reveal, SplitHeading } from "@/components/fx/reveal";
+import { MagneticLink, SpotlightCard } from "@/components/fx/pointer-fx";
+import { Marquee } from "@/components/fx/marquee";
+import { ExpandingGallery } from "@/components/fx/expanding-gallery";
+import { FlipCard } from "@/components/fx/flip-card";
+import { Crosshairs } from "@/components/fx/ornaments";
 
-// Copy below is verbatim from the current home page (research/content/home.md).
-const pillars = [
-  { icon: Coins, tag: "Income", title: "Secure Steady Returns with RealOne Fixed Income Fund", href: "/invest/fixed-income-fund" },
-  { icon: Landmark, tag: "Growth", title: "Transform Your Financial Future with RealOneInvest’s High-Return Investments", href: "/invest/offerings" },
-  { icon: Plane, tag: "Residency", title: "Explore U.S. Residency Through EB5 Investment Opportunities", href: "/invest/eb5" },
-];
+const tabCls =
+  "rounded-full px-5 py-2.5 text-sm font-medium text-muted-ink transition data-[state=active]:bg-brand-990 data-[state=active]:text-white data-[state=active]:shadow-lg";
 
-const services = [
-  { icon: Landmark, title: "Real Estate Investment", text: "Access high-yield, handpicked real estate opportunities.", href: "/services/investment-advice" },
-  { icon: Plane, title: "EB5", text: "Secure U.S. residency through investment in qualifying U.S. businesses.", href: "/invest/eb5" },
-  {
-    icon: Building2,
-    title: "Lease/Sale",
-    text: "Flexible leasing and expert buying/selling guidance in prime, high-demand locations for profitable transactions.",
-    href: "/properties/for-sale",
-  },
-  { icon: Coins, title: "Fixed Income Fund", text: "Stable returns with low-risk fixed-income investment opportunities.", href: "/invest/fixed-income-fund" },
-];
-
-const why = [
-  {
-    title: "Exclusive Opportunities",
-    text: "At RealOneInvest, we connect you with premium investment opportunities and the expertise needed to grow your wealth.",
-    img: "/media/2025/12/Digital-Transformation-Technology-Adoption-43-scaled-uai-2160x1440-1-1.jpg",
-  },
-  {
-    title: "Data-Driven Insights",
-    text: "Make informed decisions with actionable market data provided by the real one team",
-    img: "/media/2025/12/data-analysis-marketing-business-report-concept-1.jpg",
-  },
-  {
-    title: "Transparency & Trust",
-    text: "Know exactly where your money is going, every step of the way.",
-    img: "/media/2025/12/two-businessman-shake-hand-coffee-shop-1.jpg",
-  },
-  {
-    title: "Long-Term Growth",
-    text: "Build a secure, passive income for years to come.",
-    img: "/media/2025/12/close-up-of-businessmen-hands-holding-trees-growth-2025-01-29-08-03-09-utc-1-1.jpg",
-  },
-  {
-    title: "Expert Guidance",
-    text: "Get personalized advice from industry professionals.",
-    img: "/media/2025/12/businessman-and-team-analyzing-financial-statement-2024-11-01-22-04-15-utc-1.jpg",
-  },
-];
+function MoreLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link href={href} className="group inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-brand-900">
+      <span className="border-b border-current/30 pb-0.5 transition group-hover:border-current">{children}</span>
+      <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+    </Link>
+  );
+}
 
 export default function Home() {
   const inv = inPageOrder("for-investment", offerings()).slice(0, 3);
@@ -76,261 +50,353 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-brand-950 text-white">
-        <Image
-          src="/media/2026/08/view-5-1536x864.jpg"
-          alt="Rendering of Realone Square (Coit 380), Prosper, TX"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-10 object-cover opacity-45"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950 via-brand-950/85 to-brand-950/30" />
-        <Container className="py-20 sm:py-28 lg:py-32">
-          <p className="text-sm font-semibold tracking-[0.16em] text-orange-soft uppercase">Welcome To RealOne Invest</p>
-          <h1 className="mt-4 max-w-3xl text-5xl leading-[1.05] font-semibold sm:text-6xl lg:text-7xl">Empowering Growth Building Legacies</h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/85">
-            Commercial real estate investing, EB-5, a Fixed Income Fund, and commercial space for lease and sale across Dallas–Fort Worth. Based in Frisco, TX.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/invest/offerings" className="rounded-full bg-orange px-7 py-3.5 font-semibold text-ink hover:brightness-105">
-              Invest Now
-            </Link>
-            <a href={site.bookCall} className="rounded-full border border-white/40 px-7 py-3.5 font-semibold hover:bg-white/10">
-              Book A Call Now
-            </a>
+      <JsonLd data={faqJsonLd(generalFaqs)} />
+
+      {/* ── Hero ── */}
+      <section className="on-dark grain relative isolate overflow-hidden bg-brand-990 text-white">
+        <Image src={hero.image} alt={hero.imageAlt} fill priority sizes="100vw" className="kenburns -z-20 object-cover opacity-55" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,var(--brand-990)_8%,rgb(6_32_29/0.82)_45%,rgb(6_32_29/0.25)_100%)]" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-brand-990 to-transparent" />
+        <Crosshairs />
+        <Container className="fx-load flex min-h-[calc(100svh-76px)] flex-col justify-between pt-16 pb-10 sm:pt-24">
+          <div className="max-w-5xl">
+            <p className="lux-eyebrow flex items-center gap-3 text-orange" data-reveal="">
+              <span aria-hidden className="h-px w-10 bg-orange" />
+              {hero.eyebrow}
+            </p>
+            <SplitHeading as="h1" text={hero.title} accent="Legacies" className="display-1 mt-6 text-white" />
+            <p className="speakable mt-8 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-xl" data-reveal="" style={{ "--i": 3 } as React.CSSProperties}>
+              {hero.lead}
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-3" data-reveal="" style={{ "--i": 4 } as React.CSSProperties}>
+              <MagneticLink
+                href="/invest/offerings"
+                className="rounded-full bg-orange px-8 py-4 font-semibold text-ink shadow-[0_20px_50px_-20px_rgb(251_133_0/0.8)]"
+              >
+                Invest Now <ArrowUpRight className="size-4" aria-hidden />
+              </MagneticLink>
+              <MagneticLink
+                href={site.bookCall}
+                external
+                className="rounded-full border border-white/30 px-8 py-4 font-semibold text-white backdrop-blur hover:bg-white/10"
+              >
+                <CalendarDays className="size-4" aria-hidden /> Book A Call Now
+              </MagneticLink>
+            </div>
           </div>
-        </Container>
-        <Container className="pb-12">
-          <ul className="grid gap-4 md:grid-cols-3">
-            {pillars.map((p) => (
-              <li key={p.tag}>
-                <Link
-                  href={p.href}
-                  className="group flex h-full flex-col rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur transition hover:bg-white/15"
-                >
-                  <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-orange-soft uppercase">
-                    <p.icon className="size-4" aria-hidden /> {p.tag}
+
+          <ul className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-3">
+            {pillars.map((p, i) => (
+              <Reveal as="li" key={p.tag} i={i + 5}>
+                <Link href={p.href} className="group flex h-full flex-col bg-brand-990/70 p-6 backdrop-blur-md transition hover:bg-brand-950/80 sm:p-7">
+                  <span className="lux-eyebrow flex items-center justify-between text-orange">
+                    {p.tag}
+                    <span className="section-index text-white/40">{String(i + 1).padStart(2, "0")}</span>
                   </span>
-                  <span className="mt-3 font-serif text-xl leading-snug font-semibold">{p.title}</span>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold">
-                    Discover more <ArrowRight className="size-4 transition group-hover:translate-x-0.5" aria-hidden />
+                  <span className="mt-4 font-serif text-xl leading-snug text-white">{p.title}</span>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium text-white/70 transition group-hover:text-white">
+                    Discover more <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
                   </span>
                 </Link>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </Container>
       </section>
 
+      {/* ── Trust strip: numbers + places ── */}
       <StatBand />
-
-      {/* Who we are */}
-      <section className="py-20">
-        <Container className="grid items-center gap-12 lg:grid-cols-2">
-          <div>
-            <Eyebrow>Who We Are</Eyebrow>
-            <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">Empowering Growth Building Legacies</h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-ink">
-              At RealOne Invest, we don’t just focus on building wealth, we focus on building legacies. Founded by Srinivasulu Mupparaju, our vision is to
-              unlock the potential of real estate through innovative investment strategies that create consistent, long-term growth. Our mission is simple:
-              provide investors with solid, high-yield opportunities that generate passive income and financial freedom. With a portfolio valued at over $250M,
-              we are dedicated to bringing together industry leaders, syndicators, and investors in a collaborative space that fuels growth and fosters trust.
-              Our journey is driven by transparency, integrity, and a relentless pursuit of excellence in every deal.
-            </p>
-            <Link href="/about" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:text-brand-900">
-              Learn More<span className="sr-only"> about RealOne Invest</span> <ArrowRight className="size-4" aria-hidden />
-            </Link>
-          </div>
-          <figure className="rounded-3xl bg-paper p-8 sm:p-12">
-            <blockquote className="font-serif text-2xl leading-snug text-ink sm:text-3xl">
-              “Success in real estate isn’t just about transactions; it’s about building a future. When you invest in the right opportunities and surround
-              yourself with the right people, growth becomes inevitable.”
-            </blockquote>
-            <figcaption className="mt-6 text-sm font-semibold text-brand-900">– Srinivasulu Mupparaju</figcaption>
-          </figure>
-        </Container>
+      <section aria-label="Where we invest" className="on-dark border-t border-white/10 bg-brand-990 py-7 text-white/70">
+        <Marquee label="Cities and projects" seconds={45} tone="dark" className="[&>button]:hidden">
+          {placesMarquee.map((p) => (
+            <span key={p} className="flex items-center gap-10 pr-10 font-serif text-2xl whitespace-nowrap italic sm:text-3xl">
+              {p}
+              <span aria-hidden className="size-1.5 rounded-full bg-orange" />
+            </span>
+          ))}
+        </Marquee>
       </section>
 
-      {/* What we do */}
-      <section className="bg-paper py-20">
-        <Container>
-          <Eyebrow>Our Services</Eyebrow>
-          <h2 className="mt-3 text-4xl font-semibold">What We Do</h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted-ink">
-            At RealOne Invest, we offer tailored services to help you grow your wealth through strategic real estate and investment opportunities
-          </p>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((s) => (
-              <Link
-                key={s.title}
-                href={s.href}
-                className="group flex flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-md"
-              >
-                <s.icon className="size-8 text-brand-700" aria-hidden />
-                <h3 className="mt-5 text-xl font-semibold">{s.title}</h3>
-                <p className="mt-2 text-muted-ink">{s.text}</p>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-brand-700">
-                  Read more <ArrowRight className="size-4" aria-hidden />
-                </span>
-              </Link>
-            ))}
+      {/* ── 01 Who we are ── */}
+      <section className="relative bg-white py-24 sm:py-32">
+        <Crosshairs />
+        <Container className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <SectionHead index={1} eyebrow="Who We Are" title={whoWeAre.title} />
+            <Reveal as="p" className="mt-8 text-lg leading-relaxed text-muted-ink">
+              {whoWeAre.text}
+            </Reveal>
+            <Reveal className="mt-8">
+              <MoreLink href="/about">
+                Learn More<span className="sr-only"> about RealOne Invest</span>
+              </MoreLink>
+            </Reveal>
+          </div>
+          <div className="space-y-6">
+            <Reveal className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-paper-2">
+              <Image src={whoWeAre.image} alt={whoWeAre.imageAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-990/60 via-transparent to-transparent" />
+              <span className="lux-eyebrow absolute bottom-6 left-6 text-white/85">Lexington RealOne Plaza · Frisco, TX</span>
+            </Reveal>
+            <Reveal as="figure" className="rounded-[2rem] border border-line bg-paper p-8 sm:p-10">
+              <span aria-hidden className="font-serif text-7xl leading-none text-orange">
+                “
+              </span>
+              <blockquote className="-mt-6 font-serif text-2xl leading-snug text-ink sm:text-[1.7rem]">{whoWeAre.quote}</blockquote>
+              <figcaption className="lux-eyebrow mt-6 text-brand-700">– {whoWeAre.quoteBy}</figcaption>
+            </Reveal>
           </div>
         </Container>
       </section>
 
-      {/* Portfolio */}
-      <section className="py-20">
+      {/* ── 02 What we do ── */}
+      <section className="relative bg-paper py-24 sm:py-32">
+        <Crosshairs />
         <Container>
-          <Eyebrow>Our Portfolio</Eyebrow>
-          <h2 className="mt-3 text-4xl font-semibold">Our Investment Properties</h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted-ink">
-            Showcasing a diverse portfolio of high-performing real estate projects that deliver consistent returns and long-term growth.
-          </p>
-          <Tabs defaultValue="investment" className="mt-10">
-            <TabsList className="h-auto rounded-full bg-paper p-1">
-              <TabsTrigger value="investment" className="rounded-full px-5 py-2 text-ink data-[state=active]:bg-brand-900 data-[state=active]:text-white">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHead index={2} eyebrow="Our Services" title="What We Do" />
+          </div>
+          <ExpandingGallery items={services} className="mt-14" />
+        </Container>
+      </section>
+
+      {/* ── 03 Featured properties ── */}
+      <section className="relative bg-white py-24 sm:py-32">
+        <Crosshairs />
+        <Container>
+          <SectionHead index={3} eyebrow="Our Portfolio" title="Our Investment Properties" />
+          <Tabs defaultValue="investment" className="mt-12">
+            <TabsList className="h-auto gap-1 rounded-full border border-line bg-paper p-1.5">
+              <TabsTrigger value="investment" className={tabCls}>
                 For Investment
               </TabsTrigger>
-              <TabsTrigger value="sale" className="rounded-full px-5 py-2 text-ink data-[state=active]:bg-brand-900 data-[state=active]:text-white">
+              <TabsTrigger value="sale" className={tabCls}>
                 For Sale
               </TabsTrigger>
-              <TabsTrigger value="lease" className="rounded-full px-5 py-2 text-ink data-[state=active]:bg-brand-900 data-[state=active]:text-white">
+              <TabsTrigger value="lease" className={tabCls}>
                 For Lease
               </TabsTrigger>
             </TabsList>
-            <TabsContent value="investment" forceMount className="mt-8 data-[state=inactive]:hidden">
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {inv.map((o) => (
-                  <OfferingCard key={o.slug} o={o} />
+            <TabsContent value="investment" forceMount className="mt-10 data-[state=inactive]:hidden">
+              <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+                {inv.map((o, i) => (
+                  <Reveal key={o.slug} i={i}>
+                    <OfferingCard o={o} />
+                  </Reveal>
                 ))}
               </div>
-              <MicroDisclaimer className="mt-6" />
-              <Link href="/invest/offerings" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brand-700">
-                View Properties <ArrowRight className="size-4" aria-hidden />
-              </Link>
+              <MicroDisclaimer className="mt-8" />
+              <div className="mt-6">
+                <MoreLink href="/invest/offerings">View Properties</MoreLink>
+              </div>
             </TabsContent>
-            <TabsContent value="sale" forceMount className="mt-8 data-[state=inactive]:hidden">
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {sale.map((l) => (
-                  <ListingCard key={l.slug} l={l} />
+            <TabsContent value="sale" forceMount className="mt-10 data-[state=inactive]:hidden">
+              <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+                {sale.map((l, i) => (
+                  <Reveal key={l.slug} i={i % 3}>
+                    <ListingCard l={l} />
+                  </Reveal>
                 ))}
               </div>
-              <Link href="/properties/for-sale" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brand-700">
-                View Properties <ArrowRight className="size-4" aria-hidden />
-              </Link>
+              <div className="mt-8">
+                <MoreLink href="/properties/for-sale">View Properties</MoreLink>
+              </div>
             </TabsContent>
-            <TabsContent value="lease" forceMount className="mt-8 data-[state=inactive]:hidden">
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {lease.map((l) => (
-                  <ListingCard key={l.slug} l={l} />
+            <TabsContent value="lease" forceMount className="mt-10 data-[state=inactive]:hidden">
+              <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+                {lease.map((l, i) => (
+                  <Reveal key={l.slug} i={i % 3}>
+                    <ListingCard l={l} />
+                  </Reveal>
                 ))}
               </div>
-              <Link href="/properties/for-lease" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brand-700">
-                View Properties <ArrowRight className="size-4" aria-hidden />
-              </Link>
+              <div className="mt-8">
+                <MoreLink href="/properties/for-lease">View Properties</MoreLink>
+              </div>
             </TabsContent>
           </Tabs>
         </Container>
       </section>
 
-      {/* Why invest */}
-      <section className="bg-paper py-20">
+      {/* ── 04 Why RealOne (bento) ── */}
+      <section className="on-dark grain relative bg-brand-990 py-24 text-white sm:py-32">
+        <Crosshairs />
         <Container>
-          <Eyebrow>Why Invest with Us?</Eyebrow>
-          <h2 className="mt-3 text-4xl font-semibold">Network With All Things Growth</h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {why.map((w) => (
-              <article key={w.title} className="overflow-hidden rounded-2xl bg-white ring-1 ring-border">
-                <div className="relative aspect-[4/3]">
-                  <Image src={w.img} alt="" fill sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-                </div>
-                <div className="p-5">
-                  <h3 className="text-lg font-semibold">{w.title}</h3>
-                  <p className="mt-2 text-sm text-muted-ink">{w.text}</p>
-                </div>
-              </article>
+          <SectionHead index={4} eyebrow={why.eyebrow} title={why.title} tone="dark" />
+          <div className="mt-14 grid auto-rows-[minmax(220px,auto)] gap-4 md:grid-cols-6">
+            {why.items.map((w, i) => (
+              <Reveal key={w.title} i={i} className={i === 0 ? "md:col-span-4 md:row-span-2" : i === 1 ? "md:col-span-2 md:row-span-2" : "md:col-span-2"}>
+                <SpotlightCard className="h-full rounded-3xl border border-white/10 bg-white/[0.03]">
+                  <div className="relative flex h-full min-h-[220px] flex-col justify-end p-7">
+                    <Image
+                      src={w.img}
+                      alt=""
+                      fill
+                      sizes="(min-width: 768px) 40vw, 100vw"
+                      className="-z-10 object-cover opacity-25 transition duration-700 group-hover/spot:scale-105 group-hover/spot:opacity-35"
+                    />
+                    <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-990 via-brand-990/70 to-transparent" />
+                    <span className="section-index text-orange">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className={`mt-3 font-serif text-white ${i === 0 ? "text-4xl" : "text-2xl"}`}>{w.title}</h3>
+                    <p className="mt-2 max-w-md text-[15px] leading-relaxed text-white/70">{w.text}</p>
+                  </div>
+                </SpotlightCard>
+              </Reveal>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-20">
+      {/* ── 05 Founder ── */}
+      <section className="relative bg-white py-24 sm:py-32">
+        <Crosshairs />
+        <Container className="grid items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
+          <SectionHead
+            index={5}
+            eyebrow="Where It Began"
+            title="Meet the Founder"
+            intro={
+              <>
+                <p>{site.founder.line}</p>
+                <div className="mt-8">
+                  <MoreLink href={founder.storyHref}>Read the story: From Vision to Venture</MoreLink>
+                </div>
+              </>
+            }
+          />
+          <Reveal>
+            <FlipCard
+              label={founder.name}
+              className="text-ink"
+              front={
+                <div className="rounded-[2rem] border border-line bg-paper p-5">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[1.4rem] bg-brand-990">
+                    <Image
+                      src={founder.photo}
+                      alt={`${founder.name}, ${founder.role}`}
+                      fill
+                      sizes="(min-width: 1024px) 40vw, 100vw"
+                      className="origin-[74%_42%] scale-[1.45] object-cover grayscale-[30%]"
+                    />
+                  </div>
+                  <div className="px-2 pt-6">
+                    <h3 className="font-serif text-3xl">{founder.name}</h3>
+                    <p className="lux-eyebrow mt-2 text-muted-ink">{founder.role}</p>
+                    <p className="mt-3 text-[15px] text-muted-ink">{founder.short}</p>
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {founder.badges.map((b) => (
+                        <li key={b} className="rounded-full border border-orange-ink/40 px-3 py-1 text-xs font-medium text-orange-ink">
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              }
+              back={
+                <div className="flex h-full flex-col rounded-[2rem] border border-line bg-brand-990 p-8 text-white sm:p-10">
+                  <p className="lux-eyebrow text-orange">Profile</p>
+                  <h3 className="mt-3 font-serif text-3xl">{founder.name}</h3>
+                  <p className="mt-6 text-[15.5px] leading-relaxed text-white/80">{founder.bio}</p>
+                  <p className="mt-auto pt-6 text-xs text-white/50">
+                    Source:{" "}
+                    <a href={founder.source.href} target="_blank" rel="noopener" className="underline hover:text-white">
+                      {founder.source.label}
+                    </a>
+                  </p>
+                </div>
+              }
+            />
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* ── 06 Investors speak ── */}
+      <section className="relative overflow-hidden bg-paper py-24 sm:py-32">
+        <Crosshairs />
         <Container>
-          <Eyebrow>Our testimonials</Eyebrow>
-          <h2 className="mt-3 text-4xl font-semibold">What they’re saying</h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <SectionHead index={6} eyebrow="Our testimonials" title="What they’re saying" />
+        </Container>
+        <Container className="mt-20">
+          <Marquee label="Client testimonials" seconds={60}>
             {quotes.map((t, i) => (
-              <figure key={t.name + i} className="flex flex-col rounded-2xl bg-paper p-6">
-                <blockquote className="leading-relaxed text-ink">“{t.text}”</blockquote>
-                <figcaption className="mt-auto pt-5 text-sm font-semibold text-brand-900">
-                  {t.name}
-                  {t.label ? <span className="font-normal text-muted-ink"> · {t.label}</span> : null}
+              <figure key={t.name + i} className="mr-5 flex w-[340px] shrink-0 flex-col rounded-3xl border border-line bg-white p-7 sm:w-[420px]">
+                <span aria-hidden className="font-serif text-5xl leading-none text-orange">
+                  “
+                </span>
+                <blockquote className="-mt-3 text-[15.5px] leading-relaxed text-ink">{t.text}</blockquote>
+                <figcaption className="mt-auto flex items-center gap-3 pt-6">
+                  <span aria-hidden className="flex size-10 items-center justify-center rounded-full bg-brand-990 font-serif text-white">
+                    {t.name.charAt(0)}
+                  </span>
+                  <span className="text-sm font-semibold text-ink">
+                    {t.name}
+                    {t.label ? <span className="font-normal text-muted-ink"> · {t.label}</span> : null}
+                  </span>
                 </figcaption>
               </figure>
             ))}
-          </div>
-          <Link href="/about/testimonials" className="mt-8 inline-flex items-center gap-1.5 font-semibold text-brand-700">
-            All client reviews <ArrowRight className="size-4" aria-hidden />
-          </Link>
+          </Marquee>
         </Container>
-      </section>
-
-      {/* Video testimonials (old home slider) */}
-      {videos.length > 0 && (
-        <section className="pb-20">
-          <Container>
-            <h2 className="text-3xl font-semibold">Video testimonials from our happy clients</h2>
+        {videos.length > 0 && (
+          <Container className="mt-20">
+            <h3 className="display-3 text-ink">Video testimonials from our happy clients</h3>
             <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {videos.map((v) => (
-                <figure key={v.id}>
+              {videos.map((v, i) => (
+                <Reveal as="figure" key={v.id} i={i}>
                   <VideoFacade id={v.id} title={`${v.name}, video testimonial`} />
-                  <figcaption className="mt-3 font-semibold">{v.name}</figcaption>
-                </figure>
+                  <figcaption className="mt-4 font-serif text-xl">{v.name}</figcaption>
+                </Reveal>
               ))}
             </div>
           </Container>
-        </section>
-      )}
+        )}
+        <Container className="mt-12">
+          <MoreLink href="/about/testimonials">All client reviews</MoreLink>
+        </Container>
+      </section>
 
-      {/* FAQ */}
-      <section className="bg-paper py-20">
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-          <div>
-            <Eyebrow>FAQs</Eyebrow>
-            <h2 className="mt-3 text-4xl font-semibold">Questions? Start here.</h2>
-            <Link href="/invest/faqs" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brand-700">
-              All FAQs <ArrowRight className="size-4" aria-hidden />
-            </Link>
+      {/* ── 07 Insights ── */}
+      <section className="relative bg-white py-24 sm:py-32">
+        <Crosshairs />
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHead index={7} eyebrow="Insights" title="Latest news updates & articles" />
+            <MoreLink href="/insights">All insights</MoreLink>
+          </div>
+          <div className="mt-14 grid gap-8 md:grid-cols-3">
+            {latest.map((p, i) => (
+              <Reveal key={p.slug} i={i}>
+                <PostCard p={p} />
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ── 08 FAQs ── */}
+      <section className="relative bg-paper py-24 sm:py-32">
+        <Crosshairs />
+        <Container className="grid gap-14 lg:grid-cols-[1fr_1.5fr]">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <SectionHead index={8} eyebrow="FAQs" title="Questions? Start here." />
+            <p className="speakable mt-6 max-w-md text-[15.5px] leading-relaxed text-muted-ink">{homeSummary}</p>
+            <div className="mt-8">
+              <MoreLink href="/invest/faqs">All FAQs</MoreLink>
+            </div>
           </div>
           <FaqList items={generalFaqs} />
         </Container>
       </section>
 
-      {/* News */}
-      <section className="py-20">
-        <Container>
-          <Eyebrow>checkout news feed</Eyebrow>
-          <h2 className="mt-3 text-4xl font-semibold">Latest news updates &amp; articles</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {latest.map((p) => (
-              <PostCard key={p.slug} p={p} />
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* The old home ran this video as the hero background. */}
-      <section className="py-20">
-        <Container className="max-w-4xl">
-          <div>
-            <h2 className="text-3xl font-semibold">RealOne Invest</h2>
-            <div className="mt-6">
-              <VideoFacade id="EJljmLZaG_w" title="RealOne Invest" />
-            </div>
-          </div>
+      {/* ── Company film ── */}
+      <section className="bg-white py-24">
+        <Container className="max-w-5xl">
+          <p className="lux-eyebrow text-center text-muted-ink">The company</p>
+          <h2 className="display-3 mt-3 text-center">RealOne Invest</h2>
+          <Reveal className="mt-10">
+            <VideoFacade id="EJljmLZaG_w" title="RealOne Invest" />
+          </Reveal>
         </Container>
       </section>
 

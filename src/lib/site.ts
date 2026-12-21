@@ -44,13 +44,16 @@ export const site = {
 } as const;
 
 export type NavItem = { label: string; href: string; description?: string };
-export type NavGroup = { label: string; href?: string; items?: NavItem[] };
+/** `image` and `blurb` feed the mega-menu preview panel (presentation only). */
+export type NavGroup = { label: string; href?: string; items?: NavItem[]; image?: string; blurb?: string };
 
 /** Proposed IA (research/05-proposed-sitemap.md). Every old menu link is reachable here. */
 export const nav: NavGroup[] = [
   {
     label: "Invest",
     href: "/invest",
+    image: "/media/2026/08/view-5-1024x576.jpg",
+    blurb: "Syndicated offerings, the Fixed Income Fund and EB-5 across Dallas–Fort Worth.",
     items: [
       { label: "Offerings", href: "/invest/offerings", description: "DFW land, retail and mixed-use projects" },
       { label: "Fixed Income Fund", href: "/invest/fixed-income-fund", description: "Steady income from real estate lending" },
@@ -65,6 +68,8 @@ export const nav: NavGroup[] = [
   {
     label: "Properties",
     href: "/properties",
+    image: "/media/showcase/realone-plaza/drone-front.jpg",
+    blurb: "Retail, restaurant, office and mixed-use space for lease and sale.",
     items: [
       { label: "For Lease", href: "/properties/for-lease" },
       { label: "For Sale", href: "/properties/for-sale" },
@@ -81,6 +86,8 @@ export const nav: NavGroup[] = [
   {
     label: "About",
     href: "/about",
+    image: "/media/2025/12/srini1-1024x576.jpg",
+    blurb: "A Frisco, Texas firm led by founder & CEO Srinivasulu Mupparaju.",
     items: [
       { label: "About RealOne", href: "/about" },
       { label: "Testimonials", href: "/about/testimonials" },

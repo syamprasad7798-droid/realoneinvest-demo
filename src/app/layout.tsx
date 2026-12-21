@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: "RealOne Invest", type: "website", locale: "en_US" },
 };
 
-export const viewport: Viewport = { themeColor: "#0f4c45" };
+export const viewport: Viewport = { themeColor: "#06201d" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
