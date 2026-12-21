@@ -7,7 +7,7 @@ export const hero = {
   eyebrow: "Welcome To RealOne Invest",
   title: "Empowering Growth Building Legacies",
   lead: "Commercial real estate investing, EB-5, a Fixed Income Fund, and commercial space for lease and sale across Dallas–Fort Worth. Based in Frisco, TX.",
-  image: "/media/2026/08/view-5-scaled.jpg",
+  image: "/media/2026/08/view-5-1536x864.jpg",
   imageAlt: "Rendering of Realone Square (Coit 380), Prosper, TX",
 };
 
