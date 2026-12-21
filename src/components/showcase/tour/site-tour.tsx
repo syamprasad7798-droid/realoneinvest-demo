@@ -265,6 +265,11 @@ export function SiteTour({ property: p }: { property: Property }) {
             <polyline data-route="" />
           </svg>
         )}
+        {p.tenants?.map((t, i) => (
+          <span key={i} data-tenant={i} data-tone={t.tone} className={styles.tenant} hidden>
+            {t.name}
+          </span>
+        ))}
         {p.views.map(
           (v, i) =>
             v.pin && (

@@ -109,6 +109,7 @@ function initialize(el: HTMLElement, property: Property, site: Site, hooks: Hook
   let flight: ((time: number) => void) | null = null;
   const pointers = new Map<number, T.Vector2>();
   const pins = Array.from(el.parentElement!.querySelectorAll<HTMLElement>("[data-pin]"));
+  const tags = Array.from(el.parentElement!.querySelectorAll<HTMLElement>("[data-tenant]"));
   const line = el.parentElement!.querySelector<SVGPolylineElement>("[data-route]");
   const phasePoints = property.views.filter((v) => v.phase);
   const routePoints = [...phasePoints.map((v) => [v.eye[0], v.eye[2]]), ...(property.route ?? [])].sort((a, b) => a[0] - b[0]);
@@ -191,6 +192,19 @@ function initialize(el: HTMLElement, property: Property, site: Site, hooks: Hook
       // Leave room for the entire touch target along narrow portrait edges.
       pin.style.left = clamp(((point.x + 1) * width) / 2, 56, width - 56) + "px";
       pin.style.top = (1 - point.y) * 50 + "%";
+    }
+    // Tenant names from RealOne's site plan: shown from the air within range,
+    // and on foot only for the storefronts close by.
+    for (const tag of tags) {
+      const at = property.tenants![Number(tag.dataset.tenant)].at;
+      point.set(...at);
+      const distance = point.distanceTo(eye);
+      point.project(camera);
+      tag.hidden = !!flight || distance > (walk ? 48 : 250) || point.z > 1 || point.z < 0 || Math.abs(point.x) > 0.96 || Math.abs(point.y) > 0.8;
+      if (tag.hidden) continue;
+      tag.style.left = ((point.x + 1) * width) / 2 + "px";
+      tag.style.top = (1 - point.y) * 50 + "%";
+      tag.style.zIndex = String(1000 - Math.round(distance));
     }
     if (flight || journey) invalidate();
   }

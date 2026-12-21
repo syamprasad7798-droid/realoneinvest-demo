@@ -1,5 +1,6 @@
 import { northDrive, northViews } from "./lexington-north";
 import type { Property } from "./site-types";
+import { tenantTags } from "@/lib/lexington-tenants";
 export const lexington: Property = {
   id: "lexington",
   name: "Lexington RealOne Plaza",
@@ -8,6 +9,7 @@ export const lexington: Property = {
   assets: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media/showcase/realone-plaza/`,
   phase: "Phases 1–3",
   showPins: true,
+  tenants: tenantTags,
   // In order from the paseo to the two northern storefronts.
   route: [
     [-42, 14],

@@ -26,6 +26,7 @@ export type Property = {
   poster?: string;
   phase?: string;
   showPins?: boolean;
+  tenants?: { name: string; tone: string; at: Point }[];
   route?: [number, number][];
   views: View[];
   intro: Point[];

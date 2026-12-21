@@ -15,6 +15,7 @@ import { JsonLd, breadcrumbJsonLd } from "@/components/site/jsonld";
 import { OfferingCard } from "@/components/content/cards";
 import { ConnectBlock } from "@/components/content/cta";
 import { ProjectVideos } from "@/components/content/project-videos";
+import { TenantDirectory } from "@/components/content/tenant-directory";
 import { lexingtonVideos } from "@/lib/project-videos";
 import { MicroDisclaimer, RiskDisclaimer } from "@/components/content/disclaimer";
 import { RealOnePlaza } from "@/components/content/realone-plaza";
@@ -148,8 +149,10 @@ export default function RealOnePlazaPage() {
         </section>
       )}
 
+      <TenantDirectory className="bg-white" />
+
       {/* ── 03 Photographs ── */}
-      <section id="photos" className="relative scroll-mt-20 bg-white py-16 sm:py-20">
+      <section id="photos" className="relative scroll-mt-20 bg-paper py-16 sm:py-20">
         <Crosshairs />
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -170,7 +173,7 @@ export default function RealOnePlazaPage() {
         </Container>
       </section>
 
-      <ProjectVideos videos={lexingtonVideos} title="Lexington RealOne Plaza on video" className="bg-paper" />
+      <ProjectVideos videos={lexingtonVideos} title="Lexington RealOne Plaza on video" className="bg-white" />
 
       {/* ── 04 Location ── */}
       <RealOnePlaza
