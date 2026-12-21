@@ -23,7 +23,7 @@ const GONE_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><m
 const goneResponse = () => new NextResponse(GONE_HTML, { status: 410, headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex" } });
 
 export function proxy(request: NextRequest) {
-  const { pathname, search } = request.nextUrl;
+  const { pathname } = request.nextUrl;
   const key = norm(pathname);
   if (gone.has(key)) return goneResponse();
   let dest = redirects[key];
@@ -35,7 +35,9 @@ export function proxy(request: NextRequest) {
   if (dest) return NextResponse.redirect(new URL(dest, request.url), 301);
   // One hop for old trailing-slash URLs (next.config sets skipTrailingSlashRedirect).
   if (pathname.length > 1 && pathname.endsWith("/")) {
-    return NextResponse.redirect(new URL(pathname.replace(/\/+$/, "") + search, request.url), 308);
+    const canonical = new URL(request.url);
+    canonical.pathname = pathname.replace(/\/+$/, "") || "/";
+    return NextResponse.redirect(canonical, 308);
   }
   const res = NextResponse.next();
   // Keep preview hosts (*.vercel.app) out of search results; only realoneinvest.com is indexed.

@@ -4,20 +4,24 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/check-content.mjs",
+    "prebuild": "npm run verify",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write src scripts/qa/*.mjs scripts/*.mjs",
     "format:check": "prettier --check src scripts/qa/*.mjs scripts/*.mjs",
     "check:content": "node scripts/check-content.mjs",
-    "ci": "npm run lint && npm run format:check && npm run typecheck && npm run build",
+    "ci": "npm run build && npm run qa:release",
     "qa:shots": "node scripts/qa/shoot.mjs",
     "qa:redirects": "node scripts/qa/redirects.mjs",
     "qa:axe": "node scripts/qa/axe.mjs",
     "qa:parity": "python3 scripts/qa/parity.py",
-    "redirects:build": "python3 scripts/redirects/build.py"
+    "redirects:build": "python3 scripts/redirects/build.py",
+    "test": "node scripts/qa/plaza-motion.mjs && node scripts/qa/plaza-routes.mjs",
+    "qa:release": "node scripts/qa/release.mjs",
+    "qa:tour": "node scripts/qa/plaza.mjs",
+    "verify": "npm run check:content && npm run lint -- --max-warnings=0 && npm run format:check && npm run typecheck && npm test"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
@@ -48,5 +52,13 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "6.1.5"
+    }
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

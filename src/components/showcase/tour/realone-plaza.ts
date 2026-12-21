@@ -34,12 +34,40 @@ const extension: Block[] = [
   [12, -92, 21, 19, "Pfb"],
 ];
 
-export async function buildRealonePlaza(path: string): Promise<Site> {
+// Cancel outstanding image transfers on navigation, timeout or a failed sibling.
+function loadPhoto(url: string, signal: AbortSignal) {
+  return new Promise<HTMLImageElement>((resolve, reject) => {
+    signal.throwIfAborted();
+    const image = new Image();
+    const release = () => {
+      signal.removeEventListener("abort", cancel);
+      image.onload = image.onerror = null;
+    };
+    function cancel() {
+      release();
+      image.removeAttribute("src");
+      reject(signal.reason);
+    }
+    signal.addEventListener("abort", cancel, { once: true });
+    image.onload = () => {
+      release();
+      resolve(image);
+    };
+    image.onerror = () => {
+      release();
+      reject(new Error("Tour image unavailable"));
+    };
+    image.src = url;
+  });
+}
+
+export async function buildRealonePlaza(path: string, signal: AbortSignal): Promise<Site> {
   const [aerial, corner, north, south, gateway, entrance, skylinePhoto] = await Promise.all(
     ["drone-front", "corner-tower", "front-10030", "front-9984", "gateway", "entrance", "north-overview"].map((file) =>
-      new T.ImageLoader().loadAsync(path + file + ".jpg"),
+      loadPhoto(path + file + ".jpg", signal),
     ),
   );
+  signal.throwIfAborted();
   const model = new Model();
   const { box, sheet, pole, random } = model;
 

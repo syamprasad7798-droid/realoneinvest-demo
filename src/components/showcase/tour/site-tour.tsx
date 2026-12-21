@@ -31,7 +31,7 @@ import type { Move } from "./walking";
 import type { Tour, Mood, Quality } from "./engine";
 import type { Property, Site } from "./site-types";
 import styles from "./tour.module.css";
-const builders: Record<string, () => Promise<(path: string) => Promise<Site>>> = {
+const builders: Record<string, () => Promise<(path: string, signal: AbortSignal) => Promise<Site>>> = {
   lexington: async () => (await import("./realone-plaza")).buildRealonePlaza,
 };
 
@@ -39,6 +39,8 @@ export function SiteTour({ property: p }: { property: Property }) {
   const stage = useRef<HTMLDivElement>(null),
     wrap = useRef<HTMLElement>(null);
   const tour = useRef<Tour | null>(null);
+  const loading = useRef<AbortController | null>(null);
+  const launch = useRef<HTMLButtonElement>(null);
   const [state, status] = useState<"idle" | "loading" | "ready" | "fallback">("idle");
   const [index, select] = useState(0),
     [intro, fly] = useState(false),
@@ -83,7 +85,9 @@ export function SiteTour({ property: p }: { property: Property }) {
     stage.current?.querySelector("canvas")?.focus({ preventScroll: true });
   };
   function close() {
-    if (document.fullscreenElement === wrap.current) void document.exitFullscreen();
+    loading.current?.abort();
+    loading.current = null;
+    if (document.fullscreenElement === wrap.current) void document.exitFullscreen().catch(() => expand(false));
     tour.current?.dispose();
     tour.current = null;
     expand(false);
@@ -94,9 +98,10 @@ export function SiteTour({ property: p }: { property: Property }) {
     open("");
     pins(false);
     status("idle");
+    requestAnimationFrame(() => launch.current?.focus({ preventScroll: true }));
   }
   function fullscreen() {
-    if (document.fullscreenElement === wrap.current) void document.exitFullscreen();
+    if (document.fullscreenElement === wrap.current) void document.exitFullscreen().catch(() => expand(false));
     else if (full) expand(false);
     else if (wrap.current?.requestFullscreen) wrap.current.requestFullscreen().catch(() => expand(true));
     else expand(true);
@@ -128,26 +133,30 @@ export function SiteTour({ property: p }: { property: Property }) {
   }, [index, auto, p]);
   useEffect(
     () => () => {
+      loading.current?.abort();
+      loading.current = null;
       tour.current?.dispose();
       tour.current = null;
     },
     [],
   );
   async function start(onFoot = false) {
+    if (loading.current || tour.current) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    loading.current = controller;
     status("loading");
     wrap.current?.scrollIntoView({ block: "end", behavior: "instant" });
     const lost = () => {
+      if (signal.aborted) return;
       close();
       status("fallback");
     };
+    const timeout = window.setTimeout(lost, 30000);
     try {
       const [engine, build] = await Promise.all([import("./engine"), builders[p.id]()]);
-      const site = await build(p.assets);
-      if (!stage.current) {
-        engine.disposeSite(site);
-        return;
-      }
-      const t = engine.mountTour(stage.current, p, site, {
+      if (signal.aborted || !stage.current) return;
+      const t = await engine.mountTour(stage.current, p, build, signal, {
         lost,
         area: setArea,
         route: setRoute,
@@ -165,12 +174,16 @@ export function SiteTour({ property: p }: { property: Property }) {
           open("");
         },
       });
+      if (signal.aborted) {
+        t.dispose();
+        return;
+      }
       tour.current = t;
       pins(!!p.showPins);
       preset(t.quality);
       mood("Afternoon");
       status("ready");
-      stage.current.querySelector("canvas")?.focus({ preventScroll: true });
+      stage.current?.querySelector("canvas")?.focus({ preventScroll: true });
       if (onFoot) t.go(entrance, true);
       try {
         const key = "tour:" + p.id;
@@ -181,6 +194,9 @@ export function SiteTour({ property: p }: { property: Property }) {
       }
     } catch {
       lost();
+    } finally {
+      window.clearTimeout(timeout);
+      if (loading.current === controller) loading.current = null;
     }
   }
   return (
@@ -205,8 +221,8 @@ export function SiteTour({ property: p }: { property: Property }) {
               </p>
             )}
             {state === "fallback" && (
-              <p className="mt-4 max-w-md">
-                3D is unavailable on this device. Explore the plaza in the{" "}
+              <p role="alert" className="mt-4 max-w-md">
+                We couldn’t load the 3D view. Try again or explore the plaza in the{" "}
                 <a href="#photos" className="underline">
                   photo gallery
                 </a>
@@ -214,7 +230,7 @@ export function SiteTour({ property: p }: { property: Property }) {
               </p>
             )}
             <div className={styles.actions}>
-              <button onClick={() => start()} disabled={state === "loading"} className={styles.start}>
+              <button ref={launch} onClick={() => start()} disabled={state === "loading"} className={styles.start}>
                 {state === "loading" ? (
                   <>
                     <LoaderCircle className="animate-spin" />
@@ -228,6 +244,11 @@ export function SiteTour({ property: p }: { property: Property }) {
                   </>
                 )}
               </button>
+              {state === "loading" && (
+                <button className={styles.startWalk} onClick={close}>
+                  Cancel
+                </button>
+              )}
               {state === "idle" && entrance >= 0 && (
                 <button className={styles.startWalk} onClick={() => start(true)}>
                   <Footprints />

@@ -4,8 +4,10 @@ The rebuilt RealOne Invest website: Next.js 16.5 (App Router, static generation)
 
 ## Run it
 
+Use Node.js 24 and npm. Install from the committed lockfile. The project uses HTTPS for the npm registry and downloads Google fonts during the build.
+
 ```bash
-npm install
+npm ci
 npm run dev          # http://localhost:3000
 npm run build && npm start
 ```
@@ -26,6 +28,24 @@ No environment variables or secrets are needed. Forms, chat and the investor por
 | `research/parity-report.md` | Output of the parity check. |
 
 ## Checks
+
+Every `npm run build` runs the content inventory check, ESLint with zero warnings allowed, formatting, generated Next.js route types, TypeScript and the walking tests. The route tests construct the real collision geometry in Node with drawing and image loading stubbed. They verify every ground-level viewpoint against all three phase entrances. Keep the Vercel build command on `npm run build` so these checks run on preview builds.
+
+For a release candidate, run the checks below from a clean checkout.
+
+```sh
+npm ci
+npm audit --audit-level=moderate
+npx playwright install chromium
+npm run ci
+```
+
+If Chrome is already installed, skip the browser download and use `CHANNEL=chrome npm run ci`. This starts an isolated production server on loopback and shuts it down at the end. It checks HTTP headers, URL redirects, both Lexington addresses, automated accessibility checks on the cover and walking controls, cancellation, failed image loading, WebGL loss and retry. Use a WebGL 2 capable browser. Third-party scripts and embedded forms are excluded from this automated test. Confirm them separately on an approved test environment.
+
+For the longer visual tour tests, run `BASE=http://127.0.0.1:3100 CHANNEL=chrome npm run qa:tour` against a running production server. Repeat with `PLAZA=north` to exercise the earlier share address. See [the tour notes](docs/plaza-tour.md) for controls, test scope and modeling assumptions. Recheck the tour on physical phones before launch.
+
+The targeted npm override keeps the Tailwind typography plugin on a patched 6.x selector parser. Recheck it when updating that plugin.
+
 
 Start the production server on port 3100 (`scripts/qa/serve.sh`), then:
 

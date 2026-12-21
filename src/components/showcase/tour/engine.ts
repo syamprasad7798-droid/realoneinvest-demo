@@ -3,14 +3,43 @@ import { storefrontReflections } from "./reflections";
 import { walkingControls } from "./walking";
 import * as T from "three";
 import type { Property, Site } from "./site-types";
-export function mountTour(el: HTMLElement, property: Property, site: Site, hooks: Hooks) {
+// Acquire a single context before loading the heavy scene. A failed or
+// cancelled mount owns the same teardown steps as a normally closed tour.
+export async function mountTour(
+  el: HTMLElement,
+  property: Property,
+  build: (assets: string, signal: AbortSignal) => Promise<Site>,
+  signal: AbortSignal,
+  hooks: Hooks,
+) {
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("webgl2", { antialias: true, powerPreference: "high-performance", alpha: false });
-  if (!context) {
-    disposeSite(site);
-    throw new Error("WebGL 2 unavailable");
+  if (!context) throw new Error("WebGL 2 unavailable");
+  const cleanup: Array<() => void> = [];
+  const dispose = () => {
+    while (cleanup.length) cleanup.pop()!();
+  };
+  cleanup.push(() => context.getExtension("WEBGL_lose_context")?.loseContext());
+  try {
+    const site = await build(property.assets, signal);
+    cleanup.push(() => disposeSite(site));
+    signal.throwIfAborted();
+    if (context.isContextLost()) throw new Error("WebGL context lost during initialization");
+    const renderer = new T.WebGLRenderer({ canvas, context, antialias: true });
+    cleanup.push(
+      () => renderer.dispose(),
+      () => canvas.remove(),
+    );
+    const controls = initialize(el, property, site, hooks, renderer, cleanup);
+    return { ...controls, dispose };
+  } catch (error) {
+    dispose();
+    throw error;
   }
-  const renderer = new T.WebGLRenderer({ canvas, context, antialias: true });
+}
+
+function initialize(el: HTMLElement, property: Property, site: Site, hooks: Hooks, renderer: T.WebGLRenderer, cleanup: Array<() => void>) {
+  const canvas = renderer.domElement;
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(38, 1, 0.12, 1720);
 
@@ -22,6 +51,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   renderer.shadowMap.autoUpdate = false;
   const sun = new T.DirectionalLight(0xfff3db, 5.35);
   const centre = (property.bounds.x0 + property.bounds.x1) / 2;
+  cleanup.push(() => sun.shadow.dispose());
   sun.target.position.set(centre, 0, -41);
   sun.position.set(...property.sun).add(sun.target.position);
   sun.castShadow = true;
@@ -39,6 +69,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   const fog = new T.FogExp2(0xe0e4ec, 0.00245);
   scene.fog = fog;
   const env = new T.WebGLCubeRenderTarget(256, { generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
+  cleanup.push(() => env.dispose());
   const probe = new T.CubeCamera(0.2, 600, env);
   probe.position.set(0, 3, 7);
   probe.update(renderer, scene);
@@ -59,6 +90,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   }
   scene.environmentIntensity = 0.33;
   const reflections = storefrontReflections(renderer, scene, site);
+  cleanup.push(() => reflections.dispose());
   let mirrorSize = 0;
   const media = matchMedia("(prefers-reduced-motion: reduce)");
   const abort = new AbortController();
@@ -95,6 +127,10 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
     hooks.route(null);
     invalidate();
   }
+  cleanup.push(() => {
+    abort.abort();
+    cancelAnimationFrame(frame);
+  });
   const walking = walkingControls(canvas, camera, aim, scene, bound, site.walls, signal, () => walk, interrupt, invalidate, stopWalk);
   function draw(time: number) {
     frame = 0;
@@ -159,7 +195,15 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
     if (flight || journey) invalidate();
   }
   function invalidate() {
-    if (!frame) frame = requestAnimationFrame(draw);
+    if (!frame && !signal.aborted)
+      frame = requestAnimationFrame((time) => {
+        try {
+          draw(time);
+        } catch (error) {
+          console.error("Tour rendering failed", error);
+          hooks.lost();
+        }
+      });
   }
   function resize() {
     width = el.clientWidth || 1;
@@ -208,6 +252,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
     overlay?.remove();
     overlay = undefined;
   }
+  cleanup.push(clearOverlay);
   function dissolve() {
     const layer = document.createElement("canvas");
     layer.width = canvas.width;
@@ -512,6 +557,7 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
   const observer = new ResizeObserver(() => {
     if (width !== el.clientWidth || height !== el.clientHeight) resize();
   });
+  cleanup.push(() => observer.disconnect());
   observer.observe(el);
   return {
     go,
@@ -525,21 +571,9 @@ export function mountTour(el: HTMLElement, property: Property, site: Site, hooks
     preset,
     mood,
     quality,
-    dispose() {
-      abort.abort();
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-      clearOverlay();
-      canvas.remove();
-      sun.shadow.dispose();
-      reflections.dispose();
-      env.dispose();
-      disposeSite(site);
-      renderer.dispose();
-    },
   };
 }
-export function disposeSite(site: Site) {
+function disposeSite(site: Site) {
   const resources = new Set<T.BufferGeometry | T.Material | T.Texture>();
   site.root.traverse((node) => {
     if (node instanceof T.Mesh) {
@@ -560,4 +594,4 @@ type Hooks = {
   free: (walk: boolean) => void;
   lost: () => void;
 };
-export type Tour = ReturnType<typeof mountTour>;
+export type Tour = Awaited<ReturnType<typeof mountTour>>;

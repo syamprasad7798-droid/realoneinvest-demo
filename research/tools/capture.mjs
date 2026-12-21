@@ -35,7 +35,7 @@ async function extract(p) {
       last = { el: blk, tag: blk.tagName.toLowerCase(), text: txt, visible: vis(blk), widget: widget(blk), region: region(blk), href: a ? a.href : null };
       blocks.push(last);
     }
-    const blocksOut = blocks.map(({ el, ...r }) => r);
+    const blocksOut = blocks.map(block => { const copy = { ...block }; delete copy.el; return copy; });
     const ctas = [...document.querySelectorAll('a[href],button,input[type=submit]')].map(a => ({ label: (a.innerText || a.value || a.getAttribute('aria-label') || a.title || '').replace(/\s+/g, ' ').trim(), href: a.href || null, tag: a.tagName.toLowerCase(), cls: (a.className && a.className.baseVal === undefined ? a.className : '').toString().slice(0, 120), visible: vis(a), region: region(a), target: a.target || null }));
     const imgs = [...document.querySelectorAll('img')].map(i => ({ src: i.currentSrc || i.src, dataSrc: i.getAttribute('data-src') || i.getAttribute('data-lazy-src'), alt: i.getAttribute('alt'), w: i.naturalWidth, h: i.naturalHeight, attrW: i.getAttribute('width'), attrH: i.getAttribute('height'), visible: vis(i), widget: widget(i), region: region(i) }));
     const bgs = [...document.querySelectorAll('*')].map(e => { const bi = getComputedStyle(e).backgroundImage; return bi && bi.includes('url(') ? { url: bi, widget: widget(e), region: region(e), cls: (e.className || '').toString().slice(0, 80) } : null; }).filter(Boolean);
