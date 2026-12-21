@@ -16,6 +16,7 @@ export function PropertyBrowser({ items }: { items: Listing[] }) {
   const count = { all: items.length, lease: items.filter((l) => l.kind === "lease").length, sale: items.filter((l) => l.kind === "sale").length };
   return (
     <div className="prop-browser">
+      <h2 className="sr-only">All properties</h2>
       <fieldset className="flex flex-wrap items-center gap-2">
         <legend className="lux-eyebrow mb-4 text-muted-ink">Filter properties</legend>
         {FILTERS.map((f) => (

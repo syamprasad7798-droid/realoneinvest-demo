@@ -26,9 +26,9 @@ export default function ForLeasePage() {
       <section className="relative py-20 sm:py-24">
         <Crosshairs />
         <Container>
-          <p className="lux-eyebrow text-muted-ink">
+          <h2 className="lux-eyebrow text-muted-ink">
             <span className="tabular text-orange-ink">{items.length}</span> properties
-          </p>
+          </h2>
           <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((l, i) => (
               <Reveal key={l.slug} i={i % 3}>
