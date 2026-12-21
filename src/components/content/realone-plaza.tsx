@@ -33,7 +33,7 @@ export function RealOnePlaza({
   const bbox = [p.lng - d * 1.6, p.lat - d, p.lng + d * 1.6, p.lat + d].join(",");
   const osm = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${p.lat},${p.lng}`;
   return (
-    <section id="realone-plaza" aria-label="RealOne Plaza location" className="relative bg-paper py-20 text-ink sm:py-28">
+    <section id="realone-plaza" aria-label="RealOne Plaza location" className="relative bg-paper py-16 text-ink sm:py-20">
       <Crosshairs />
       <Container className="grid items-start gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div>
@@ -97,7 +97,7 @@ export function RealOnePlaza({
 export function PlazaTeaser({ index }: { index?: number }) {
   return (
     <section aria-label="Featured project" className="grid lg:grid-cols-2">
-      <div className="on-dark relative isolate flex min-h-[460px] items-center overflow-hidden bg-brand-990 text-white">
+      <div className="on-dark relative isolate flex min-h-[420px] items-center overflow-hidden bg-brand-990 text-white">
         <Image src={plaza.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="-z-20 object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-brand-990/70" />
         <div className="px-6 py-16 sm:px-12 lg:px-20">

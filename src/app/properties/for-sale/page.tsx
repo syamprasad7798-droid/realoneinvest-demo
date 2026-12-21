@@ -23,7 +23,7 @@ export default function ForSalePage() {
       >
         <PropertyTabs active="sale" />
       </PageHero>
-      <section className="relative py-20 sm:py-24">
+      <section className="relative py-16 sm:py-20">
         <Crosshairs />
         <Container>
           <h2 className="lux-eyebrow text-muted-ink">

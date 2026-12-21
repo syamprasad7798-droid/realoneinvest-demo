@@ -144,7 +144,7 @@ export function PageHero({
         {children && <div className="mt-8">{children}</div>}
       </Container>
       {image && (
-        <div className="relative h-[220px] bg-paper-2 sm:h-[320px] lg:h-[380px]">
+        <div className="relative h-[200px] bg-paper-2 sm:h-[260px] lg:h-[300px]">
           <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" />
         </div>
       )}

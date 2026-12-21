@@ -64,7 +64,7 @@ export default function RealOnePlazaPage() {
       <SiteTour property={lexington} />
 
       {/* ── 01 The project ── */}
-      <section className="relative bg-white py-24 sm:py-32">
+      <section className="relative bg-white py-16 sm:py-20">
         <Crosshairs />
         <Container className="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
           <div>
@@ -124,7 +124,7 @@ export default function RealOnePlazaPage() {
 
       {/* ── 02 The phases (offerings) ── */}
       {phases.length > 0 && (
-        <section className="relative bg-paper py-24 sm:py-32">
+        <section className="relative bg-paper py-16 sm:py-20">
           <Crosshairs />
           <Container>
             <div className="flex flex-wrap items-end justify-between gap-6">
@@ -147,7 +147,7 @@ export default function RealOnePlazaPage() {
       )}
 
       {/* ── 03 Photographs ── */}
-      <section id="photos" className="relative scroll-mt-20 bg-white py-24 sm:py-32">
+      <section id="photos" className="relative scroll-mt-20 bg-white py-16 sm:py-20">
         <Crosshairs />
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">

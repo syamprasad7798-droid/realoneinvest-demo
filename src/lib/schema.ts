@@ -68,7 +68,6 @@ export function organizationGraph() {
         alternateName: founder.name,
         jobTitle: "Founder & CEO",
         worksFor: { "@id": ids.org },
-        sameAs: [founder.source.href],
       },
       {
         "@type": "WebSite",

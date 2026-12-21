@@ -188,7 +188,7 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
       </Container>
 
       {others.length > 0 && (
-        <section className="relative bg-paper py-24">
+        <section className="relative bg-paper py-16 sm:py-20">
           <Crosshairs />
           <Container>
             <SectionHead eyebrow="Keep exploring" title="More offerings" />

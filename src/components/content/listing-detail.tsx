@@ -108,7 +108,7 @@ export function ListingDetail({ l }: { l: Listing }) {
         </aside>
       </Container>
 
-      <section className="relative bg-paper py-24">
+      <section className="relative bg-paper py-16 sm:py-20">
         <Crosshairs />
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
           <div>
@@ -120,7 +120,7 @@ export function ListingDetail({ l }: { l: Listing }) {
       </section>
 
       {others.length > 0 && (
-        <section className="py-24">
+        <section className="py-16 sm:py-20">
           <Container>
             <SectionHead eyebrow="Keep exploring" title={`More properties ${label.toLowerCase()}`} />
             <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">

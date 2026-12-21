@@ -37,7 +37,7 @@ export default function HowItWorksPage() {
         lead={intro && "text" in intro ? intro.text : undefined}
         crumbs={[{ label: "Invest", href: "/invest" }, { label: "How It Works" }]}
       />
-      <section className="py-16 sm:py-24">
+      <section className="py-16 sm:py-20">
         <Container>
           <h2 className="sr-only">How It Works</h2>
           <ol className="relative grid gap-6 md:grid-cols-2 lg:grid-cols-3">

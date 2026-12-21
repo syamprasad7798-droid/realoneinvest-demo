@@ -202,7 +202,7 @@ export function RichPage({ blocks, startTone = 0 }: { blocks: Block[]; startTone
         const text = rest.filter((b) => b.type !== "img");
         const sideImage = imgs.length === 1 && text.length > 0 ? localImage(imgs[0].src) : null;
         return (
-          <section key={gi} className={cn("relative py-20 sm:py-28", tone)}>
+          <section key={gi} className={cn("relative py-16 sm:py-20", tone)}>
             <Crosshairs />
             <Container>
               <div className={cn(sideImage && "grid items-start gap-10 lg:grid-cols-[1.25fr_1fr]")}>
@@ -223,7 +223,7 @@ export function RichPage({ blocks, startTone = 0 }: { blocks: Block[]; startTone
                     ))}
                 </div>
                 {sideImage && (
-                  <div data-reveal="" className="relative aspect-[4/5] overflow-hidden rounded-lg bg-paper-2 lg:sticky lg:top-28">
+                  <div data-reveal="" className="relative aspect-[4/3] overflow-hidden rounded-lg bg-paper-2 lg:sticky lg:top-28">
                     <Image src={sideImage} alt={imgs[0].alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
                   </div>
                 )}

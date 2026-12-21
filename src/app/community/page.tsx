@@ -15,7 +15,7 @@ export default function CommunityPage() {
   return (
     <>
       <PageHero eyebrow="About" title="Events" crumbs={[{ label: "About", href: "/about" }, { label: "Community" }]} />
-      <section className="py-14 sm:py-20">
+      <section className="py-16 sm:py-20">
         <Container>
           <h2 className="sr-only">Events</h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

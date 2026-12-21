@@ -1,3 +1,5 @@
+import { stock } from "./home";
+
 /** Site-wide facts, copied verbatim from the current site's header/footer (research/content/_global-header-footer.md). */
 export const site = {
   name: "RealOne Invest",
@@ -78,6 +80,8 @@ export const nav: NavGroup[] = [
   },
   {
     label: "Services",
+    image: stock.services,
+    blurb: "Buyer and seller representation and investment advice for commercial property.",
     items: [
       { label: "Buyer Services", href: "/services/buyer" },
       { label: "Seller Services", href: "/services/seller" },
@@ -87,8 +91,8 @@ export const nav: NavGroup[] = [
   {
     label: "About",
     href: "/about",
-    image: "/media/2025/12/srini1-1024x576.jpg",
-    blurb: "A Frisco, Texas firm led by founder & CEO Srinivasulu Mupparaju.",
+    image: stock.dallas,
+    blurb: "A Frisco, Texas real estate investment firm serving investors across Dallas–Fort Worth.",
     items: [
       { label: "About RealOne", href: "/about" },
       { label: "Testimonials", href: "/about/testimonials" },

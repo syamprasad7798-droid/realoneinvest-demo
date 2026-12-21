@@ -9,6 +9,8 @@ const isPagesBuild = pagesBasePath !== undefined;
 const baseConfig: NextConfig = {
   outputFileTracingRoot: process.cwd(),
   poweredByHeader: false,
+  // Free-licence stock photos (Unsplash) used for service and "why invest" imagery.
+  images: { remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }] },
   async headers() {
     return [
       {

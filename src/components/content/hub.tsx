@@ -13,7 +13,7 @@ export function Hub({ group, title, lead, children }: { group: string; title: st
   return (
     <>
       <PageHero eyebrow={group} title={title} lead={lead ?? g?.blurb} crumbs={[{ label: group }]} />
-      <section className="relative py-20 sm:py-28">
+      <section className="relative py-16 sm:py-20">
         <Crosshairs />
         <Container className={g?.image ? "grid gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-20" : ""}>
           <ul className="grid content-start gap-4 sm:grid-cols-2">
@@ -35,7 +35,7 @@ export function Hub({ group, title, lead, children }: { group: string; title: st
             ))}
           </ul>
           {g?.image && (
-            <Reveal className="relative hidden aspect-[4/5] overflow-hidden rounded-lg bg-paper-2 lg:sticky lg:top-28 lg:block lg:self-start">
+            <Reveal className="relative hidden aspect-[4/3] overflow-hidden rounded-lg bg-paper-2 lg:sticky lg:top-28 lg:block lg:self-start">
               <Image src={g.image} alt="" fill sizes="40vw" className="object-cover" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-990/60 to-transparent" />
             </Reveal>

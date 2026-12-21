@@ -37,7 +37,7 @@ export default function InsightsPage() {
         lead="Discover. Learn. Invest with Purpose."
         crumbs={[{ label: "Insights" }]}
       />
-      <section className="py-14 sm:py-20">
+      <section className="py-16 sm:py-20">
         <Container className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div className="space-y-4 text-lg leading-relaxed text-ink/85">
             {welcome.map((b, i) => (
@@ -51,7 +51,7 @@ export default function InsightsPage() {
           )}
         </Container>
       </section>
-      <section className="bg-paper py-14 sm:py-20">
+      <section className="bg-paper py-16 sm:py-20">
         <Container>
           <h2 className="display-2 mb-8">What You Can Explore</h2>
           <Suspense fallback={<div className="h-96" />}>

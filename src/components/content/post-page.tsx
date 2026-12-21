@@ -100,7 +100,7 @@ export function PostPage({ section, slug }: { section: Post["section"]; slug: st
         </Container>
       </article>
       {more.length > 0 && (
-        <section className="relative bg-paper py-24">
+        <section className="relative bg-paper py-16 sm:py-20">
           <Crosshairs />
           <Container>
             <SectionHead eyebrow="Keep reading" title={`More from ${SECTION_LABEL[section]}`} />

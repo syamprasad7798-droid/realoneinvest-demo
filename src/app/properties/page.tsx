@@ -22,7 +22,7 @@ export default function Page() {
         image="/media/hero/drone-front.jpg"
         crumbs={[{ label: "Properties" }]}
       />
-      <section className="relative py-20 sm:py-24">
+      <section className="relative py-16 sm:py-20">
         <Crosshairs />
         <Container>
           <PropertyBrowser items={items} />

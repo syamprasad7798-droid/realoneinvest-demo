@@ -25,7 +25,7 @@ export default function OfferingsPage() {
         crumbs={[{ label: "Invest", href: "/invest" }, { label: "Offerings" }]}
       />
       {open.length > 0 && (
-        <section className="relative py-24">
+        <section className="relative py-16 sm:py-20">
           <Crosshairs />
           <Container>
             <SectionHead index={1} eyebrow="Accepting investors" title="Open now" />
@@ -39,7 +39,7 @@ export default function OfferingsPage() {
           </Container>
         </section>
       )}
-      <section className="relative bg-paper py-24">
+      <section className="relative bg-paper py-16 sm:py-20">
         <Crosshairs />
         <Container>
           <SectionHead index={2} eyebrow="Fully funded" title="Track record" intro="Past offerings, with the figures as published for each project." />

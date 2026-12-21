@@ -123,7 +123,7 @@ Full list with reasons in `url-map.csv`; the new home for every URL is in `05-ur
 
 ## J. Luxury redesign (Dec 2026)
 
-52. **Founder profile from TGBF.** The home and About founder cards quote the Telugu Global Business Forum team page (https://tgbf.fh.bio/team/) and cite it as the source: Founder & CEO of Real One Invest; invited member of the Forbes Business Council; technology leadership career in the UK and US; expanding into healthcare and entrepreneurship; named "Elite Global Indian CEO of the Year in Real Estate 2026" by CEO Insights. Please confirm each fact (and the award's exact name) before production.
+52. ~~**Founder profile from TGBF.**~~ Resolved 2026-12-21: the client asked to remove the TGBF-sourced profile and source link; the home and About pages now show only name, role, photo and the About page's own bio.
 53. **Portfolio figure conflict.** TGBF says "15 projects valued at nearly US$200 million"; this site publishes "250M+ Portfolio Under Management" and "15 Number of Projects". The new site uses only the site's own 250M+ figure. Which is current, and as of what date?
 54. **"In short" summaries.** EB-5, Fixed Income Fund, How It Works, About and Home now open with a 2–3 sentence summary for answer engines (src/lib/summaries.ts, src/lib/home.ts). Each restates facts already on that page; please have them reviewed with the rest of the investment copy (NEEDS LEGAL REVIEW).
 55. **AI crawlers.** robots.txt now explicitly allows GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended and Applebot-Extended, and the site publishes /llms.txt and /llms-full.txt (generated from content/ at build time). Confirm RealOne is happy for its public pages to be used by AI search and assistants.

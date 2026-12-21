@@ -124,7 +124,7 @@ export default function RealoneSquareShowcase() {
       </section>
 
       {/* Plan to built */}
-      <section id="plan" className="scroll-mt-20 py-20 sm:py-28">
+      <section id="plan" className="scroll-mt-20 py-16 sm:py-20">
         <Container>
           <div className="rsq-rise grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
@@ -146,7 +146,7 @@ export default function RealoneSquareShowcase() {
       </section>
 
       {/* Explore the site */}
-      <section className="bg-paper py-20 sm:py-28">
+      <section className="bg-paper py-16 sm:py-20">
         <Container>
           <div className="rsq-rise max-w-2xl">
             <Eyebrow>Walk the site</Eyebrow>
@@ -191,7 +191,7 @@ export default function RealoneSquareShowcase() {
       </section>
 
       {/* Enquire */}
-      <section id="enquire" className="scroll-mt-20 py-20 sm:py-28">
+      <section id="enquire" className="scroll-mt-20 py-16 sm:py-20">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
           <div className="rsq-rise">
             <Eyebrow>Lease or invest</Eyebrow>

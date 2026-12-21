@@ -19,7 +19,6 @@ import { PostCard } from "@/components/content/post-card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Reveal, SplitHeading } from "@/components/fx/reveal";
 import { Marquee } from "@/components/fx/marquee";
-import { FlipCard } from "@/components/fx/flip-card";
 
 const tabCls = "rounded-full px-5 py-2.5 text-muted-ink transition data-[state=active]:bg-brand-900 data-[state=active]:text-white";
 
@@ -62,6 +61,41 @@ function MoreLink({ href, children }: { href: string; children: React.ReactNode 
   );
 }
 
+/** One card design for services and "why invest": photo, label, title, text, optional link. */
+function InfoCard({ img, tag, title, text, href, cta }: { img: string; tag: string; title: string; text: string; href?: string; cta?: string }) {
+  const body = (
+    <>
+      <span className="relative block aspect-[3/2] overflow-hidden bg-paper-2">
+        <Image
+          src={img}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover transition duration-700 group-hover:scale-[1.04]"
+        />
+      </span>
+      <span className="flex flex-1 flex-col p-6">
+        <span className="lux-eyebrow !text-[11px] text-orange-ink">{tag}</span>
+        <span className="mt-2 font-serif text-xl leading-snug text-ink">{title}</span>
+        <span className="mt-2 text-[14.5px] leading-relaxed text-muted-ink">{text}</span>
+        {href && (
+          <span className="lux-eyebrow mt-auto flex items-center gap-1.5 pt-5 !text-[11px] text-brand-700">
+            {cta} <ArrowUpRight className="size-3.5" aria-hidden />
+          </span>
+        )}
+      </span>
+    </>
+  );
+  const cls = "card-surface group flex h-full flex-col overflow-hidden";
+  return href ? (
+    <Link href={href} className={cls}>
+      {body}
+    </Link>
+  ) : (
+    <div className={cls}>{body}</div>
+  );
+}
+
 export default function Home() {
   const inv = inPageOrder("for-investment", offerings()).slice(0, 3);
   const sale = inPageOrder("for-sale", listings("sale")).slice(0, 6);
@@ -80,10 +114,10 @@ export default function Home() {
       <JsonLd data={faqJsonLd(generalFaqs)} />
 
       {/* ── Hero: full-width photograph, centred headline ── */}
-      <section className="on-dark relative isolate flex min-h-[560px] items-center overflow-hidden bg-brand-990 text-white sm:min-h-[640px]">
+      <section className="on-dark relative isolate flex min-h-[480px] items-center overflow-hidden bg-brand-990 text-white sm:min-h-[540px]">
         <Image src={hero.image} alt={hero.imageAlt} fill priority sizes="100vw" className="-z-20 object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(6_32_29/0.55)_0%,rgb(6_32_29/0.45)_50%,rgb(6_32_29/0.7)_100%)]" />
-        <Container className="fx-load py-24 text-center">
+        <Container className="fx-load py-20 text-center">
           <p className="lux-eyebrow text-white/85" data-reveal="">
             {hero.eyebrow}
           </p>
@@ -103,7 +137,7 @@ export default function Home() {
       </section>
 
       {/* ── 01 Who we are + the three ways to invest ── */}
-      <section className="bg-white py-20 sm:py-28">
+      <section className="bg-white py-16 sm:py-20">
         <Container className="grid gap-14 lg:grid-cols-2 lg:gap-24">
           <div>
             <SectionHead eyebrow="Who We Are" title={whoWeAre.title} />
@@ -136,31 +170,13 @@ export default function Home() {
       <StatBand />
 
       {/* ── 02 What we do ── */}
-      <section className="bg-paper py-20 sm:py-28">
+      <section className="bg-paper py-16 sm:py-20">
         <Container>
           <SectionHead eyebrow="Our Services" title="What We Do" />
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((sv, i) => (
               <Reveal as="li" key={sv.href} i={i} className="h-full">
-                <Link href={sv.href} className="card-surface group flex h-full flex-col overflow-hidden">
-                  <span className="relative block aspect-[16/10] overflow-hidden bg-paper-2">
-                    <Image
-                      src={sv.img}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover transition duration-700 group-hover:scale-[1.04]"
-                    />
-                  </span>
-                  <span className="flex flex-1 flex-col p-6">
-                    <span className="lux-eyebrow !text-[11px] text-muted-ink">{sv.tag}</span>
-                    <span className="mt-2 font-serif text-xl text-ink">{sv.title}</span>
-                    <span className="mt-2 text-[14.5px] leading-relaxed text-muted-ink">{sv.text}</span>
-                    <span className="lux-eyebrow mt-auto flex items-center gap-1.5 pt-5 !text-[11px] text-brand-700">
-                      Explore <ArrowUpRight className="size-3.5" aria-hidden />
-                    </span>
-                  </span>
-                </Link>
+                <InfoCard img={sv.img} tag={sv.tag} title={sv.title} text={sv.text} href={sv.href} cta="Explore" />
               </Reveal>
             ))}
           </ul>
@@ -169,10 +185,10 @@ export default function Home() {
 
       {/* ── Founder quote: half photograph, half text ── */}
       <section className="grid bg-white lg:grid-cols-2">
-        <div className="relative min-h-[320px] lg:min-h-[520px]">
+        <div className="relative min-h-[280px] lg:min-h-[420px]">
           <Image src={whoWeAre.image} alt={whoWeAre.imageAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
-        <Reveal as="figure" className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-20">
+        <Reveal as="figure" className="flex flex-col justify-center px-6 py-14 sm:px-12 lg:px-20">
           <p className="lux-eyebrow text-orange-ink">Lexington RealOne Plaza · Frisco, TX</p>
           <blockquote className="mt-6 font-serif text-2xl leading-snug text-ink sm:text-[1.7rem]">“{whoWeAre.quote}”</blockquote>
           <figcaption className="lux-eyebrow mt-6 text-brand-700">– {whoWeAre.quoteBy}</figcaption>
@@ -180,7 +196,7 @@ export default function Home() {
       </section>
 
       {/* ── 03 Featured properties ── */}
-      <section className="bg-paper py-20 sm:py-28">
+      <section className="bg-paper py-16 sm:py-20">
         <Container>
           <SectionHead eyebrow="Our Portfolio" title="Our Investment Properties" />
           <Tabs defaultValue="investment" className="mt-10">
@@ -245,88 +261,60 @@ export default function Home() {
       {/* ── 04 Featured project: RealOne Plaza in 3D ── */}
       <PlazaTeaser />
 
-      {/* ── 05 Why RealOne ── */}
-      <section className="bg-white py-20 sm:py-28">
+      {/* ── 05 Why RealOne: same card design as the services, plus a call card ── */}
+      <section className="bg-white py-16 sm:py-20">
         <Container>
           <SectionHead eyebrow={why.eyebrow} title={why.title} />
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {why.items.map((w, i) => (
               <Reveal as="li" key={w.title} i={i} className="h-full">
-                <div className="card-surface flex h-full flex-col overflow-hidden">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-paper-2">
-                    <Image src={w.img} alt="" fill sizes="(min-width: 1280px) 20vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="lux-eyebrow text-ink">{w.title}</h3>
-                    <p className="mt-3 text-[14.5px] leading-relaxed text-muted-ink">{w.text}</p>
-                  </div>
-                </div>
+                <InfoCard img={w.img} tag={String(i + 1).padStart(2, "0")} title={w.title} text={w.text} />
               </Reveal>
             ))}
+            <Reveal as="li" i={5} className="h-full">
+              <div className="on-dark flex h-full min-h-[320px] flex-col justify-between rounded-md bg-brand-900 p-7 text-white">
+                <div>
+                  <p className="lux-eyebrow text-orange">Let’s Connect</p>
+                  <p className="mt-3 font-serif text-2xl leading-snug">Ready to Take the Next Step?</p>
+                  <p className="mt-3 text-[14.5px] leading-relaxed text-white/75">
+                    Schedule a call with us today to explore investment opportunities and get all your questions answered.
+                  </p>
+                </div>
+                <div className="mt-6">
+                  <Btn href={site.bookCall} variant="orange" external>
+                    <CalendarDays className="size-4" aria-hidden /> Book A Call Now
+                  </Btn>
+                </div>
+              </div>
+            </Reveal>
           </ul>
         </Container>
       </section>
 
-      {/* ── 06 Founder ── */}
-      <section className="bg-paper py-20 sm:py-28">
-        <Container className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <SectionHead eyebrow="Where It Began" title="Meet the Founder" intro={<p>{site.founder.line}</p>} />
-            <div className="mt-9">
-              <Btn href={founder.storyHref} variant="outline">
-                Read the story: From Vision to Venture
-              </Btn>
+      {/* ── 06 Founder: one compact strip ── */}
+      <section className="bg-paper py-12 sm:py-14">
+        <Container>
+          <div className="card-surface flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:p-7">
+            <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-brand-990">
+              <Image src={founder.photo} alt={`${founder.name}, ${founder.role}`} fill sizes="80px" className="origin-[74%_42%] scale-[1.45] object-cover" />
             </div>
+            <div className="flex-1">
+              <p className="lux-eyebrow text-orange-ink">Meet the Founder</p>
+              <h2 className="mt-1 font-serif text-xl text-ink">{founder.name}</h2>
+              <p className="mt-1 text-[14.5px] text-muted-ink">
+                {founder.role} · {site.founder.line}
+              </p>
+            </div>
+            <Btn href={founder.storyHref} variant="outline">
+              Read the story
+              <span className="sr-only">: From Vision to Venture</span>
+            </Btn>
           </div>
-          <Reveal>
-            <FlipCard
-              label={founder.name}
-              className="text-ink"
-              front={
-                <div className="card-surface p-5">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-brand-990">
-                    <Image
-                      src={founder.photo}
-                      alt={`${founder.name}, ${founder.role}`}
-                      fill
-                      sizes="(min-width: 1024px) 40vw, 100vw"
-                      className="origin-[74%_42%] scale-[1.45] object-cover grayscale-[30%]"
-                    />
-                  </div>
-                  <div className="px-2 pt-6">
-                    <h3 className="font-serif text-2xl">{founder.name}</h3>
-                    <p className="lux-eyebrow mt-2 text-muted-ink">{founder.role}</p>
-                    <p className="mt-3 text-[15px] text-muted-ink">{founder.short}</p>
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {founder.badges.map((b) => (
-                        <li key={b} className="rounded-full border border-orange-ink/40 px-3 py-1 text-xs font-medium text-orange-ink">
-                          {b}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              }
-              back={
-                <div className="flex h-full flex-col rounded-lg border border-line bg-brand-990 p-8 text-white sm:p-10">
-                  <p className="lux-eyebrow text-orange">Profile</p>
-                  <h3 className="mt-3 font-serif text-2xl">{founder.name}</h3>
-                  <p className="mt-6 text-[15.5px] leading-relaxed text-white/80">{founder.bio}</p>
-                  <p className="mt-auto pt-6 text-xs text-white/50">
-                    Source:{" "}
-                    <a href={founder.source.href} target="_blank" rel="noopener" className="underline hover:text-white">
-                      {founder.source.label}
-                    </a>
-                  </p>
-                </div>
-              }
-            />
-          </Reveal>
         </Container>
       </section>
 
       {/* ── 07 Testimonials ── */}
-      <section className="overflow-hidden bg-white py-20 sm:py-28">
+      <section className="overflow-hidden bg-white py-16 sm:py-20">
         <Container>
           <SectionHead eyebrow="Our testimonials" title="What they’re saying" />
         </Container>
@@ -367,7 +355,7 @@ export default function Home() {
       </section>
 
       {/* ── 08 Insights ── */}
-      <section className="bg-paper py-20 sm:py-28">
+      <section className="bg-paper py-16 sm:py-20">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHead eyebrow="Insights" title="Latest news updates & articles" />
@@ -384,7 +372,7 @@ export default function Home() {
       </section>
 
       {/* ── 09 FAQs ── */}
-      <section className="bg-white py-20 sm:py-28">
+      <section className="bg-white py-16 sm:py-20">
         <Container className="grid gap-14 lg:grid-cols-[1fr_1.5fr]">
           <div>
             <SectionHead eyebrow="FAQs" title="Questions? Start here." />
@@ -400,7 +388,7 @@ export default function Home() {
       </section>
 
       {/* ── Company film ── */}
-      <section className="bg-paper py-20 sm:py-24">
+      <section className="bg-paper py-16 sm:py-20">
         <Container className="max-w-5xl">
           <p className="lux-eyebrow text-center text-muted-ink">The company</p>
           <h2 className="display-2 mt-3 text-center">RealOne Invest</h2>

@@ -10,8 +10,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/site/container";
 import { SectionHead } from "@/components/site/section-head";
-import { Reveal, SplitHeading } from "@/components/fx/reveal";
-import { FlipCard } from "@/components/fx/flip-card";
+import { Reveal } from "@/components/fx/reveal";
 import { SpotlightCard } from "@/components/fx/pointer-fx";
 import { Crosshairs } from "@/components/fx/ornaments";
 import { founder, homeSummary } from "@/lib/home";
@@ -53,7 +52,7 @@ export default function AboutPage() {
     <>
       <PageHero eyebrow="About" title="About RealOne Invest" crumbs={[{ label: "About" }]} image="/media/hero/drone-corner.jpg" summary={homeSummary} />
 
-      <section className="relative bg-white py-24 sm:py-32">
+      <section className="relative bg-white py-16 sm:py-20">
         <Crosshairs />
         <Container className="max-w-5xl">
           <p className="lux-eyebrow flex items-center gap-3 text-muted-ink">
@@ -69,7 +68,7 @@ export default function AboutPage() {
 
       <StatBand />
 
-      <section className="relative bg-white py-24 sm:py-32">
+      <section className="relative bg-white py-16 sm:py-20">
         <Crosshairs />
         <Container className="grid gap-14 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
@@ -96,77 +95,32 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section aria-label="Founder" className="relative bg-paper py-24 sm:py-32">
-        <Crosshairs />
-        <Container className="grid items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
-          <Reveal>
-            <FlipCard
-              label="Srinivasulu Mupparaju"
-              front={
-                <div className="rounded-lg border border-line bg-white p-5">
-                  {founderImg?.type === "img" && localImage(founderImg.src) && (
-                    <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-paper-2">
-                      <Image
-                        src={localImage(founderImg.src)!}
-                        alt="Srinivasulu Mupparaju"
-                        fill
-                        sizes="(min-width: 1024px) 40vw, 100vw"
-                        className="object-cover object-top"
-                      />
-                    </div>
-                  )}
-                  <div className="px-2 pt-5 pb-1">
-                    <p className="font-serif text-2xl">Srinivasulu Mupparaju</p>
-                    <p className="lux-eyebrow mt-1.5 text-muted-ink">{founderRole}</p>
-                  </div>
-                </div>
-              }
-              back={
-                <div className="flex h-full flex-col rounded-lg bg-brand-990 p-8 text-white sm:p-10">
-                  <p className="lux-eyebrow text-orange">Profile</p>
-                  <p className="mt-3 font-serif text-3xl">{founder.name}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {founder.badges.map((b) => (
-                      <li key={b} className="rounded-full border border-orange/50 px-3 py-1 text-xs text-orange">
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-6 text-[15.5px] leading-relaxed text-white/80">{founder.bio}</p>
-                  <p className="mt-auto pt-6 text-xs text-white/50">
-                    Source:{" "}
-                    <a href={founder.source.href} target="_blank" rel="noopener" className="underline hover:text-white">
-                      {founder.source.label}
-                    </a>
-                  </p>
-                </div>
-              }
-            />
-          </Reveal>
-          <div>
-            <p className="lux-eyebrow flex items-center gap-3 text-muted-ink">
-              <span className="text-orange-ink">03</span>
-              <span aria-hidden className="h-px w-8 bg-ink/20" />
-              {founderRole}
-            </p>
-            <SplitHeading as="h2" text="Srinivasulu Mupparaju" className="display-2 mt-5 text-ink" />
-            <Reveal as="p" className="mt-7 text-lg leading-relaxed text-muted-ink">
-              {bio}
-            </Reveal>
-            {quote && (
-              <Reveal as="blockquote" className="mt-10 border-l-2 border-orange pl-6 font-serif text-2xl leading-snug text-brand-900">
-                “{quote}”
-              </Reveal>
+      <section aria-label="Founder" className="bg-paper py-16 sm:py-20">
+        <Container>
+          <div className="card-surface grid gap-8 p-6 sm:grid-cols-[160px_1fr] sm:p-8 lg:grid-cols-[180px_1fr_1fr] lg:gap-10">
+            {founderImg?.type === "img" && localImage(founderImg.src) && (
+              <div className="relative aspect-square w-40 overflow-hidden rounded-md bg-paper-2 sm:w-full">
+                <Image src={localImage(founderImg.src)!} alt="Srinivasulu Mupparaju" fill sizes="180px" className="object-cover object-top" />
+              </div>
             )}
-            <Link href={founder.storyHref} className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-brand-900">
-              <span className="border-b border-current/30 pb-0.5 group-hover:border-current">Read the story: From Vision to Venture</span>
-              <ArrowUpRight className="size-4" aria-hidden />
-            </Link>
+            <div>
+              <p className="lux-eyebrow text-orange-ink">{founderRole}</p>
+              <h2 className="display-3 mt-2 text-ink">Srinivasulu Mupparaju</h2>
+              <p className="mt-4 text-[15px] leading-relaxed text-muted-ink">{bio}</p>
+              <Link href={founder.storyHref} className="lux-eyebrow mt-5 inline-flex items-center gap-1.5 !text-[11px] text-brand-700 hover:text-brand-900">
+                Read the story: From Vision to Venture <ArrowUpRight className="size-3.5" aria-hidden />
+              </Link>
+            </div>
+            {quote && (
+              <blockquote className="border-l-2 border-orange pl-5 font-serif text-lg leading-snug text-brand-900 sm:col-span-2 lg:col-span-1">
+                “{quote}”
+              </blockquote>
+            )}
           </div>
         </Container>
       </section>
 
-      <section className="relative bg-paper py-24 sm:py-32">
+      <section className="relative bg-paper py-16 sm:py-20">
         <Crosshairs />
         <Container>
           <SectionHead index={4} eyebrow="The RealOne difference" title="Why Choose RealOne Invest" />

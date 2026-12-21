@@ -27,34 +27,52 @@ export const whoWeAre = {
   imageAlt: "Aerial view of Lexington RealOne Plaza on Coit Road, Frisco, TX",
 };
 
+/** Free-licence Unsplash photo (https://unsplash.com/license), served by Unsplash's image CDN. */
+const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}`;
+
+/** Stock images chosen 2026-12-21 at the client's request ("use any images"); swap for own photos any time. */
+export const stock = {
+  invest: unsplash("1554435493-93422e8220c8"),
+  eb5: unsplash("1487730202306-21b1a371bab0"),
+  leaseSale: unsplash("1497366754035-f200968a6e72"),
+  fund: unsplash("1460925895917-afdab827c52f"),
+  opportunities: unsplash("1521791136064-7986c2920216"),
+  insights: unsplash("1551288049-bebda4e38f71"),
+  trust: unsplash("1450101499163-c8848c66ca85"),
+  growth: unsplash("1579621970563-ebec7560ff3e"),
+  guidance: unsplash("1611095790444-1dfa35e37b52"),
+  services: unsplash("1758518731706-be5d5230e5a5"),
+  dallas: unsplash("1625950019503-cae6a7825762"),
+};
+
 export const services = [
   {
     tag: "Invest",
     title: "Real Estate Investment",
     text: "Access high-yield, handpicked real estate opportunities.",
     href: "/services/investment-advice",
-    img: "/media/2026/08/view-1-1-1536x864.jpg",
+    img: stock.invest,
   },
   {
     tag: "Residency",
     title: "EB5",
     text: "Secure U.S. residency through investment in qualifying U.S. businesses.",
     href: "/invest/eb5",
-    img: "/media/hero/gateway.jpg",
+    img: stock.eb5,
   },
   {
     tag: "Property",
     title: "Lease/Sale",
     text: "Flexible leasing and expert buying/selling guidance in prime, high-demand locations for profitable transactions.",
     href: "/properties/for-sale",
-    img: "/media/hero/front-10030.jpg",
+    img: stock.leaseSale,
   },
   {
     tag: "Income",
     title: "Fixed Income Fund",
     text: "Stable returns with low-risk fixed-income investment opportunities.",
     href: "/invest/fixed-income-fund",
-    img: "/media/2025/12/data-analysis-marketing-business-report-concept-1.jpg",
+    img: stock.fund,
   },
 ];
 
@@ -65,27 +83,27 @@ export const why = {
     {
       title: "Exclusive Opportunities",
       text: "At RealOneInvest, we connect you with premium investment opportunities and the expertise needed to grow your wealth.",
-      img: "/media/2025/12/Digital-Transformation-Technology-Adoption-43-scaled-uai-2160x1440-1-1.jpg",
+      img: stock.opportunities,
     },
     {
       title: "Data-Driven Insights",
       text: "Make informed decisions with actionable market data provided by the real one team",
-      img: "/media/2025/12/data-analysis-marketing-business-report-concept-1.jpg",
+      img: stock.insights,
     },
     {
       title: "Transparency & Trust",
       text: "Know exactly where your money is going, every step of the way.",
-      img: "/media/2025/12/two-businessman-shake-hand-coffee-shop-1.jpg",
+      img: stock.trust,
     },
     {
       title: "Long-Term Growth",
       text: "Build a secure, passive income for years to come.",
-      img: "/media/2025/12/close-up-of-businessmen-hands-holding-trees-growth-2025-01-29-08-03-09-utc-1-1.jpg",
+      img: stock.growth,
     },
     {
       title: "Expert Guidance",
       text: "Get personalized advice from industry professionals.",
-      img: "/media/2025/12/businessman-and-team-analyzing-financial-statement-2024-11-01-22-04-15-utc-1.jpg",
+      img: stock.guidance,
     },
   ],
 };
@@ -104,20 +122,11 @@ export const placesMarquee = [
   "Coit Road",
 ];
 
-/**
- * Founder profile. Facts below come from the Telugu Global Business Forum team page the client
- * pointed us to (2026-12-21). TODO(content): Srini to confirm before production (open-questions).
- * The TGBF "nearly US$200 million" portfolio figure is deliberately NOT used: it conflicts with the
- * site's published "250M+" (open-questions).
- */
+/** Founder summary for the home page (2026-12-21: client asked to keep it short and drop the TGBF profile and source). */
 export const founder = {
   name: "Srinivasulu (Srini) Mupparaju",
   role: "Founder & CEO, RealOne Invest",
   photo: "/media/2025/12/srini1.jpg",
-  badges: ["Member, Forbes Business Council", "Elite Global Indian CEO of the Year in Real Estate 2026 · CEO Insights"],
-  short: "Serial entrepreneur and healthcare investor",
-  bio: "Srinivasulu (Srini) Mupparaju is the Founder & CEO of Real One Invest and an invited member of the Forbes Business Council. After a technology leadership career in the United Kingdom and the United States, he built Real One Invest and is now expanding into healthcare and entrepreneurship. CEO Insights named him Elite Global Indian CEO of the Year in Real Estate 2026.",
-  source: { label: "Telugu Global Business Forum", href: "https://tgbf.fh.bio/team/" },
   storyHref: "/insights/from-vision-to-venture-the-inspiring-journey-of-srini-mupparaju",
 };
 
