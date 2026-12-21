@@ -97,7 +97,7 @@ export default function AboutPage() {
 
       <section aria-label="Founder" className="bg-paper py-16 sm:py-20">
         <Container>
-          <div className="card-surface grid gap-8 p-6 sm:grid-cols-[160px_1fr] sm:p-8 lg:grid-cols-[180px_1fr_1fr] lg:gap-10">
+          <div className="card-surface grid gap-8 p-6 sm:grid-cols-[160px_1fr] sm:p-8 lg:gap-10">
             {founderImg?.type === "img" && localImage(founderImg.src) && (
               <div className="relative aspect-square w-40 overflow-hidden rounded-md bg-paper-2 sm:w-full">
                 <Image src={localImage(founderImg.src)!} alt="Srinivasulu Mupparaju" fill sizes="180px" className="object-cover object-top" />
@@ -112,9 +112,7 @@ export default function AboutPage() {
               </Link>
             </div>
             {quote && (
-              <blockquote className="border-l-2 border-orange pl-5 font-serif text-lg leading-snug text-brand-900 sm:col-span-2 lg:col-span-1">
-                “{quote}”
-              </blockquote>
+              <blockquote className="border-l-2 border-orange pl-5 font-serif text-lg leading-snug text-brand-900 sm:col-start-2">“{quote}”</blockquote>
             )}
           </div>
         </Container>
