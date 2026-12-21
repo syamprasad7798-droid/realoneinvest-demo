@@ -11,7 +11,7 @@ export function PropertyTabs({ active }: { active: "lease" | "sale" | "all" }) {
   ] as const;
   return (
     <nav aria-label="Property type">
-      <ul className="inline-flex flex-wrap gap-1 rounded-full border border-white/15 bg-white/[0.06] p-1.5 backdrop-blur">
+      <ul className="inline-flex flex-wrap gap-1 rounded-full border border-line bg-paper p-1.5">
         {opts.map((o) => (
           <li key={o.k}>
             <Link
@@ -19,11 +19,11 @@ export function PropertyTabs({ active }: { active: "lease" | "sale" | "all" }) {
               aria-current={active === o.k ? "page" : undefined}
               className={cn(
                 "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition",
-                active === o.k ? "bg-white text-ink shadow" : "text-white/75 hover:bg-white/10 hover:text-white",
+                active === o.k ? "bg-brand-900 text-white shadow" : "text-muted-ink hover:bg-white hover:text-ink",
               )}
             >
               {o.label}
-              <span className={cn("tabular rounded-full px-2 py-0.5 text-xs", active === o.k ? "bg-brand-990 text-white" : "bg-white/10")}>{o.n}</span>
+              <span className={cn("tabular rounded-full px-2 py-0.5 text-xs", active === o.k ? "bg-white/20 text-white" : "bg-ink/[0.06]")}>{o.n}</span>
             </Link>
           </li>
         ))}

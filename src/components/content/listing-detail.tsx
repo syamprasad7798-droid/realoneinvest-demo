@@ -29,7 +29,7 @@ export function ListingDetail({ l }: { l: Listing }) {
         title={l.name}
         badge={
           <>
-            <span className="lux-eyebrow rounded-full border border-white/25 px-3 py-1.5 text-white">{label}</span>
+            <span className="lux-eyebrow rounded-full border border-line px-3 py-1.5 text-brand-900">{label}</span>
             {l.status !== label && <StatusBadge status={l.status} />}
           </>
         }
@@ -37,16 +37,16 @@ export function ListingDetail({ l }: { l: Listing }) {
         crumbs={[{ label, href: `/properties/for-${l.kind}` }, { label: l.name }]}
       >
         {facts.length > 0 && (
-          <dl className="mb-8 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-4">
+          <dl className="mb-8 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line shadow-sm sm:grid-cols-4">
             {facts.map((f) => (
-              <div key={f.label} className="bg-brand-990/80 p-5 backdrop-blur">
-                <dt className="lux-eyebrow text-white/55">{f.label}</dt>
-                <dd className="tabular mt-2 font-serif text-xl text-white sm:text-2xl">{f.value}</dd>
+              <div key={f.label} className="bg-white p-5">
+                <dt className="lux-eyebrow text-muted-ink">{f.label}</dt>
+                <dd className="tabular mt-2 font-serif text-xl text-ink sm:text-2xl">{f.value}</dd>
               </div>
             ))}
           </dl>
         )}
-        <Gallery images={propertyImages(l)} name={l.name} tone="dark" />
+        <Gallery images={propertyImages(l)} name={l.name} />
       </PageHero>
 
       <Container className="grid gap-14 py-16 lg:grid-cols-[1fr_380px] lg:py-20">

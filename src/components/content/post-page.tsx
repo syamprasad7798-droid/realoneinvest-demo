@@ -54,23 +54,22 @@ export function PostPage({ section, slug }: { section: Post["section"]; slug: st
     <>
       <JsonLd data={ld} />
       <article>
-        <header className="on-dark grain relative isolate overflow-hidden bg-brand-990 pt-14 pb-40 text-white sm:pt-20 sm:pb-48">
-          <div aria-hidden className="absolute -top-48 -right-40 -z-10 h-[520px] w-[720px] rounded-full bg-brand-700/35 blur-[120px]" />
+        <header className="relative isolate overflow-hidden bg-white pt-12 pb-10 text-ink sm:pt-16 sm:pb-12">
           <Crosshairs />
           <Container className="fx-load max-w-4xl">
             <JsonLd data={breadcrumbJsonLd([{ label: SECTION_LABEL[section], href: `/${section}` }, { label: p.title }])} />
             <nav aria-label="Breadcrumb">
-              <ol className="lux-eyebrow flex flex-wrap items-center gap-3 text-white/55">
+              <ol className="lux-eyebrow flex flex-wrap items-center gap-3 text-muted-ink">
                 <li>
-                  <Link href="/" className="hover:text-white">Home</Link>
+                  <Link href="/" className="hover:text-brand-900">Home</Link>
                 </li>
                 <li className="flex items-center gap-3">
-                  <span aria-hidden className="h-px w-6 bg-white/30" />
-                  <Link href={`/${section}`} className="hover:text-white">{SECTION_LABEL[section]}</Link>
+                  <span aria-hidden className="h-px w-6 bg-ink/20" />
+                  <Link href={`/${section}`} className="hover:text-brand-900">{SECTION_LABEL[section]}</Link>
                 </li>
               </ol>
             </nav>
-            <p className="lux-eyebrow mt-10 flex flex-wrap items-center gap-3 text-orange" data-reveal="">
+            <p className="lux-eyebrow mt-10 flex flex-wrap items-center gap-3 text-orange-ink" data-reveal="">
               <time dateTime={p.date}>{formatDate(p.date)}</time>
               {p.categories[0] && p.categories[0] !== "Uncategorized" && (
                 <>
@@ -79,12 +78,12 @@ export function PostPage({ section, slug }: { section: Post["section"]; slug: st
                 </>
               )}
             </p>
-            <SplitHeading as="h1" text={p.title} className="display-2 mt-5 text-white" />
+            <SplitHeading as="h1" text={p.title} className="display-2 mt-5 text-ink" />
           </Container>
         </header>
         {img && (
           <Container className="max-w-5xl">
-            <div className="relative -mt-32 aspect-[16/9] overflow-hidden rounded-[2rem] bg-paper-2 shadow-[0_40px_100px_-40px_rgb(6_32_29/0.6)] sm:-mt-36">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-[2rem] border border-line bg-paper-2 shadow-[0_30px_60px_-40px_rgb(20_32_30/0.45)]">
               <Image src={img} alt={p.imageAlt ?? ""} fill priority sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
             </div>
           </Container>

@@ -93,43 +93,52 @@ export function RealOnePlaza({
   );
 }
 
-/** Featured-project band linking to the plaza page and its 3D tour (Home, About). */
+/** Featured-project card linking to the plaza page and its 3D tour (Home, About). */
 export function PlazaTeaser({ index }: { index?: number }) {
   return (
-    <section aria-label="Featured project" className="on-dark relative isolate overflow-hidden bg-brand-990 text-white">
-      <Image src={plaza.image} alt="" fill sizes="100vw" className="kenburns -z-20 object-cover opacity-60" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--brand-990)_10%,rgb(6_32_29/0.75)_50%,rgb(6_32_29/0.2)_100%)]" />
+    <section aria-label="Featured project" className="relative bg-white py-20 sm:py-28">
       <Crosshairs />
-      <Container className="grid min-h-[640px] items-end gap-12 py-24 lg:grid-cols-[1.2fr_1fr] lg:py-32">
-        <div>
-          <SectionHead index={index} eyebrow="Featured project · Frisco, Texas" title="Walk Lexington RealOne Plaza in 3D" tone="dark" />
-          <Reveal as="p" className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-            Fly over all three phases on Coit Road, then walk the paseo at street level. Compare each view with RealOne’s own photographs.
-          </Reveal>
-          <Reveal className="mt-10 flex flex-wrap gap-3">
-            <MagneticLink href={plaza.path} className="rounded-full bg-orange px-8 py-4 font-semibold text-ink shadow-[0_20px_50px_-20px_rgb(251_133_0/0.8)]">
-              <Box className="size-4" aria-hidden /> Explore in 3D
-            </MagneticLink>
-            <Link
-              href={`${plaza.path}#photos`}
-              className="group inline-flex items-center gap-2 rounded-full border border-white/30 px-8 py-4 font-medium backdrop-blur transition hover:bg-white/10"
-            >
-              View photographs <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
-            </Link>
-          </Reveal>
-        </div>
-        <Reveal as="dl" className="grid grid-cols-3 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 backdrop-blur-md">
-          {[
-            ["3", "Phases"],
-            ["3 acres", "Phase 1"],
-            ["5 acres", "Phase 3"],
-          ].map(([v, l]) => (
-            <div key={l} className="flex flex-col-reverse bg-brand-990/70 p-5 sm:p-6">
-              <dt className="lux-eyebrow mt-2 text-white/55">{l}</dt>
-              <dd className="font-serif text-2xl whitespace-nowrap text-white xl:text-3xl">{v}</dd>
+      <Container>
+        <SectionHead index={index} eyebrow="Featured project · Frisco, Texas" title="Walk Lexington RealOne Plaza in 3D" />
+        <div className="card-surface mt-12 grid overflow-hidden lg:grid-cols-[1.25fr_1fr]">
+          <Link href={plaza.path} className="group relative block min-h-[300px] overflow-hidden bg-paper-2 lg:min-h-[460px]">
+            <Image src={plaza.image} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
+            <span className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-brand-900 shadow">
+              <Box className="size-4" aria-hidden /> 3D tour
+            </span>
+            <span className="sr-only">Explore Lexington RealOne Plaza in 3D</span>
+          </Link>
+          <div className="flex flex-col justify-between gap-10 p-8 sm:p-10">
+            <div>
+              <p className="text-lg leading-relaxed text-muted-ink">
+                Fly over all three phases on Coit Road, then walk the paseo at street level. Compare each view with RealOne’s own photographs.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href={plaza.path} className="inline-flex items-center gap-2 rounded-full bg-orange px-7 py-3.5 font-semibold text-ink transition hover:brightness-105">
+                  <Box className="size-4" aria-hidden /> Explore in 3D
+                </Link>
+                <Link
+                  href={`${plaza.path}#photos`}
+                  className="group inline-flex items-center gap-2 rounded-full border border-brand-700 px-7 py-3.5 font-semibold text-brand-900 transition hover:bg-brand-100"
+                >
+                  View photographs <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                </Link>
+              </div>
             </div>
-          ))}
-        </Reveal>
+            <dl className="grid grid-cols-3 gap-3">
+              {[
+                ["3", "Phases"],
+                ["3 acres", "Phase 1"],
+                ["5 acres", "Phase 3"],
+              ].map(([v, l]) => (
+                <div key={l} className="flex flex-col-reverse rounded-2xl bg-paper p-4 sm:p-5">
+                  <dt className="lux-eyebrow mt-2 text-muted-ink">{l}</dt>
+                  <dd className="font-serif text-xl whitespace-nowrap text-brand-900 xl:text-2xl">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
       </Container>
     </section>
   );

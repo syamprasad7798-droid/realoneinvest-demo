@@ -166,28 +166,28 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="on-dark grain relative bg-brand-990 py-24 text-white sm:py-32">
+      <section className="relative border-t border-line bg-white py-24 sm:py-32">
         <Crosshairs />
         <Container>
-          <SectionHead index={4} eyebrow="The RealOne difference" title="Why Choose RealOne Invest" tone="dark" />
+          <SectionHead index={4} eyebrow="The RealOne difference" title="Why Choose RealOne Invest" />
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {why.map((w, i) => (
               <Reveal key={w.title} i={i % 3}>
-                <SpotlightCard className="h-full rounded-3xl border border-white/10 bg-white/[0.03]">
+                <SpotlightCard className="card-surface card-hover h-full">
                   <div className="flex h-full flex-col p-7">
                     <div className="flex items-center justify-between">
                       {localImage(w.icon) ? (
-                        <div className="relative size-12 rounded-2xl bg-white p-2">
+                        <div className="relative size-12 rounded-2xl bg-paper p-2">
                           <Image src={localImage(w.icon)!} alt="" fill sizes="48px" className="object-contain p-2" />
                         </div>
                       ) : (
                         <span />
                       )}
-                      <span className="section-index text-white/40">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="section-index text-orange-ink">{String(i + 1).padStart(2, "0")}</span>
                     </div>
-                    <h3 className="mt-8 font-serif text-2xl text-white">{w.title}</h3>
+                    <h3 className="mt-8 font-serif text-2xl text-ink">{w.title}</h3>
                     {/* Lines are cut short on the current site too (e.g. "We handpick high-quality investment"); research/open-questions.md */}
-                    <p className="mt-2 text-[15px] leading-relaxed text-white/70">{w.line}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted-ink">{w.line}</p>
                   </div>
                 </SpotlightCard>
               </Reveal>

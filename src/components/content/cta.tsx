@@ -3,11 +3,11 @@ import Link from "next/link";
 import { ArrowUpRight, CalendarDays, MessageCircle, Phone, MapPin } from "lucide-react";
 import { site } from "@/lib/site";
 import { Container } from "@/components/site/container";
-import { BeamDivider, Crosshairs } from "@/components/fx/ornaments";
+import { Crosshairs } from "@/components/fx/ornaments";
 import { SplitHeading } from "@/components/fx/reveal";
 import { JsonLd, breadcrumbJsonLd, type Crumb } from "@/components/site/jsonld";
 
-/** "Connect with us" human block (EquityMultiple pattern), dark luxury band. */
+/** "Connect with us" human block (EquityMultiple pattern): a dark-green card on a white section. */
 export function ConnectBlock({
   eyebrow = "Let’s Connect",
   title = "Ready to Take the Next Step?",
@@ -15,11 +15,10 @@ export function ConnectBlock({
   primary,
 }: { eyebrow?: string; title?: string; text?: string; primary?: { label: string; href: string } }) {
   return (
-    <section className="on-dark grain relative overflow-hidden bg-brand-990 py-20 text-white sm:py-28">
-      <div aria-hidden className="absolute -top-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-brand-700/30 blur-[120px]" />
-      <Container className="relative">
-        <BeamDivider className="mb-16" />
-        <div className="grid items-end gap-12 lg:grid-cols-[1.3fr_1fr]">
+    <section className="relative bg-white py-16 sm:py-24">
+      <Container>
+        <div className="on-dark grain relative grid items-end gap-12 overflow-hidden rounded-[2rem] bg-brand-900 p-8 text-white shadow-[0_40px_80px_-40px_rgb(6_32_29/0.6)] sm:p-12 lg:grid-cols-[1.3fr_1fr] lg:p-16">
+          <div aria-hidden className="absolute -top-40 -right-20 -z-10 h-[420px] w-[620px] rounded-full bg-brand-500/30 blur-[120px]" />
           <div>
             <p className="lux-eyebrow text-orange">{eyebrow}</p>
             <SplitHeading text={title} className="display-2 mt-4 text-white" />
@@ -60,7 +59,7 @@ export function ConnectBlock({
 }
 
 /**
- * Inner-page hero: dark, editorial, with breadcrumb (+ BreadcrumbList JSON-LD), split heading and an
+ * Inner-page hero: white, editorial, with breadcrumb (+ BreadcrumbList JSON-LD), split heading and an
  * optional answer-first summary for answer engines (AEO) and optional background image.
  */
 export function PageHero({
@@ -87,35 +86,28 @@ export function PageHero({
   location?: string | null;
 }) {
   return (
-    <section className="on-dark grain relative isolate overflow-hidden bg-brand-990 text-white">
-      {image && (
-        <>
-          <Image src={image} alt="" fill priority sizes="100vw" className="kenburns -z-20 object-cover opacity-45" />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-990/70 via-brand-990/80 to-brand-990" />
-        </>
-      )}
-      {!image && <div aria-hidden className="absolute -top-48 -right-40 -z-10 h-[520px] w-[720px] rounded-full bg-brand-700/35 blur-[120px]" />}
+    <section className="relative isolate overflow-hidden border-b border-line bg-white text-ink">
       <Crosshairs />
-      <Container className="fx-load relative pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <Container className="fx-load relative pt-12 pb-14 sm:pt-16 sm:pb-20">
         {crumbs && (
           <>
             <JsonLd data={breadcrumbJsonLd(crumbs)} />
             <nav aria-label="Breadcrumb" className="mb-10 text-xs">
-              <ol className="lux-eyebrow flex flex-wrap items-center gap-3 text-white/55">
+              <ol className="lux-eyebrow flex flex-wrap items-center gap-3 text-muted-ink">
                 <li>
-                  <Link href="/" className="hover:text-white">
+                  <Link href="/" className="hover:text-brand-900">
                     Home
                   </Link>
                 </li>
                 {crumbs.map((c) => (
                   <li key={c.label} className="flex items-center gap-3">
-                    <span aria-hidden className="h-px w-6 bg-white/30" />
+                    <span aria-hidden className="h-px w-6 bg-ink/20" />
                     {c.href ? (
-                      <Link href={c.href} className="hover:text-white">
+                      <Link href={c.href} className="hover:text-brand-900">
                         {c.label}
                       </Link>
                     ) : (
-                      <span aria-current="page" className="text-white/85">
+                      <span aria-current="page" className="text-ink">
                         {c.label}
                       </span>
                     )}
@@ -130,29 +122,34 @@ export function PageHero({
             {(eyebrow || badge) && (
               <div className="flex flex-wrap items-center gap-4">
                 {badge}
-                {eyebrow && <p className="lux-eyebrow text-orange">{eyebrow}</p>}
+                {eyebrow && <p className="lux-eyebrow text-orange-ink">{eyebrow}</p>}
               </div>
             )}
-            <SplitHeading as="h1" text={title} className="display-1 mt-4 max-w-5xl text-white" />
+            <SplitHeading as="h1" text={title} className="display-1 mt-4 max-w-5xl text-ink" />
             {location && (
-              <p className="mt-5 flex items-center gap-2 text-lg text-white/70" data-reveal="">
-                <MapPin className="size-5 text-orange" aria-hidden /> {location}
+              <p className="mt-5 flex items-center gap-2 text-lg text-muted-ink" data-reveal="">
+                <MapPin className="size-5 text-orange-ink" aria-hidden /> {location}
               </p>
             )}
           </div>
           {(lead || summary) && (
             <div className="space-y-5 lg:pb-3" data-reveal="">
               {summary && (
-                <p className="speakable border-l-2 border-orange pl-4 text-[15px] leading-relaxed text-white/85">
-                  <span className="lux-eyebrow mb-1.5 block text-white/50">In short</span>
+                <p className="speakable rounded-2xl border border-line bg-paper p-5 text-[15px] leading-relaxed text-ink shadow-sm">
+                  <span className="lux-eyebrow mb-1.5 block text-orange-ink">In short</span>
                   {summary}
                 </p>
               )}
-              {lead && <p className="text-lg leading-relaxed text-white/75">{lead}</p>}
+              {lead && <p className="text-lg leading-relaxed text-muted-ink">{lead}</p>}
             </div>
           )}
         </div>
         {children && <div className="mt-10">{children}</div>}
+        {image && (
+          <div className="relative mt-12 aspect-[16/9] overflow-hidden rounded-[2rem] border border-line bg-paper-2 shadow-[0_30px_60px_-40px_rgb(20_32_30/0.45)] sm:aspect-[21/8]">
+            <Image src={image} alt="" fill priority sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" />
+          </div>
+        )}
       </Container>
     </section>
   );

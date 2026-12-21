@@ -223,6 +223,30 @@
 }
 
 @layer components {
+  /* Standard card: white surface, hairline border, soft shadow; lifts on hover when it is a link. */
+  .card-surface {
+    border-radius: 1.5rem;
+    border: 1px solid var(--line);
+    background: #fff;
+    box-shadow:
+      0 1px 2px rgb(20 32 30 / 0.04),
+      0 12px 32px -20px rgb(20 32 30 / 0.22);
+  }
+  a.card-surface,
+  .card-surface.card-hover {
+    transition:
+      transform 0.35s var(--ease-lux, ease),
+      box-shadow 0.35s var(--ease-lux, ease),
+      border-color 0.35s;
+  }
+  a.card-surface:hover,
+  .card-surface.card-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgb(31 111 99 / 0.35);
+    box-shadow:
+      0 1px 2px rgb(20 32 30 / 0.05),
+      0 24px 48px -24px rgb(20 32 30 / 0.35);
+  }
   .display-1 {
     font-family: var(--font-serif);
     font-size: clamp(2.75rem, 1.4rem + 5.6vw, 6.5rem);

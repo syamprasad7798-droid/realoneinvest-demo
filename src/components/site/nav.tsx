@@ -16,7 +16,7 @@ import {
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const triggerCls =
-  "h-10 rounded-full bg-transparent px-4 text-[14.5px] font-medium text-white/85 hover:bg-white/10 hover:text-white focus:bg-white/10 focus:text-white data-[state=open]:bg-white/10 data-[state=open]:text-white";
+  "h-10 rounded-full bg-transparent px-4 text-[16px] font-medium text-ink hover:bg-brand-100/60 hover:text-brand-900 focus:bg-brand-100/60 focus:text-brand-900 data-[state=open]:bg-brand-100/60 data-[state=open]:text-brand-900";
 
 /** Desktop mega-menu: links on the left, an image preview with a one-line summary on the right. */
 export function DesktopNav({ groups }: { groups: NavGroup[] }) {
@@ -27,21 +27,21 @@ export function DesktopNav({ groups }: { groups: NavGroup[] }) {
           g.items ? (
             <NavigationMenuItem key={g.label}>
               <NavigationMenuTrigger className={triggerCls}>{g.label}</NavigationMenuTrigger>
-              <NavigationMenuContent className="!rounded-2xl !border-white/10 !bg-brand-990 text-white">
+              <NavigationMenuContent className="!rounded-2xl !border-line !bg-white text-ink shadow-xl">
                 <div className={g.image ? "grid w-[640px] grid-cols-[1.25fr_1fr] gap-2 p-2" : "w-[360px] p-2"}>
                   <ul className="grid content-start gap-0.5 p-1">
                     {g.items.map((i) => (
                       <li key={i.href}>
                         <NavigationMenuLink asChild>
-                          <Link href={i.href} className="group/link block rounded-xl px-3.5 py-2.5 transition hover:bg-white/[0.06] focus:bg-white/[0.06]">
-                            <span className="flex items-center justify-between text-[14.5px] font-medium text-white">
+                          <Link href={i.href} className="group/link block rounded-xl px-3.5 py-2.5 transition hover:bg-paper focus:bg-paper">
+                            <span className="flex items-center justify-between text-[14.5px] font-medium text-ink">
                               {i.label}
                               <ArrowUpRight
-                                className="size-3.5 -translate-x-1 text-orange opacity-0 transition group-hover/link:translate-x-0 group-hover/link:opacity-100"
+                                className="size-3.5 -translate-x-1 text-orange-ink opacity-0 transition group-hover/link:translate-x-0 group-hover/link:opacity-100"
                                 aria-hidden
                               />
                             </span>
-                            {i.description && <span className="mt-0.5 block text-xs text-white/55">{i.description}</span>}
+                            {i.description && <span className="mt-0.5 block text-xs text-muted-ink">{i.description}</span>}
                           </Link>
                         </NavigationMenuLink>
                       </li>
@@ -87,7 +87,7 @@ export function DesktopNav({ groups }: { groups: NavGroup[] }) {
 export function MobileNav({ groups }: { groups: NavGroup[] }) {
   return (
     <Sheet>
-      <SheetTrigger className="inline-flex size-11 items-center justify-center rounded-full text-white hover:bg-white/10 lg:hidden" aria-label="Open menu">
+      <SheetTrigger className="inline-flex size-11 items-center justify-center rounded-full text-ink hover:bg-paper lg:hidden" aria-label="Open menu">
         <Menu className="size-6" aria-hidden />
       </SheetTrigger>
       <SheetContent side="top" showCloseButton={false} className="grain h-[100dvh] overflow-y-auto border-0 bg-brand-990 p-0 text-white">

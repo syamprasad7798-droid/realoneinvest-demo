@@ -197,7 +197,7 @@ export function RichPage({ blocks, startTone = 0 }: { blocks: Block[]; startTone
       {groups.map((g, gi) => {
         if (g.kind !== "section") return null;
         const { cards, rest } = toCards(g.items);
-        const tone = (gi + startTone) % 2 === 1 ? "bg-paper" : "bg-white";
+        const tone = gi + startTone > 0 ? "border-t border-line bg-white" : "bg-white";
         const imgs = rest.filter((b): b is Extract<Block, { type: "img" }> => b.type === "img");
         const text = rest.filter((b) => b.type !== "img");
         const sideImage = imgs.length === 1 && text.length > 0 ? localImage(imgs[0].src) : null;
@@ -229,9 +229,9 @@ export function RichPage({ blocks, startTone = 0 }: { blocks: Block[]; startTone
                 )}
               </div>
               {g.steps && (
-                <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+                <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {g.steps.map((st) => (
-                    <li key={st.n} data-reveal="" className="bg-white p-8">
+                    <li key={st.n} data-reveal="" className="card-surface p-8">
                       <span aria-hidden className="section-index text-orange-ink">{String(st.n).padStart(2, "0")}</span>
                       <h3 className="mt-4 font-serif text-2xl">{st.title}</h3>
                       {st.text && <p className="mt-1 text-muted-ink">{st.text}</p>}
@@ -256,7 +256,7 @@ export function RichPage({ blocks, startTone = 0 }: { blocks: Block[]; startTone
                         ))}
                       </>
                     );
-                    const cls = "group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white p-7 transition duration-500 hover:shadow-[0_30px_70px_-40px_rgb(6_32_29/0.45)]";
+                    const cls = "card-surface card-hover group flex h-full flex-col overflow-hidden p-7";
                     return c.href ? (
                       <Link key={ci} href={mapHref(c.href)} data-reveal="" className={cn(cls, "hover:-translate-y-1")}>{inner}<span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-brand-700">{c.hrefText?.replace(/\s*→$/, "") || "Read more"} <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden /></span></Link>
                     ) : (

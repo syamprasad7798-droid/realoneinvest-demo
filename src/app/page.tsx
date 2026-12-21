@@ -18,9 +18,8 @@ import { FaqList, faqJsonLd } from "@/components/content/faq-list";
 import { PostCard } from "@/components/content/post-card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Reveal, SplitHeading } from "@/components/fx/reveal";
-import { MagneticLink, SpotlightCard } from "@/components/fx/pointer-fx";
+import { MagneticLink } from "@/components/fx/pointer-fx";
 import { Marquee } from "@/components/fx/marquee";
-import { ExpandingGallery } from "@/components/fx/expanding-gallery";
 import { FlipCard } from "@/components/fx/flip-card";
 import { Crosshairs } from "@/components/fx/ornaments";
 
@@ -53,49 +52,63 @@ export default function Home() {
     <>
       <JsonLd data={faqJsonLd(generalFaqs)} />
 
-      {/* ── Hero ── */}
-      <section className="on-dark grain relative isolate overflow-hidden bg-brand-990 text-white">
-        <Image src={hero.image} alt={hero.imageAlt} fill priority sizes="100vw" className="kenburns -z-20 object-cover opacity-55" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,var(--brand-990)_8%,rgb(6_32_29/0.82)_45%,rgb(6_32_29/0.25)_100%)]" />
-        <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-brand-990 to-transparent" />
-        <Crosshairs />
-        <Container className="fx-load flex min-h-[calc(100svh-76px)] flex-col justify-between pt-16 pb-10 sm:pt-24">
-          <div className="max-w-5xl">
-            <p className="lux-eyebrow flex items-center gap-3 text-orange" data-reveal="">
-              <span aria-hidden className="h-px w-10 bg-orange" />
-              {hero.eyebrow}
-            </p>
-            <SplitHeading as="h1" text={hero.title} accent="Legacies" className="display-1 mt-6 text-white" />
-            <p className="speakable mt-8 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-xl" data-reveal="" style={{ "--i": 3 } as React.CSSProperties}>
-              {hero.lead}
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-3" data-reveal="" style={{ "--i": 4 } as React.CSSProperties}>
-              <MagneticLink
-                href="/invest/offerings"
-                className="rounded-full bg-orange px-8 py-4 font-semibold text-ink shadow-[0_20px_50px_-20px_rgb(251_133_0/0.8)]"
+      {/* ── Hero: one large image card, then three pillar cards ── */}
+      <section className="bg-white pt-6 pb-4 sm:pt-8">
+        <Container>
+          <div className="on-dark relative isolate overflow-hidden rounded-[2rem] bg-brand-990 text-white shadow-[0_40px_80px_-48px_rgb(6_32_29/0.7)]">
+            <Image
+              src={hero.image}
+              alt={hero.imageAlt}
+              fill
+              priority
+              sizes="(min-width: 1280px) 1240px, 100vw"
+              className="kenburns -z-20 object-cover opacity-70"
+            />
+            <div
+              aria-hidden
+              className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(6_32_29/0.92)_12%,rgb(6_32_29/0.7)_48%,rgb(6_32_29/0.15)_100%)]"
+            />
+            <div className="fx-load max-w-4xl px-7 py-16 sm:px-12 sm:py-20 lg:px-16 lg:py-24">
+              <p className="lux-eyebrow flex items-center gap-3 text-orange" data-reveal="">
+                <span aria-hidden className="h-px w-10 bg-orange" />
+                {hero.eyebrow}
+              </p>
+              <SplitHeading as="h1" text={hero.title} accent="Legacies" className="display-1 mt-6 text-white" />
+              <p
+                className="speakable mt-7 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl"
+                data-reveal=""
+                style={{ "--i": 3 } as React.CSSProperties}
               >
-                Invest Now <ArrowUpRight className="size-4" aria-hidden />
-              </MagneticLink>
-              <MagneticLink
-                href={site.bookCall}
-                external
-                className="rounded-full border border-white/30 px-8 py-4 font-semibold text-white backdrop-blur hover:bg-white/10"
-              >
-                <CalendarDays className="size-4" aria-hidden /> Book A Call Now
-              </MagneticLink>
+                {hero.lead}
+              </p>
+              <div className="mt-9 flex flex-wrap items-center gap-3" data-reveal="" style={{ "--i": 4 } as React.CSSProperties}>
+                <MagneticLink
+                  href="/invest/offerings"
+                  className="rounded-full bg-orange px-8 py-4 font-semibold text-ink shadow-[0_20px_50px_-20px_rgb(251_133_0/0.8)]"
+                >
+                  Invest Now <ArrowUpRight className="size-4" aria-hidden />
+                </MagneticLink>
+                <MagneticLink
+                  href={site.bookCall}
+                  external
+                  className="rounded-full border border-white/40 bg-white/10 px-8 py-4 font-semibold text-white backdrop-blur hover:bg-white/20"
+                >
+                  <CalendarDays className="size-4" aria-hidden /> Book A Call Now
+                </MagneticLink>
+              </div>
             </div>
           </div>
 
-          <ul className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-3">
+          <ul className="mt-5 grid gap-5 md:grid-cols-3">
             {pillars.map((p, i) => (
-              <Reveal as="li" key={p.tag} i={i + 5}>
-                <Link href={p.href} className="group flex h-full flex-col bg-brand-990/70 p-6 backdrop-blur-md transition hover:bg-brand-950/80 sm:p-7">
-                  <span className="lux-eyebrow flex items-center justify-between text-orange">
+              <Reveal as="li" key={p.tag} i={i + 5} className="h-full">
+                <Link href={p.href} className="card-surface group flex h-full flex-col p-7">
+                  <span className="lux-eyebrow flex items-center justify-between text-orange-ink">
                     {p.tag}
-                    <span className="section-index text-white/40">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="section-index text-muted-ink">{String(i + 1).padStart(2, "0")}</span>
                   </span>
-                  <span className="mt-4 font-serif text-xl leading-snug text-white">{p.title}</span>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium text-white/70 transition group-hover:text-white">
+                  <span className="mt-4 font-serif text-xl leading-snug text-ink">{p.title}</span>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-brand-700 transition group-hover:text-brand-900">
                     Discover more <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
                   </span>
                 </Link>
@@ -105,64 +118,92 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── Trust strip: numbers + places ── */}
+      {/* ── Trust strip: number cards + places ── */}
       <StatBand />
-      <section aria-label="Where we invest" className="on-dark border-t border-white/10 bg-brand-990 py-7 text-white/70">
-        <Marquee label="Cities and projects" seconds={45} tone="dark" className="[&>button]:hidden">
-          {placesMarquee.map((p) => (
-            <span key={p} className="flex items-center gap-10 pr-10 font-serif text-2xl whitespace-nowrap italic sm:text-3xl">
-              {p}
-              <span aria-hidden className="size-1.5 rounded-full bg-orange" />
-            </span>
-          ))}
-        </Marquee>
-      </section>
-
-      {/* ── 01 Who we are ── */}
-      <section className="relative bg-white py-24 sm:py-32">
-        <Crosshairs />
-        <Container className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHead index={1} eyebrow="Who We Are" title={whoWeAre.title} />
-            <Reveal as="p" className="mt-8 text-lg leading-relaxed text-muted-ink">
-              {whoWeAre.text}
-            </Reveal>
-            <Reveal className="mt-8">
-              <MoreLink href="/about">
-                Learn More<span className="sr-only"> about RealOne Invest</span>
-              </MoreLink>
-            </Reveal>
-          </div>
-          <div className="space-y-6">
-            <Reveal className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-paper-2">
-              <Image src={whoWeAre.image} alt={whoWeAre.imageAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-990/60 via-transparent to-transparent" />
-              <span className="lux-eyebrow absolute bottom-6 left-6 text-white/85">Lexington RealOne Plaza · Frisco, TX</span>
-            </Reveal>
-            <Reveal as="figure" className="rounded-[2rem] border border-line bg-paper p-8 sm:p-10">
-              <span aria-hidden className="font-serif text-7xl leading-none text-orange">
-                “
-              </span>
-              <blockquote className="-mt-6 font-serif text-2xl leading-snug text-ink sm:text-[1.7rem]">{whoWeAre.quote}</blockquote>
-              <figcaption className="lux-eyebrow mt-6 text-brand-700">– {whoWeAre.quoteBy}</figcaption>
-            </Reveal>
+      <section aria-label="Where we invest" className="bg-white pb-6">
+        <Container>
+          <div className="overflow-hidden rounded-full border border-line bg-paper py-4 text-brand-900">
+            <Marquee label="Cities and projects" seconds={45} className="[&>button]:hidden">
+              {placesMarquee.map((p) => (
+                <span key={p} className="flex items-center gap-8 pr-8 font-serif text-xl whitespace-nowrap italic sm:text-2xl">
+                  {p}
+                  <span aria-hidden className="size-1.5 rounded-full bg-orange" />
+                </span>
+              ))}
+            </Marquee>
           </div>
         </Container>
       </section>
 
-      {/* ── 02 What we do ── */}
-      <section className="relative bg-paper py-24 sm:py-32">
+      {/* ── 01 Who we are: text card, image card, quote card ── */}
+      <section className="relative bg-white py-20 sm:py-28">
         <Crosshairs />
         <Container>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHead index={2} eyebrow="Our Services" title="What We Do" />
+          <SectionHead index={1} eyebrow="Who We Are" title={whoWeAre.title} />
+          <div className="mt-12 grid gap-5 lg:grid-cols-12">
+            <Reveal className="card-surface flex flex-col p-8 sm:p-10 lg:col-span-7">
+              <p className="text-lg leading-relaxed text-muted-ink">{whoWeAre.text}</p>
+              <div className="mt-auto pt-8">
+                <MoreLink href="/about">
+                  Learn More<span className="sr-only"> about RealOne Invest</span>
+                </MoreLink>
+              </div>
+            </Reveal>
+            <div className="grid gap-5 lg:col-span-5">
+              <Reveal className="card-surface relative min-h-[260px] overflow-hidden">
+                <Image src={whoWeAre.image} alt={whoWeAre.imageAlt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-990/60 via-transparent to-transparent" />
+                <span className="lux-eyebrow absolute bottom-5 left-6 text-white/90">Lexington RealOne Plaza · Frisco, TX</span>
+              </Reveal>
+              <Reveal as="figure" className="card-surface bg-paper p-8">
+                <span aria-hidden className="font-serif text-6xl leading-none text-orange">
+                  “
+                </span>
+                <blockquote className="-mt-5 font-serif text-xl leading-snug text-ink sm:text-2xl">{whoWeAre.quote}</blockquote>
+                <figcaption className="lux-eyebrow mt-5 text-brand-700">– {whoWeAre.quoteBy}</figcaption>
+              </Reveal>
+            </div>
           </div>
-          <ExpandingGallery items={services} className="mt-14" />
+        </Container>
+      </section>
+
+      {/* ── 02 What we do: service cards ── */}
+      <section className="relative border-t border-line bg-white py-20 sm:py-28">
+        <Crosshairs />
+        <Container>
+          <SectionHead index={2} eyebrow="Our Services" title="What We Do" />
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {services.map((sv, i) => (
+              <Reveal as="li" key={sv.href} i={i} className="h-full">
+                <Link href={sv.href} className="card-surface group flex h-full flex-col overflow-hidden">
+                  <span className="relative block aspect-[4/3] overflow-hidden bg-paper-2">
+                    <Image
+                      src={sv.img}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition duration-700 group-hover:scale-[1.05]"
+                    />
+                  </span>
+                  <span className="flex flex-1 flex-col p-6">
+                    <span className="section-index text-orange-ink">
+                      {String(i + 1).padStart(2, "0")} / {sv.tag}
+                    </span>
+                    <span className="mt-3 font-serif text-2xl leading-tight text-ink">{sv.title}</span>
+                    <span className="mt-2 text-[15px] leading-relaxed text-muted-ink">{sv.text}</span>
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-brand-700 group-hover:text-brand-900">
+                      Explore <ArrowUpRight className="size-4" aria-hidden />
+                    </span>
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
         </Container>
       </section>
 
       {/* ── 03 Featured properties ── */}
-      <section className="relative bg-white py-24 sm:py-32">
+      <section className="relative border-t border-line bg-white py-20 sm:py-28">
         <Crosshairs />
         <Container>
           <SectionHead index={3} eyebrow="Our Portfolio" title="Our Investment Properties" />
@@ -222,37 +263,32 @@ export default function Home() {
       {/* ── 04 Featured project: RealOne Plaza in 3D ── */}
       <PlazaTeaser index={4} />
 
-      {/* ── 05 Why RealOne (bento) ── */}
-      <section className="on-dark grain relative bg-brand-990 py-24 text-white sm:py-32">
+      {/* ── 05 Why RealOne: image cards ── */}
+      <section className="relative border-t border-line bg-white py-20 sm:py-28">
         <Crosshairs />
         <Container>
-          <SectionHead index={5} eyebrow={why.eyebrow} title={why.title} tone="dark" />
-          <div className="mt-14 grid auto-rows-[minmax(220px,auto)] gap-4 md:grid-cols-6">
+          <SectionHead index={5} eyebrow={why.eyebrow} title={why.title} />
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
             {why.items.map((w, i) => (
-              <Reveal key={w.title} i={i} className={i === 0 ? "md:col-span-4 md:row-span-2" : i === 1 ? "md:col-span-2 md:row-span-2" : "md:col-span-2"}>
-                <SpotlightCard className="h-full rounded-3xl border border-white/10 bg-white/[0.03]">
-                  <div className="relative flex h-full min-h-[220px] flex-col justify-end p-7">
-                    <Image
-                      src={w.img}
-                      alt=""
-                      fill
-                      sizes="(min-width: 768px) 40vw, 100vw"
-                      className="-z-10 object-cover opacity-25 transition duration-700 group-hover/spot:scale-105 group-hover/spot:opacity-35"
-                    />
-                    <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-990 via-brand-990/70 to-transparent" />
-                    <span className="section-index text-orange">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className={`mt-3 font-serif text-white ${i === 0 ? "text-4xl" : "text-2xl"}`}>{w.title}</h3>
-                    <p className="mt-2 max-w-md text-[15px] leading-relaxed text-white/70">{w.text}</p>
+              <Reveal as="li" key={w.title} i={i} className={i < 2 ? "lg:col-span-3" : "lg:col-span-2"}>
+                <div className="card-surface card-hover flex h-full flex-col overflow-hidden">
+                  <div className={`relative overflow-hidden bg-paper-2 ${i < 2 ? "aspect-[16/8]" : "aspect-[16/10]"}`}>
+                    <Image src={w.img} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
                   </div>
-                </SpotlightCard>
+                  <div className="flex flex-1 flex-col p-7">
+                    <span className="section-index text-orange-ink">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="mt-3 font-serif text-2xl text-ink">{w.title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted-ink">{w.text}</p>
+                  </div>
+                </div>
               </Reveal>
             ))}
-          </div>
+          </ul>
         </Container>
       </section>
 
-      {/* ── 05 Founder ── */}
-      <section className="relative bg-white py-24 sm:py-32">
+      {/* ── 06 Founder ── */}
+      <section className="relative border-t border-line bg-white py-20 sm:py-28">
         <Crosshairs />
         <Container className="grid items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <SectionHead
@@ -273,7 +309,7 @@ export default function Home() {
               label={founder.name}
               className="text-ink"
               front={
-                <div className="rounded-[2rem] border border-line bg-paper p-5">
+                <div className="card-surface p-5">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[1.4rem] bg-brand-990">
                     <Image
                       src={founder.photo}
@@ -315,16 +351,16 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── 06 Investors speak ── */}
-      <section className="relative overflow-hidden bg-paper py-24 sm:py-32">
+      {/* ── 07 Investors speak ── */}
+      <section className="relative overflow-hidden border-t border-line bg-white py-20 sm:py-28">
         <Crosshairs />
         <Container>
           <SectionHead index={7} eyebrow="Our testimonials" title="What they’re saying" />
         </Container>
-        <Container className="mt-20">
+        <Container className="mt-12">
           <Marquee label="Client testimonials" seconds={60}>
             {quotes.map((t, i) => (
-              <figure key={t.name + i} className="mr-5 flex w-[340px] shrink-0 flex-col rounded-3xl border border-line bg-white p-7 sm:w-[420px]">
+              <figure key={t.name + i} className="card-surface mr-5 mb-6 flex w-[340px] shrink-0 flex-col p-7 sm:w-[420px]">
                 <span aria-hidden className="font-serif text-5xl leading-none text-orange">
                   “
                 </span>
@@ -343,13 +379,13 @@ export default function Home() {
           </Marquee>
         </Container>
         {videos.length > 0 && (
-          <Container className="mt-20">
+          <Container className="mt-14">
             <h3 className="display-3 text-ink">Video testimonials from our happy clients</h3>
             <div className="mt-10 grid gap-6 md:grid-cols-3">
               {videos.map((v, i) => (
-                <Reveal as="figure" key={v.id} i={i}>
+                <Reveal as="figure" key={v.id} i={i} className="card-surface p-3">
                   <VideoFacade id={v.id} title={`${v.name}, video testimonial`} />
-                  <figcaption className="mt-4 font-serif text-xl">{v.name}</figcaption>
+                  <figcaption className="px-2 pt-4 pb-2 font-serif text-xl">{v.name}</figcaption>
                 </Reveal>
               ))}
             </div>
@@ -360,15 +396,15 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── 07 Insights ── */}
-      <section className="relative bg-white py-24 sm:py-32">
+      {/* ── 08 Insights ── */}
+      <section className="relative border-t border-line bg-white py-20 sm:py-28">
         <Crosshairs />
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHead index={8} eyebrow="Insights" title="Latest news updates & articles" />
             <MoreLink href="/insights">All insights</MoreLink>
           </div>
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
             {latest.map((p, i) => (
               <Reveal key={p.slug} i={i}>
                 <PostCard p={p} />
@@ -378,8 +414,8 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── 08 FAQs ── */}
-      <section className="relative bg-paper py-24 sm:py-32">
+      {/* ── 09 FAQs ── */}
+      <section className="relative border-t border-line bg-white py-20 sm:py-28">
         <Crosshairs />
         <Container className="grid gap-14 lg:grid-cols-[1fr_1.5fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
@@ -389,16 +425,18 @@ export default function Home() {
               <MoreLink href="/invest/faqs">All FAQs</MoreLink>
             </div>
           </div>
-          <FaqList items={generalFaqs} />
+          <div className="card-surface px-6 py-2 sm:px-8">
+            <FaqList items={generalFaqs} />
+          </div>
         </Container>
       </section>
 
       {/* ── Company film ── */}
-      <section className="bg-white py-24">
+      <section className="border-t border-line bg-white py-20 sm:py-24">
         <Container className="max-w-5xl">
           <p className="lux-eyebrow text-center text-muted-ink">The company</p>
           <h2 className="display-3 mt-3 text-center">RealOne Invest</h2>
-          <Reveal className="mt-10">
+          <Reveal className="card-surface mt-10 p-3">
             <VideoFacade id="EJljmLZaG_w" title="RealOne Invest" />
           </Reveal>
         </Container>

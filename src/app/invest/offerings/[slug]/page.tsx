@@ -62,7 +62,7 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
         location={location}
         crumbs={[{ label: "Offerings", href: "/invest/offerings" }, { label: o.name }]}
       >
-        <Gallery images={propertyImages(o)} name={o.name} tone="dark" />
+        <Gallery images={propertyImages(o)} name={o.name} />
       </PageHero>
 
       <Container className="grid gap-14 py-16 lg:grid-cols-[1fr_380px] lg:py-20">
