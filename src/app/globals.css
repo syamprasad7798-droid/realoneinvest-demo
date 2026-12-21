@@ -319,10 +319,15 @@
 /* Reveal effects are pure CSS (no JS, no hydration mismatch). Content is in its final state by default;
    with motion allowed, [data-reveal="load"] and the hero animate on load, everything else animates as it
    scrolls into view (scroll-driven animations; browsers without support simply show the content). */
+/* Wipe-and-rise (no opacity change, so text keeps full contrast at every frame). */
 @keyframes rise {
   from {
-    opacity: 0;
+    clip-path: inset(-120px -120px 100% -120px);
     transform: translateY(28px);
+  }
+  to {
+    /* negative inset: once revealed nothing (shadows, tilt, focus rings) is clipped */
+    clip-path: inset(-120px -120px -120px -120px);
   }
 }
 @keyframes word-up {
