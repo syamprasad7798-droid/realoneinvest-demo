@@ -17,7 +17,7 @@ export function RealOnePlaza({ tone = "paper", panorama }: { tone?: "paper" | "w
       <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
         <div>
           <Eyebrow>Frisco, Texas</Eyebrow>
-          <h2 id="plaza-title" className="mt-2 text-3xl font-semibold sm:text-4xl">{p.name}</h2>
+          <h2 id="plaza-title" className="mt-2 display-2">{p.name}</h2>
           <p className="mt-4 flex items-start gap-2 text-lg text-ink">
             <MapPin className="mt-1 size-5 shrink-0 text-brand-700" aria-hidden />
             {p.address}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Block } from "@/lib/content";
 import { page } from "@/lib/content";
 import { cmsMetadata } from "@/components/content/cms-page";
+import { summaries } from "@/lib/summaries";
 import { PageHero, ConnectBlock } from "@/components/content/cta";
 import { Container } from "@/components/site/container";
 import { site } from "@/lib/site";
@@ -30,6 +31,7 @@ export default function HowItWorksPage() {
   return (
     <>
       <PageHero
+        summary={summaries.howItWorks}
         eyebrow="Invest"
         title="Powering Your Property Investments With A Streamlined Ecosystem"
         lead={intro && "text" in intro ? intro.text : undefined}
@@ -47,7 +49,7 @@ export default function HowItWorksPage() {
                   </span>
                   Step {s.n}: {s.label}
                 </p>
-                <h3 className="mt-5 text-2xl font-semibold">{s.title}</h3>
+                <h3 className="mt-5 font-serif text-2xl">{s.title}</h3>
                 <p className="mt-3 leading-relaxed text-muted-ink">{s.text}</p>
               </li>
             ))}

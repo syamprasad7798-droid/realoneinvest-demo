@@ -53,7 +53,7 @@ export default function InsightsPage() {
       </section>
       <section className="bg-paper py-14 sm:py-20">
         <Container>
-          <h2 className="mb-8 text-3xl font-semibold sm:text-4xl">What You Can Explore</h2>
+          <h2 className="display-2 mb-8">What You Can Explore</h2>
           <Suspense fallback={<div className="h-96" />}>
             <InsightsGrid posts={list} />
           </Suspense>

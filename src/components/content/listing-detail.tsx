@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
 import type { Listing } from "@/lib/content";
 import { headlineValue, listings, propertyImages } from "@/lib/content";
@@ -7,7 +6,11 @@ import { Container } from "@/components/site/container";
 import { Blocks } from "./blocks";
 import { StatusBadge } from "./status-badge";
 import { Gallery } from "./gallery";
-import { ConnectBlock } from "./cta";
+import { ConnectBlock, PageHero } from "./cta";
+import { JsonLd } from "@/components/site/jsonld";
+import { SectionHead } from "@/components/site/section-head";
+import { Crosshairs } from "@/components/fx/ornaments";
+import { listingJsonLd } from "@/lib/schema";
 import { ListingCard } from "./cards";
 import { PostBody } from "./post-body";
 import { LeadForm } from "./lead-form";
@@ -21,45 +24,39 @@ export function ListingDetail({ l }: { l: Listing }) {
   const mapsHref = l.mapQuery ? `https://www.google.com/maps/search/?api=1&query=${l.mapQuery}` : null;
   return (
     <>
-      <section className="bg-paper">
-        <Container className="pt-8 pb-10">
-          <nav aria-label="Breadcrumb" className="mb-5 text-sm text-muted-ink">
-            <Link href="/" className="hover:text-ink">Home</Link> <span aria-hidden>/</span>{" "}
-            <Link href={`/properties/for-${l.kind}`} className="hover:text-ink">{label}</Link> <span aria-hidden>/</span>{" "}
-            <span aria-current="page" className="text-ink">{l.name}</span>
-          </nav>
-          <div className="flex flex-wrap gap-2">
-            <span className="rounded-full bg-brand-900 px-3 py-1 text-xs font-semibold text-white">{label}</span>
+      <JsonLd data={listingJsonLd(l, location)} />
+      <PageHero
+        title={l.name}
+        badge={
+          <>
+            <span className="lux-eyebrow rounded-full border border-white/25 px-3 py-1.5 text-white">{label}</span>
             {l.status !== label && <StatusBadge status={l.status} />}
-          </div>
-          <h1 className="mt-3 text-4xl font-semibold text-ink sm:text-5xl">{l.name}</h1>
-          {location && (
-            <p className="mt-3 flex items-center gap-2 text-lg text-muted-ink">
-              <MapPin className="size-5" aria-hidden /> {location}
-            </p>
-          )}
-          <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-border sm:grid-cols-4">
+          </>
+        }
+        location={location}
+        crumbs={[{ label, href: `/properties/for-${l.kind}` }, { label: l.name }]}
+      >
+        {facts.length > 0 && (
+          <dl className="mb-8 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-4">
             {facts.map((f) => (
-              <div key={f.label} className="bg-white p-4 sm:p-5">
-                <dt className="text-xs text-muted-ink sm:text-sm">{f.label}</dt>
-                <dd className="tabular mt-1 font-serif text-lg font-semibold text-brand-900 sm:text-xl">{f.value}</dd>
+              <div key={f.label} className="bg-brand-990/80 p-5 backdrop-blur">
+                <dt className="lux-eyebrow text-white/55">{f.label}</dt>
+                <dd className="tabular mt-2 font-serif text-xl text-white sm:text-2xl">{f.value}</dd>
               </div>
             ))}
           </dl>
-          <div className="mt-8">
-            <Gallery images={propertyImages(l)} name={l.name} />
-          </div>
-        </Container>
-      </section>
+        )}
+        <Gallery images={propertyImages(l)} name={l.name} tone="dark" />
+      </PageHero>
 
-      <Container className="grid gap-12 py-12 lg:grid-cols-[1fr_380px]">
+      <Container className="grid gap-14 py-16 lg:grid-cols-[1fr_380px] lg:py-20">
         <div className="min-w-0">
           {details.length > 0 && (
             <section>
-              <h2 className="text-2xl font-semibold">Details &amp; Features</h2>
+              <h2 className="display-3">Details &amp; Features</h2>
               <dl className="mt-5 grid gap-x-8 sm:grid-cols-2">
                 {details.map((d) => (
-                  <div key={d.label} className="flex justify-between gap-4 border-b border-border py-3 text-[15px]">
+                  <div key={d.label} className="flex justify-between gap-4 border-b border-line py-3.5 text-[15px]">
                     <dt className="text-muted-ink">{d.label}</dt>
                     <dd className="text-right font-semibold text-ink">{d.value}</dd>
                   </div>
@@ -68,41 +65,42 @@ export function ListingDetail({ l }: { l: Listing }) {
             </section>
           )}
           {l.description.length > 0 && (
-            <section className="mt-12">
-              <h2 className="text-2xl font-semibold">Description</h2>
+            <section className="mt-14">
+              <h2 className="display-3">Description</h2>
               <Blocks blocks={l.description} className="text-[17px]" />
             </section>
           )}
           {(l.neighbourhood.length > 0 || mapsHref) && (
-            <section className="mt-12">
-              <h2 className="text-2xl font-semibold">Neighbourhood</h2>
+            <section className="mt-14">
+              <h2 className="display-3">Neighbourhood</h2>
               <Blocks blocks={l.neighbourhood} className="text-[17px]" />
               {mapsHref && (
-                <a href={mapsHref} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-2 rounded-full border border-brand-700 px-5 py-2.5 font-semibold text-brand-900 hover:bg-brand-100">
+                <a href={mapsHref} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 font-semibold text-brand-900 transition hover:border-brand-700 hover:bg-paper">
                   <MapPin className="size-4" aria-hidden /> Open in Google Maps
                 </a>
               )}
             </section>
           )}
           {l.relatedPosts?.map((p) => (
-            <section key={p.sourceUrl} className="mt-14 border-t border-border pt-10">
-              <h2 className="text-2xl font-semibold">{p.title}</h2>
+            <section key={p.sourceUrl} className="mt-14 border-t border-line pt-12">
+              <h2 className="display-3">{p.title}</h2>
               <PostBody html={p.bodyHtml} />
             </section>
           ))}
         </div>
-        <aside className="lg:sticky lg:top-[124px] lg:self-start" aria-label="Enquire about this property">
-          <div className="rounded-2xl border border-border bg-white p-6 shadow-sm">
-            <h2 className="text-xl font-semibold">Interested in {l.name}?</h2>
+        <aside className="lg:sticky lg:top-[100px] lg:self-start" aria-label="Enquire about this property">
+          <div className="rounded-[1.75rem] border border-line bg-white p-7 shadow-[0_30px_80px_-40px_rgb(6_32_29/0.35)]">
+            <p className="lux-eyebrow text-orange-ink">Enquire</p>
+            <h2 className="mt-2 font-serif text-2xl">Interested in {l.name}?</h2>
             <p className="mt-2 text-sm text-muted-ink">Talk to the RealOne team about availability, pricing and tours.</p>
             <div className="mt-5 grid gap-2.5 text-sm font-semibold">
-              <a href={site.phoneHref} className="inline-flex items-center gap-2.5 rounded-full bg-orange px-5 py-3 text-ink hover:brightness-105">
+              <a href={site.phoneHref} className="inline-flex items-center gap-2.5 sheen rounded-full bg-orange px-5 py-3.5 whitespace-nowrap text-ink hover:brightness-105">
                 <Phone className="size-4" aria-hidden /> {site.phone}
               </a>
-              <a href={site.whatsappHref} className="inline-flex items-center gap-2.5 rounded-full border border-brand-700 px-5 py-3 text-brand-900 hover:bg-brand-100">
+              <a href={site.whatsappHref} className="inline-flex items-center gap-2.5 rounded-full border border-line px-5 py-3.5 text-brand-900 transition hover:border-brand-700 hover:bg-paper">
                 <MessageCircle className="size-4" aria-hidden /> WhatsApp
               </a>
-              <a href={`mailto:${site.email}?subject=${encodeURIComponent(`${label}: ${l.name}`)}`} className="inline-flex items-center gap-2.5 rounded-full border border-brand-700 px-5 py-3 text-brand-900 hover:bg-brand-100">
+              <a href={`mailto:${site.email}?subject=${encodeURIComponent(`${label}: ${l.name}`)}`} className="inline-flex items-center gap-2.5 rounded-full border border-line px-5 py-3.5 text-brand-900 transition hover:border-brand-700 hover:bg-paper">
                 <Mail className="size-4" aria-hidden /> {site.email}
               </a>
             </div>
@@ -110,21 +108,22 @@ export function ListingDetail({ l }: { l: Listing }) {
         </aside>
       </Container>
 
-      <section className="bg-paper py-14">
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
+      <section className="relative bg-paper py-24">
+        <Crosshairs />
+        <Container className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
           <div>
-            <h2 className="text-3xl font-semibold">Send an enquiry</h2>
-            <p className="mt-3 text-muted-ink">Mention <strong>{l.name}</strong> in your message so we can respond with the right details.</p>
+            <SectionHead eyebrow="Contact" title="Send an enquiry" />
+            <p className="mt-6 text-lg text-muted-ink">Mention <strong>{l.name}</strong> in your message so we can respond with the right details.</p>
           </div>
           <LeadForm src={site.forms.contact} title={`Enquiry form for ${l.name}`} />
         </Container>
       </section>
 
       {others.length > 0 && (
-        <section className="py-16">
+        <section className="py-24">
           <Container>
-            <h2 className="text-3xl font-semibold">More properties {label.toLowerCase()}</h2>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <SectionHead eyebrow="Keep exploring" title={`More properties ${label.toLowerCase()}`} />
+            <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
               {others.map((x) => <ListingCard key={x.slug} l={x} />)}
             </div>
           </Container>

@@ -2,6 +2,7 @@ import type { Block } from "@/lib/content";
 import { site } from "@/lib/site";
 import { cmsMetadata, pageBlocks } from "@/components/content/cms-page";
 import { RichPage, sliceBlocks } from "@/components/content/rich-page";
+import { summaries } from "@/lib/summaries";
 import { PageHero, ConnectBlock } from "@/components/content/cta";
 import { RiskDisclaimer, MicroDisclaimer } from "@/components/content/disclaimer";
 import { Container, Eyebrow } from "@/components/site/container";
@@ -47,6 +48,8 @@ export default function FixedIncomeFundPage() {
   return (
     <>
       <PageHero
+        summary={summaries.fund}
+        image="/media/2025/12/data-analysis-marketing-business-report-concept-1.jpg"
         eyebrow="Invest"
         title="Fixed Income Fund"
         lead="Fixed interest of 12% to 14% a year through secured promissory notes, for verified accredited investors (SEC Regulation D, Rule 506(c))."
@@ -73,7 +76,7 @@ export default function FixedIncomeFundPage() {
       <section className="bg-paper py-16">
         <Container>
           <Eyebrow>Fund Highlights</Eyebrow>
-          <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Breakdown of Note Series and Returns:</h2>
+          <h2 className="display-2 mt-2">Breakdown of Note Series and Returns:</h2>
           <div tabIndex={0} role="region" aria-label="Note series and returns" className="mt-8 overflow-x-auto rounded-2xl bg-white ring-1 ring-border">
             <table className="w-full min-w-[640px] text-left">
               <thead className="bg-brand-900 text-white">
@@ -106,7 +109,7 @@ export default function FixedIncomeFundPage() {
       <section className="bg-paper py-16">
         <Container>
           <Eyebrow>Simple, Secure Process</Eyebrow>
-          <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Investing with RealOneInvest</h2>
+          <h2 className="display-2 mt-2">Investing with RealOneInvest</h2>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {steps.map(([t, d], i) => (
               <li key={t} className="relative rounded-2xl bg-white p-6 ring-1 ring-border">

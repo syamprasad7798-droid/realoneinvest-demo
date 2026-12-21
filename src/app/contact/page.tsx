@@ -24,7 +24,7 @@ export default function ContactPage() {
       <section className="py-16 sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
           <div>
-            <h2 className="text-3xl font-semibold">Talk to our team</h2>
+            <h2 className="display-3">Talk to our team</h2>
             <ul className="mt-8 space-y-4">
               {ways.map(({ label, value, href, Icon }) => (
                 <li key={label}>

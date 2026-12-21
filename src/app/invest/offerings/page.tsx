@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { seoMeta } from "@/lib/seo";
 import { offerings, inPageOrder, page } from "@/lib/content";
 import { Container } from "@/components/site/container";
+import { SectionHead } from "@/components/site/section-head";
+import { Reveal } from "@/components/fx/reveal";
+import { Crosshairs } from "@/components/fx/ornaments";
 import { PageHero, ConnectBlock } from "@/components/content/cta";
 import { OfferingCard } from "@/components/content/cards";
 import { MicroDisclaimer } from "@/components/content/disclaimer";
@@ -22,24 +25,29 @@ export default function OfferingsPage() {
         crumbs={[{ label: "Invest", href: "/invest" }, { label: "Offerings" }]}
       />
       {open.length > 0 && (
-        <section className="py-14">
+        <section className="relative py-24">
+          <Crosshairs />
           <Container>
-            <h2 className="text-3xl font-semibold">Open now</h2>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {open.map((o) => (
-                <OfferingCard key={o.slug} o={o} />
+            <SectionHead index={1} eyebrow="Accepting investors" title="Open now" />
+            <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+              {open.map((o, i) => (
+                <Reveal key={o.slug} i={i}>
+                  <OfferingCard o={o} />
+                </Reveal>
               ))}
             </div>
           </Container>
         </section>
       )}
-      <section className="bg-paper py-14">
+      <section className="relative bg-paper py-24">
+        <Crosshairs />
         <Container>
-          <h2 className="text-3xl font-semibold">Track record</h2>
-          <p className="mt-2 max-w-2xl text-muted-ink">Past offerings, with the figures as published for each project.</p>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {past.map((o) => (
-              <OfferingCard key={o.slug} o={o} />
+          <SectionHead index={2} eyebrow="Fully funded" title="Track record" intro="Past offerings, with the figures as published for each project." />
+          <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {past.map((o, i) => (
+              <Reveal key={o.slug} i={i % 3}>
+                <OfferingCard o={o} />
+              </Reveal>
             ))}
           </div>
           <MicroDisclaimer className="mt-8" />

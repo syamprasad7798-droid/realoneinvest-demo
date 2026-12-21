@@ -18,5 +18,6 @@ for f in "${STASH[@]}"; do
   if [ -f "$f" ]; then mkdir -p ".pages-stash/$(dirname "$f")"; mv "$f" ".pages-stash/$f"; fi
 done
 rm -rf out .next
+node scripts/gen-llms.mjs
 npx next build
 node scripts/pages/postexport.mjs

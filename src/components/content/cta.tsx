@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, CalendarDays, MessageCircle, Phone, MapPin } from "lucide-react";
 import { site } from "@/lib/site";
 import { Container } from "@/components/site/container";
 import { BeamDivider, Crosshairs } from "@/components/fx/ornaments";
@@ -71,6 +71,8 @@ export function PageHero({
   crumbs,
   image,
   summary,
+  badge,
+  location,
 }: {
   eyebrow?: string;
   title: string;
@@ -80,6 +82,9 @@ export function PageHero({
   image?: string | null;
   /** 2–3 sentence answer-first summary built from published facts ("In short"). */
   summary?: string;
+  /** Small element shown above the title (e.g. a status badge). */
+  badge?: React.ReactNode;
+  location?: string | null;
 }) {
   return (
     <section className="on-dark grain relative isolate overflow-hidden bg-brand-990 text-white">
@@ -122,8 +127,18 @@ export function PageHero({
         )}
         <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:items-end">
           <div>
-            {eyebrow && <p className="lux-eyebrow text-orange">{eyebrow}</p>}
+            {(eyebrow || badge) && (
+              <div className="flex flex-wrap items-center gap-4">
+                {badge}
+                {eyebrow && <p className="lux-eyebrow text-orange">{eyebrow}</p>}
+              </div>
+            )}
             <SplitHeading as="h1" text={title} className="display-1 mt-4 max-w-5xl text-white" />
+            {location && (
+              <p className="mt-5 flex items-center gap-2 text-lg text-white/70" data-reveal="">
+                <MapPin className="size-5 text-orange" aria-hidden /> {location}
+              </p>
+            )}
           </div>
           {(lead || summary) && (
             <div className="space-y-5 lg:pb-3" data-reveal="">

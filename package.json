@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "npm run verify",
+    "prebuild": "npm run llms && npm run verify",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -21,7 +21,8 @@
     "test": "node scripts/qa/plaza-motion.mjs && node scripts/qa/plaza-routes.mjs",
     "qa:release": "node scripts/qa/release.mjs",
     "qa:tour": "node scripts/qa/plaza.mjs",
-    "verify": "npm run check:content && npm run lint -- --max-warnings=0 && npm run format:check && npm run typecheck && npm test"
+    "verify": "npm run check:content && npm run lint -- --max-warnings=0 && npm run format:check && npm run typecheck && npm test",
+    "llms": "node scripts/gen-llms.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

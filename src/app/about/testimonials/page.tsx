@@ -24,7 +24,7 @@ export default function TestimonialsPage() {
       {videos.length > 0 && (
         <section className="py-16 sm:py-20">
           <Container>
-            <h2 className="text-3xl font-semibold sm:text-4xl">Video testimonials from our happy clients</h2>
+            <h2 className="display-2">Video testimonials from our happy clients</h2>
             <div className="mt-10 grid gap-6 md:grid-cols-3">
               {videos.map((v) => (
                 <figure key={v.id}>
@@ -38,7 +38,7 @@ export default function TestimonialsPage() {
       )}
       <section className="bg-paper py-16 sm:py-20">
         <Container>
-          <h2 className="text-3xl font-semibold sm:text-4xl">What they’re saying</h2>
+          <h2 className="display-2">What they’re saying</h2>
           <div className="mt-10 columns-1 gap-6 md:columns-2 lg:columns-3">
             {written.map((t) => (
               <figure key={t.name + t.text!.slice(0, 20)} className="mb-6 break-inside-avoid rounded-2xl bg-white p-7 ring-1 ring-border">

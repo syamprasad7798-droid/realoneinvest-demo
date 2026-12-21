@@ -36,7 +36,7 @@ export default function FaqsPage() {
         <section key={g.key} id={g.key.replace(/\s+/g, "-").toLowerCase()} className={i % 2 ? "bg-paper py-14 sm:py-20" : "py-14 sm:py-20"}>
           <Container className="grid gap-8 lg:grid-cols-[1fr_2fr]">
             <div>
-              <h2 className="text-3xl font-semibold sm:text-4xl">{g.title}</h2>
+              <h2 className="display-2">{g.title}</h2>
               {g.more && (
                 <Link href={g.more.href} className="mt-4 inline-block font-semibold text-brand-700">
                   {g.more.label} →

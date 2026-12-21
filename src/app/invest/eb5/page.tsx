@@ -1,7 +1,9 @@
 import { offerings, faqs } from "@/lib/content";
-import { FaqList } from "@/components/content/faq-list";
+import { FaqList, faqJsonLd } from "@/components/content/faq-list";
+import { JsonLd } from "@/components/site/jsonld";
 import { cmsMetadata, pageBlocks } from "@/components/content/cms-page";
 import { RichPage, sliceBlocks } from "@/components/content/rich-page";
+import { summaries } from "@/lib/summaries";
 import { PageHero, ConnectBlock } from "@/components/content/cta";
 import { OfferingCard } from "@/components/content/cards";
 import { RiskDisclaimer, MicroDisclaimer } from "@/components/content/disclaimer";
@@ -17,7 +19,10 @@ export default function Eb5Page() {
   const qs = faqs().filter((f) => f.group === "eb5");
   return (
     <>
+      {qs.length > 0 && <JsonLd data={faqJsonLd(qs)} />}
       <PageHero
+        summary={summaries.eb5}
+        image="/media/showcase/realone-plaza/gateway.jpg"
         eyebrow="Invest"
         title="EB-5"
         lead="Explore a Prosperous Future in the USA with the EB-5 Investment Program by RealOne Invest"
@@ -26,7 +31,7 @@ export default function Eb5Page() {
       <RichPage blocks={intro} />
       <section className="bg-paper py-16">
         <Container>
-          <h2 className="text-3xl font-semibold sm:text-4xl">EB-5 Properties</h2>
+          <h2 className="display-2">EB-5 Properties</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {eb5.map((o) => (
               <OfferingCard key={o.slug} o={o} />
@@ -40,7 +45,7 @@ export default function Eb5Page() {
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <p className="text-sm font-semibold tracking-[0.14em] text-brand-700 uppercase">Frequently Ask Questions</p>
-            <h2 className="mt-2 text-3xl font-semibold">Unlocking the Secrets of the American Dream: Comprehensive Answers to Your EB-5 FAQs</h2>
+            <h2 className="display-3 mt-3">Unlocking the Secrets of the American Dream: Comprehensive Answers to Your EB-5 FAQs</h2>
           </div>
           <FaqList items={qs} />
         </Container>

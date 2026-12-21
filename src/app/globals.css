@@ -521,3 +521,47 @@
     transition-delay: 0ms;
   }
 }
+
+/* Property browser filter chips (components/content/property-browser.tsx): CSS-only filtering. */
+.prop-chip {
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  background: white;
+  padding: 0.6rem 1.15rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition:
+    background-color 300ms var(--ease-lux),
+    color 300ms var(--ease-lux),
+    border-color 300ms var(--ease-lux);
+}
+.prop-chip:hover {
+  border-color: var(--brand-700);
+}
+.prop-chip-n {
+  border-radius: 9999px;
+  background: var(--paper);
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+}
+.prop-chip:has(input:checked) {
+  border-color: var(--brand-990);
+  background: var(--brand-990);
+  color: white;
+}
+.prop-chip:has(input:checked) .prop-chip-n {
+  background: rgb(255 255 255 / 0.15);
+}
+.prop-chip:has(input:focus-visible) {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 3px;
+}
+.prop-browser:has(input[value="lease"]:checked) .prop-item[data-kind="sale"],
+.prop-browser:has(input[value="sale"]:checked) .prop-item[data-kind="lease"] {
+  display: none;
+}

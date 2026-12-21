@@ -1,3 +1,6 @@
+import { ArrowUpRight } from "lucide-react";
+import { SplitHeading } from "@/components/fx/reveal";
+import { Crosshairs } from "@/components/fx/ornaments";
 import Image from "next/image";
 import Link from "next/link";
 import type { Block } from "@/lib/content";
@@ -199,59 +202,65 @@ export function RichPage({ blocks, startTone = 0 }: { blocks: Block[]; startTone
         const text = rest.filter((b) => b.type !== "img");
         const sideImage = imgs.length === 1 && text.length > 0 ? localImage(imgs[0].src) : null;
         return (
-          <section key={gi} className={cn("py-14 sm:py-20", tone)}>
+          <section key={gi} className={cn("relative py-20 sm:py-28", tone)}>
+            <Crosshairs />
             <Container>
               <div className={cn(sideImage && "grid items-start gap-10 lg:grid-cols-[1.25fr_1fr]")}>
                 <div className="max-w-3xl">
-                  {g.eyebrow && <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-700">{g.eyebrow}</p>}
-                  {g.title && <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">{g.title}</h2>}
+                  {g.eyebrow && (
+                    <p className="lux-eyebrow flex items-center gap-3 text-muted-ink">
+                      <span aria-hidden className="h-px w-8 bg-orange" />
+                      {g.eyebrow}
+                    </p>
+                  )}
+                  {g.title && <SplitHeading as="h2" text={g.title} className="display-2 mt-4 text-ink" />}
                   <TextBlocks blocks={text} />
                   {!sideImage &&
                     imgs.map((im) => (
-                      <div key={im.src} className="relative mt-6 aspect-[16/9] overflow-hidden rounded-2xl bg-paper-2">
+                      <div key={im.src} data-reveal="" className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[2rem] bg-paper-2">
                         <Image src={localImage(im.src)!} alt={im.alt} fill sizes="(min-width: 1024px) 768px, 100vw" className="object-cover" />
                       </div>
                     ))}
                 </div>
                 {sideImage && (
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-paper-2 lg:mt-12">
+                  <div data-reveal="" className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-paper-2 lg:sticky lg:top-28">
                     <Image src={sideImage} alt={imgs[0].alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
                   </div>
                 )}
               </div>
               {g.steps && (
-                <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
                   {g.steps.map((st) => (
-                    <li key={st.n} className="rounded-2xl bg-white p-6 ring-1 ring-border">
-                      <span aria-hidden className="flex size-10 items-center justify-center rounded-full bg-brand-900 font-serif text-lg font-semibold text-white">{st.n}</span>
-                      <h3 className="mt-4 text-lg font-semibold">{st.title}</h3>
+                    <li key={st.n} data-reveal="" className="bg-white p-8">
+                      <span aria-hidden className="section-index text-orange-ink">{String(st.n).padStart(2, "0")}</span>
+                      <h3 className="mt-4 font-serif text-2xl">{st.title}</h3>
                       {st.text && <p className="mt-1 text-muted-ink">{st.text}</p>}
                     </li>
                   ))}
                 </ol>
               )}
               {cards.length > 0 && (
-                <div className={cn("mt-10 grid gap-5 sm:grid-cols-2", cards.length % 3 === 0 || cards.length > 4 ? "lg:grid-cols-3" : cards.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-2")}>
+                <div className={cn("mt-14 grid gap-5 sm:grid-cols-2", cards.length % 3 === 0 || cards.length > 4 ? "lg:grid-cols-3" : cards.length === 4 ? "xl:grid-cols-4" : "lg:grid-cols-2")}>
                   {cards.map((c, ci) => {
                     const img = localImage(c.img);
                     const inner = (
                       <>
                         {img && (
-                          <div className={cn("relative overflow-hidden", img.endsWith(".png") ? "mb-4 size-14" : "-mx-6 -mt-6 mb-5 aspect-[16/10]")}>
-                            <Image src={img} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className={img.endsWith(".png") ? "object-contain" : "object-cover"} />
+                          <div className={cn("relative overflow-hidden", img.endsWith(".png") ? "mb-4 size-14" : "-mx-7 -mt-7 mb-6 aspect-[16/10]")}>
+                            <Image src={img} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className={img.endsWith(".png") ? "object-contain" : "object-cover transition duration-700 group-hover:scale-[1.04]"} />
                           </div>
                         )}
-                        <h3 className="text-xl font-semibold">{c.title}</h3>
+                        <h3 className="font-serif text-2xl leading-snug">{c.title}</h3>
                         {c.text.map((t, ti) => (
-                          <p key={ti} className="mt-2 leading-relaxed text-muted-ink">{t}</p>
+                          <p key={ti} className="mt-3 text-[15.5px] leading-relaxed text-muted-ink">{t}</p>
                         ))}
                       </>
                     );
-                    const cls = "flex flex-col overflow-hidden rounded-2xl bg-white p-6 ring-1 ring-border";
+                    const cls = "group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white p-7 transition duration-500 hover:shadow-[0_30px_70px_-40px_rgb(6_32_29/0.45)]";
                     return c.href ? (
-                      <Link key={ci} href={mapHref(c.href)} className={cn(cls, "transition hover:-translate-y-0.5 hover:shadow-md")}>{inner}<span className="mt-auto pt-4 text-sm font-semibold text-brand-700">{c.hrefText?.replace(/\s*→$/, "") || "Read more"} →</span></Link>
+                      <Link key={ci} href={mapHref(c.href)} data-reveal="" className={cn(cls, "hover:-translate-y-1")}>{inner}<span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-brand-700">{c.hrefText?.replace(/\s*→$/, "") || "Read more"} <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden /></span></Link>
                     ) : (
-                      <article key={ci} className={cls}>{inner}</article>
+                      <article key={ci} data-reveal="" className={cls}>{inner}</article>
                     );
                   })}
                 </div>
@@ -274,7 +283,7 @@ function TextBlocks({ blocks }: { blocks: Block[] }) {
         {list.map((t, i) => {
           const m = t.match(/^([^:]{2,40}?)\s?:\s([\s\S]+)$/);
           return (
-            <li key={i} className="rounded-xl bg-paper/70 p-4 ring-1 ring-border">
+            <li key={i} className="rounded-2xl border border-line bg-paper/60 p-5">
               {m ? (<><span className="block text-sm text-muted-ink">{m[1]}</span><span className="mt-0.5 block font-semibold text-ink">{m[2]}</span></>) : <span className="font-medium">{t}</span>}
             </li>
           );
@@ -287,11 +296,11 @@ function TextBlocks({ blocks }: { blocks: Block[] }) {
     if (b.type === "li") return void list.push(b.text);
     flush(i);
     if (b.type === "p") out.push(<p key={i} className="mt-5 text-lg leading-relaxed text-muted-ink">{b.text}</p>);
-    else if (b.type === "h") out.push(<h3 key={i} className="mt-8 text-xl font-semibold">{b.text}</h3>);
+    else if (b.type === "h") out.push(<h3 key={i} className="mt-10 font-serif text-2xl">{b.text}</h3>);
     else if (b.type === "link")
       out.push(
         <p key={i} className="mt-5">
-          <Link href={mapHref(b.href)} className="inline-flex rounded-full bg-brand-900 px-6 py-3 font-semibold text-white hover:bg-brand-700">{b.text}</Link>
+          <Link href={mapHref(b.href)} className="sheen inline-flex rounded-full bg-brand-990 px-7 py-3.5 font-semibold text-white transition hover:bg-brand-900">{b.text}</Link>
         </p>,
       );
   });
