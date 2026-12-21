@@ -295,8 +295,8 @@ export default function Home() {
       <section className="bg-paper py-12 sm:py-14">
         <Container>
           <div className="card-surface flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:p-7">
-            <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-brand-990">
-              <Image src={founder.photo} alt={`${founder.name}, ${founder.role}`} fill sizes="80px" className="origin-[74%_42%] scale-[1.45] object-cover" />
+            <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-paper-2">
+              <Image src={founder.photo} alt={`${founder.name}, ${founder.role}`} fill sizes="80px" className="object-cover" />
             </div>
             <div className="flex-1">
               <p className="lux-eyebrow text-orange-ink">Meet the Founder</p>

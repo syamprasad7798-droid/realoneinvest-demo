@@ -126,7 +126,8 @@ export const placesMarquee = [
 export const founder = {
   name: "Srinivasulu (Srini) Mupparaju",
   role: "Founder & CEO, RealOne Invest",
-  photo: "/media/2025/12/srini1.jpg",
+  /** Headshot supplied by the client 2026-12-21. */
+  photo: "/media/team/srini-headshot.jpg",
   storyHref: "/insights/from-vision-to-venture-the-inspiring-journey-of-srini-mupparaju",
 };
 

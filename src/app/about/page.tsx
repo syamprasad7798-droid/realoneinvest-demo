@@ -11,8 +11,6 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/site/container";
 import { SectionHead } from "@/components/site/section-head";
 import { Reveal } from "@/components/fx/reveal";
-import { SpotlightCard } from "@/components/fx/pointer-fx";
-import { Crosshairs } from "@/components/fx/ornaments";
 import { founder, homeSummary } from "@/lib/home";
 
 export const metadata = cmsMetadata("about", "/about", "About");
@@ -34,7 +32,6 @@ export default function AboutPage() {
   }
 
   const founderAt = at("Srinivasulu Mupparaju");
-  const founderImg = blocks.slice(0, founderAt).findLast((b) => b.type === "img");
   const founderRole = text(blocks[founderAt - 1]);
   const bio = text(blocks[founderAt + 1]);
   const quote = text(blocks[founderAt + 2]);
@@ -52,39 +49,46 @@ export default function AboutPage() {
     <>
       <PageHero eyebrow="About" title="About RealOne Invest" crumbs={[{ label: "About" }]} image="/media/hero/drone-corner.jpg" summary={homeSummary} />
 
-      <section className="relative bg-white py-16 sm:py-20">
-        <Crosshairs />
-        <Container className="max-w-5xl">
-          <p className="lux-eyebrow flex items-center gap-3 text-muted-ink">
-            <span className="text-orange-ink">01</span>
-            <span aria-hidden className="h-px w-8 bg-ink/20" />
-            Our Mission
-          </p>
-          <Reveal as="p" className="display-2 mt-8 text-ink">
-            {mission}
+      {/* Mission: statement beside a photograph */}
+      <section className="bg-white py-16 sm:py-20">
+        <Container className="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+          <div>
+            <p className="lux-eyebrow text-orange-ink">Our Mission</p>
+            <Reveal as="p" className="mt-5 border-l-4 border-brand-700 pl-6 font-serif text-2xl leading-snug text-ink sm:text-[1.75rem]">
+              {mission}
+            </Reveal>
+          </div>
+          <Reveal className="card-surface relative aspect-[4/3] overflow-hidden">
+            <Image
+              src="/media/hero/drone-front.jpg"
+              alt="Lexington RealOne Plaza on Coit Road, Frisco, TX"
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover"
+            />
           </Reveal>
         </Container>
       </section>
 
       <StatBand />
 
-      <section className="relative bg-white py-16 sm:py-20">
-        <Crosshairs />
-        <Container className="grid gap-14 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHead index={2} eyebrow="What guides us" title="Our Values" />
-          </div>
-          <ol className="border-t border-line">
+      {/* Values: one card per value */}
+      <section className="bg-paper py-16 sm:py-20">
+        <Container>
+          <SectionHead eyebrow="What guides us" title="Our Values" />
+          <ol className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {values.map((v, i) => (
-              <Reveal as="li" key={v.name} className="grid gap-4 border-b border-line py-9 sm:grid-cols-[5rem_1fr]">
-                <span className="section-index pt-2 text-orange-ink">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3 className="font-serif text-2xl text-ink">{v.name}</h3>
-                  <ul className="mt-4 grid gap-x-8 gap-y-2.5 text-[15.5px] leading-relaxed text-muted-ink md:grid-cols-2">
-                    {v.points.map((p) => (
-                      <li key={p} className="flex gap-3">
-                        <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-orange" />
-                        {p}
+              <Reveal as="li" key={v.name} i={i % 3} className="h-full">
+                <div className="card-surface flex h-full flex-col p-7">
+                  <span className="flex size-10 items-center justify-center rounded-full bg-brand-100 font-serif text-sm font-bold text-brand-900">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-5 font-serif text-xl text-ink">{v.name}</h3>
+                  <ul className="mt-4 space-y-2.5 text-[14.5px] leading-relaxed text-muted-ink">
+                    {v.points.map((pt) => (
+                      <li key={pt} className="flex gap-3">
+                        <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-orange" />
+                        {pt}
                       </li>
                     ))}
                   </ul>
@@ -95,53 +99,65 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section aria-label="Founder" className="bg-paper py-16 sm:py-20">
-        <Container>
-          <div className="card-surface grid gap-8 p-6 sm:grid-cols-[160px_1fr] sm:p-8 lg:gap-10">
-            {founderImg?.type === "img" && localImage(founderImg.src) && (
-              <div className="relative aspect-square w-40 overflow-hidden rounded-md bg-paper-2 sm:w-full">
-                <Image src={localImage(founderImg.src)!} alt="Srinivasulu Mupparaju" fill sizes="180px" className="object-cover object-top" />
+      {/* Founder: headshot beside the profile */}
+      <section aria-label="Founder" className="bg-white py-16 sm:py-20">
+        <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-16">
+          <Reveal className="mx-auto w-full max-w-[380px]">
+            <div className="card-surface overflow-hidden">
+              <div className="relative aspect-square">
+                <Image src={founder.photo} alt="Srinivasulu Mupparaju, Founder & CEO of RealOne Invest" fill sizes="380px" className="object-cover" />
               </div>
+              <div className="p-5">
+                <p className="font-serif text-lg text-ink">Srinivasulu Mupparaju</p>
+                <p className="lux-eyebrow mt-1 !text-[11px] text-muted-ink">{founderRole}</p>
+              </div>
+            </div>
+          </Reveal>
+          <div>
+            <p className="lux-eyebrow text-orange-ink">Meet the Founder</p>
+            <h2 className="display-2 mt-3 text-ink">Srinivasulu Mupparaju</h2>
+            <Reveal as="p" className="mt-6 max-w-2xl text-[16px] leading-relaxed text-muted-ink">
+              {bio}
+            </Reveal>
+            {quote && (
+              <Reveal
+                as="blockquote"
+                className="mt-8 max-w-2xl rounded-md border-l-4 border-orange bg-paper p-6 font-serif text-xl leading-snug text-brand-900"
+              >
+                “{quote}”
+              </Reveal>
             )}
-            <div>
-              <p className="lux-eyebrow text-orange-ink">{founderRole}</p>
-              <h2 className="display-3 mt-2 text-ink">Srinivasulu Mupparaju</h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-muted-ink">{bio}</p>
-              <Link href={founder.storyHref} className="lux-eyebrow mt-5 inline-flex items-center gap-1.5 !text-[11px] text-brand-700 hover:text-brand-900">
-                Read the story: From Vision to Venture <ArrowUpRight className="size-3.5" aria-hidden />
+            <div className="mt-8">
+              <Link
+                href={founder.storyHref}
+                className="inline-flex items-center gap-2 rounded-full border border-brand-700 px-7 py-3.5 text-brand-900 transition hover:bg-brand-100"
+              >
+                Read the story: From Vision to Venture <ArrowUpRight className="size-4" aria-hidden />
               </Link>
             </div>
-            {quote && (
-              <blockquote className="border-l-2 border-orange pl-5 font-serif text-lg leading-snug text-brand-900 sm:col-start-2">“{quote}”</blockquote>
-            )}
           </div>
         </Container>
       </section>
 
-      <section className="relative bg-paper py-16 sm:py-20">
-        <Crosshairs />
+      {/* Why choose RealOne: icon cards */}
+      <section className="bg-paper py-16 sm:py-20">
         <Container>
-          <SectionHead index={4} eyebrow="The RealOne difference" title="Why Choose RealOne Invest" />
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <SectionHead eyebrow="The RealOne difference" title="Why Choose RealOne Invest" />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {why.map((w, i) => (
-              <Reveal key={w.title} i={i % 3}>
-                <SpotlightCard className="card-surface card-hover h-full">
-                  <div className="flex h-full flex-col p-7">
-                    <div className="flex items-center justify-between">
-                      {localImage(w.icon) ? (
-                        <div className="relative size-12 rounded-2xl bg-paper p-2">
-                          <Image src={localImage(w.icon)!} alt="" fill sizes="48px" className="object-contain p-2" />
-                        </div>
-                      ) : (
-                        <span />
-                      )}
-                      <span className="section-index text-orange-ink">{String(i + 1).padStart(2, "0")}</span>
+              <Reveal key={w.title} i={i % 3} className="h-full">
+                <div className="card-surface card-hover flex h-full gap-5 p-6">
+                  {localImage(w.icon) && (
+                    <div className="relative size-14 shrink-0 rounded-md bg-brand-100">
+                      <Image src={localImage(w.icon)!} alt="" fill sizes="56px" className="object-contain p-3" />
                     </div>
-                    <h3 className="mt-8 font-serif text-2xl text-ink">{w.title}</h3>
+                  )}
+                  <div>
+                    <h3 className="font-serif text-lg text-ink">{w.title}</h3>
                     {/* Lines are cut short on the current site too (e.g. "We handpick high-quality investment"); research/open-questions.md */}
-                    <p className="mt-2 text-[15px] leading-relaxed text-muted-ink">{w.line}</p>
+                    <p className="mt-2 text-[14.5px] leading-relaxed text-muted-ink">{w.line}</p>
                   </div>
-                </SpotlightCard>
+                </div>
               </Reveal>
             ))}
           </div>
