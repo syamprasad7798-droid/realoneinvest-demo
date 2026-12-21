@@ -37,9 +37,9 @@ export function ListingDetail({ l }: { l: Listing }) {
         crumbs={[{ label, href: `/properties/for-${l.kind}` }, { label: l.name }]}
       >
         {facts.length > 0 && (
-          <dl className="mb-8 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line shadow-sm sm:grid-cols-4">
+          <dl className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
             {facts.map((f) => (
-              <div key={f.label} className="bg-white p-5">
+              <div key={f.label} className="card-surface p-5">
                 <dt className="lux-eyebrow text-muted-ink">{f.label}</dt>
                 <dd className="tabular mt-2 font-serif text-xl text-ink sm:text-2xl">{f.value}</dd>
               </div>
@@ -108,7 +108,7 @@ export function ListingDetail({ l }: { l: Listing }) {
         </aside>
       </Container>
 
-      <section className="relative bg-paper py-24">
+      <section className="relative border-t border-line bg-white py-24">
         <Crosshairs />
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
           <div>

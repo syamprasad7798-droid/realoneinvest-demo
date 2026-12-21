@@ -36,7 +36,7 @@ export default function TestimonialsPage() {
           </Container>
         </section>
       )}
-      <section className="bg-paper py-16 sm:py-20">
+      <section className="border-t border-line bg-white py-16 sm:py-20">
         <Container>
           <h2 className="display-2">What they’re saying</h2>
           <div className="mt-10 columns-1 gap-6 md:columns-2 lg:columns-3">

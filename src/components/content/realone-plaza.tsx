@@ -33,20 +33,20 @@ export function RealOnePlaza({
   const bbox = [p.lng - d * 1.6, p.lat - d, p.lng + d * 1.6, p.lat + d].join(",");
   const osm = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${p.lat},${p.lng}`;
   return (
-    <section id="realone-plaza" aria-label="RealOne Plaza location" className="on-dark grain relative bg-brand-990 py-24 text-white sm:py-32">
+    <section id="realone-plaza" aria-label="RealOne Plaza location" className="relative border-t border-line bg-white py-20 text-ink sm:py-28">
       <Crosshairs />
       <Container className="grid items-start gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div>
-          <SectionHead index={index} eyebrow="Location · Frisco, Texas" title={title ?? p.name} tone="dark" />
+          <SectionHead index={index} eyebrow="Location · Frisco, Texas" title={title ?? p.name} />
           <ul className="mt-8 space-y-2.5">
             {(addresses ?? [p.address]).map((a) => (
-              <li key={a} className="flex items-start gap-3 text-lg text-white/85">
-                <MapPin className="mt-1 size-5 shrink-0 text-orange" aria-hidden />
+              <li key={a} className="flex items-start gap-3 text-lg text-ink">
+                <MapPin className="mt-1 size-5 shrink-0 text-orange-ink" aria-hidden />
                 {a}
               </li>
             ))}
           </ul>
-          <ul className="mt-6 space-y-3 border-t border-white/10 pt-6 text-[15px] leading-relaxed text-white/70">
+          <ul className="mt-6 space-y-3 border-t border-line pt-6 text-[15px] leading-relaxed text-muted-ink">
             {plaza.setting.map((s) => (
               <li key={s} className="flex gap-3">
                 <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-orange" />
@@ -64,7 +64,7 @@ export function RealOnePlaza({
               href={p.lookAround}
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-medium transition hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-full border border-brand-700 px-6 py-3.5 font-semibold text-brand-900 transition hover:bg-brand-100"
             >
               <Rotate3d className="size-4" aria-hidden /> Look Around
               <span className="sr-only">in Apple Maps (opens in a new tab)</span>
@@ -73,14 +73,14 @@ export function RealOnePlaza({
               href={p.googleMaps}
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-medium transition hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-full border border-brand-700 px-6 py-3.5 font-semibold text-brand-900 transition hover:bg-brand-100"
             >
               Directions <ExternalLink className="size-4" aria-hidden />
               <span className="sr-only">(opens in a new tab)</span>
             </a>
           </div>
         </div>
-        <Reveal className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-brand-950 ring-1 ring-white/10">
+        <Reveal className="relative aspect-[4/3] overflow-hidden card-surface rounded-[2rem] bg-paper-2">
           {panorama ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={panorama} alt={`${p.name} from Coit Rd`} className="size-full object-cover" />

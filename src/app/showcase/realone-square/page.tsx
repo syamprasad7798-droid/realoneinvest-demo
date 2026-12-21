@@ -87,7 +87,7 @@ export default function RealoneSquareShowcase() {
       </TimeOfDayHero>
 
       {/* Fact strip: figures copied from the offering, unchanged. */}
-      <section aria-label="Key facts" className="border-b border-border bg-paper">
+      <section aria-label="Key facts" className="border-y border-line bg-white">
         <Container>
           <dl className="grid grid-cols-2 divide-border lg:grid-cols-4 lg:divide-x">
             {[
@@ -146,7 +146,7 @@ export default function RealoneSquareShowcase() {
       </section>
 
       {/* Explore the site */}
-      <section className="bg-paper py-20 sm:py-28">
+      <section className="border-t border-line bg-white py-20 sm:py-28">
         <Container>
           <div className="rsq-rise max-w-2xl">
             <Eyebrow>Walk the site</Eyebrow>

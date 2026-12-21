@@ -149,20 +149,20 @@ export default function Home() {
                 </MoreLink>
               </div>
             </Reveal>
-            <div className="grid gap-5 lg:col-span-5">
-              <Reveal className="card-surface relative min-h-[260px] overflow-hidden">
-                <Image src={whoWeAre.image} alt={whoWeAre.imageAlt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-990/60 via-transparent to-transparent" />
-                <span className="lux-eyebrow absolute bottom-5 left-6 text-white/90">Lexington RealOne Plaza · Frisco, TX</span>
-              </Reveal>
-              <Reveal as="figure" className="card-surface bg-paper p-8">
-                <span aria-hidden className="font-serif text-6xl leading-none text-orange">
-                  “
-                </span>
-                <blockquote className="-mt-5 font-serif text-xl leading-snug text-ink sm:text-2xl">{whoWeAre.quote}</blockquote>
+            <Reveal className="card-surface relative min-h-[300px] overflow-hidden lg:col-span-5">
+              <Image src={whoWeAre.image} alt={whoWeAre.imageAlt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-990/60 via-transparent to-transparent" />
+              <span className="lux-eyebrow absolute bottom-5 left-6 text-white/90">Lexington RealOne Plaza · Frisco, TX</span>
+            </Reveal>
+            <Reveal as="figure" className="card-surface grid gap-4 bg-paper p-8 sm:grid-cols-[auto_1fr] sm:gap-8 sm:p-10 lg:col-span-12">
+              <span aria-hidden className="font-serif text-7xl leading-[0.8] text-orange">
+                “
+              </span>
+              <div>
+                <blockquote className="font-serif text-xl leading-snug text-ink sm:text-2xl">{whoWeAre.quote}</blockquote>
                 <figcaption className="lux-eyebrow mt-5 text-brand-700">– {whoWeAre.quoteBy}</figcaption>
-              </Reveal>
-            </div>
+              </div>
+            </Reveal>
           </div>
         </Container>
       </section>

@@ -124,7 +124,7 @@ export default function RealOnePlazaPage() {
 
       {/* ── 02 The phases (offerings) ── */}
       {phases.length > 0 && (
-        <section className="relative bg-paper py-24 sm:py-32">
+        <section className="relative border-t border-line bg-white py-24 sm:py-32">
           <Crosshairs />
           <Container>
             <div className="flex flex-wrap items-end justify-between gap-6">

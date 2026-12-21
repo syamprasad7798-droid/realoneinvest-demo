@@ -96,7 +96,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section aria-label="Founder" className="relative bg-paper py-24 sm:py-32">
+      <section aria-label="Founder" className="relative border-t border-line bg-white py-24 sm:py-32">
         <Crosshairs />
         <Container className="grid items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <Reveal>

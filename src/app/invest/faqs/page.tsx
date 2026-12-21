@@ -33,7 +33,11 @@ export default function FaqsPage() {
         </nav>
       </PageHero>
       {groups.map((g, i) => (
-        <section key={g.key} id={g.key.replace(/\s+/g, "-").toLowerCase()} className={i % 2 ? "bg-paper py-14 sm:py-20" : "py-14 sm:py-20"}>
+        <section
+          key={g.key}
+          id={g.key.replace(/\s+/g, "-").toLowerCase()}
+          className={i % 2 ? "border-t border-line bg-white py-14 sm:py-20" : "py-14 sm:py-20"}
+        >
           <Container className="grid gap-8 lg:grid-cols-[1fr_2fr]">
             <div>
               <h2 className="display-2">{g.title}</h2>
