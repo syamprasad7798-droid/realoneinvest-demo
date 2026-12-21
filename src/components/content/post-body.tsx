@@ -1,4 +1,5 @@
 import sanitizeHtml from "sanitize-html";
+import { withBase } from "@/lib/base-path";
 import { mapHref } from "@/lib/links";
 
 /** WordPress post HTML, sanitized at build time, with old links rewritten and missing images dropped. */
@@ -24,8 +25,8 @@ export function cleanWpHtml(html: string) {
       h4: "h3",
       h5: "h4",
       h6: "h4",
-      a: (tagName, attribs) => ({ tagName, attribs: { ...attribs, href: mapHref(attribs.href ?? "") } }),
-      img: (tagName, attribs) => ({ tagName, attribs: { ...attribs, loading: "lazy", decoding: "async" } }),
+      a: (tagName, attribs) => ({ tagName, attribs: { ...attribs, href: withBase(mapHref(attribs.href ?? "")) } }),
+      img: (tagName, attribs) => ({ tagName, attribs: { ...attribs, src: withBase(attribs.src ?? ""), loading: "lazy", decoding: "async" } }),
       iframe: (tagName, attribs) => ({ tagName, attribs: { ...attribs, loading: "lazy", title: attribs.title || "Embedded video" } }),
     },
     exclusiveFilter: (frame) =>

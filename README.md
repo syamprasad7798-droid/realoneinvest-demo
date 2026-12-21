@@ -14,6 +14,16 @@ npm run build && npm start
 
 No environment variables or secrets are needed. Forms, chat and the investor portal are the existing LeadConnector and CashFlow Portal services, embedded or linked.
 
+## GitHub Pages demo
+
+A static copy of this site can be published to GitHub Pages for previews (`.github/workflows/pages.yml` runs on every push to `main`). Build it locally with:
+
+```bash
+PAGES_BASE_PATH=/realoneinvest-demo bash scripts/pages/build.sh   # output in out/
+```
+
+The demo differs from production: no redirect proxy (old URLs get small redirect pages instead), no custom security headers, original images instead of optimized ones, and a `robots.txt` that blocks indexing. `src/lib/base-path.ts` adds the `/realoneinvest-demo` prefix to plain links and images; it does nothing in the normal build. Forms and the investor portal still point at the live LeadConnector and CashFlow Portal services.
+
 ## Where things are
 
 | Path | What |

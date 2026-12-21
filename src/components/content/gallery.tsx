@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { withBase } from "@/lib/base-path";
 import { localImage } from "@/lib/links";
 
 export function Gallery({ images, name }: { images: string[]; name: string }) {
@@ -25,7 +26,7 @@ export function ImageStrip({ images, name }: { images: string[]; name: string })
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {list.map((src, i) => (
-        <a key={src} href={src} className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-paper-2">
+        <a key={src} href={withBase(src)} className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-paper-2">
           <Image src={src} alt={`${name}, image ${i + 1}`} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-contain" />
         </a>
       ))}

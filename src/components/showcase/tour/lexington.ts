@@ -4,7 +4,8 @@ export const lexington: Property = {
   id: "lexington",
   name: "Lexington RealOne Plaza",
   location: "Coit Road · Frisco, Texas",
-  assets: "/media/showcase/realone-plaza/",
+  // NEXT_PUBLIC_BASE_PATH is only set for the GitHub Pages demo build (see src/lib/base-path.ts).
+  assets: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media/showcase/realone-plaza/`,
   phase: "Phases 1–3",
   showPins: true,
   // In order from the paseo to the two northern storefronts.
