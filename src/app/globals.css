@@ -370,14 +370,14 @@
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal="load"],
   .fx-load [data-reveal] {
-    animation: rise var(--dur-3) var(--ease-lux) both;
-    animation-delay: calc(var(--i, 0) * 90ms + 150ms);
+    animation: rise 0.6s var(--ease-lux) both;
+    animation-delay: calc(var(--i, 0) * 50ms + 50ms);
   }
   .fx-load .split-word > span,
   h1[data-split] .split-word > span {
     display: inline-block;
-    animation: word-up 1s var(--ease-lux) both;
-    animation-delay: calc(var(--i, 0) * 70ms + 100ms);
+    animation: word-up 0.6s var(--ease-lux) both;
+    animation-delay: calc(var(--i, 0) * 35ms + 50ms);
   }
   @supports (animation-timeline: view()) {
     [data-reveal]:not([data-reveal="load"]):not(.fx-load [data-reveal]) {
@@ -613,4 +613,8 @@ button.rounded-full {
 }
 .text-gold.italic {
   font-style: normal;
+}
+/* Corner crosshair ornaments belong to the earlier editorial look. */
+.crosshair {
+  display: none;
 }
