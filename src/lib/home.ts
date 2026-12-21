@@ -23,7 +23,7 @@ export const whoWeAre = {
   quote:
     "Success in real estate isn’t just about transactions; it’s about building a future. When you invest in the right opportunities and surround yourself with the right people, growth becomes inevitable.",
   quoteBy: "Srinivasulu Mupparaju",
-  image: "/media/showcase/realone-plaza/drone-corner.jpg",
+  image: "/media/hero/drone-corner.jpg",
   imageAlt: "Aerial view of Lexington RealOne Plaza on Coit Road, Frisco, TX",
 };
 
@@ -40,14 +40,14 @@ export const services = [
     title: "EB5",
     text: "Secure U.S. residency through investment in qualifying U.S. businesses.",
     href: "/invest/eb5",
-    img: "/media/showcase/realone-plaza/gateway.jpg",
+    img: "/media/hero/gateway.jpg",
   },
   {
     tag: "Property",
     title: "Lease/Sale",
     text: "Flexible leasing and expert buying/selling guidance in prime, high-demand locations for profitable transactions.",
     href: "/properties/for-sale",
-    img: "/media/showcase/realone-plaza/front-10030.jpg",
+    img: "/media/hero/front-10030.jpg",
   },
   {
     tag: "Income",

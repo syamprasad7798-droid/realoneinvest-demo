@@ -68,7 +68,7 @@ export const nav: NavGroup[] = [
   {
     label: "Properties",
     href: "/properties",
-    image: "/media/showcase/realone-plaza/drone-front.jpg",
+    image: "/media/hero/drone-front.jpg",
     blurb: "Retail, restaurant, office and mixed-use space for lease and sale.",
     items: [
       { label: "For Lease", href: "/properties/for-lease" },

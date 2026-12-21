@@ -51,13 +51,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow="About"
-        title="About RealOne Invest"
-        crumbs={[{ label: "About" }]}
-        image="/media/showcase/realone-plaza/drone-corner.jpg"
-        summary={homeSummary}
-      />
+      <PageHero eyebrow="About" title="About RealOne Invest" crumbs={[{ label: "About" }]} image="/media/hero/drone-corner.jpg" summary={homeSummary} />
 
       <section className="relative bg-white py-24 sm:py-32">
         <Crosshairs />

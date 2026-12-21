@@ -22,7 +22,7 @@ export default function Eb5Page() {
       {qs.length > 0 && <JsonLd data={faqJsonLd(qs)} />}
       <PageHero
         summary={summaries.eb5}
-        image="/media/showcase/realone-plaza/gateway.jpg"
+        image="/media/hero/gateway.jpg"
         eyebrow="Invest"
         title="EB-5"
         lead="Explore a Prosperous Future in the USA with the EB-5 Investment Program by RealOne Invest"

@@ -19,7 +19,7 @@ export default function Page() {
         eyebrow="Properties"
         title="Properties for Lease and Sale"
         lead="Commercial properties for lease and for sale from RealOne Invest in Dallas–Fort Worth."
-        image="/media/showcase/realone-plaza/drone-front.jpg"
+        image="/media/hero/drone-front.jpg"
         crumbs={[{ label: "Properties" }]}
       />
       <section className="relative py-20 sm:py-24">
