@@ -3,8 +3,8 @@
   isolation: isolate;
   overflow-anchor: none;
   overflow: hidden;
-  height: calc(100svh - 109px);
-  min-height: min(490px, 100svh - 65px);
+  height: calc(100svh - 76px);
+  min-height: min(490px, 100svh - 76px);
   background: #0b302c;
   color: white;
 }
@@ -198,7 +198,7 @@
 }
 @media (max-width: 760px) {
   .tour {
-    height: calc(100svh - 65px);
+    height: calc(100svh - 76px);
   }
   .top {
     padding: 16px;

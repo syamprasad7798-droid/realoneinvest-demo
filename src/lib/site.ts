@@ -73,6 +73,7 @@ export const nav: NavGroup[] = [
     items: [
       { label: "For Lease", href: "/properties/for-lease" },
       { label: "For Sale", href: "/properties/for-sale" },
+      { label: "RealOne Plaza in 3D", href: "/properties/realone-plaza", description: "Fly over and walk the Coit Road plaza" },
     ],
   },
   {

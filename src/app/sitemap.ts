@@ -17,6 +17,7 @@ const STATIC = [
   "/properties",
   "/properties/for-lease",
   "/properties/for-sale",
+  "/properties/realone-plaza",
   "/services/buyer",
   "/services/seller",
   "/services/investment-advice",

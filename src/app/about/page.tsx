@@ -5,7 +5,7 @@ import { localImage } from "@/lib/links";
 import { cmsMetadata } from "@/components/content/cms-page";
 import { PageHero, ConnectBlock } from "@/components/content/cta";
 import { StatBand } from "@/components/content/stat-band";
-import { RealOnePlaza } from "@/components/content/realone-plaza";
+import { PlazaTeaser } from "@/components/content/realone-plaza";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/site/container";
@@ -196,7 +196,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <RealOnePlaza />
+      <PlazaTeaser />
       <ConnectBlock />
     </>
   );

@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/site/jsonld";
 import { StatBand } from "@/components/content/stat-band";
 import { OfferingCard, ListingCard } from "@/components/content/cards";
 import { ConnectBlock } from "@/components/content/cta";
+import { PlazaTeaser } from "@/components/content/realone-plaza";
 import { VideoFacade } from "@/components/content/video-facade";
 import { MicroDisclaimer } from "@/components/content/disclaimer";
 import { FaqList, faqJsonLd } from "@/components/content/faq-list";
@@ -218,11 +219,14 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── 04 Why RealOne (bento) ── */}
+      {/* ── 04 Featured project: RealOne Plaza in 3D ── */}
+      <PlazaTeaser index={4} />
+
+      {/* ── 05 Why RealOne (bento) ── */}
       <section className="on-dark grain relative bg-brand-990 py-24 text-white sm:py-32">
         <Crosshairs />
         <Container>
-          <SectionHead index={4} eyebrow={why.eyebrow} title={why.title} tone="dark" />
+          <SectionHead index={5} eyebrow={why.eyebrow} title={why.title} tone="dark" />
           <div className="mt-14 grid auto-rows-[minmax(220px,auto)] gap-4 md:grid-cols-6">
             {why.items.map((w, i) => (
               <Reveal key={w.title} i={i} className={i === 0 ? "md:col-span-4 md:row-span-2" : i === 1 ? "md:col-span-2 md:row-span-2" : "md:col-span-2"}>
@@ -252,7 +256,7 @@ export default function Home() {
         <Crosshairs />
         <Container className="grid items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <SectionHead
-            index={5}
+            index={6}
             eyebrow="Where It Began"
             title="Meet the Founder"
             intro={
@@ -315,7 +319,7 @@ export default function Home() {
       <section className="relative overflow-hidden bg-paper py-24 sm:py-32">
         <Crosshairs />
         <Container>
-          <SectionHead index={6} eyebrow="Our testimonials" title="What they’re saying" />
+          <SectionHead index={7} eyebrow="Our testimonials" title="What they’re saying" />
         </Container>
         <Container className="mt-20">
           <Marquee label="Client testimonials" seconds={60}>
@@ -361,7 +365,7 @@ export default function Home() {
         <Crosshairs />
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHead index={7} eyebrow="Insights" title="Latest news updates & articles" />
+            <SectionHead index={8} eyebrow="Insights" title="Latest news updates & articles" />
             <MoreLink href="/insights">All insights</MoreLink>
           </div>
           <div className="mt-14 grid gap-8 md:grid-cols-3">
@@ -379,7 +383,7 @@ export default function Home() {
         <Crosshairs />
         <Container className="grid gap-14 lg:grid-cols-[1fr_1.5fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHead index={8} eyebrow="FAQs" title="Questions? Start here." />
+            <SectionHead index={9} eyebrow="FAQs" title="Questions? Start here." />
             <p className="speakable mt-6 max-w-md text-[15.5px] leading-relaxed text-muted-ink">{homeSummary}</p>
             <div className="mt-8">
               <MoreLink href="/invest/faqs">All FAQs</MoreLink>

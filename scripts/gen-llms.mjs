@@ -47,6 +47,7 @@ const keyPages = `
 - [EB-5](${SITE}/invest/eb5): U.S. residency through EB-5 investment
 - [How it works](${SITE}/invest/how-it-works): the six-step investing process
 - [Properties for lease](${SITE}/properties/for-lease) and [for sale](${SITE}/properties/for-sale)
+- [Lexington RealOne Plaza in 3D](${SITE}/properties/realone-plaza): interactive 3D tour, photographs and location of the three-phase commercial plaza on Coit Road, Frisco
 - [About RealOne Invest](${SITE}/about) and [testimonials](${SITE}/about/testimonials)
 - [FAQs](${SITE}/invest/faqs)
 - [Insights](${SITE}/insights): news and articles
