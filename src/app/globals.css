@@ -9,7 +9,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
-  --font-serif: var(--font-fraunces);
+  --font-serif: var(--font-montserrat);
   --color-brand-990: var(--brand-990);
   --color-brand-950: var(--brand-950);
   --color-brand-900: var(--brand-900);
@@ -77,8 +77,8 @@
   --accent-orange: #fb8500;
   --accent-orange-ink: #c2410c;
   --ink: #14201e;
-  --paper: #f6f1e8;
-  --paper-2: #efe8db;
+  --paper: #f3f5f4;
+  --paper-2: #e7ebe9;
   --muted-ink: #5b6b68;
   /* Luxury layer (same brand colours): hairlines, champagne-orange accent gradient, motion tokens */
   --line: rgb(20 32 30 / 0.12);
@@ -111,7 +111,7 @@
   --chart-3: var(--brand-500);
   --chart-4: var(--brand-900);
   --chart-5: var(--muted-ink);
-  --radius: 0.75rem;
+  --radius: 0.25rem;
   --sidebar: var(--paper);
   --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--brand-700);
@@ -225,7 +225,7 @@
 @layer components {
   /* Standard card: white surface, hairline border, soft shadow; lifts on hover when it is a link. */
   .card-surface {
-    border-radius: 1.5rem;
+    border-radius: 0.375rem;
     border: 1px solid var(--line);
     background: #fff;
     box-shadow:
@@ -249,29 +249,29 @@
   }
   .display-1 {
     font-family: var(--font-serif);
-    font-size: clamp(2.75rem, 1.4rem + 5.6vw, 6.5rem);
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-    font-weight: 400;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    font-weight: 700;
   }
   .display-2 {
     font-family: var(--font-serif);
-    font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.5rem);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-    font-weight: 400;
+    font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.6rem);
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    font-weight: 600;
   }
   .display-3 {
     font-family: var(--font-serif);
-    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    font-weight: 400;
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+    line-height: 1.25;
+    font-weight: 600;
   }
   .lux-eyebrow {
-    font-size: 0.72rem;
+    font-family: var(--font-serif);
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
   }
   .text-gold {
@@ -593,4 +593,24 @@
 .prop-browser:has(input[value="lease"]:checked) .prop-item[data-kind="sale"],
 .prop-browser:has(input[value="sale"]:checked) .prop-item[data-kind="lease"] {
   display: none;
+}
+
+/* ───────────── Institutional layer (RealtyMogul-style direction, 2026-12-21) ───────────── */
+/* Buttons and button-like links: near-square corners, small uppercase tracked labels. */
+a.rounded-full,
+button.rounded-full {
+  border-radius: 3px;
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+/* Headings set in the heading face read as semibold sans, not light display serif. */
+.font-serif {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.text-gold.italic {
+  font-style: normal;
 }

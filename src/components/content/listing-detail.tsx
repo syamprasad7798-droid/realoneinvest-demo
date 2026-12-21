@@ -89,7 +89,7 @@ export function ListingDetail({ l }: { l: Listing }) {
           ))}
         </div>
         <aside className="lg:sticky lg:top-[100px] lg:self-start" aria-label="Enquire about this property">
-          <div className="rounded-[1.75rem] border border-line bg-white p-7 shadow-[0_30px_80px_-40px_rgb(6_32_29/0.35)]">
+          <div className="rounded-lg border border-line bg-white p-7 shadow-[0_30px_80px_-40px_rgb(6_32_29/0.35)]">
             <p className="lux-eyebrow text-orange-ink">Enquire</p>
             <h2 className="mt-2 font-serif text-2xl">Interested in {l.name}?</h2>
             <p className="mt-2 text-sm text-muted-ink">Talk to the RealOne team about availability, pricing and tours.</p>
@@ -108,7 +108,7 @@ export function ListingDetail({ l }: { l: Listing }) {
         </aside>
       </Container>
 
-      <section className="relative border-t border-line bg-white py-24">
+      <section className="relative bg-paper py-24">
         <Crosshairs />
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
           <div>

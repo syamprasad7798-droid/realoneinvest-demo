@@ -5,12 +5,7 @@ export function Container({ className, ...props }: React.ComponentProps<"div">) 
 }
 
 export function Section({ className, tone = "white", ...props }: React.ComponentProps<"section"> & { tone?: "white" | "paper" | "brand" }) {
-  return (
-    <section
-      className={cn("py-16 sm:py-24", tone === "paper" && "border-t border-line bg-white", tone === "brand" && "bg-brand-900 text-white", className)}
-      {...props}
-    />
-  );
+  return <section className={cn("py-16 sm:py-24", tone === "paper" && "bg-paper", tone === "brand" && "bg-brand-900 text-white", className)} {...props} />;
 }
 
 /** Small-caps section label with a leading orange hairline (luxury eyebrow). */

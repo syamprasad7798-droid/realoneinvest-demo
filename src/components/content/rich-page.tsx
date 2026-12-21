@@ -197,7 +197,7 @@ export function RichPage({ blocks, startTone = 0 }: { blocks: Block[]; startTone
       {groups.map((g, gi) => {
         if (g.kind !== "section") return null;
         const { cards, rest } = toCards(g.items);
-        const tone = gi + startTone > 0 ? "border-t border-line bg-white" : "bg-white";
+        const tone = (gi + startTone) % 2 === 1 ? "bg-paper" : "bg-white";
         const imgs = rest.filter((b): b is Extract<Block, { type: "img" }> => b.type === "img");
         const text = rest.filter((b) => b.type !== "img");
         const sideImage = imgs.length === 1 && text.length > 0 ? localImage(imgs[0].src) : null;
@@ -217,13 +217,13 @@ export function RichPage({ blocks, startTone = 0 }: { blocks: Block[]; startTone
                   <TextBlocks blocks={text} />
                   {!sideImage &&
                     imgs.map((im) => (
-                      <div key={im.src} data-reveal="" className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[2rem] bg-paper-2">
+                      <div key={im.src} data-reveal="" className="relative mt-8 aspect-[16/9] overflow-hidden rounded-lg bg-paper-2">
                         <Image src={localImage(im.src)!} alt={im.alt} fill sizes="(min-width: 1024px) 768px, 100vw" className="object-cover" />
                       </div>
                     ))}
                 </div>
                 {sideImage && (
-                  <div data-reveal="" className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-paper-2 lg:sticky lg:top-28">
+                  <div data-reveal="" className="relative aspect-[4/5] overflow-hidden rounded-lg bg-paper-2 lg:sticky lg:top-28">
                     <Image src={sideImage} alt={imgs[0].alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
                   </div>
                 )}

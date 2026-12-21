@@ -1,9 +1,8 @@
 import { SplitHeading } from "@/components/fx/reveal";
 import { cn } from "@/lib/utils";
 
-/** Numbered editorial section heading ("01 — Who We Are"), TGBF-style. */
+/** Section heading: small coloured label, then the title (index is accepted but no longer shown). */
 export function SectionHead({
-  index,
   eyebrow,
   title,
   intro,
@@ -11,6 +10,7 @@ export function SectionHead({
   className,
   as = "h2",
 }: {
+  /** Kept so existing callers compile; the number is no longer shown. */
   index?: number;
   eyebrow: string;
   title: string;
@@ -22,14 +22,10 @@ export function SectionHead({
   const dark = tone === "dark";
   return (
     <div className={className}>
-      <p className={cn("lux-eyebrow flex items-center gap-3", dark ? "text-white/55" : "text-muted-ink")}>
-        {index !== undefined && <span className={dark ? "text-orange" : "text-orange-ink"}>{String(index).padStart(2, "0")}</span>}
-        <span aria-hidden className={cn("h-px w-8", dark ? "bg-white/25" : "bg-ink/20")} />
-        {eyebrow}
-      </p>
-      <SplitHeading as={as} text={title} className={cn("display-2 mt-5", dark ? "text-white" : "text-ink")} />
+      <p className={cn("lux-eyebrow", dark ? "text-orange" : "text-orange-ink")}>{eyebrow}</p>
+      <SplitHeading as={as} text={title} className={cn("display-2 mt-3 max-w-3xl", dark ? "text-white" : "text-ink")} />
       {intro && (
-        <div data-reveal="" className={cn("mt-6 max-w-xl text-lg leading-relaxed", dark ? "text-white/70" : "text-muted-ink")}>
+        <div data-reveal="" className={cn("mt-5 max-w-xl text-[16px] leading-relaxed", dark ? "text-white/75" : "text-muted-ink")}>
           {intro}
         </div>
       )}

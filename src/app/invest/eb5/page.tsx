@@ -29,7 +29,7 @@ export default function Eb5Page() {
         crumbs={[{ label: "Invest", href: "/invest" }, { label: "EB-5" }]}
       />
       <RichPage blocks={intro} />
-      <section className="border-t border-line bg-white py-16">
+      <section className="bg-paper py-16">
         <Container>
           <h2 className="display-2">EB-5 Properties</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -41,7 +41,7 @@ export default function Eb5Page() {
         </Container>
       </section>
       <RichPage blocks={body} />
-      <section className="border-t border-line bg-white py-16">
+      <section className="bg-paper py-16">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <p className="text-sm font-semibold tracking-[0.14em] text-brand-700 uppercase">Frequently Ask Questions</p>

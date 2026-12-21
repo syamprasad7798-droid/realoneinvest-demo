@@ -39,7 +39,7 @@ export default function OfferingsPage() {
           </Container>
         </section>
       )}
-      <section className="relative border-t border-line bg-white py-24">
+      <section className="relative bg-paper py-24">
         <Crosshairs />
         <Container>
           <SectionHead index={2} eyebrow="Fully funded" title="Track record" intro="Past offerings, with the figures as published for each project." />

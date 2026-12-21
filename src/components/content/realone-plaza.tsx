@@ -33,7 +33,7 @@ export function RealOnePlaza({
   const bbox = [p.lng - d * 1.6, p.lat - d, p.lng + d * 1.6, p.lat + d].join(",");
   const osm = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${p.lat},${p.lng}`;
   return (
-    <section id="realone-plaza" aria-label="RealOne Plaza location" className="relative border-t border-line bg-white py-20 text-ink sm:py-28">
+    <section id="realone-plaza" aria-label="RealOne Plaza location" className="relative bg-paper py-20 text-ink sm:py-28">
       <Crosshairs />
       <Container className="grid items-start gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div>
@@ -80,7 +80,7 @@ export function RealOnePlaza({
             </a>
           </div>
         </div>
-        <Reveal className="relative aspect-[4/3] overflow-hidden card-surface rounded-[2rem] bg-paper-2">
+        <Reveal className="relative aspect-[4/3] overflow-hidden card-surface rounded-lg bg-paper-2">
           {panorama ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={panorama} alt={`${p.name} from Coit Rd`} className="size-full object-cover" />
@@ -93,53 +93,42 @@ export function RealOnePlaza({
   );
 }
 
-/** Featured-project card linking to the plaza page and its 3D tour (Home, About). */
+/** Featured-project split: dark photograph panel with the call to action, grey panel with the key facts (Home, About). */
 export function PlazaTeaser({ index }: { index?: number }) {
   return (
-    <section aria-label="Featured project" className="relative bg-white py-20 sm:py-28">
-      <Crosshairs />
-      <Container>
-        <SectionHead index={index} eyebrow="Featured project · Frisco, Texas" title="Walk Lexington RealOne Plaza in 3D" />
-        <div className="card-surface mt-12 grid overflow-hidden lg:grid-cols-[1.25fr_1fr]">
-          <Link href={plaza.path} className="group relative block min-h-[300px] overflow-hidden bg-paper-2 lg:min-h-[460px]">
-            <Image src={plaza.image} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
-            <span className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-brand-900 shadow">
-              <Box className="size-4" aria-hidden /> 3D tour
-            </span>
-            <span className="sr-only">Explore Lexington RealOne Plaza in 3D</span>
-          </Link>
-          <div className="flex flex-col justify-between gap-10 p-8 sm:p-10">
-            <div>
-              <p className="text-lg leading-relaxed text-muted-ink">
-                Fly over all three phases on Coit Road, then walk the paseo at street level. Compare each view with RealOne’s own photographs.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href={plaza.path} className="inline-flex items-center gap-2 rounded-full bg-orange px-7 py-3.5 font-semibold text-ink transition hover:brightness-105">
-                  <Box className="size-4" aria-hidden /> Explore in 3D
-                </Link>
-                <Link
-                  href={`${plaza.path}#photos`}
-                  className="group inline-flex items-center gap-2 rounded-full border border-brand-700 px-7 py-3.5 font-semibold text-brand-900 transition hover:bg-brand-100"
-                >
-                  View photographs <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
-                </Link>
-              </div>
-            </div>
-            <dl className="grid grid-cols-3 gap-3">
-              {[
-                ["3", "Phases"],
-                ["3 acres", "Phase 1"],
-                ["5 acres", "Phase 3"],
-              ].map(([v, l]) => (
-                <div key={l} className="flex flex-col-reverse rounded-2xl bg-paper p-4 sm:p-5">
-                  <dt className="lux-eyebrow mt-2 text-muted-ink">{l}</dt>
-                  <dd className="font-serif text-xl whitespace-nowrap text-brand-900 xl:text-2xl">{v}</dd>
-                </div>
-              ))}
-            </dl>
+    <section aria-label="Featured project" className="grid lg:grid-cols-2">
+      <div className="on-dark relative isolate flex min-h-[460px] items-center overflow-hidden bg-brand-990 text-white">
+        <Image src={plaza.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="-z-20 object-cover" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-brand-990/70" />
+        <div className="px-6 py-16 sm:px-12 lg:px-20">
+          <SectionHead index={index} eyebrow="Featured project · Frisco, Texas" title="Walk Lexington RealOne Plaza in 3D" tone="dark" />
+          <Reveal as="p" className="mt-6 max-w-xl text-[16px] leading-relaxed text-white/85">
+            Fly over all three phases on Coit Road, then walk the paseo at street level. Compare each view with RealOne’s own photographs.
+          </Reveal>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href={plaza.path} className="inline-flex items-center gap-2 rounded-full border border-orange bg-orange px-7 py-3.5 text-ink transition hover:brightness-105">
+              <Box className="size-4" aria-hidden /> Explore in 3D
+            </Link>
+            <Link href={`${plaza.path}#photos`} className="inline-flex items-center gap-2 rounded-full border border-white/70 px-7 py-3.5 text-white transition hover:bg-white/10">
+              View photographs <ArrowUpRight className="size-4" aria-hidden />
+            </Link>
           </div>
         </div>
-      </Container>
+      </div>
+      <div className="flex items-center bg-paper px-6 py-16 sm:px-12 lg:px-20">
+        <dl className="w-full max-w-md">
+          {[
+            ["3", "Phases"],
+            ["3 acres", "Phase 1"],
+            ["5 acres", "Phase 3"],
+          ].map(([v, l]) => (
+            <div key={l} className="flex flex-col-reverse border-b border-line py-6 first:pt-0 last:border-b-0">
+              <dt className="lux-eyebrow mt-2 !text-[11px] text-muted-ink">{l}</dt>
+              <dd className="font-serif text-4xl font-bold whitespace-nowrap text-brand-700">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }

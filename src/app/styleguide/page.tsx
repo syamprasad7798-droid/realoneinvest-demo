@@ -61,8 +61,8 @@ export default function StyleguidePage() {
 
         <Block title="Type">
           <div className="space-y-4">
-            <p className="font-serif text-6xl font-semibold">Heading 1 · Fraunces</p>
-            <p className="font-serif text-4xl font-semibold">Heading 2 · Fraunces</p>
+            <p className="font-serif text-6xl font-semibold">Heading 1 · Montserrat</p>
+            <p className="font-serif text-4xl font-semibold">Heading 2 · Montserrat</p>
             <p className="font-serif text-2xl font-semibold">Heading 3 · Fraunces</p>
             <p className="max-w-2xl text-lg">Body large · Inter. Commercial real estate investing, EB-5 and a Fixed Income Fund in Dallas–Fort Worth.</p>
             <p className="max-w-2xl">

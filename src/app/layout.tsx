@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Montserrat, Inter } from "next/font/google";
 import { SiteHeader } from "@/components/site/header";
 import { OrgJsonLd } from "@/components/site/org-jsonld";
 import { SiteFooter } from "@/components/site/footer";
@@ -7,7 +7,7 @@ import { DeferredWidgets } from "@/components/site/deferred-widgets";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], display: "swap", axes: ["opsz"] });
+const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], display: "swap", weight: ["500", "600", "700"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://realoneinvest.com"),
@@ -21,7 +21,7 @@ export const viewport: Viewport = { themeColor: "#06201d" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${fraunces.variable} h-full antialiased`}>
+    <html lang="en" className={`${inter.variable} ${montserrat.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-white text-ink">
         <a href="#main" className="sr-only z-50 rounded bg-white p-3 focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
           Skip to content

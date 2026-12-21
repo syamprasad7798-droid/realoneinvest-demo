@@ -14,7 +14,7 @@ export function listingHref(l: Listing) {
 }
 
 const cardCls =
-  "group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-[0_1px_0_rgb(20_32_30/0.04)] transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgb(6_32_29/0.45)]";
+  "card-surface group relative flex h-full flex-col overflow-hidden";
 
 function CoverImage({ src, alt }: { src: string | null; alt: string }) {
   return (
@@ -45,7 +45,7 @@ export function OfferingCard({ o }: { o: Offering }) {
         <StatusBadge status={o.status} className="absolute top-4 left-4" />
       </CursorLabel>
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-serif text-2xl leading-tight text-ink">{o.name}</h3>
+        <h3 className="font-serif text-xl leading-tight text-ink">{o.name}</h3>
         <p className="mt-1.5 flex items-start gap-1.5 text-sm text-muted-ink">
           <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden />
           {headlineValue(o.headline, "Location")}
@@ -55,13 +55,13 @@ export function OfferingCard({ o }: { o: Offering }) {
             rows.map(([k, v], i) => (
               <div key={k} className={`border-b border-line py-3 ${i % 2 ? "pl-4" : "border-r pr-4"}`}>
                 <dt className="lux-eyebrow !text-[10px] text-muted-ink">{k}</dt>
-                <dd className="tabular mt-1 font-serif text-lg text-ink">{v ?? "Upon request"}</dd>
+                <dd className="tabular mt-1 font-serif text-base text-ink">{v ?? "Upon request"}</dd>
               </div>
             ))
           ) : (
             <div className="col-span-2 border-b border-line py-3">
               <dt className="lux-eyebrow !text-[10px] text-muted-ink">Property type</dt>
-              <dd className="mt-1 font-serif text-lg text-ink">{typeLine}</dd>
+              <dd className="mt-1 font-serif text-base text-ink">{typeLine}</dd>
             </div>
           )}
         </dl>
@@ -92,7 +92,7 @@ export function ListingCard({ l }: { l: Listing }) {
         <StatusBadge status={l.status} className="absolute top-4 left-4" />
       </CursorLabel>
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-serif text-2xl leading-tight text-ink">{l.name}</h3>
+        <h3 className="font-serif text-xl leading-tight text-ink">{l.name}</h3>
         <p className="mt-1.5 flex items-start gap-1.5 text-sm text-muted-ink">
           <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden />
           {headlineValue(l.headline, "Location")}

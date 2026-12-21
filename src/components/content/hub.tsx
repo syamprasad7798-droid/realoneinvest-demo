@@ -35,7 +35,7 @@ export function Hub({ group, title, lead, children }: { group: string; title: st
             ))}
           </ul>
           {g?.image && (
-            <Reveal className="relative hidden aspect-[4/5] overflow-hidden rounded-[2rem] bg-paper-2 lg:sticky lg:top-28 lg:block lg:self-start">
+            <Reveal className="relative hidden aspect-[4/5] overflow-hidden rounded-lg bg-paper-2 lg:sticky lg:top-28 lg:block lg:self-start">
               <Image src={g.image} alt="" fill sizes="40vw" className="object-cover" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-990/60 to-transparent" />
             </Reveal>

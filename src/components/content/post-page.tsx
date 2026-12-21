@@ -83,14 +83,14 @@ export function PostPage({ section, slug }: { section: Post["section"]; slug: st
         </header>
         {img && (
           <Container className="max-w-5xl">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-[2rem] border border-line bg-paper-2 shadow-[0_30px_60px_-40px_rgb(20_32_30/0.45)]">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-line bg-paper-2 shadow-[0_30px_60px_-40px_rgb(20_32_30/0.45)]">
               <Image src={img} alt={p.imageAlt ?? ""} fill priority sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
             </div>
           </Container>
         )}
         <Container className="max-w-3xl pt-14 pb-20">
           <PostBody html={p.bodyHtml} />
-          <aside aria-labelledby="enquiry" className="mt-16 rounded-[2rem] border border-line bg-paper p-6 sm:p-10">
+          <aside aria-labelledby="enquiry" className="mt-16 rounded-lg border border-line bg-paper p-6 sm:p-10">
             <p className="lux-eyebrow text-orange-ink">Questions about this article?</p>
             <h2 id="enquiry" className="display-3 mt-2">Enquiry Form</h2>
             <div className="mt-4 rounded-xl bg-white p-1.5">
@@ -100,7 +100,7 @@ export function PostPage({ section, slug }: { section: Post["section"]; slug: st
         </Container>
       </article>
       {more.length > 0 && (
-        <section className="relative border-t border-line bg-white py-24">
+        <section className="relative bg-paper py-24">
           <Crosshairs />
           <Container>
             <SectionHead eyebrow="Keep reading" title={`More from ${SECTION_LABEL[section]}`} />

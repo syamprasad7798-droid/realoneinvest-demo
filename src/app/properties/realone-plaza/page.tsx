@@ -95,7 +95,7 @@ export default function RealOnePlazaPage() {
               {plaza.summary}
             </Reveal>
           </div>
-          <Reveal as="dl" className="self-end overflow-hidden rounded-[1.75rem] border border-line bg-paper">
+          <Reveal as="dl" className="self-end overflow-hidden rounded-lg border border-line bg-paper">
             {plaza.facts.map((f) => (
               <div key={f.label} className="flex items-baseline justify-between gap-6 border-b border-line px-7 py-5 last:border-b-0">
                 <dt className="lux-eyebrow text-muted-ink">{f.label}</dt>
@@ -124,7 +124,7 @@ export default function RealOnePlazaPage() {
 
       {/* ── 02 The phases (offerings) ── */}
       {phases.length > 0 && (
-        <section className="relative border-t border-line bg-white py-24 sm:py-32">
+        <section className="relative bg-paper py-24 sm:py-32">
           <Crosshairs />
           <Container>
             <div className="flex flex-wrap items-end justify-between gap-6">

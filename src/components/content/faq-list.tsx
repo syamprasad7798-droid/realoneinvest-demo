@@ -8,10 +8,10 @@ export function FaqList({ items, className }: { items: Faq[]; className?: string
     <Accordion type="single" collapsible className={cn("border-t border-line", className)}>
       {items.map((f, i) => (
         <AccordionItem key={f.question} value={f.question} className="border-line">
-          <AccordionTrigger className="group/q gap-6 py-6 text-left hover:no-underline">
+          <AccordionTrigger className="group/q gap-6 py-5 text-left hover:no-underline">
             <span className="flex items-baseline gap-5">
               <span className="section-index w-6 shrink-0 text-orange-ink">{String(i + 1).padStart(2, "0")}</span>
-              <span className="font-serif text-xl leading-snug text-ink transition-colors group-hover/q:text-brand-700 sm:text-[1.35rem]">
+              <span className="font-serif text-base leading-snug text-ink transition-colors group-hover/q:text-brand-700 sm:text-lg">
                 {f.question.replace(/^\d+\.\s*/, "")}
               </span>
             </span>

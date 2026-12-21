@@ -51,7 +51,7 @@ export default function InsightsPage() {
           )}
         </Container>
       </section>
-      <section className="border-t border-line bg-white py-14 sm:py-20">
+      <section className="bg-paper py-14 sm:py-20">
         <Container>
           <h2 className="display-2 mb-8">What You Can Explore</h2>
           <Suspense fallback={<div className="h-96" />}>

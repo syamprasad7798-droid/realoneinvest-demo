@@ -80,7 +80,7 @@ export default function AboutPage() {
               <Reveal as="li" key={v.name} className="grid gap-4 border-b border-line py-9 sm:grid-cols-[5rem_1fr]">
                 <span className="section-index pt-2 text-orange-ink">{String(i + 1).padStart(2, "0")}</span>
                 <div>
-                  <h3 className="font-serif text-3xl text-ink">{v.name}</h3>
+                  <h3 className="font-serif text-2xl text-ink">{v.name}</h3>
                   <ul className="mt-4 grid gap-x-8 gap-y-2.5 text-[15.5px] leading-relaxed text-muted-ink md:grid-cols-2">
                     {v.points.map((p) => (
                       <li key={p} className="flex gap-3">
@@ -96,16 +96,16 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section aria-label="Founder" className="relative border-t border-line bg-white py-24 sm:py-32">
+      <section aria-label="Founder" className="relative bg-paper py-24 sm:py-32">
         <Crosshairs />
         <Container className="grid items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <Reveal>
             <FlipCard
               label="Srinivasulu Mupparaju"
               front={
-                <div className="rounded-[2rem] border border-line bg-white p-5">
+                <div className="rounded-lg border border-line bg-white p-5">
                   {founderImg?.type === "img" && localImage(founderImg.src) && (
-                    <div className="relative aspect-[4/5] overflow-hidden rounded-[1.4rem] bg-paper-2">
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-paper-2">
                       <Image
                         src={localImage(founderImg.src)!}
                         alt="Srinivasulu Mupparaju"
@@ -122,7 +122,7 @@ export default function AboutPage() {
                 </div>
               }
               back={
-                <div className="flex h-full flex-col rounded-[2rem] bg-brand-990 p-8 text-white sm:p-10">
+                <div className="flex h-full flex-col rounded-lg bg-brand-990 p-8 text-white sm:p-10">
                   <p className="lux-eyebrow text-orange">Profile</p>
                   <p className="mt-3 font-serif text-3xl">{founder.name}</p>
                   <ul className="mt-5 flex flex-wrap gap-2">
@@ -166,7 +166,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="relative border-t border-line bg-white py-24 sm:py-32">
+      <section className="relative bg-paper py-24 sm:py-32">
         <Crosshairs />
         <Container>
           <SectionHead index={4} eyebrow="The RealOne difference" title="Why Choose RealOne Invest" />

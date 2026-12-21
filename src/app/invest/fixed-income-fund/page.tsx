@@ -73,7 +73,7 @@ export default function FixedIncomeFundPage() {
         </div>
       </PageHero>
       <RichPage blocks={beforeTable} />
-      <section className="border-t border-line bg-white py-16">
+      <section className="bg-paper py-16">
         <Container>
           <Eyebrow>Fund Highlights</Eyebrow>
           <h2 className="display-2 mt-2">Breakdown of Note Series and Returns:</h2>
@@ -106,7 +106,7 @@ export default function FixedIncomeFundPage() {
         </Container>
       </section>
       <RichPage blocks={afterTable} />
-      <section className="border-t border-line bg-white py-16">
+      <section className="bg-paper py-16">
         <Container>
           <Eyebrow>Simple, Secure Process</Eyebrow>
           <h2 className="display-2 mt-2">Investing with RealOneInvest</h2>

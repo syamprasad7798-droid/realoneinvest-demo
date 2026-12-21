@@ -16,7 +16,7 @@ import {
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const triggerCls =
-  "h-10 rounded-full bg-transparent px-4 text-[16px] font-medium text-ink hover:bg-brand-100/60 hover:text-brand-900 focus:bg-brand-100/60 focus:text-brand-900 data-[state=open]:bg-brand-100/60 data-[state=open]:text-brand-900";
+  "h-10 rounded-full bg-transparent px-3 text-brand-900 hover:bg-transparent hover:text-orange-ink focus:bg-transparent focus:text-orange-ink data-[state=open]:bg-transparent data-[state=open]:text-orange-ink xl:px-4";
 
 /** Desktop mega-menu: links on the left, an image preview with a one-line summary on the right. */
 export function DesktopNav({ groups }: { groups: NavGroup[] }) {
@@ -27,13 +27,13 @@ export function DesktopNav({ groups }: { groups: NavGroup[] }) {
           g.items ? (
             <NavigationMenuItem key={g.label}>
               <NavigationMenuTrigger className={triggerCls}>{g.label}</NavigationMenuTrigger>
-              <NavigationMenuContent className="!rounded-2xl !border-line !bg-white text-ink shadow-xl">
+              <NavigationMenuContent className="!rounded-md !border-line !bg-white text-ink shadow-xl">
                 <div className={g.image ? "grid w-[640px] grid-cols-[1.25fr_1fr] gap-2 p-2" : "w-[360px] p-2"}>
                   <ul className="grid content-start gap-0.5 p-1">
                     {g.items.map((i) => (
                       <li key={i.href}>
                         <NavigationMenuLink asChild>
-                          <Link href={i.href} className="group/link block rounded-xl px-3.5 py-2.5 transition hover:bg-paper focus:bg-paper">
+                          <Link href={i.href} className="group/link block rounded-md px-3.5 py-2.5 transition hover:bg-paper focus:bg-paper">
                             <span className="flex items-center justify-between text-[14.5px] font-medium text-ink">
                               {i.label}
                               <ArrowUpRight
@@ -49,7 +49,7 @@ export function DesktopNav({ groups }: { groups: NavGroup[] }) {
                   </ul>
                   {g.image && (
                     <NavigationMenuLink asChild>
-                      <Link href={g.href ?? g.items[0]!.href} className="group/prev relative block min-h-[260px] overflow-hidden rounded-xl">
+                      <Link href={g.href ?? g.items[0]!.href} className="group/prev relative block min-h-[260px] overflow-hidden rounded-md">
                         <Image
                           src={g.image}
                           alt=""

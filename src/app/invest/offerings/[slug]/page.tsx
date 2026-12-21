@@ -152,7 +152,7 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
         </div>
 
         <aside className="lg:sticky lg:top-[100px] lg:self-start" aria-label="Offering at a glance">
-          <div className="overflow-hidden rounded-[1.75rem] border border-line bg-white p-7 shadow-[0_30px_80px_-40px_rgb(6_32_29/0.35)]">
+          <div className="overflow-hidden rounded-lg border border-line bg-white p-7 shadow-[0_30px_80px_-40px_rgb(6_32_29/0.35)]">
             <div className="flex items-center justify-between gap-3">
               <h2 className="lux-eyebrow text-muted-ink">Key terms</h2>
               <StatusBadge status={o.status} />
@@ -188,7 +188,7 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
       </Container>
 
       {others.length > 0 && (
-        <section className="relative border-t border-line bg-white py-24">
+        <section className="relative bg-paper py-24">
           <Crosshairs />
           <Container>
             <SectionHead eyebrow="Keep exploring" title="More offerings" />
