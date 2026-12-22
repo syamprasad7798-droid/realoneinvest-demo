@@ -6,9 +6,10 @@
 export const hero = {
   eyebrow: "Welcome To RealOne Invest",
   title: "Empowering Growth Building Legacies",
-  lead: "Commercial real estate investing, EB-5, a Fixed Income Fund, and commercial space for lease and sale across Dallas–Fort Worth. Based in Frisco, TX.",
-  image: "/media/2026/08/view-5-1536x864.jpg",
-  imageAlt: "Rendering of Realone Square (Coit 380), Prosper, TX",
+  titleLines: ["Empowering Growth", "Building Legacies"],
+  lead: "Commercial real estate investing across Dallas–Fort Worth.",
+  image: "/media/showcase/realone-plaza/corner-tower.jpg",
+  imageAlt: "Lexington RealOne Plaza storefronts on Coit Road, Frisco, TX",
 };
 
 export const pillars = [
@@ -17,7 +18,11 @@ export const pillars = [
   { tag: "Residency", title: "Explore U.S. Residency Through EB5 Investment Opportunities", href: "/invest/eb5" },
 ];
 
+/** Client asked for no paragraphs on the home page (2026-12-22): it shows `short` lines; `text` and the full quote are on About. */
 export const whoWeAre = {
+  short: "We don’t just focus on building wealth, we focus on building legacies.",
+  values: ["Transparency", "Integrity", "Excellence in every deal"],
+  shortQuote: "Success in real estate isn’t just about transactions; it’s about building a future.",
   title: "Empowering Growth Building Legacies",
   text: "At RealOne Invest, we don’t just focus on building wealth, we focus on building legacies. Founded by Srinivasulu Mupparaju, our vision is to unlock the potential of real estate through innovative investment strategies that create consistent, long-term growth. Our mission is simple: provide investors with solid, high-yield opportunities that generate passive income and financial freedom. With a portfolio valued at over $250M, we are dedicated to bringing together industry leaders, syndicators, and investors in a collaborative space that fuels growth and fosters trust. Our journey is driven by transparency, integrity, and a relentless pursuit of excellence in every deal.",
   quote:
@@ -45,15 +50,12 @@ export const stock = {
   dallas: unsplash("1625950019503-cae6a7825762"),
 };
 
-export const servicesLead =
-  "At RealOne Invest, we offer tailored services to help you grow your wealth through strategic real estate and investment opportunities";
-export const portfolioLead = "Showcasing a diverse portfolio of high-performing real estate projects that deliver consistent returns and long-term growth.";
-
 export const services = [
   {
     tag: "Invest",
     title: "Real Estate Investment",
     text: "Access high-yield, handpicked real estate opportunities.",
+    short: "Handpicked real estate opportunities",
     href: "/services/investment-advice",
     img: stock.invest,
   },
@@ -61,6 +63,7 @@ export const services = [
     tag: "Residency",
     title: "EB5",
     text: "Secure U.S. residency through investment in qualifying U.S. businesses.",
+    short: "U.S. residency through investment",
     href: "/invest/eb5",
     img: stock.eb5,
   },
@@ -68,6 +71,7 @@ export const services = [
     tag: "Property",
     title: "Lease/Sale",
     text: "Flexible leasing and expert buying/selling guidance in prime, high-demand locations for profitable transactions.",
+    short: "Prime, high-demand locations",
     href: "/properties/for-sale",
     img: stock.leaseSale,
   },
@@ -75,6 +79,7 @@ export const services = [
     tag: "Income",
     title: "Fixed Income Fund",
     text: "Stable returns with low-risk fixed-income investment opportunities.",
+    short: "Fixed-income investment opportunities",
     href: "/invest/fixed-income-fund",
     img: stock.fund,
   },
@@ -87,26 +92,31 @@ export const why = {
     {
       title: "Exclusive Opportunities",
       text: "At RealOneInvest, we connect you with premium investment opportunities and the expertise needed to grow your wealth.",
+      short: "Premium investment opportunities",
       img: stock.opportunities,
     },
     {
       title: "Data-Driven Insights",
       text: "Make informed decisions with actionable market data provided by the real one team",
+      short: "Actionable market data",
       img: stock.insights,
     },
     {
       title: "Transparency & Trust",
       text: "Know exactly where your money is going, every step of the way.",
+      short: "Know exactly where your money is going",
       img: stock.trust,
     },
     {
       title: "Long-Term Growth",
       text: "Build a secure, passive income for years to come.",
+      short: "Passive income for years to come",
       img: stock.growth,
     },
     {
       title: "Expert Guidance",
       text: "Get personalized advice from industry professionals.",
+      short: "Personalized advice from professionals",
       img: stock.guidance,
     },
   ],
@@ -125,6 +135,15 @@ export const placesMarquee = [
   "Bryson Ranch",
   "Coit Road",
 ];
+
+/** Exact excerpts of the "What they’re saying" reviews; the full reviews are on /about/testimonials. */
+export const reviewExcerpts: Record<string, string> = {
+  "Suneetha M": "RealoneInvest is one that really felt like a community.",
+  Sharath: "I felt supported throughout the entire process.",
+  "Venkateswara Rao K": "It’s refreshing to find a platform that delivers on its promises.",
+  "Harish G": "I can see exactly where my money is going",
+  "Srinivas Rao G": "Their customer support team is amazing.",
+};
 
 /** Founder summary for the home page (2026-12-21: client asked to keep it short and drop the TGBF profile and source). */
 export const founder = {

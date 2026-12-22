@@ -19,6 +19,10 @@
   --color-orange: var(--accent-orange);
   --color-orange-ink: var(--accent-orange-ink);
   --color-orange-soft: #ffb15e;
+  /* Logo coral, darkened so white text passes AA; tints for section backgrounds */
+  --color-coral: #cf3f1c;
+  --color-mint: #e4f3ef;
+  --color-peach: #fff1e4;
   --color-ink: var(--ink);
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
