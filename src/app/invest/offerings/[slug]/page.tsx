@@ -105,11 +105,11 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
           {has["financial-highlights"] && (
             <section id="financial-highlights" className="mt-12 scroll-mt-44">
               <h2 className="display-3">Financial Highlights</h2>
-              <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-3">
+              <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
                 {o.financialHighlights.map((f) => (
                   <div key={f.label + f.value} className="bg-white p-5">
                     <dt className="text-sm text-muted-ink">{f.label}</dt>
-                    <dd className="tabular mt-1 font-serif text-3xl text-brand-900">{f.value}</dd>
+                    <dd className="tabular mt-1 font-serif text-2xl wrap-anywhere text-brand-900 sm:text-3xl">{f.value}</dd>
                   </div>
                 ))}
               </dl>

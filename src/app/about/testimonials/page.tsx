@@ -27,7 +27,7 @@ export default function TestimonialsPage() {
             <h2 className="display-2">Video testimonials from our happy clients</h2>
             <div className="mt-10 grid gap-6 md:grid-cols-3">
               {videos.map((v) => (
-                <figure key={v.id}>
+                <figure key={v.id} className="min-w-0 wrap-anywhere">
                   <VideoFacade id={v.id} title={`${v.name}, video testimonial`} />
                   <figcaption className="mt-3 font-semibold">{v.name}</figcaption>
                 </figure>
@@ -41,7 +41,7 @@ export default function TestimonialsPage() {
           <h2 className="display-2">What they’re saying</h2>
           <div className="mt-10 columns-1 gap-6 md:columns-2 lg:columns-3">
             {written.map((t) => (
-              <figure key={t.name + t.text!.slice(0, 20)} className="mb-6 break-inside-avoid rounded-2xl bg-white p-7 ring-1 ring-border">
+              <figure key={t.name + t.text!.slice(0, 20)} className="mb-6 break-inside-avoid rounded-2xl bg-white p-7 wrap-anywhere ring-1 ring-border">
                 <blockquote className="leading-relaxed text-ink/85">“{t.text}”</blockquote>
                 <figcaption className="mt-5">
                   <span className="font-serif text-lg font-semibold">{t.name}</span>

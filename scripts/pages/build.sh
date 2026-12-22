@@ -7,7 +7,7 @@
 set -euo pipefail
 : "${PAGES_BASE_PATH?Set PAGES_BASE_PATH, e.g. /realoneinvest-demo (or empty for a root site)}"
 
-STASH=(src/proxy.ts src/app/robots.ts src/app/sitemap.ts)
+STASH=(src/proxy.ts src/app/robots.ts src/app/sitemap.ts src/lib/pages-images.json)
 restore() {
   for f in "${STASH[@]}"; do [ -f ".pages-stash/$f" ] && mkdir -p "$(dirname "$f")" && mv ".pages-stash/$f" "$f"; done
   rm -rf .pages-stash
@@ -19,5 +19,7 @@ for f in "${STASH[@]}"; do
 done
 rm -rf out .next
 node scripts/gen-llms.mjs
+node scripts/pages/images.mjs
 npx next build
+mv .pages-stash/optimized out/optimized
 node scripts/pages/postexport.mjs
