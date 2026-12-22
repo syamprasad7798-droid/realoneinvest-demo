@@ -23,7 +23,7 @@ while (wave.length) {
         const html = await res.text();
         const foot = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? "";
         if (!res.ok || !foot.includes("Newsletter") || /Mupparaju|Srini/.test(foot)) fails.push(`${p} (${res.status})`);
-        if (html.includes("bg-orange py-12")) connect++;
+        if (html.includes("data-connect")) connect++;
         else console.log("no connect band:", p);
         for (const [, href] of html.matchAll(/<a[^>]+href="([^"]+)"/g)) {
           if (!href.startsWith(root)) continue;
@@ -51,8 +51,9 @@ try {
         assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `sideways scroll ${path} ${width}`);
         await p.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
         await p.waitForTimeout(900);
-        const y = await p.evaluate(() => document.querySelector("section.bg-orange").getBoundingClientRect().top + scrollY);
+        const y = await p.evaluate(() => document.querySelector("[data-connect]").getBoundingClientRect().top + scrollY);
         const h = await p.evaluate(() => document.body.scrollHeight);
+        await p.addStyleTag({ content: "header{position:static!important}chat-widget{display:none!important}" });
         await p.screenshot({
           path: `${out}/foot-${width}-${path.replace(/\W/g, "") || "home"}.jpg`,
           fullPage: true,

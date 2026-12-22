@@ -44,11 +44,11 @@ const columns = [
 /** Site footer on every page: logo, address, social icons and links. The contact cards sit above it (ConnectBlock). */
 export function SiteFooter() {
   return (
-    <footer className="on-dark mt-auto bg-brand-900 text-white/80">
+    <footer className="on-dark mt-auto bg-brand-990 text-white/80">
       <Container className="grid gap-12 py-14 lg:grid-cols-[1fr_1.8fr] lg:gap-20">
         <div>
-          <Link href="/" className="inline-block" aria-label="RealOne Invest home">
-            <Image src="/brand/realoneinvest-logo.png" alt="" width={132} height={56} className="h-14 w-auto brightness-0 invert" />
+          <Link href="/" className="inline-block rounded-md bg-white px-4 py-3" aria-label="RealOne Invest home">
+            <Image src="/brand/realoneinvest-logo.png" alt="" width={132} height={56} className="h-12 w-auto" />
           </Link>
           <address className="mt-6 text-[15px] not-italic">{site.address}</address>
           <div className="mt-6">

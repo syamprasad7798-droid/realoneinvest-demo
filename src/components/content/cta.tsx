@@ -13,7 +13,7 @@ const contactCards = [
   { icon: Mail, tone: "bg-brand-900 text-white", label: "Email", value: site.email, href: `mailto:${site.email}` },
 ];
 
-/** "Let’s Connect": orange band with one card per way to reach RealOne. Same on every page; a few pages pass their own wording. */
+/** "Let’s Connect": green band with one card per way to reach RealOne. Same on every page; a few pages pass their own wording. */
 export function ConnectBlock({
   eyebrow = "Let’s Connect",
   title = "Ready to Take the Next Step?",
@@ -21,18 +21,18 @@ export function ConnectBlock({
   primary,
 }: { eyebrow?: string; title?: string; text?: string; primary?: { label: string; href: string } }) {
   return (
-    <section className="bg-orange py-12 text-ink sm:py-14">
+    <section data-connect="" className="on-dark bg-brand-900 py-12 text-white sm:py-14">
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="lux-eyebrow">{eyebrow}</p>
+            <p className="lux-eyebrow text-orange">{eyebrow}</p>
             <h2 className="display-2 mt-2 max-w-3xl">{title}</h2>
-            {text && <p className="mt-3 max-w-2xl text-[16px] leading-relaxed">{text}</p>}
+            {text && <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-white/80">{text}</p>}
           </div>
           {primary && (
             <Link
               href={primary.href}
-              className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full bg-brand-900 px-6 py-3.5 text-white transition hover:bg-brand-700 sm:self-end"
+              className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full bg-orange px-6 py-3.5 text-ink transition hover:brightness-105 sm:self-end"
             >
               {primary.label} <ArrowUpRight className="size-4" aria-hidden />
             </Link>
