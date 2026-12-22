@@ -14,6 +14,10 @@ export type View = {
   plan?: boolean;
   origin?: number;
   phase?: number;
+  /** Menu section: 1–3 for a phase, 0 for views of the whole site. */
+  group?: 0 | 1 | 2 | 3;
+  /** Index into Property.tenants for a tenant viewpoint. */
+  tenant?: number;
   span?: number;
   wide?: boolean;
   frontAerial?: boolean;

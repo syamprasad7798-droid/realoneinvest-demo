@@ -1,6 +1,7 @@
 import { northDrive, northViews } from "./lexington-north";
 import type { Property } from "./site-types";
 import { tenantTags } from "@/lib/lexington-tenants";
+import { tenantViews } from "./tenant-views";
 export const lexington: Property = {
   id: "lexington",
   name: "Lexington RealOne Plaza",
@@ -33,6 +34,7 @@ export const lexington: Property = {
   views: [
     {
       name: "Overview",
+      group: 1,
       eye: [-29, 23, 68],
       aim: [0, 2, -23],
       fov: 38,
@@ -42,6 +44,7 @@ export const lexington: Property = {
     },
     {
       name: "Frontage",
+      group: 1,
       eye: [-4, 23, 59],
       aim: [-2, 3, -12],
       fov: 40,
@@ -52,6 +55,7 @@ export const lexington: Property = {
     },
     {
       name: "Phase 1",
+      group: 1,
       phase: 1,
       pin: [0, 7, 3],
       walk: true,
@@ -63,6 +67,7 @@ export const lexington: Property = {
     },
     {
       name: "Corner tower",
+      group: 1,
       eye: [6, 1.75, 16.5],
       aim: [9, 4.65, 0],
       portraitAim: [6, 4.65, 0],
@@ -74,6 +79,7 @@ export const lexington: Property = {
     },
     {
       name: "Paseo",
+      group: 1,
       eye: [0, 1.8, -34.8],
       aim: [0, 3.05, -52],
       fov: 45,
@@ -84,6 +90,7 @@ export const lexington: Property = {
     },
     {
       name: "10030 Coit",
+      group: 1,
       eye: [-21, 1.8, -26],
       aim: [-21, 3.15, -48],
       fov: 49,
@@ -94,6 +101,7 @@ export const lexington: Property = {
     },
     {
       name: "9984 Coit",
+      group: 1,
       walk: true,
       eye: [21, 1.78, -26],
       aim: [21, 3.3, -48],
@@ -103,6 +111,7 @@ export const lexington: Property = {
     },
     {
       name: "10030 rear",
+      group: 1,
       walk: true,
       eye: [-21, 1.78, -85],
       aim: [-21, 3.45, -64],
@@ -112,6 +121,7 @@ export const lexington: Property = {
     },
     {
       name: "10050 Coit",
+      group: 1,
       walk: true,
       eye: [-20, 1.78, -67],
       aim: [-20, 3.4, -90],
@@ -121,6 +131,7 @@ export const lexington: Property = {
     },
     {
       name: "Brick towers",
+      group: 1,
       eye: [22, 1.85, -67.5],
       aim: [22, 3.4, -90],
       fov: 55,
@@ -131,6 +142,7 @@ export const lexington: Property = {
     },
     {
       name: "Curbside",
+      group: 1,
       walk: true,
       eye: [-4.2, 1.63, 13.5],
       aim: [-10.3, 1.33, 7.55],
@@ -139,6 +151,7 @@ export const lexington: Property = {
     },
     {
       name: "Rear path",
+      group: 1,
       photo: "rear-path",
       walk: true,
       eye: [0, 1.74, -94],
@@ -148,6 +161,7 @@ export const lexington: Property = {
     },
     {
       name: "Parking",
+      group: 1,
       eye: [70, 34, 1],
       aim: [9, 2, -45],
       fov: 54,
@@ -157,6 +171,7 @@ export const lexington: Property = {
     },
     {
       name: "Site plan",
+      group: 1,
       plan: true,
       span: 146,
       eye: [0, 196, -36],
@@ -166,6 +181,7 @@ export const lexington: Property = {
     },
     {
       name: "Coit walk",
+      group: 0,
       eye: [-72, 1.72, 29],
       aim: [-94, 2.3, 25],
       fov: 66,
@@ -175,11 +191,13 @@ export const lexington: Property = {
     ...northViews,
     {
       name: "All phases",
+      group: 0,
       wide: true,
       eye: [-177, 176, 227],
       aim: [-177, 0, -42],
       fov: 51,
       detail: "Select a phase to walk its frontage. The connecting path is illustrative.",
     },
+    ...tenantViews,
   ],
 };

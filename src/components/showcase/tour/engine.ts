@@ -175,7 +175,7 @@ function initialize(el: HTMLElement, property: Property, site: Site, hooks: Hook
     camera.updateProjectionMatrix();
     reflections.update(camera, mirrorSize);
     renderer.render(scene, camera);
-    const wide = property.views[index].wide;
+    const { wide, tenant } = property.views[index];
     if (line) {
       let visible = wide && !flight && !walk;
       if (visible) {
@@ -193,7 +193,7 @@ function initialize(el: HTMLElement, property: Property, site: Site, hooks: Hook
       const v = property.views[Number(pin.dataset.pin)];
       const anchor = v.pin!;
 
-      if ((wide && !v.phase) || (!wide && v.phase === 1)) {
+      if (tenant !== undefined || (wide && !v.phase) || (!wide && v.phase === 1)) {
         pin.hidden = true;
         continue;
       }
@@ -219,8 +219,14 @@ function initialize(el: HTMLElement, property: Property, site: Site, hooks: Hook
       tag.hidden = !!flight || distance > (walk ? 48 : 250) || point.z > 1 || point.z < 0 || Math.abs(point.x) > 0.96 || Math.abs(point.y) > 0.8;
       if (!tag.hidden) shown.push([tag, distance, ((point.x + 1) * width) / 2, ((1 - point.y) * height) / 2]);
     }
-    shown.sort((a, b) => a[1] - b[1]);
+    // The tenant being visited is placed first so its name always shows.
+    const chosen = (tag: HTMLElement) => Number(tag.dataset.tenant) === tenant;
+    shown.sort((a, b) => Number(chosen(b[0])) - Number(chosen(a[0])) || a[1] - b[1]);
     for (const [tag, distance, x, y] of shown) {
+      if (tag.hasAttribute("data-active") !== chosen(tag)) {
+        tag.toggleAttribute("data-active", chosen(tag));
+        tagSize.delete(tag);
+      }
       const [w, h] = measure(tag);
       const spot = [0, 1, -1, 2]
         .map((step) => ({ x: x - w / 2, y: y - h - step * (h + 3), w, h }))

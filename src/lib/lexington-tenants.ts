@@ -85,7 +85,7 @@ export const tenantTags: TenantTag[] = [
 
   // Phases 2–3 · Coit Road row
   tag("Chowrastha Indian Eatery", "restaurant", P23 - 89, 0, 9),
-  tag("Medical Practice", "other", P23 - 62, 0),
+  tag("Medical Practice", "retail", P23 - 62, 0),
   tag("SBI Bank", "retail", P23 - 48, 0, 8.6),
   tag("Salon", "retail", P23 - 34, 0),
   tag("Bikanervala", "retail", P23 - 20, 0, 8.6),

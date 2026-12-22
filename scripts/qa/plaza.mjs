@@ -61,6 +61,7 @@ try {
     await p.emulateMedia({ reducedMotion: "reduce" });
     if (north) {
       await button("Overview").click();
+      await button("Whole site").click();
       await button("Go to North aerial").click();
       await shot("north-overview");
     }
@@ -96,6 +97,7 @@ try {
     await button("Reset view").click();
     if (north) {
       await button("Overview").click();
+      await button("Whole site").click();
       await button("Go to North aerial").click();
     }
     await shot("labels");
@@ -111,6 +113,9 @@ try {
     await p.waitForTimeout(160);
     assert.ok(!beforeStep.equals(await ground.screenshot()), "Short press should move the view");
     await button("Viewpoints").click();
+    await button(north ? "Phase 3" : "Phase 1")
+      .last()
+      .click();
     await button(north ? "Go to Phase 3" : "Go to Paseo").click();
     await button(north ? "Phase 3" : "Paseo").waitFor();
     await button("Aerial").click();
@@ -174,6 +179,9 @@ try {
     await p.waitForTimeout(200);
     assert.ok(still.equals(await canvas.screenshot()), "Camera should settle after the drag");
     await button("Viewpoints").click();
+    await button(north ? "Phase 3" : "Phase 1")
+      .last()
+      .click();
     await button(north ? "Go to South corner" : "Go to Curbside").click();
     await p.waitForTimeout(800);
     assert.equal(await canvas.evaluate((c) => getComputedStyle(c).opacity), "1");

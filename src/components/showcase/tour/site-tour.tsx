@@ -35,6 +35,8 @@ const builders: Record<string, () => Promise<(path: string, signal: AbortSignal)
   lexington: async () => (await import("./realone-plaza")).buildRealonePlaza,
 };
 
+const groups = ["Whole site", "Phase 1", "Phase 2", "Phase 3"];
+
 export function SiteTour({ property: p }: { property: Property }) {
   const stage = useRef<HTMLDivElement>(null),
     wrap = useRef<HTMLElement>(null);
@@ -55,6 +57,7 @@ export function SiteTour({ property: p }: { property: Property }) {
     [light, mood] = useState<Mood>("Afternoon");
   const [route, setRoute] = useState<string | null>(null);
   const [area, setArea] = useState("Phase 1");
+  const [group, setGroup] = useState(0);
   const destinations = p.views.filter((v) => v.phase).sort((a, b) => a.phase! - b.phase!);
   const wide = p.views.findIndex((v) => v.wide);
   const [slow, setSlow] = useState(false);
@@ -63,6 +66,13 @@ export function SiteTour({ property: p }: { property: Property }) {
   const inNorth = walking ? area === "Phase 2" || area === "Phase 3" : p.views[index].origin !== undefined;
   const entrance = p.views.findIndex((v) => v.walk);
   const view = p.views[index];
+  // The menu, and the arrows beside it, run phase by phase: tenants, then views.
+  const sections = groups.map((name, id) => {
+    const all = p.views.map((v, i) => ({ v, i })).filter(({ v }) => (v.group ?? 0) === id);
+    return { name, tenants: all.filter(({ v }) => v.tenant !== undefined), views: all.filter(({ v }) => v.tenant === undefined) };
+  });
+  const order = [1, 2, 3, 0].flatMap((id) => [...sections[id].views, ...sections[id].tenants].map(({ i }) => i));
+  const step = (by: number) => choose(order[(order.indexOf(index) + by + order.length) % order.length]);
   const directions: [Move, typeof ArrowUp, number, number][] = [
     ["forward", ArrowUp, 0, 0.48],
     ["left", ArrowLeft, -0.48, 0],
@@ -80,6 +90,7 @@ export function SiteTour({ property: p }: { property: Property }) {
     photo(false);
     guide(false);
     setRoute(null);
+    if (p.views[i].tenant !== undefined) pins(true);
     if (walking && p.views[i].phase && !instant && tour.current) tour.current.walkTo(i);
     else tour.current?.go(i, instant);
     stage.current?.querySelector("canvas")?.focus({ preventScroll: true });
@@ -126,8 +137,10 @@ export function SiteTour({ property: p }: { property: Property }) {
   useEffect(() => {
     if (!auto) return;
     const timer = setTimeout(() => {
-      if (index === p.views.length - 1) guide(false);
-      else tour.current?.go(index + 1);
+      // The guided tour covers the site views; tenants are visited from the menu.
+      const next = p.views.findIndex((v, i) => i > index && v.tenant === undefined);
+      if (next < 0) guide(false);
+      else tour.current?.go(next);
     }, 6400);
     return () => clearTimeout(timer);
   }, [index, auto, p]);
@@ -488,12 +501,29 @@ export function SiteTour({ property: p }: { property: Property }) {
           )}
           {menu === "views" && (
             <div className={styles.views}>
-              {p.views.map((v, i) => (
-                <button key={v.name} aria-label={"Go to " + v.name} aria-pressed={!free && i === index} onClick={() => choose(i)}>
-                  <span>{String(i + 1).padStart(2, "0")}</span>
-                  {v.name}
-                </button>
-              ))}
+              <div className={styles.tabs} role="group" aria-label="Viewpoints by phase">
+                {[1, 2, 3, 0].map((id) => (
+                  <button key={id} aria-pressed={group === id} onClick={() => setGroup(id)}>
+                    {groups[id]}
+                  </button>
+                ))}
+              </div>
+              <div key={group} className={styles.list}>
+                {(["tenants", "views"] as const).map(
+                  (part) =>
+                    sections[group][part].length > 0 && (
+                      <div key={part} role="group" aria-label={groups[group] + " " + part}>
+                        <p>{part === "tenants" ? "Tenants" : "Views"}</p>
+                        {sections[group][part].map(({ v, i }) => (
+                          <button key={i} aria-label={"Go to " + v.name} aria-pressed={!free && i === index} onClick={() => choose(i)}>
+                            <i data-tone={v.tenant === undefined ? undefined : p.tenants?.[v.tenant].tone} aria-hidden />
+                            {v.name}
+                          </button>
+                        ))}
+                      </div>
+                    ),
+                )}
+              </div>
             </div>
           )}
           <div className={styles.bottom} aria-live="polite">
@@ -511,21 +541,22 @@ export function SiteTour({ property: p }: { property: Property }) {
                 </button>
               ) : (
                 <>
-                  <button aria-label="Previous view" onClick={() => choose((index + p.views.length - 1) % p.views.length)}>
+                  <button aria-label="Previous view" onClick={() => step(-1)}>
                     <ChevronLeft />
                   </button>
                   <button
                     aria-expanded={menu === "views"}
                     onClick={() => {
                       tour.current?.walking.clear();
+                      setGroup(view.group ?? 0);
                       open(menu === "views" ? "" : "views");
                     }}
                     className={styles.switcher}
                   >
-                    {free ? "Viewpoints" : view.name}
+                    <span>{free ? "Viewpoints" : view.name}</span>
                     <ChevronDown />
                   </button>
-                  <button aria-label="Next view" onClick={() => choose((index + 1) % p.views.length)}>
+                  <button aria-label="Next view" onClick={() => step(1)}>
                     <ChevronRight />
                   </button>
                   {view.photo && !free && (

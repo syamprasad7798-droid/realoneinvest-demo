@@ -9,6 +9,7 @@ export const northDrive = -300;
 const views: View[] = [
   {
     name: "North aerial",
+    group: 0,
     eye: [-53, 44, 107],
     aim: [1, 2, -34],
     fov: 49,
@@ -18,6 +19,7 @@ const views: View[] = [
   },
   {
     name: "North frontage",
+    group: 0,
     eye: [-3, 33, 99],
     aim: [0, 3, -35],
     fov: 53,
@@ -25,9 +27,18 @@ const views: View[] = [
     frontAerial: true,
     detail: "Look across Coit Road toward the glass corners and brick storefronts.",
   },
-  { name: "Main drive", eye: [0, 1.74, 13], aim: [0, 2.65, -23], fov: 64, walk: true, detail: "Follow the drive east between the two rows of shops." },
+  {
+    name: "Main drive",
+    group: 0,
+    eye: [0, 1.74, 13],
+    aim: [0, 2.65, -23],
+    fov: 64,
+    walk: true,
+    detail: "Follow the drive east between the two rows of shops.",
+  },
   {
     name: "Phase 2",
+    group: 2,
     phase: 2,
     eye: [-8, 1.75, 12],
     aim: [-24, 3.7, -1],
@@ -38,15 +49,25 @@ const views: View[] = [
   },
   {
     name: "North corner",
+    group: 2,
     eye: [-54, 1.75, 3.1],
     aim: [-67, 3.22, 0.8],
     fov: 65,
     walk: true,
     detail: "Follow the sidewalk to the glass corner and the detached storefront beyond.",
   },
-  { name: "Corner shop", eye: [-73, 1.75, 12], aim: [-88, 3, -2], fov: 60, walk: true, detail: "A narrow building stands apart from the long north facade." },
+  {
+    name: "Corner shop",
+    group: 2,
+    eye: [-73, 1.75, 12],
+    aim: [-88, 3, -2],
+    fov: 60,
+    walk: true,
+    detail: "A narrow building stands apart from the long north facade.",
+  },
   {
     name: "Crossings",
+    group: 0,
     eye: [-18, 29, 43],
     aim: [1, 2, -38],
     fov: 46,
@@ -55,6 +76,7 @@ const views: View[] = [
   },
   {
     name: "North court",
+    group: 2,
     eye: [-30, 1.75, -34],
     aim: [-45, 3.65, -48],
     fov: 60,
@@ -64,6 +86,7 @@ const views: View[] = [
   },
   {
     name: "Rear row",
+    group: 2,
     eye: [-13, 1.75, -77],
     aim: [-29, 3.45, -92],
     fov: 60,
@@ -73,6 +96,7 @@ const views: View[] = [
   },
   {
     name: "Basin walk",
+    group: 3,
     eye: [38, 1.75, -87.7],
     aim: [53, 1.95, -93],
     fov: 64,
@@ -82,6 +106,7 @@ const views: View[] = [
   },
   {
     name: "South court",
+    group: 3,
     eye: [58, 1.75, -33],
     aim: [72, 3.6, -47],
     fov: 60,
@@ -91,6 +116,7 @@ const views: View[] = [
   },
   {
     name: "Phase 3",
+    group: 3,
     phase: 3,
     eye: [8, 1.75, 12],
     aim: [24, 3.57, -1],
@@ -99,9 +125,18 @@ const views: View[] = [
     pin: [34, 9, 0],
     detail: "Three brick towers mark the south side of the main entrance.",
   },
-  { name: "South corner", eye: [61, 1.75, 12], aim: [74, 3.6, -2], fov: 59, walk: true, detail: "The south end returns to cream towers and tall glass." },
+  {
+    name: "South corner",
+    group: 3,
+    eye: [61, 1.75, 12],
+    aim: [74, 3.6, -2],
+    fov: 59,
+    walk: true,
+    detail: "The south end returns to cream towers and tall glass.",
+  },
   {
     name: "Courts",
+    group: 2,
     eye: [49, 34, 8],
     aim: [-4, 1, -57],
     fov: 48,
@@ -110,6 +145,7 @@ const views: View[] = [
   },
   {
     name: "Central axis",
+    group: 0,
     eye: [2, 42, 42],
     aim: [0, 0, -54],
     fov: 53,
@@ -118,6 +154,7 @@ const views: View[] = [
   },
   {
     name: "North plan",
+    group: 0,
     plan: true,
     span: 249,
     eye: [0, 188, -47],
