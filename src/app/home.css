@@ -3,6 +3,7 @@
 body:has(.roi-nav) footer {
   --evergreen: #062d2a;
   --teal: #3a9886;
+  --olive: #647331;
   --mint: #87e1c3;
   --highlight: #acebd9;
   --line-color: #ccd2d3;
@@ -108,12 +109,12 @@ body:has(.roi-nav) footer {
 :is(.roi, .roi-nav) .brand-button {
   border-radius: 3px;
   padding: 16px 25px;
-  color: #051c19;
-  background: var(--mint);
-  box-shadow: inset 0 0 white;
+  color: white;
+  background: var(--olive);
+  box-shadow: inset 0 0 #495525;
 }
 :is(.roi, .roi-nav) .brand-button:hover {
-  box-shadow: inset 0 -65px white;
+  box-shadow: inset 0 -65px #495525;
   transform: translateY(-2px);
 }
 .roi .line-link {
@@ -192,11 +193,6 @@ body:has(.roi-nav) footer {
 .roi-nav .brand-button {
   padding: 12px 20px;
   gap: 12px;
-}
-.roi-nav.solid .brand-button:hover,
-.roi-nav:has(.subnav:not([hidden])) .brand-button:hover {
-  color: white;
-  box-shadow: inset 0 -62px var(--evergreen);
 }
 .roi-nav .frame :is(nav > a, nav button, .book),
 .roi .filters button,
@@ -446,6 +442,12 @@ body:has(:is(.roi-nav, .roi) dialog[open]) {
   aspect-ratio: 1.16;
   background: #dae7e3;
 }
+.roi figure .crop {
+  aspect-ratio: 1.34;
+}
+.roi figure img {
+  object-position: 38% center;
+}
 .roi figcaption,
 .roi .news small {
   display: block;
@@ -614,11 +616,6 @@ body:has(:is(.roi-nav, .roi) dialog[open]) {
 }
 body:has(.roi-nav) footer a[aria-label]:hover {
   background-color: var(--teal);
-}
-.roi-nav.solid .brand-button,
-.roi-nav:has(.subnav:not([hidden])) .brand-button {
-  background: #116657;
-  color: white;
 }
 .roi .dark .label:before {
   background: var(--mint);
@@ -919,8 +916,9 @@ body:has(.roi-nav) footer :is(button, .rounded-full) {
   border-radius: 3px;
 }
 body:has(.roi-nav) footer .bg-orange {
-  background: var(--mint);
-  border-color: var(--mint);
+  color: white;
+  background: var(--olive);
+  border-color: var(--olive);
 }
 body:has(.roi-nav) footer h2 {
   font-family: var(--font-inter);
@@ -992,14 +990,10 @@ body:has(.roi-nav) footer .py-14 {
       animation-timeline: view();
       animation-range: entry 0% entry 40%;
     }
-    .roi figure .crop img,
     .roi .scenery {
       animation: roi-shift linear both;
       animation-timeline: view();
       animation-range: exit 0% exit 100%;
-    }
-    .roi figure .crop img {
-      scale: 1.2;
     }
   }
 }
@@ -1306,12 +1300,6 @@ body:has(.roi-nav) footer .py-14 {
 }
 .roi .filters button[aria-pressed="true"] {
   box-shadow: inset 0 -2px var(--teal);
-}
-.roi .stage .brand-button:hover {
-  color: var(--evergreen);
-}
-body:has(.roi-nav) footer .bg-orange {
-  color: #051c19;
 }
 body:has(.roi-nav) footer a:hover:not(.bg-orange) {
   color: var(--highlight);

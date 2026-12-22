@@ -108,9 +108,14 @@ export default function Home() {
       <section className="frame pad split">
         <figure>
           <div className="crop">
-            <Image src="/media/home/custer.webp" alt="Architectural rendering of the Custer/Main storefronts" fill sizes="(min-width:900px) 46vw,90vw" />
+            <Image
+              src="/media/home/dallas.webp"
+              alt="Downtown Dallas and Reunion Tower reflected in the Trinity River at dusk"
+              fill
+              sizes="(min-width:900px) 46vw,90vw"
+            />
           </div>
-          <figcaption>Custer/Main Business Park · Frisco, Texas · Rendering</figcaption>
+          <figcaption>Dallas skyline · Texas</figcaption>
         </figure>
         <div>
           <p className="label">About RealOne Invest</p>
@@ -249,7 +254,8 @@ export default function Home() {
       </section>
 
       <section className="contact dark">
-        <Image fill sizes="100vw" src="/media/home/dallas.webp" alt="" />
+        <Image fill sizes="100vw" src="/media/home/custer.webp" alt="" />
+        <small className="render-label">Custer/Main Business Park · Rendering</small>
         <div className="frame pad">
           <h2>Let’s Build Your Legacy Together.</h2>
           <p>Connect with our team to explore real estate investment opportunities across Dallas–Fort Worth.</p>
