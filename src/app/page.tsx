@@ -2,25 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  BadgeCheck,
   Box,
-  Briefcase,
   Building2,
   CalendarDays,
   ChartNoAxesCombined,
-  Check,
   Flag,
-  HardHat,
   Handshake,
   KeyRound,
   Landmark,
   Quote,
   Sprout,
   UserRoundCheck,
-  Users,
   Eye,
 } from "lucide-react";
-import { offerings, listings, inPageOrder, faqs, testimonials, posts, stats } from "@/lib/content";
+import { offerings, listings, inPageOrder, faqs, testimonials, posts } from "@/lib/content";
 import { site } from "@/lib/site";
 import { plaza } from "@/lib/plaza";
 import { hero, pillars, whoWeAre, services, why, founder, reviewExcerpts } from "@/lib/home";
@@ -31,13 +26,13 @@ import { SectionHead } from "@/components/site/section-head";
 import { JsonLd } from "@/components/site/jsonld";
 import { OfferingCard, ListingCard } from "@/components/content/cards";
 import { ConnectBlock } from "@/components/content/cta";
+import { StatBand } from "@/components/content/stat-band";
 import { VideoFacade } from "@/components/content/video-facade";
 import { MicroDisclaimer } from "@/components/content/disclaimer";
 import { FaqList, faqJsonLd } from "@/components/content/faq-list";
 import { PostCard } from "@/components/content/post-card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Reveal } from "@/components/fx/reveal";
-import { RollingNumber } from "@/components/fx/rolling-number";
 import { Marquee } from "@/components/fx/marquee";
 
 const tabCls =
@@ -82,14 +77,8 @@ function MoreLink({ href, children }: { href: string; children: React.ReactNode 
   );
 }
 
-/* Section colours, all from the logo: coral, green, orange, deep green. */
-const pillarCls = ["bg-coral text-white hover:bg-[#b83616]", "bg-brand-700 text-white hover:bg-brand-900", "bg-orange text-ink hover:bg-[#ff9a26]"];
-const serviceCls = ["bg-brand-700 text-white", "bg-coral text-white", "bg-orange text-ink", "bg-brand-900 text-white"];
 const serviceIcons = [Building2, Flag, KeyRound, Landmark];
 const whyIcons = [Handshake, ChartNoAxesCombined, Eye, Sprout, UserRoundCheck];
-const whyCls = ["bg-orange text-ink", "bg-coral text-white", "bg-brand-500 text-ink", "bg-orange text-ink", "bg-coral text-white"];
-const statIcons = [Briefcase, Building2, Users, HardHat, BadgeCheck];
-const statCls = ["bg-coral text-white", "bg-brand-700 text-white", "bg-orange text-ink", "bg-brand-900 text-white", "bg-brand-500 text-ink"];
 
 export default function Home() {
   const inv = inPageOrder("for-investment", offerings()).slice(0, 3);
@@ -135,92 +124,62 @@ export default function Home() {
         </Container>
         <div className="relative h-60 sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[54%]">
           <span aria-hidden className="absolute inset-0 hidden bg-orange lg:block lg:[clip-path:polygon(22%_0,60%_0,38%_100%,0_100%)]" />
-          <span aria-hidden className="absolute inset-0 hidden bg-coral lg:block lg:[clip-path:polygon(25%_0,60%_0,38%_100%,3%_100%)]" />
-          <div className="absolute inset-0 lg:[clip-path:polygon(28%_0,100%_0,100%_100%,6%_100%)]">
+          <div className="absolute inset-0 lg:[clip-path:polygon(25%_0,100%_0,100%_100%,3%_100%)]">
             <Image src={hero.image} alt={hero.imageAlt} fill priority sizes="(min-width: 1024px) 54vw, 100vw" className="object-cover object-[50%_62%]" />
           </div>
         </div>
       </section>
 
-      {/* ── The current site's three banner messages, one colour each ── */}
-      <section aria-label="Ways to invest">
-        <ul className="grid md:grid-cols-3">
-          {pillars.map((p, i) => (
-            <li key={p.tag}>
-              <Link href={p.href} className={`group flex h-full items-start gap-5 px-5 py-7 transition-colors sm:px-8 lg:px-10 lg:py-9 ${pillarCls[i]}`}>
-                <span className="flex-1">
-                  <span className="lux-eyebrow block">{p.tag}</span>
-                  <span className="mt-2 block font-serif text-[17px] leading-snug font-semibold">{p.title}</span>
-                </span>
-                <ArrowUpRight className="size-6 shrink-0 transition group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* ── Numbers, exactly as published ── */}
-      <section aria-label="RealOne Invest in numbers" className="bg-white py-12 sm:py-16">
+      {/* ── Hero messages: the current site's three slides, side by side ── */}
+      <section aria-label="Ways to invest" className="border-b border-line bg-white">
         <Container>
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 lg:grid-cols-5">
-            {stats().map((x, i) => {
-              const Icon = statIcons[i];
-              return (
-                <div key={x.label} className="grid grid-cols-[auto_1fr] content-start items-start gap-x-4">
-                  <span aria-hidden className={`row-span-2 flex size-12 items-center justify-center rounded-md ${statCls[i]}`}>
-                    <Icon className="size-6" />
+          <ul className="grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
+            {pillars.map((p, i) => (
+              <Reveal as="li" key={p.tag} i={i} className="md:px-8 md:first:pl-0 md:last:pr-0">
+                <Link href={p.href} className="group flex h-full flex-col py-8">
+                  <span className="lux-eyebrow text-orange-ink">{p.tag}</span>
+                  <span className="mt-2 font-serif text-[17px] leading-snug text-ink">{p.title}</span>
+                  <span className="lux-eyebrow mt-auto flex items-center gap-1.5 pt-5 !text-[11px] text-brand-700">
+                    Discover more <ArrowUpRight className="size-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
                   </span>
-                  <dt className="order-2 col-start-2 text-[13px] leading-tight text-muted-ink">{x.label}</dt>
-                  <dd className="order-1 col-start-2 row-start-1 font-serif text-3xl font-bold text-ink">
-                    <RollingNumber value={x.display} />
-                  </dd>
-                </div>
-              );
-            })}
-          </dl>
-          <p className="mt-8 text-xs text-muted-ink">Figures as published by RealOne Invest.</p>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
         </Container>
       </section>
 
-      {/* ── Who we are ── */}
-      <section className="bg-mint py-16 sm:py-20">
+      {/* ── Numbers: dark band ── */}
+      <StatBand />
+
+      {/* ── Who we are, with the founder's quote ── */}
+      <section className="bg-white py-16 sm:py-20">
         <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
-            <p className="lux-eyebrow text-orange-ink">Who We Are</p>
-            <h2 className="display-2 mt-3 text-brand-900">{whoWeAre.short}</h2>
-            <ul className="mt-8 space-y-4">
-              {whoWeAre.values.map((v) => (
-                <li key={v} className="flex items-center gap-4 font-serif text-lg font-semibold text-ink">
-                  <span aria-hidden className="flex size-8 items-center justify-center rounded-md bg-brand-700 text-white">
-                    <Check className="size-4" />
-                  </span>
-                  {v}
-                </li>
-              ))}
-            </ul>
+            <SectionHead eyebrow="Who We Are" title={whoWeAre.title} />
+            <Reveal as="p" className="mt-7 text-[16px] leading-relaxed text-muted-ink">
+              {whoWeAre.text}
+            </Reveal>
             <div className="mt-9">
               <Btn href="/about">
                 Learn More<span className="sr-only"> about RealOne Invest</span>
               </Btn>
             </div>
           </div>
-          <Reveal as="figure" className="overflow-hidden rounded-md">
+          <Reveal as="figure" className="card-surface overflow-hidden">
             <div className="relative aspect-[16/9]">
               <Image src={whoWeAre.image} alt={whoWeAre.imageAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             </div>
-            <div className="on-dark flex gap-5 bg-brand-900 p-6 text-white sm:p-8">
-              <Quote className="size-8 shrink-0 text-orange" aria-hidden />
-              <div>
-                <blockquote className="font-serif text-lg leading-snug font-semibold">“{whoWeAre.shortQuote}”</blockquote>
-                <figcaption className="mt-3 text-sm text-white/75">{whoWeAre.quoteBy}</figcaption>
-              </div>
+            <div className="p-7 sm:p-8">
+              <blockquote className="font-serif text-lg leading-snug text-ink sm:text-xl">“{whoWeAre.quote}”</blockquote>
+              <figcaption className="lux-eyebrow mt-5 text-brand-700">– {whoWeAre.quoteBy}</figcaption>
             </div>
           </Reveal>
         </Container>
       </section>
 
-      {/* ── What we do: one colour per service ── */}
-      <section className="bg-white py-16 sm:py-20">
+      {/* ── What we do: white cards on grey ── */}
+      <section className="bg-paper py-16 sm:py-20">
         <Container>
           <SectionHead eyebrow="Our Services" title="What We Do" />
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -228,7 +187,7 @@ export default function Home() {
               const Icon = serviceIcons[i];
               return (
                 <Reveal as="li" key={sv.href} i={i} className="h-full">
-                  <Link href={sv.href} className={`group flex h-full flex-col overflow-hidden rounded-md ${serviceCls[i]}`}>
+                  <Link href={sv.href} className="card-surface group flex h-full flex-col overflow-hidden">
                     <span className="relative block aspect-[4/3] overflow-hidden">
                       <Image
                         src={sv.img}
@@ -239,11 +198,11 @@ export default function Home() {
                       />
                     </span>
                     <span className="flex flex-1 flex-col p-6">
-                      <Icon className="size-7" aria-hidden />
-                      <span className="mt-4 font-serif text-xl leading-snug font-semibold">{sv.title}</span>
-                      <span className="mt-1.5 text-[15px]">{sv.short}</span>
+                      <Icon className="size-7 text-brand-700" aria-hidden />
+                      <span className="mt-4 font-serif text-xl leading-snug font-semibold text-ink">{sv.title}</span>
+                      <span className="mt-1.5 text-[15px] text-muted-ink">{sv.short}</span>
                       <ArrowUpRight
-                        className="mt-auto size-6 translate-y-1 self-end transition group-hover:translate-x-1 group-hover:translate-y-0"
+                        className="mt-auto size-6 translate-y-1 self-end text-orange-ink transition group-hover:translate-x-1 group-hover:translate-y-0"
                         aria-hidden
                       />
                     </span>
@@ -256,7 +215,7 @@ export default function Home() {
       </section>
 
       {/* ── Featured properties ── */}
-      <section className="bg-paper py-16 sm:py-20">
+      <section className="bg-white py-16 sm:py-20">
         <Container>
           <SectionHead eyebrow="Our Portfolio" title="Our Investment Properties" />
           <Tabs defaultValue="investment" className="mt-10">
@@ -318,10 +277,10 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── Why invest: photo tiles on green ── */}
-      <section className="on-dark bg-brand-900 py-16 text-white sm:py-20">
+      {/* ── Why invest: photo tiles on grey ── */}
+      <section className="bg-paper py-16 sm:py-20">
         <Container>
-          <SectionHead eyebrow={why.eyebrow} title={why.title} tone="dark" />
+          <SectionHead eyebrow={why.eyebrow} title={why.title} />
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
             {why.items.map((w, i) => {
               const Icon = whyIcons[i];
@@ -330,11 +289,11 @@ export default function Home() {
                   as="li"
                   key={w.title}
                   i={i % 3}
-                  className={`relative isolate flex min-h-[250px] flex-col justify-between overflow-hidden rounded-md p-6 ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"} ${i === 4 ? "sm:col-span-2" : ""}`}
+                  className={`relative isolate flex min-h-[250px] flex-col justify-between overflow-hidden rounded-md p-6 text-white ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"} ${i === 4 ? "sm:col-span-2" : ""}`}
                 >
                   <Image src={w.img} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="-z-20 object-cover" />
                   <span aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(6_32_29/0.15)_0%,rgb(6_32_29/0.92)_78%)]" />
-                  <span aria-hidden className={`flex size-12 items-center justify-center rounded-md ${whyCls[i]}`}>
+                  <span aria-hidden className="flex size-12 items-center justify-center rounded-md bg-orange text-ink">
                     <Icon className="size-6" />
                   </span>
                   <div>
@@ -366,14 +325,13 @@ export default function Home() {
       </section>
 
       {/* ── Testimonials: exact excerpts, full reviews one click away ── */}
-      <section className="on-dark overflow-hidden bg-brand-700 py-16 text-white sm:py-20">
+      <section className="overflow-hidden bg-paper py-16 sm:py-20">
         <Container>
-          <p className="lux-eyebrow text-white">Our testimonials</p>
-          <h2 className="display-2 mt-3">What they’re saying</h2>
+          <SectionHead eyebrow="Our testimonials" title="What they’re saying" />
           <div className="mt-12">
-            <Marquee label="Client testimonials" seconds={50} tone="dark">
+            <Marquee label="Client testimonials" seconds={50}>
               {quotes.map((t) => (
-                <figure key={t.name} className="mr-5 flex w-[290px] shrink-0 flex-col rounded-md bg-white p-7 sm:w-[360px]">
+                <figure key={t.name} className="card-surface mr-5 mb-6 flex w-[290px] shrink-0 flex-col p-7 sm:w-[360px]">
                   <Quote className="size-7 text-orange" aria-hidden />
                   <blockquote className="mt-4 font-serif text-lg leading-snug font-semibold text-ink">“{t.excerpt}”</blockquote>
                   <figcaption className="mt-auto pt-5 text-sm font-semibold text-brand-700">{t.name}</figcaption>
@@ -383,10 +341,10 @@ export default function Home() {
           </div>
           {videos.length > 0 && (
             <>
-              <h3 className="display-3 mt-14">Video testimonials from our happy clients</h3>
+              <h3 className="display-3 mt-10 text-ink">Video testimonials from our happy clients</h3>
               <div className="mt-7 grid gap-5 md:grid-cols-3">
                 {videos.map((v, i) => (
-                  <Reveal as="figure" key={v.id} i={i} className="overflow-hidden rounded-md bg-white">
+                  <Reveal as="figure" key={v.id} i={i} className="card-surface overflow-hidden">
                     <VideoFacade id={v.id} title={`${v.name}, video testimonial`} />
                     <figcaption className="px-5 py-3.5 font-serif font-semibold text-ink">{v.name}</figcaption>
                   </Reveal>
@@ -395,7 +353,7 @@ export default function Home() {
             </>
           )}
           <div className="mt-10">
-            <Btn href="/about/testimonials" variant="light">
+            <Btn href="/about/testimonials" variant="outline">
               All client reviews
             </Btn>
           </div>
@@ -404,7 +362,7 @@ export default function Home() {
 
       {/* Sections below are new on this site; everything above follows realoneinvest.com's order. */}
       {/* ── Lexington RealOne Plaza: 3D tour and film together ── */}
-      <section className="bg-peach py-16 sm:py-20">
+      <section className="bg-white py-16 sm:py-20">
         <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
           <div>
             <SectionHead eyebrow="Featured project · Frisco, TX" title="Lexington RealOne Plaza" />
@@ -414,7 +372,7 @@ export default function Home() {
                 ["3 acres", "Phase 1"],
                 ["5 acres", "Phase 3"],
               ].map(([v, l]) => (
-                <div key={l} className="flex flex-col-reverse border-t-4 border-orange pt-3">
+                <div key={l} className="flex flex-col-reverse border-t border-line pt-3">
                   <dt className="text-sm text-muted-ink">{l}</dt>
                   <dd className="font-serif text-xl font-bold whitespace-nowrap text-ink sm:text-2xl">{v}</dd>
                 </div>
@@ -436,7 +394,7 @@ export default function Home() {
       </section>
 
       {/* ── FAQs ── */}
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-paper py-16 sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
           <div>
             <SectionHead eyebrow="FAQs" title="Questions? Start here." />
@@ -451,9 +409,9 @@ export default function Home() {
       </section>
 
       {/* ── Founder ── */}
-      <section className="bg-mint py-10">
+      <section className="bg-white py-10">
         <Container className="flex flex-col gap-6 sm:flex-row sm:items-center">
-          <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-white">
+          <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-paper-2">
             <Image src={founder.photo} alt={`${founder.name}, ${founder.role}`} fill sizes="80px" className="object-cover" />
           </div>
           <div className="flex-1">

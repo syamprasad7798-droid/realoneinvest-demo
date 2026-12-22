@@ -18,11 +18,8 @@ export const pillars = [
   { tag: "Residency", title: "Explore U.S. Residency Through EB5 Investment Opportunities", href: "/invest/eb5" },
 ];
 
-/** Client asked for no paragraphs on the home page (2026-12-22): it shows `short` lines; `text` and the full quote are on About. */
+/** Shown in full on the home page: the client asked for this section back (2026-12-22). */
 export const whoWeAre = {
-  short: "We don’t just focus on building wealth, we focus on building legacies.",
-  values: ["Transparency", "Integrity", "Excellence in every deal"],
-  shortQuote: "Success in real estate isn’t just about transactions; it’s about building a future.",
   title: "Empowering Growth Building Legacies",
   text: "At RealOne Invest, we don’t just focus on building wealth, we focus on building legacies. Founded by Srinivasulu Mupparaju, our vision is to unlock the potential of real estate through innovative investment strategies that create consistent, long-term growth. Our mission is simple: provide investors with solid, high-yield opportunities that generate passive income and financial freedom. With a portfolio valued at over $250M, we are dedicated to bringing together industry leaders, syndicators, and investors in a collaborative space that fuels growth and fosters trust. Our journey is driven by transparency, integrity, and a relentless pursuit of excellence in every deal.",
   quote:

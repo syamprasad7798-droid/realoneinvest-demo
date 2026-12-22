@@ -7,7 +7,7 @@ import { SplitHeading } from "@/components/fx/reveal";
 import { JsonLd, breadcrumbJsonLd, type Crumb } from "@/components/site/jsonld";
 
 const contactCards = [
-  { icon: CalendarDays, tone: "bg-coral text-white", label: "Schedule", value: "Book A Call Now", href: site.bookCall },
+  { icon: CalendarDays, tone: "bg-orange text-ink", label: "Schedule", value: "Book A Call Now", href: site.bookCall },
   { icon: Phone, tone: "bg-brand-700 text-white", label: "Call", value: site.phone, href: site.phoneHref },
   { icon: MessageCircle, tone: "bg-brand-500 text-ink", label: "WhatsApp", value: site.whatsappDisplay, href: site.whatsappHref },
   { icon: Mail, tone: "bg-brand-900 text-white", label: "Email", value: site.email, href: `mailto:${site.email}` },

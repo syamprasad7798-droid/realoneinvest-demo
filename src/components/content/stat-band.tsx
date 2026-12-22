@@ -18,7 +18,7 @@ export function StatBand() {
             </div>
           ))}
         </dl>
-        <p className="mt-10 text-xs text-white/50">Figures as published by RealOne Invest. TODO(content): add source and “as of” date.</p>
+        <p className="mt-10 text-xs text-white/50">Figures as published by RealOne Invest.</p>
       </Container>
     </section>
   );

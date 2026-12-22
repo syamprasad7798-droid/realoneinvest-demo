@@ -11,7 +11,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/site/container";
 import { SectionHead } from "@/components/site/section-head";
 import { Reveal } from "@/components/fx/reveal";
-import { founder, homeSummary, whoWeAre } from "@/lib/home";
+import { founder, homeSummary } from "@/lib/home";
 
 export const metadata = cmsMetadata("about", "/about", "About");
 
@@ -67,18 +67,6 @@ export default function AboutPage() {
               className="object-cover"
             />
           </Reveal>
-        </Container>
-        {/* Moved here from the home page, which now shows only short lines */}
-        <Container className="mt-14 grid gap-8 border-t border-line pt-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
-          <div>
-            <p className="lux-eyebrow text-orange-ink">Who We Are</p>
-            <h2 className="display-3 mt-3 text-ink">{whoWeAre.title}</h2>
-            <p className="mt-5 text-[16px] leading-relaxed text-muted-ink">{whoWeAre.text}</p>
-          </div>
-          <figure className="self-center rounded-md bg-mint p-7 sm:p-8">
-            <blockquote className="font-serif text-lg leading-snug text-ink">“{whoWeAre.quote}”</blockquote>
-            <figcaption className="lux-eyebrow mt-5 text-brand-700">– {whoWeAre.quoteBy}</figcaption>
-          </figure>
         </Container>
       </section>
 
