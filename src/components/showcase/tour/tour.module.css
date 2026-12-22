@@ -719,3 +719,8 @@
     padding: 2px 6px;
   }
 }
+/* Keep the labels' stacking order to themselves, below the menus and controls. */
+.tour .pins {
+  isolation: isolate;
+  z-index: 0;
+}

@@ -609,6 +609,7 @@ function initialize(el: HTMLElement, property: Property, site: Site, hooks: Hook
   return {
     go,
     walkTo,
+    redraw: invalidate,
     stopWalk,
     pace: (slow: boolean) => {
       slowPace = slow;

@@ -134,6 +134,10 @@ export function SiteTour({ property: p }: { property: Property }) {
       document.removeEventListener("keydown", escape);
     };
   }, [menu, compare, intro, auto]);
+  // Labels can only be measured, and so spaced apart, once they are visible.
+  useEffect(() => {
+    if (labels && !compare) tour.current?.redraw();
+  }, [labels, compare, state]);
   useEffect(() => {
     if (!auto) return;
     const timer = setTimeout(() => {
