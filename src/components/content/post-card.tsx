@@ -15,7 +15,7 @@ export function PostCard({ p }: { p: Post }) {
   const img = localImage(p.image);
   return (
     <Link href={postHref(p)} className="card-surface group flex h-full flex-col overflow-hidden">
-      <div className="relative aspect-[16/10] overflow-hidden bg-paper-2">
+      <div className="relative aspect-[1.91/1] overflow-hidden bg-paper-2">
         {img && (
           <Image
             src={img}
@@ -25,12 +25,10 @@ export function PostCard({ p }: { p: Post }) {
             className="object-cover transition duration-[1200ms] ease-[var(--ease-lux)] group-hover:scale-[1.05]"
           />
         )}
-        {p.categories[0] && (
-          <span className="lux-eyebrow absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1.5 !text-[10px] text-ink backdrop-blur">{p.categories[0]}</span>
-        )}
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <p className="lux-eyebrow text-muted-ink">
+        <p className="lux-eyebrow !text-[11px] text-muted-ink">
+          {p.categories[0] && <span className="text-orange-ink">{p.categories[0]} · </span>}
           <time dateTime={p.date}>{formatDate(p.date)}</time>
         </p>
         <h3 className="mt-3 font-serif text-lg leading-snug text-ink">

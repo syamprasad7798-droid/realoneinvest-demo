@@ -119,12 +119,12 @@ export default function Home() {
       {/* ── Banner: green panel, the plaza photograph cut on the logo's diagonal ── */}
       <section className="on-dark fx-load relative isolate overflow-hidden bg-brand-900 text-white">
         <Container className="relative z-10 flex items-center py-14 sm:py-20 lg:min-h-[560px]">
-          <div className="lg:max-w-[33rem]">
+          <div className="lg:max-w-[27rem] xl:max-w-[38rem]">
             <p className="lux-eyebrow text-orange-soft">{hero.eyebrow}</p>
-            <h1 className="mt-5 font-serif text-[2.15rem] leading-[1.12] font-bold sm:text-5xl xl:text-[3.4rem]">
+            <h1 className="mt-5 font-serif text-[2.15rem] leading-[1.12] font-bold sm:text-5xl lg:text-[2.5rem] xl:text-[3.4rem]">
               {hero.titleLines[0]} <span className="block text-orange">{hero.titleLines[1]}</span>
             </h1>
-            <p className="mt-5 text-lg text-white/85">{hero.lead}</p>
+            <p className="mt-5 text-lg text-white/85 lg:text-base xl:text-lg">{hero.lead}</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Btn href="/invest/offerings" variant="orange">
                 Invest Now
@@ -149,7 +149,7 @@ export default function Home() {
         <ul className="grid md:grid-cols-3">
           {pillars.map((p, i) => (
             <li key={p.tag}>
-              <Link href={p.href} className={`group flex h-full items-center gap-5 px-6 py-7 transition-colors lg:px-10 lg:py-9 ${pillarCls[i]}`}>
+              <Link href={p.href} className={`group flex h-full items-start gap-5 px-5 py-7 transition-colors sm:px-8 lg:px-10 lg:py-9 ${pillarCls[i]}`}>
                 <span className="flex-1">
                   <span className="lux-eyebrow block">{p.tag}</span>
                   <span className="mt-2 block font-serif text-[17px] leading-snug font-semibold">{p.title}</span>
@@ -168,7 +168,7 @@ export default function Home() {
             {stats().map((x, i) => {
               const Icon = statIcons[i];
               return (
-                <div key={x.label} className="grid grid-cols-[auto_1fr] items-center gap-x-4">
+                <div key={x.label} className="grid grid-cols-[auto_1fr] content-start items-start gap-x-4">
                   <span aria-hidden className={`row-span-2 flex size-12 items-center justify-center rounded-md ${statCls[i]}`}>
                     <Icon className="size-6" />
                   </span>
@@ -474,7 +474,7 @@ export default function Home() {
       <section className="bg-orange py-14 text-ink sm:py-16">
         <Container className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <h2 className="display-2">Ready to Take the Next Step?</h2>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 lg:shrink-0">
             <Btn href={site.bookCall} external>
               <CalendarDays className="size-4" aria-hidden /> Book A Call Now
             </Btn>
