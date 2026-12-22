@@ -130,3 +130,5 @@ Full list with reasons in `url-map.csv`; the new home for every URL is in `05-ur
 56. ~~**Lexington tenant positions.**~~ Resolved Dec 2026: RealOne confirmed the 3D tour's tenant placement (src/lib/lexington-tenants.ts) and asked to leave Montessori School, which the site plan lists but does not mark, in the tenant directory only.
 
 57. **Home page copy shortened (2026-12-22, client request: "dont put paragraphs").** Service and why-invest cards show short versions, reviews show exact excerpts, and the services/portfolio intro lines are not shown. The Who We Are text and full founder quote moved to /about; full reviews are on /about/testimonials; originals stay in `src/lib/home.ts` and `research/content/home.md`. The visible stats source/"as of" TODO was removed from the home page; it is still needed (section C).
+
+58. **Footer simplified (2026-12-22, client request).** The founder name, title and line, plus the duplicate email/phone lines, were removed from the footer. Email, phone and WhatsApp are in the Let’s Connect cards; the newsletter form (same LeadConnector form) opens from a footer button. The founder still appears on Home and About.

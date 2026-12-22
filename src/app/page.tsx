@@ -14,8 +14,6 @@ import {
   Handshake,
   KeyRound,
   Landmark,
-  MessageCircle,
-  Phone,
   Quote,
   Sprout,
   UserRoundCheck,
@@ -32,6 +30,7 @@ import { Container } from "@/components/site/container";
 import { SectionHead } from "@/components/site/section-head";
 import { JsonLd } from "@/components/site/jsonld";
 import { OfferingCard, ListingCard } from "@/components/content/cards";
+import { ConnectBlock } from "@/components/content/cta";
 import { VideoFacade } from "@/components/content/video-facade";
 import { MicroDisclaimer } from "@/components/content/disclaimer";
 import { FaqList, faqJsonLd } from "@/components/content/faq-list";
@@ -53,19 +52,18 @@ function Btn({
 }: {
   href: string;
   children: React.ReactNode;
-  variant?: "solid" | "outline" | "orange" | "light" | "ink";
+  variant?: "solid" | "outline" | "orange" | "light";
   external?: boolean;
 }) {
   const cls = {
     solid: "border-brand-900 bg-brand-900 text-white hover:bg-brand-700 hover:border-brand-700",
     outline: "border-brand-700 text-brand-900 hover:bg-brand-100",
     orange: "border-orange bg-orange text-ink hover:brightness-105",
-    ink: "border-ink text-ink hover:bg-ink hover:text-white",
     light: "border-white/70 text-white hover:bg-white/10",
   }[variant];
   const c = `inline-flex items-center justify-center gap-2 rounded-full border px-7 py-3.5 transition ${cls}`;
   return external ? (
-    <a href={href} {...(href.startsWith("tel:") ? {} : { target: "_blank", rel: "noopener" })} className={c}>
+    <a href={href} target="_blank" rel="noopener" className={c}>
       {children}
     </a>
   ) : (
@@ -470,23 +468,7 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── Next step ── */}
-      <section className="bg-orange py-14 text-ink sm:py-16">
-        <Container className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-          <h2 className="display-2">Ready to Take the Next Step?</h2>
-          <div className="flex flex-wrap gap-3 lg:shrink-0">
-            <Btn href={site.bookCall} external>
-              <CalendarDays className="size-4" aria-hidden /> Book A Call Now
-            </Btn>
-            <Btn href={site.phoneHref} variant="ink" external>
-              <Phone className="size-4" aria-hidden /> {site.phone}
-            </Btn>
-            <Btn href={site.whatsappHref} variant="ink" external>
-              <MessageCircle className="size-4" aria-hidden /> WhatsApp
-            </Btn>
-          </div>
-        </Container>
-      </section>
+      <ConnectBlock />
     </>
   );
 }

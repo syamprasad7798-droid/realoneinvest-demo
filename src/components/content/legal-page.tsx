@@ -1,5 +1,5 @@
 import { legal } from "@/lib/content";
-import { PageHero } from "@/components/content/cta";
+import { ConnectBlock, PageHero } from "@/components/content/cta";
 import { Container } from "@/components/site/container";
 
 /** Legal text is a flat list of paragraphs; short lines without a full stop are its headings. */
@@ -17,6 +17,7 @@ export function LegalPage({ match, title }: { match: RegExp; title: string }) {
           )}
         </div>
       </Container>
+      <ConnectBlock />
     </>
   );
 }

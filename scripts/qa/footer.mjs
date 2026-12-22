@@ -1,0 +1,63 @@
+// Let's Connect band and footer on every kind of page, plus the newsletter panel.
+// URL=https://host/base/ OUT=dir node scripts/qa/footer.mjs
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { chromium } from "playwright";
+const base = (process.env.URL ?? "http://localhost:3000/").replace(/\?.*$/, "");
+const v = process.env.V ? `?v=${process.env.V}` : "";
+const out = process.env.OUT ?? "test-results/footer";
+fs.mkdirSync(out, { recursive: true });
+const xml = await (await fetch(base + "sitemap.xml")).text();
+const all = [...xml.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)?<\/loc>/g)].map((m) => (m[1] ?? "/").replace(/^\/realoneinvest-demo/, "").replace(/^\/|\/$/g, ""));
+const paths = [...new Set(["", "privacy", "terms", "disclosures", ...all])];
+const fails = [];
+let connect = 0;
+// Static HTML check of every page
+const queue = [...paths];
+await Promise.all(
+  Array.from({ length: 8 }, async () => {
+    for (let p; (p = queue.shift()) !== undefined;) {
+      const res = await fetch(base + (p ? p + "/" : "") + v);
+      const html = await res.text();
+      const foot = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? "";
+      if (!res.ok || !foot.includes("Newsletter") || /Mupparaju|Srini/.test(foot)) fails.push(`${p} (${res.status})`);
+      if (html.includes("Book A Call Now") && html.includes("mailto:info@realoneinvest.com") && /bg-orange py-12/.test(html)) connect++;
+      else console.log("no connect band:", p);
+    }
+  }),
+);
+assert.deepEqual(fails, []);
+console.log(`ok footer on ${paths.length} pages, connect band on ${connect}`);
+const browser = await chromium.launch({ channel: process.env.CHANNEL });
+try {
+  await Promise.all(
+    [1440, 1024, 390].map(async (width) => {
+      const p = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+      for (const path of ["", "invest/eb5/", "services/investment-advice/"]) {
+        await p.goto(base + path + v, { waitUntil: "load" });
+        assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `sideways scroll ${path} ${width}`);
+        await p.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+        await p.waitForTimeout(900);
+        const y = await p.evaluate(() => document.querySelector("section.bg-orange").getBoundingClientRect().top + scrollY);
+        const h = await p.evaluate(() => document.body.scrollHeight);
+        await p.screenshot({
+          path: `${out}/foot-${width}-${path.replace(/\W/g, "") || "home"}.jpg`,
+          fullPage: true,
+          type: "jpeg",
+          quality: 65,
+          clip: { x: 0, y, width, height: h - y },
+        });
+      }
+      await p.getByRole("button", { name: "Newsletter" }).click();
+      const email = p.frameLocator('iframe[title="Newsletter"]').getByPlaceholder("Email");
+      await email.waitFor({ timeout: 20000 });
+      await p.waitForTimeout(600);
+      await p.screenshot({ path: `${out}/newsletter-${width}.jpg`, type: "jpeg", quality: 65 });
+      await p.keyboard.press("Escape");
+      await p.getByRole("dialog").waitFor({ state: "hidden" });
+      console.log("ok footer and newsletter", width);
+    }),
+  );
+} finally {
+  await browser.close();
+}

@@ -1,56 +1,66 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, MessageCircle, Phone, MapPin } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Mail, MessageCircle, Phone, MapPin } from "lucide-react";
 import { site } from "@/lib/site";
 import { Container } from "@/components/site/container";
 import { SplitHeading } from "@/components/fx/reveal";
 import { JsonLd, breadcrumbJsonLd, type Crumb } from "@/components/site/jsonld";
 
-/** "Connect with us" call-to-action: a full-width brand-green band. */
+const contactCards = [
+  { icon: CalendarDays, tone: "bg-coral text-white", label: "Schedule", value: "Book A Call Now", href: site.bookCall },
+  { icon: Phone, tone: "bg-brand-700 text-white", label: "Call", value: site.phone, href: site.phoneHref },
+  { icon: MessageCircle, tone: "bg-brand-500 text-ink", label: "WhatsApp", value: site.whatsappDisplay, href: site.whatsappHref },
+  { icon: Mail, tone: "bg-brand-900 text-white", label: "Email", value: site.email, href: `mailto:${site.email}` },
+];
+
+/** "Let’s Connect": orange band with one card per way to reach RealOne. Same on every page; a few pages pass their own wording. */
 export function ConnectBlock({
   eyebrow = "Let’s Connect",
   title = "Ready to Take the Next Step?",
-  text = "We’d love to talk about how RealOne Invest can help you grow your portfolio. Schedule a call with us today to explore investment opportunities and get all your questions answered.",
+  text,
   primary,
 }: { eyebrow?: string; title?: string; text?: string; primary?: { label: string; href: string } }) {
   return (
-    <section className="on-dark relative bg-brand-900 py-16 text-white sm:py-20">
+    <section className="bg-orange py-12 text-ink sm:py-14">
       <Container>
-        <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="lux-eyebrow text-orange">{eyebrow}</p>
-            <SplitHeading text={title} className="display-2 mt-4 text-white" />
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">{text}</p>
+            <p className="lux-eyebrow">{eyebrow}</p>
+            <h2 className="display-2 mt-2 max-w-3xl">{title}</h2>
+            {text && <p className="mt-3 max-w-2xl text-[16px] leading-relaxed">{text}</p>}
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {primary && (
-              <Link
-                href={primary.href}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-4 font-semibold text-brand-990 transition hover:bg-brand-100 sm:col-span-2"
-              >
-                {primary.label} <ArrowUpRight className="size-4" aria-hidden />
-              </Link>
-            )}
-            <a
-              href={site.bookCall}
-              className="sheen inline-flex items-center justify-center gap-2 rounded-full bg-orange px-6 py-4 font-semibold text-ink transition hover:brightness-105 sm:col-span-2"
+          {primary && (
+            <Link
+              href={primary.href}
+              className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full bg-brand-900 px-6 py-3.5 text-white transition hover:bg-brand-700 sm:self-end"
             >
-              <CalendarDays className="size-5" aria-hidden /> Book A Call Now
-            </a>
-            <a
-              href={site.phoneHref}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-4 font-medium whitespace-nowrap transition hover:bg-white/10"
-            >
-              <Phone className="size-4" aria-hidden /> {site.phone}
-            </a>
-            <a
-              href={site.whatsappHref}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-4 font-medium transition hover:bg-white/10"
-            >
-              <MessageCircle className="size-4" aria-hidden /> WhatsApp
-            </a>
-          </div>
+              {primary.label} <ArrowUpRight className="size-4" aria-hidden />
+            </Link>
+          )}
         </div>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {contactCards.map((c) => {
+            const web = c.href.startsWith("http");
+            return (
+              <li key={c.label}>
+                <a
+                  href={c.href}
+                  {...(web ? { target: "_blank", rel: "noopener" } : {})}
+                  className="group flex h-full items-center gap-4 rounded-md bg-white p-4 transition-shadow hover:shadow-[0_14px_28px_-14px_rgb(20_32_30/0.55)]"
+                >
+                  <span aria-hidden className={`flex size-11 shrink-0 items-center justify-center rounded-md ${c.tone}`}>
+                    <c.icon className="size-5" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[13px] text-muted-ink">{c.label}</span>
+                    <span className="block font-serif text-[14px] font-semibold whitespace-nowrap text-ink group-hover:text-brand-700">{c.value}</span>
+                    {web && <span className="sr-only">(opens in a new tab)</span>}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </Container>
     </section>
   );
