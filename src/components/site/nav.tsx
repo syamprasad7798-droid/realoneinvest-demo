@@ -68,7 +68,7 @@ function useCurrent() {
 const sections = (items: NavItem[]) => [...new Set(items.map((i) => i.section))].map((name) => ({ name, items: items.filter((i) => i.section === name) }));
 
 const topLink =
-  "group/top relative inline-flex h-[76px] items-center gap-1.5 rounded-none px-3 font-serif text-xs tracking-[0.16em] text-brand-900 uppercase outline-none transition-colors hover:text-orange-ink focus-visible:text-orange-ink focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-inset data-[state=open]:text-orange-ink xl:px-4";
+  "group/top relative inline-flex h-[76px] items-center gap-1.5 rounded-none px-3 font-serif text-xs !tracking-[0.05em] text-brand-900 uppercase outline-none transition-colors hover:text-orange-ink focus-visible:text-orange-ink focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-inset xl:!tracking-[0.12em] data-[state=open]:text-orange-ink xl:px-4";
 const currentBar = "after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:bg-brand-700 xl:after:inset-x-4";
 
 /** Desktop mega menu: a full-width panel with an intro, icon links and a preview that follows the pointer. */
@@ -153,7 +153,7 @@ function Panel({ group: g, isPage }: { group: NavGroup; isPage: (href: string) =
                             : "items-start gap-3.5 px-3 py-2.5 hover:bg-paper focus-visible:bg-paper"
                         } ${here ? "bg-paper" : ""}`}
                       >
-                        <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-brand-100 text-brand-700 transition-colors group-hover/link:bg-brand-900 group-hover/link:text-white group-focus-visible/link:bg-brand-900 group-focus-visible/link:text-white">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-brand-700/10 text-brand-700 transition-colors group-hover/link:bg-brand-900 group-hover/link:text-white group-focus-visible/link:bg-brand-900 group-focus-visible/link:text-white">
                           <Icon className="size-5" strokeWidth={1.75} aria-hidden />
                         </span>
                         <span className={tiles ? "mt-auto pt-8" : "min-w-0"}>
@@ -203,7 +203,7 @@ export function MobileNav({ groups }: { groups: NavGroup[] }) {
       <SheetTrigger className="inline-flex size-11 items-center justify-center rounded-full text-ink hover:bg-paper lg:hidden" aria-label="Open menu">
         <Menu className="size-6" aria-hidden />
       </SheetTrigger>
-      <SheetContent side="top" showCloseButton={false} aria-describedby={undefined} className="flex h-[100dvh] flex-col gap-0 border-0 bg-white p-0 text-ink">
+      <SheetContent side="top" showCloseButton={false} aria-describedby={undefined} className="flex !h-[100dvh] flex-col gap-0 border-0 bg-white p-0 text-ink">
         <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-line px-5 sm:px-8">
           <SheetTitle className="sr-only">Menu</SheetTitle>
           <SheetClose asChild>
@@ -242,7 +242,7 @@ export function MobileNav({ groups }: { groups: NavGroup[] }) {
                                       aria-current={current.isPage(i.href) ? "page" : undefined}
                                       className="flex items-center gap-3.5 rounded-md py-2.5 aria-[current=page]:text-orange-ink"
                                     >
-                                      <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-brand-100 text-brand-700">
+                                      <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-brand-700/10 text-brand-700">
                                         <Icon className="size-5" strokeWidth={1.75} aria-hidden />
                                       </span>
                                       <span>

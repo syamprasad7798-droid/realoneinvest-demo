@@ -60,13 +60,17 @@ async function phone(width) {
   await p.getByRole("button", { name: "Open menu" }).tap();
   const menu = p.getByRole("navigation", { name: "Mobile" });
   await p.waitForTimeout(500);
+  const bar = await p.getByRole("dialog").getByRole("link", { name: "Invest Now" }).boundingBox();
+  assert.ok(bar.y + bar.height <= 844, "Invest Now is on screen at " + width);
+  await p.waitForFunction(() => document.querySelector("chat-widget"), null, { timeout: 15000 }).catch(() => {});
   await p.screenshot({ path: `${out}/phone-${width}.jpg` });
-  for (const name of ["Invest", "Properties", "Services", "About"]) {
+  for (const name of ["About", "Properties", "Services", "Invest"]) {
     await menu.getByRole("button", { name }).tap();
     await p.waitForTimeout(450);
     await p.screenshot({ path: `${out}/phone-${name.toLowerCase()}-${width}.jpg` });
   }
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, "sideways scroll at " + width);
+  await menu.getByRole("button", { name: "About" }).tap();
   await menu.getByRole("link", { name: /^Testimonials/ }).tap();
   await p.waitForURL(/about\/testimonials/);
   await menu.waitFor({ state: "hidden" });

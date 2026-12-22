@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { offerings, listings, inPageOrder, faqs, testimonials, posts } from "@/lib/content";
 import { site } from "@/lib/site";
-import { hero, pillars, whoWeAre, services, why, founder, homeSummary } from "@/lib/home";
+import { hero, pillars, whoWeAre, services, servicesLead, portfolioLead, why, founder, homeSummary } from "@/lib/home";
 import { youTubeId } from "@/lib/links";
 import { lexingtonFeature } from "@/lib/project-videos";
 import { Container } from "@/components/site/container";
@@ -137,27 +137,16 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── 01 Who we are + the three ways to invest ── */}
-      <section className="bg-white py-16 sm:py-20">
-        <Container className="grid gap-14 lg:grid-cols-2 lg:gap-24">
-          <div>
-            <SectionHead eyebrow="Who We Are" title={whoWeAre.title} />
-            <Reveal as="p" className="mt-7 text-[16px] leading-relaxed text-muted-ink">
-              {whoWeAre.text}
-            </Reveal>
-            <div className="mt-9">
-              <Btn href="/about">
-                Learn More<span className="sr-only"> about RealOne Invest</span>
-              </Btn>
-            </div>
-          </div>
-          <ul className="lg:pt-2">
+      {/* ── Hero messages: the current site's three slides, side by side ── */}
+      <section aria-label="Ways to invest" className="border-b border-line bg-white">
+        <Container>
+          <ul className="grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
             {pillars.map((p, i) => (
-              <Reveal as="li" key={p.tag} i={i} className="border-t border-line py-7 first:border-t-0 first:pt-0 lg:first:border-t lg:first:pt-7">
-                <p className="lux-eyebrow text-ink">{p.tag}</p>
-                <Link href={p.href} className="group mt-2 block text-[17px] leading-snug text-muted-ink hover:text-brand-900">
-                  {p.title}
-                  <span className="lux-eyebrow mt-3 flex items-center gap-1.5 !text-[11px] text-brand-700">
+              <Reveal as="li" key={p.tag} i={i} className="md:px-8 md:first:pl-0 md:last:pr-0">
+                <Link href={p.href} className="group flex h-full flex-col py-8">
+                  <span className="lux-eyebrow text-orange-ink">{p.tag}</span>
+                  <span className="mt-2 font-serif text-[17px] leading-snug text-ink">{p.title}</span>
+                  <span className="lux-eyebrow mt-auto flex items-center gap-1.5 pt-5 !text-[11px] text-brand-700">
                     Discover more <ArrowUpRight className="size-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
                   </span>
                 </Link>
@@ -170,10 +159,37 @@ export default function Home() {
       {/* ── Numbers: dark band ── */}
       <StatBand />
 
-      {/* ── 02 What we do ── */}
+      {/* ── Who we are, with the founder's quote ── */}
+      <section className="bg-white py-16 sm:py-20">
+        <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <SectionHead eyebrow="Who We Are" title={whoWeAre.title} />
+            <Reveal as="p" className="mt-7 text-[16px] leading-relaxed text-muted-ink">
+              {whoWeAre.text}
+            </Reveal>
+            <div className="mt-9">
+              <Btn href="/about">
+                Learn More<span className="sr-only"> about RealOne Invest</span>
+              </Btn>
+            </div>
+          </div>
+          <Reveal as="figure" className="card-surface overflow-hidden">
+            <div className="relative aspect-[16/9]">
+              <Image src={whoWeAre.image} alt={whoWeAre.imageAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            </div>
+            <div className="p-7 sm:p-8">
+              <blockquote className="font-serif text-lg leading-snug text-ink sm:text-xl">“{whoWeAre.quote}”</blockquote>
+              <figcaption className="lux-eyebrow mt-5 text-brand-700">– {whoWeAre.quoteBy}</figcaption>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* ── What we do ── */}
       <section className="bg-paper py-16 sm:py-20">
         <Container>
           <SectionHead eyebrow="Our Services" title="What We Do" />
+          <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-muted-ink">{servicesLead}</p>
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((sv, i) => (
               <Reveal as="li" key={sv.href} i={i} className="h-full">
@@ -184,22 +200,11 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── Founder quote: half photograph, half text ── */}
-      <section className="grid bg-white lg:grid-cols-2">
-        <div className="relative min-h-[280px] lg:min-h-[420px]">
-          <Image src={whoWeAre.image} alt={whoWeAre.imageAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-        </div>
-        <Reveal as="figure" className="flex flex-col justify-center px-6 py-14 sm:px-12 lg:px-20">
-          <p className="lux-eyebrow text-orange-ink">Lexington RealOne Plaza · Frisco, TX</p>
-          <blockquote className="mt-6 font-serif text-2xl leading-snug text-ink sm:text-[1.7rem]">“{whoWeAre.quote}”</blockquote>
-          <figcaption className="lux-eyebrow mt-6 text-brand-700">– {whoWeAre.quoteBy}</figcaption>
-        </Reveal>
-      </section>
-
-      {/* ── 03 Featured properties ── */}
-      <section className="bg-paper py-16 sm:py-20">
+      {/* ── Featured properties ── */}
+      <section className="bg-white py-16 sm:py-20">
         <Container>
           <SectionHead eyebrow="Our Portfolio" title="Our Investment Properties" />
+          <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-muted-ink">{portfolioLead}</p>
           <Tabs defaultValue="investment" className="mt-10">
             <TabsList className="h-auto gap-1 rounded-md border border-line bg-white p-1">
               <TabsTrigger value="investment" className={tabCls}>
@@ -259,11 +264,8 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── 04 Featured project: RealOne Plaza in 3D ── */}
-      <PlazaTeaser />
-
-      {/* ── 05 Why RealOne: same card design as the services, plus a call card ── */}
-      <section className="bg-white py-16 sm:py-20">
+      {/* ── Why RealOne: same card design as the services, plus a call card ── */}
+      <section className="bg-paper py-16 sm:py-20">
         <Container>
           <SectionHead eyebrow={why.eyebrow} title={why.title} />
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -292,30 +294,25 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── 06 Founder: one compact strip ── */}
-      <section className="bg-paper py-12 sm:py-14">
+      {/* ── Insights ── */}
+      <section className="bg-white py-16 sm:py-20">
         <Container>
-          <div className="card-surface flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:p-7">
-            <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-paper-2">
-              <Image src={founder.photo} alt={`${founder.name}, ${founder.role}`} fill sizes="80px" className="object-cover" />
-            </div>
-            <div className="flex-1">
-              <p className="lux-eyebrow text-orange-ink">Meet the Founder</p>
-              <h2 className="mt-1 font-serif text-xl text-ink">{founder.name}</h2>
-              <p className="mt-1 text-[14.5px] text-muted-ink">
-                {founder.role} · {site.founder.line}
-              </p>
-            </div>
-            <Btn href={founder.storyHref} variant="outline">
-              Read the story
-              <span className="sr-only">: From Vision to Venture</span>
-            </Btn>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHead eyebrow="Checkout news feed" title="Latest news updates & articles" />
+            <MoreLink href="/insights">All insights</MoreLink>
+          </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {latest.map((p, i) => (
+              <Reveal key={p.slug} i={i}>
+                <PostCard p={p} />
+              </Reveal>
+            ))}
           </div>
         </Container>
       </section>
 
-      {/* ── 07 Testimonials ── */}
-      <section className="overflow-hidden bg-white py-16 sm:py-20">
+      {/* ── Testimonials ── */}
+      <section className="overflow-hidden bg-paper py-16 sm:py-20">
         <Container>
           <SectionHead eyebrow="Our testimonials" title="What they’re saying" />
         </Container>
@@ -355,25 +352,29 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── 08 Insights ── */}
-      <section className="bg-paper py-16 sm:py-20">
-        <Container>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHead eyebrow="Insights" title="Latest news updates & articles" />
-            <MoreLink href="/insights">All insights</MoreLink>
-          </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {latest.map((p, i) => (
-              <Reveal key={p.slug} i={i}>
-                <PostCard p={p} />
-              </Reveal>
-            ))}
+      {/* Sections below are new on this site; everything above follows realoneinvest.com's order. */}
+      {/* ── Featured project: RealOne Plaza in 3D ── */}
+      <PlazaTeaser />
+
+      {/* ── Featured video: Lexington RealOne Plaza ── */}
+      <section className="bg-white py-16 sm:py-20">
+        <Container className="max-w-5xl">
+          <p className="lux-eyebrow text-center text-orange-ink">Featured project · Frisco, TX</p>
+          <h2 className="display-2 mt-3 text-center">Lexington RealOne Plaza</h2>
+          <Reveal className="card-surface mt-10 overflow-hidden">
+            <VideoFacade id={lexingtonFeature.id} title={lexingtonFeature.title} />
+          </Reveal>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Btn href="/properties/realone-plaza">Explore the plaza</Btn>
+            <Btn href="https://www.youtube.com/@RealOneInvest" variant="outline" external>
+              More videos on YouTube
+            </Btn>
           </div>
         </Container>
       </section>
 
-      {/* ── 09 FAQs ── */}
-      <section className="bg-white py-16 sm:py-20">
+      {/* ── FAQs ── */}
+      <section className="bg-paper py-16 sm:py-20">
         <Container className="grid gap-14 lg:grid-cols-[1fr_1.5fr]">
           <div>
             <SectionHead eyebrow="FAQs" title="Questions? Start here." />
@@ -388,18 +389,23 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── Featured video: Lexington RealOne Plaza ── */}
-      <section className="bg-paper py-16 sm:py-20">
-        <Container className="max-w-5xl">
-          <p className="lux-eyebrow text-center text-orange-ink">Featured project · Frisco, TX</p>
-          <h2 className="display-2 mt-3 text-center">Lexington RealOne Plaza</h2>
-          <Reveal className="card-surface mt-10 overflow-hidden">
-            <VideoFacade id={lexingtonFeature.id} title={lexingtonFeature.title} />
-          </Reveal>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Btn href="/properties/realone-plaza">Explore the plaza</Btn>
-            <Btn href="https://www.youtube.com/@RealOneInvest" variant="outline" external>
-              More videos on YouTube
+      {/* ── Founder: one compact strip ── */}
+      <section className="bg-white py-12 sm:py-14">
+        <Container>
+          <div className="card-surface flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:p-7">
+            <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-paper-2">
+              <Image src={founder.photo} alt={`${founder.name}, ${founder.role}`} fill sizes="80px" className="object-cover" />
+            </div>
+            <div className="flex-1">
+              <p className="lux-eyebrow text-orange-ink">Meet the Founder</p>
+              <h2 className="mt-1 font-serif text-xl text-ink">{founder.name}</h2>
+              <p className="mt-1 text-[14.5px] text-muted-ink">
+                {founder.role} · {site.founder.line}
+              </p>
+            </div>
+            <Btn href={founder.storyHref} variant="outline">
+              Read the story
+              <span className="sr-only">: From Vision to Venture</span>
             </Btn>
           </div>
         </Container>

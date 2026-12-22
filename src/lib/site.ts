@@ -77,8 +77,92 @@ export type NavGroup = {
 };
 
 /** Proposed IA (research/05-proposed-sitemap.md). Every old menu link is reachable here.
+ *  Order follows realoneinvest.com: About, Properties, Services, Resources (now Invest and Insights), Contact.
  *  Descriptions only restate what each page already says. */
 export const nav: NavGroup[] = [
+  {
+    label: "About",
+    href: "/about",
+    image: stock.dallas,
+    blurb: "A Frisco, Texas real estate investment firm serving investors across Dallas–Fort Worth.",
+    cta: { label: "Contact us", href: "/contact" },
+    items: [
+      { label: "About RealOne", href: "/about", description: "Our mission, values and founder", icon: "about", image: stock.dallas },
+      {
+        label: "Testimonials",
+        href: "/about/testimonials",
+        description: "What our investors say, in writing and on video",
+        icon: "testimonials",
+        image: stock.services,
+      },
+      {
+        label: "Community (RealOne Hub)",
+        href: "/community",
+        description: "Events and gatherings in Dallas–Fort Worth",
+        icon: "community",
+        image: "/media/hero/drone-corner.jpg",
+      },
+    ],
+  },
+  {
+    label: "Properties",
+    href: "/properties",
+    image: "/media/hero/drone-front.jpg",
+    blurb: "Retail, restaurant, office and mixed-use space for lease and sale.",
+    cta: { label: "All properties", href: "/properties" },
+    items: [
+      {
+        label: "For Lease",
+        href: "/properties/for-lease",
+        description: "Commercial and retail space to lease",
+        icon: "lease",
+        image: "/media/hero/front-10030.jpg",
+      },
+      {
+        label: "For Sale",
+        href: "/properties/for-sale",
+        description: "Commercial investment property to buy",
+        icon: "sale",
+        image: "/media/hero/gateway.jpg",
+      },
+      {
+        label: "RealOne Plaza in 3D",
+        href: "/properties/realone-plaza",
+        description: "Fly over and walk the Coit Road plaza",
+        icon: "tour",
+        image: "/media/hero/drone-front.jpg",
+      },
+    ],
+  },
+  {
+    label: "Services",
+    image: stock.services,
+    blurb: "Buyer and seller representation and investment advice for commercial property.",
+    cta: { label: "Contact us", href: "/contact" },
+    items: [
+      {
+        label: "Buyer Services",
+        href: "/services/buyer",
+        description: "Consultation, analysis and a custom strategy",
+        icon: "buyer",
+        image: stock.opportunities,
+      },
+      {
+        label: "Seller Services",
+        href: "/services/seller",
+        description: "Listing and marketing for your property",
+        icon: "seller",
+        image: stock.trust,
+      },
+      {
+        label: "Investment Advice",
+        href: "/services/investment-advice",
+        description: "Property investment and portfolio analysis",
+        icon: "advice",
+        image: stock.guidance,
+      },
+    ],
+  },
   {
     label: "Invest",
     href: "/invest",
@@ -149,89 +233,6 @@ export const nav: NavGroup[] = [
         icon: "faq",
         image: stock.insights,
         section: "Investor guide",
-      },
-    ],
-  },
-  {
-    label: "Properties",
-    href: "/properties",
-    image: "/media/hero/drone-front.jpg",
-    blurb: "Retail, restaurant, office and mixed-use space for lease and sale.",
-    cta: { label: "All properties", href: "/properties" },
-    items: [
-      {
-        label: "For Lease",
-        href: "/properties/for-lease",
-        description: "Commercial and retail space to lease",
-        icon: "lease",
-        image: "/media/hero/front-10030.jpg",
-      },
-      {
-        label: "For Sale",
-        href: "/properties/for-sale",
-        description: "Commercial investment property to buy",
-        icon: "sale",
-        image: "/media/hero/gateway.jpg",
-      },
-      {
-        label: "RealOne Plaza in 3D",
-        href: "/properties/realone-plaza",
-        description: "Fly over and walk the Coit Road plaza",
-        icon: "tour",
-        image: "/media/hero/drone-front.jpg",
-      },
-    ],
-  },
-  {
-    label: "Services",
-    image: stock.services,
-    blurb: "Buyer and seller representation and investment advice for commercial property.",
-    cta: { label: "Contact us", href: "/contact" },
-    items: [
-      {
-        label: "Buyer Services",
-        href: "/services/buyer",
-        description: "Consultation, analysis and a custom strategy",
-        icon: "buyer",
-        image: stock.opportunities,
-      },
-      {
-        label: "Seller Services",
-        href: "/services/seller",
-        description: "Listing and marketing for your property",
-        icon: "seller",
-        image: stock.trust,
-      },
-      {
-        label: "Investment Advice",
-        href: "/services/investment-advice",
-        description: "Property investment and portfolio analysis",
-        icon: "advice",
-        image: stock.guidance,
-      },
-    ],
-  },
-  {
-    label: "About",
-    href: "/about",
-    image: stock.dallas,
-    blurb: "A Frisco, Texas real estate investment firm serving investors across Dallas–Fort Worth.",
-    cta: { label: "Contact us", href: "/contact" },
-    items: [
-      { label: "About RealOne", href: "/about", description: "Our mission, values and founder", icon: "about", image: stock.dallas },
-      {
-        label: "Testimonials",
-        href: "/about/testimonials",
-        description: "What our investors say, in writing and on video",
-        icon: "testimonials",
-        image: stock.services,
-      },
-      {
-        label: "Community (RealOne Hub)",
-        href: "/community",
-        description: "Events and gatherings in Dallas–Fort Worth",
-        icon: "community",
-        image: "/media/hero/drone-corner.jpg",
       },
     ],
   },

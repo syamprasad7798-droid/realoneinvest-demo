@@ -45,6 +45,10 @@ export const stock = {
   dallas: unsplash("1625950019503-cae6a7825762"),
 };
 
+export const servicesLead =
+  "At RealOne Invest, we offer tailored services to help you grow your wealth through strategic real estate and investment opportunities";
+export const portfolioLead = "Showcasing a diverse portfolio of high-performing real estate projects that deliver consistent returns and long-term growth.";
+
 export const services = [
   {
     tag: "Invest",

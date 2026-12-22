@@ -618,3 +618,8 @@ button.rounded-full {
 .crosshair {
   display: none;
 }
+
+/* The chat bubble floats above everything; keep it off the open phone menu. */
+body:has([data-slot="sheet-content"][data-state="open"]) chat-widget {
+  display: none !important;
+}
