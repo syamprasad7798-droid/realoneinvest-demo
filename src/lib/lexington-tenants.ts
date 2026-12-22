@@ -3,7 +3,8 @@
 // The 3D positions in `tenantTags` follow that graphic building by building.
 // They are approximate: the plan is an illustration, not a survey.
 // Building placement confirmed by RealOne, Dec 2026.
-// TODO(content): Montessori School is listed on the plan but not marked on it.
+// Montessori School is listed on the plan but not marked on it; RealOne asked
+// to keep it in the directory only, not in the 3D tour.
 
 export const sitePlanImage = "/media/properties/lexington-site-plan.jpg";
 
