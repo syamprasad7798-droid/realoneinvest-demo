@@ -70,7 +70,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <StatBand className="bg-white pt-0 sm:pt-0" />
+      <StatBand className="bg-white pt-4 sm:pt-4" />
 
       {/* Values: one card per value */}
       <section className="bg-paper py-16 sm:py-20">
