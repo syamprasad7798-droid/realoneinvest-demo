@@ -149,7 +149,7 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ── Numbers: dark band ── */}
+      {/* ── Track record ── */}
       <StatBand />
 
       {/* ── Who we are, with the founder's quote ── */}
