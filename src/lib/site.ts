@@ -45,26 +45,111 @@ export const site = {
   },
 } as const;
 
-export type NavItem = { label: string; href: string; description?: string };
-/** `image` and `blurb` feed the mega-menu preview panel (presentation only). */
-export type NavGroup = { label: string; href?: string; items?: NavItem[]; image?: string; blurb?: string };
+/** Names of the menu icons drawn in components/site/nav.tsx. */
+export type NavIcon =
+  | "offerings"
+  | "fund"
+  | "eb5"
+  | "overview"
+  | "steps"
+  | "benefits"
+  | "ira"
+  | "faq"
+  | "lease"
+  | "sale"
+  | "tour"
+  | "buyer"
+  | "seller"
+  | "advice"
+  | "about"
+  | "testimonials"
+  | "community";
+/** `icon` and `image` are presentation only; `section` groups the links in larger menus. */
+export type NavItem = { label: string; href: string; description: string; icon: NavIcon; image: string; section?: string };
+/** `image`, `blurb` and `cta` feed the mega-menu's intro and preview (presentation only). */
+export type NavGroup = {
+  label: string;
+  href?: string;
+  items?: NavItem[];
+  image?: string;
+  blurb?: string;
+  cta?: { label: string; href: string };
+};
 
-/** Proposed IA (research/05-proposed-sitemap.md). Every old menu link is reachable here. */
+/** Proposed IA (research/05-proposed-sitemap.md). Every old menu link is reachable here.
+ *  Descriptions only restate what each page already says. */
 export const nav: NavGroup[] = [
   {
     label: "Invest",
     href: "/invest",
     image: "/media/2026/08/view-5-1024x576.jpg",
     blurb: "Syndicated offerings, the Fixed Income Fund and EB-5 across Dallas–Fort Worth.",
+    cta: { label: "Explore investing", href: "/invest" },
     items: [
-      { label: "Offerings", href: "/invest/offerings", description: "DFW land, retail and mixed-use projects" },
-      { label: "Fixed Income Fund", href: "/invest/fixed-income-fund", description: "Steady income from real estate lending" },
-      { label: "Fund Overview", href: "/invest/funds" },
-      { label: "EB-5", href: "/invest/eb5", description: "U.S. residency through investment" },
-      { label: "How It Works", href: "/invest/how-it-works" },
-      { label: "Investor Benefits", href: "/invest/investor-benefits" },
-      { label: "Self-Directed IRA", href: "/invest/self-directed-ira" },
-      { label: "FAQs", href: "/invest/faqs" },
+      {
+        label: "Offerings",
+        href: "/invest/offerings",
+        description: "DFW land, retail and mixed-use projects",
+        icon: "offerings",
+        image: "/media/2026/08/view-5-1024x576.jpg",
+        section: "Opportunities",
+      },
+      {
+        label: "Fixed Income Fund",
+        href: "/invest/fixed-income-fund",
+        description: "Steady income from real estate lending",
+        icon: "fund",
+        image: stock.fund,
+        section: "Opportunities",
+      },
+      {
+        label: "EB-5",
+        href: "/invest/eb5",
+        description: "U.S. residency through investment",
+        icon: "eb5",
+        image: stock.eb5,
+        section: "Opportunities",
+      },
+      {
+        label: "Fund Overview",
+        href: "/invest/funds",
+        description: "What real estate investment funds are",
+        icon: "overview",
+        image: stock.growth,
+        section: "Opportunities",
+      },
+      {
+        label: "How It Works",
+        href: "/invest/how-it-works",
+        description: "Six steps, from registering to monitoring",
+        icon: "steps",
+        image: stock.trust,
+        section: "Investor guide",
+      },
+      {
+        label: "Investor Benefits",
+        href: "/invest/investor-benefits",
+        description: "Listing and property discounts for investors",
+        icon: "benefits",
+        image: stock.opportunities,
+        section: "Investor guide",
+      },
+      {
+        label: "Self-Directed IRA",
+        href: "/invest/self-directed-ira",
+        description: "Our collaboration with Inspira Financial",
+        icon: "ira",
+        image: stock.guidance,
+        section: "Investor guide",
+      },
+      {
+        label: "FAQs",
+        href: "/invest/faqs",
+        description: "General, tax and EB-5 questions",
+        icon: "faq",
+        image: stock.insights,
+        section: "Investor guide",
+      },
     ],
   },
   {
@@ -72,20 +157,58 @@ export const nav: NavGroup[] = [
     href: "/properties",
     image: "/media/hero/drone-front.jpg",
     blurb: "Retail, restaurant, office and mixed-use space for lease and sale.",
+    cta: { label: "All properties", href: "/properties" },
     items: [
-      { label: "For Lease", href: "/properties/for-lease" },
-      { label: "For Sale", href: "/properties/for-sale" },
-      { label: "RealOne Plaza in 3D", href: "/properties/realone-plaza", description: "Fly over and walk the Coit Road plaza" },
+      {
+        label: "For Lease",
+        href: "/properties/for-lease",
+        description: "Commercial and retail space to lease",
+        icon: "lease",
+        image: "/media/hero/front-10030.jpg",
+      },
+      {
+        label: "For Sale",
+        href: "/properties/for-sale",
+        description: "Commercial investment property to buy",
+        icon: "sale",
+        image: "/media/hero/gateway.jpg",
+      },
+      {
+        label: "RealOne Plaza in 3D",
+        href: "/properties/realone-plaza",
+        description: "Fly over and walk the Coit Road plaza",
+        icon: "tour",
+        image: "/media/hero/drone-front.jpg",
+      },
     ],
   },
   {
     label: "Services",
     image: stock.services,
     blurb: "Buyer and seller representation and investment advice for commercial property.",
+    cta: { label: "Contact us", href: "/contact" },
     items: [
-      { label: "Buyer Services", href: "/services/buyer" },
-      { label: "Seller Services", href: "/services/seller" },
-      { label: "Investment Advice", href: "/services/investment-advice" },
+      {
+        label: "Buyer Services",
+        href: "/services/buyer",
+        description: "Consultation, analysis and a custom strategy",
+        icon: "buyer",
+        image: stock.opportunities,
+      },
+      {
+        label: "Seller Services",
+        href: "/services/seller",
+        description: "Listing and marketing for your property",
+        icon: "seller",
+        image: stock.trust,
+      },
+      {
+        label: "Investment Advice",
+        href: "/services/investment-advice",
+        description: "Property investment and portfolio analysis",
+        icon: "advice",
+        image: stock.guidance,
+      },
     ],
   },
   {
@@ -93,10 +216,23 @@ export const nav: NavGroup[] = [
     href: "/about",
     image: stock.dallas,
     blurb: "A Frisco, Texas real estate investment firm serving investors across Dallas–Fort Worth.",
+    cta: { label: "Contact us", href: "/contact" },
     items: [
-      { label: "About RealOne", href: "/about" },
-      { label: "Testimonials", href: "/about/testimonials" },
-      { label: "Community (RealOne Hub)", href: "/community" },
+      { label: "About RealOne", href: "/about", description: "Our mission, values and founder", icon: "about", image: stock.dallas },
+      {
+        label: "Testimonials",
+        href: "/about/testimonials",
+        description: "What our investors say, in writing and on video",
+        icon: "testimonials",
+        image: stock.services,
+      },
+      {
+        label: "Community (RealOne Hub)",
+        href: "/community",
+        description: "Events and gatherings in Dallas–Fort Worth",
+        icon: "community",
+        image: "/media/hero/drone-corner.jpg",
+      },
     ],
   },
   { label: "Insights", href: "/insights" },
