@@ -39,11 +39,11 @@ export function InsightsGrid({ posts }: { posts: PostSummary[] }) {
       <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((p) => (
           <li key={p.href}>
-            <Link href={p.href} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-md">
-              <div className="relative aspect-[16/9] bg-paper-2">
-                {p.image && <Image src={p.image} alt={p.imageAlt ?? ""} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />}
+            <Link href={p.href} className="portfolio-card group flex h-full flex-col overflow-hidden">
+              <div className="relative aspect-[16/9] overflow-hidden bg-paper-2">
+                {p.image && <Image src={p.image} alt={p.imageAlt ?? ""} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
               </div>
-              <div className="flex flex-1 flex-col p-5">
+              <div className="flex flex-1 flex-col py-5">
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-ink">
                   <time dateTime={p.date}>{p.dateLabel}</time>
                   {p.category && p.category !== "Uncategorized" && <> · {p.category}</>}

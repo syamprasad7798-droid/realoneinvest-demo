@@ -1,14 +1,14 @@
 import { cn } from "@/lib/utils";
 
 export function Container({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("mx-auto w-full max-w-7xl px-5 sm:px-8", className)} {...props} />;
+  return <div className={cn("mx-auto w-[87%] max-w-[1440px]", className)} {...props} />;
 }
 
 export function Section({ className, tone = "white", ...props }: React.ComponentProps<"section"> & { tone?: "white" | "paper" | "brand" }) {
   return <section className={cn("py-16 sm:py-20", tone === "paper" && "bg-paper", tone === "brand" && "bg-brand-900 text-white", className)} {...props} />;
 }
 
-/** Small-caps section label with a leading orange hairline (luxury eyebrow). */
+/** Small-caps section label with a leading teal hairline (luxury eyebrow). */
 export function Eyebrow({ className, children, ...props }: React.ComponentProps<"p">) {
   return (
     <p className={cn("lux-eyebrow flex items-center gap-3 text-muted-ink", className)} {...props}>

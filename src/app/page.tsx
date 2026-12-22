@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Newsreader } from "next/font/google";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { offerings, listings, stats, propertyImages, headlineValue, posts, faqs, testimonials, type Listing, type Offering } from "@/lib/content";
+import { offerings, listings, propertyImages, headlineValue, posts, faqs, testimonials, type Listing, type Offering } from "@/lib/content";
 import { site } from "@/lib/site";
 import { founder, whoWeAre } from "@/lib/home";
 import { localImage, youTubeId } from "@/lib/links";
@@ -11,11 +10,8 @@ import { postHref, formatDate } from "@/components/content/post-card";
 import { JsonLd } from "@/components/site/jsonld";
 import { FaqList, faqJsonLd } from "@/components/content/faq-list";
 import { PlazaFlight } from "@/components/showcase/plaza-flight";
-import { Hero, Count, Approach, Portfolio, Perspectives } from "@/components/home/interactive";
-import "./home.css";
-
-const editorial = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], weight: "400", variable: "--editorial" });
-const labels = ["Portfolio Under Management", "Total Projects", "Investor Partners", "Ongoing Projects", "Completed Projects"];
+import { Hero, Approach, Portfolio, Perspectives } from "@/components/home/interactive";
+import { StatBand } from "@/components/content/stat-band";
 
 function More({ href, children }: { href: string; children: string }) {
   return (
@@ -82,28 +78,10 @@ export default function Home() {
       : [];
   });
   return (
-    <div className={"roi " + editorial.variable}>
+    <div className="roi">
       <JsonLd data={faqJsonLd(questions)} />
       <Hero />
-      <section id="record" className="dark">
-        <div className="frame pad">
-          <p className="label">Our Track Record</p>
-          <h2>Real Estate. Real Impact.</h2>
-          <dl>
-            {stats().map((s, i) => (
-              <div key={s.label}>
-                <dt>{labels[i]}</dt>
-                <dd>
-                  {!i && "$"}
-                  <Count value={s.value} order={i} />
-                  <em>{s.suffix}</em>
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <small>Figures as published by RealOne Invest.</small>
-        </div>
-      </section>
+      <StatBand />
 
       <section className="frame pad split">
         <figure>

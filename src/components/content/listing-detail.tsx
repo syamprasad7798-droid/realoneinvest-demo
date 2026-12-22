@@ -31,7 +31,7 @@ export function ListingDetail({ l }: { l: Listing }) {
         title={l.name}
         badge={
           <>
-            <span className="lux-eyebrow rounded-full border border-line px-3 py-1.5 text-brand-900">{label}</span>
+            <span className="lux-eyebrow rounded-sm bg-white px-3 py-1.5 text-brand-900">{label}</span>
             {l.status !== label && <StatusBadge status={l.status} />}
           </>
         }

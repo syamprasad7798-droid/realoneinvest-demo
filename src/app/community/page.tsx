@@ -14,7 +14,7 @@ export default function CommunityPage() {
   const list = posts("community");
   return (
     <>
-      <PageHero eyebrow="About" title="Events" crumbs={[{ label: "About", href: "/about" }, { label: "Community" }]} />
+      <PageHero image="/media/home/horizon.webp" eyebrow="About" title="Events" crumbs={[{ label: "About", href: "/about" }, { label: "Community" }]} />
       <section className="py-16 sm:py-20">
         <Container>
           <h2 className="sr-only">Events</h2>

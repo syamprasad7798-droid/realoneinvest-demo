@@ -16,6 +16,7 @@ export default function ForSalePage() {
   return (
     <>
       <PageHero
+        image="/media/home/overhead.webp"
         eyebrow="Properties"
         title="For Sale"
         lead={seo.description ?? undefined}

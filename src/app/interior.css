@@ -1,0 +1,187 @@
+/* Reserve space for tour controls and page anchors on interior routes. */
+.roi-nav.interior-nav {
+  position: sticky;
+  background: white;
+  color: var(--evergreen);
+  border-color: var(--line-color);
+}
+.roi-nav.interior-nav .brand {
+  filter: none;
+}
+.roi-nav.interior-nav .frame {
+  height: 76px;
+}
+main :where(section[id], h2[id]) {
+  scroll-margin-top: 96px;
+}
+main > section.py-16 {
+  padding-block: clamp(62px, 7.5vw, 132px);
+}
+main :is(.display-1, .display-2, .display-3, h1, h2, h3):not(.roi *) {
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.display-1 {
+  font-size: clamp(2.75rem, 5.9vw, 6.4rem);
+  line-height: 1.04;
+}
+.display-2 {
+  font-size: clamp(2.3rem, 4vw, 4.6rem);
+  line-height: 1.09;
+}
+.display-3 {
+  font-size: clamp(1.85rem, 2.6vw, 3rem);
+  line-height: 1.15;
+}
+.split-word {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.page-cover,
+.connect-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #062d2a;
+  color: white;
+  padding-block: clamp(38px, 4vw, 72px) clamp(50px, 5vw, 92px);
+}
+.page-cover.with-image {
+  min-height: clamp(425px, 52svh, 670px);
+  display: grid;
+  align-items: end;
+}
+.page-cover.with-image::before,
+.connect-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(3, 28, 26, 0.89), rgba(3, 28, 26, 0.59) 48%, rgba(3, 28, 26, 0.18)), linear-gradient(0deg, rgba(3, 28, 26, 0.48), transparent);
+}
+.section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font:
+    600 11px/1.55 var(--font-inter),
+    sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.section-kicker::before {
+  content: "";
+  width: 42px;
+  height: 1px;
+  background: currentColor;
+}
+.page-cover .section-kicker,
+.connect-band .section-kicker {
+  color: #acebd9;
+}
+.intro-details > :first-child {
+  margin-top: 0;
+}
+.connect-band {
+  padding-block: clamp(72px, 7vw, 126px);
+}
+.connect-band::before {
+  background: linear-gradient(0deg, #062d2af7, #062d2a88), linear-gradient(90deg, #062d2abb, transparent);
+}
+main :is(a, button).bg-orange {
+  background: var(--brand-700);
+  color: white;
+  border-color: #ffffff55;
+  box-shadow: inset 0 0 0 1px #ffffff55;
+  transition:
+    background 0.3s,
+    transform 0.3s;
+}
+main :is(a, button).bg-orange:hover {
+  background: var(--brand-900);
+  transform: translateY(-2px);
+  filter: none;
+}
+.portfolio-card {
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.3s;
+}
+.portfolio-card:hover {
+  border-color: var(--brand-700);
+}
+.portfolio-card h3 {
+  font-size: clamp(1.65rem, 2.1vw, 2.35rem);
+  line-height: 1.14;
+}
+.portfolio-card dd {
+  overflow-wrap: anywhere;
+}
+.portfolio-card dd.font-serif {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.prop-chip,
+.prop-chip:has(input:checked) {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 0.85rem 0.4rem;
+}
+.prop-chip:has(input:checked),
+.prop-chip:hover {
+  border-color: var(--brand-700);
+  color: var(--brand-700);
+}
+.prop-chip:has(input:checked) .prop-chip-n {
+  background: var(--brand-700);
+  color: white;
+}
+.prop-chip:has(input:focus-visible) {
+  outline-color: var(--brand-700);
+}
+@media (max-width: 700px) {
+  .page-cover.with-image {
+    min-height: 370px;
+  }
+  .page-cover.with-image::before {
+    background: linear-gradient(15deg, #031e1cf5, #031e1c66);
+  }
+  .prop-chip {
+    gap: 4px;
+    font-size: 13px;
+    padding-inline: 0;
+  }
+  .prop-chip-n {
+    padding-inline: 5px;
+  }
+  .roi-nav.interior-nav .frame {
+    height: 70px;
+  }
+}
+
+/* Imported editorial tables may have many columns. Keep the article within the reading measure. */
+article .prose {
+  overflow-wrap: anywhere;
+}
+article .prose table {
+  display: block;
+  overflow-x: auto;
+}
+article .prose :is(td, th) {
+  min-width: 8rem;
+}
+main .card-surface {
+  border-radius: 3px;
+  box-shadow: none;
+}
+main :is(.rounded-xl, .rounded-2xl, .rounded-3xl):not(.roi *) {
+  border-radius: 4px;
+}
+main > .page-intro:has(.intro-details) + .grid {
+  padding-top: clamp(20px, 3vw, 48px);
+}

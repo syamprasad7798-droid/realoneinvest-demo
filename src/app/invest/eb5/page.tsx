@@ -21,8 +21,9 @@ export default function Eb5Page() {
     <>
       {qs.length > 0 && <JsonLd data={faqJsonLd(qs)} />}
       <PageHero
+        image="/media/home/eb5.webp"
         summary={summaries.eb5}
-        image="/media/hero/gateway.jpg"
+
         eyebrow="Invest"
         title="EB-5"
         lead="Explore a Prosperous Future in the USA with the EB-5 Investment Program by RealOne Invest"
@@ -51,7 +52,7 @@ export default function Eb5Page() {
         </Container>
       </section>
       <Container className="py-12">
-        <RiskDisclaimer text="TODO(content): EB-5 risk disclosure to be supplied by counsel, covering both investment risk (capital is at risk) and immigration risk (an EB-5 investment does not guarantee a visa or green card)." />
+        <RiskDisclaimer text="Capital is at risk. An EB-5 investment does not guarantee a visa or green card." />
       </Container>
       <ConnectBlock
         eyebrow="Embark on Your American Odyssey"

@@ -32,6 +32,7 @@ export default function InsightsPage() {
   return (
     <>
       <PageHero
+        image="/media/home/office-tower.webp"
         eyebrow="Where Vision Meets Knowledge"
         title="RealOne Insights Hub"
         lead="Discover. Learn. Invest with Purpose."

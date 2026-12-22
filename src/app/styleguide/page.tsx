@@ -18,13 +18,13 @@ const colours = [
   ["brand-700", "#1f6f63"],
   ["brand-500", "#3a9886"],
   ["brand-100", "#e0fff9"],
-  ["orange", "#fb8500"],
-  ["orange-soft", "#ffb15e"],
-  ["orange-ink", "#c2410c"],
-  ["ink", "#14201e"],
+  ["mint", "#87e1c3"],
+  ["highlight", "#acebd9"],
+  ["evergreen", "#062d2a"],
+  ["ink", "#062d2a"],
   ["muted-ink", "#5b6b68"],
-  ["paper", "#f6f1e8"],
-  ["paper-2", "#efe8db"],
+  ["paper", "#f5f8f6"],
+  ["paper-2", "#e7ebe9"],
 ];
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
@@ -43,9 +43,7 @@ export default function StyleguidePage() {
       <Container className="py-14">
         <Eyebrow>Design system</Eyebrow>
         <h1 className="mt-2 text-5xl font-semibold">Style guide</h1>
-        <p className="mt-3 max-w-2xl text-lg text-muted-ink">
-          Direction A “Prairie Ledger”: Fraunces headings, Inter body, deepened teal with an orange accent. Every component below is the one the site uses.
-        </p>
+        <p className="mt-3 max-w-2xl text-lg text-muted-ink">Newsreader headings, Inter body text, evergreen backgrounds and mint accents.</p>
 
         <Block title="Colour">
           <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
@@ -61,9 +59,9 @@ export default function StyleguidePage() {
 
         <Block title="Type">
           <div className="space-y-4">
-            <p className="font-serif text-6xl font-semibold">Heading 1 · Montserrat</p>
-            <p className="font-serif text-4xl font-semibold">Heading 2 · Montserrat</p>
-            <p className="font-serif text-2xl font-semibold">Heading 3 · Fraunces</p>
+            <p className="font-serif text-6xl font-semibold">Heading 1 · Newsreader</p>
+            <p className="font-serif text-4xl font-semibold">Heading 2 · Newsreader</p>
+            <p className="font-serif text-2xl font-semibold">Heading 3 · Newsreader</p>
             <p className="max-w-2xl text-lg">Body large · Inter. Commercial real estate investing, EB-5 and a Fixed Income Fund in Dallas–Fort Worth.</p>
             <p className="max-w-2xl">
               Body · Inter. Figures use tabular numerals: <span className="tabular">$3.5M · 25% AAR · 36 Months</span>
@@ -87,7 +85,7 @@ export default function StyleguidePage() {
               Text link
             </a>
           </div>
-          <p className="mt-3 text-sm text-muted-ink">Tab through these to see the orange focus ring.</p>
+          <p className="mt-3 text-sm text-muted-ink">Tab through these to see the teal focus ring.</p>
         </Block>
 
         <Block title="Status badges">
@@ -110,14 +108,16 @@ export default function StyleguidePage() {
           <FaqList items={faqs().slice(0, 3)} className="max-w-3xl" />
         </Block>
 
-        <Block title="Disclaimers (NEEDS LEGAL REVIEW)">
+        <Block title="Disclaimers">
           <div className="max-w-3xl space-y-4">
             <MicroDisclaimer />
             <RiskDisclaimer text="Example risk block. The final text comes from counsel." />
           </div>
         </Block>
       </Container>
-      <StatBand />
+      <div className="roi">
+        <StatBand />
+      </div>
       <ConnectBlock />
     </>
   );

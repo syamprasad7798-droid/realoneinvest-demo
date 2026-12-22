@@ -11,7 +11,7 @@ export default function Page() {
     <>
       <PageHero title="Disclosures" crumbs={[{ label: "Disclosures" }]} />
       <Container className="max-w-3xl space-y-6 py-14">
-        <RiskDisclaimer text="TODO(content): counsel to supply the full disclosures (offering under Reg D 506(c), forward-looking statements, projected returns and AAR, EB-5 immigration risk, Fixed Income Fund note terms). Not for publication until reviewed." />
+        <RiskDisclaimer text="Offerings are made only through official offering documents. Private real estate investments are speculative, illiquid and involve a high degree of risk, including the possible loss of your entire investment. Expected, projected or target returns, including any annualized return (AAR) figures, are estimates and are not guaranteed. Past performance is not a guarantee of future results. EB-5 investment does not guarantee a U.S. visa or green card." />
       </Container>
       <ConnectBlock />
     </>

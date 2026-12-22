@@ -1,14 +1,15 @@
 import { Navigation } from "@/components/home/navigation";
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Inter } from "next/font/google";
-import { SiteHeader } from "@/components/site/header";
+import { Newsreader, Inter } from "next/font/google";
 import { OrgJsonLd } from "@/components/site/org-jsonld";
 import { SiteFooter } from "@/components/site/footer";
 import { DeferredWidgets } from "@/components/site/deferred-widgets";
 import "./globals.css";
+import "./home.css";
+import "./interior.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], display: "swap", weight: ["500", "600", "700"] });
+const editorial = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], weight: "400", variable: "--editorial" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://realoneinvest.com"),
@@ -22,15 +23,13 @@ export const viewport: Viewport = { themeColor: "#06201d" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${montserrat.variable} h-full antialiased`}>
+    <html lang="en" className={`${inter.variable} ${editorial.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-white text-ink">
         <a href="#main" className="sr-only z-50 rounded bg-white p-3 focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
           Skip to content
         </a>
         <OrgJsonLd />
-        <Navigation>
-          <SiteHeader />
-        </Navigation>
+        <Navigation />
         <main id="main" className="flex-1">
           {children}
         </main>

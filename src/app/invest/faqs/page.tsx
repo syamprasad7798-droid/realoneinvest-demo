@@ -19,7 +19,12 @@ export default function FaqsPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(all)).replace(/</g, "\\u003c") }} />
-      <PageHero eyebrow="Invest" title="Frequently Asked Questions" crumbs={[{ label: "Invest", href: "/invest" }, { label: "FAQs" }]}>
+      <PageHero
+        image="/media/home/documents.webp"
+        eyebrow="Invest"
+        title="Frequently Asked Questions"
+        crumbs={[{ label: "Invest", href: "/invest" }, { label: "FAQs" }]}
+      >
         <nav aria-label="FAQ topics" className="mt-6 flex flex-wrap gap-2">
           {groups.map((g) => (
             <a

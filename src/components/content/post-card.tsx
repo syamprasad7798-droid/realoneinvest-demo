@@ -14,7 +14,7 @@ export function formatDate(d: string) {
 export function PostCard({ p }: { p: Post }) {
   const img = localImage(p.image);
   return (
-    <Link href={postHref(p)} className="card-surface group flex h-full flex-col overflow-hidden">
+    <Link href={postHref(p)} className="portfolio-card group flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[1.91/1] overflow-hidden bg-paper-2">
         {img && (
           <Image
@@ -26,7 +26,7 @@ export function PostCard({ p }: { p: Post }) {
           />
         )}
       </div>
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex flex-1 flex-col py-6">
         <p className="lux-eyebrow !text-[11px] text-muted-ink">
           {p.categories[0] && <span className="text-orange-ink">{p.categories[0]} · </span>}
           <time dateTime={p.date}>{formatDate(p.date)}</time>

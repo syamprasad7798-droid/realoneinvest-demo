@@ -19,6 +19,15 @@ export function pageBlocks(key: string, opts: { skipHeadings?: string[]; keepTit
   return i === -1 ? all : [...all.slice(0, i), ...all.slice(i + 1)];
 }
 
+const covers: Record<string, string> = {
+  "buyer-services": "leasing",
+  "seller-services": "office-tower",
+  "investment-advice": "advice",
+  "investors-benefits": "team",
+  "fund-overview": "horizon",
+  collaboration: "documents",
+};
+
 export function CmsPage({
   pageKey,
   title,
@@ -42,7 +51,7 @@ export function CmsPage({
   const lead = cleanDescription(page(pageKey).seo.description, pageKey);
   return (
     <>
-      <PageHero eyebrow={eyebrow} title={title} lead={lead} crumbs={crumbs} />
+      <PageHero image={covers[pageKey] && `/media/home/${covers[pageKey]}.webp`} eyebrow={eyebrow} title={title} lead={lead} crumbs={crumbs} />
       {before}
       <RichPage blocks={b} />
       {after}

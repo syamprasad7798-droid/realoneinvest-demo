@@ -15,11 +15,8 @@ const menus = [
   group("Insights"),
   group("Contact"),
 ];
-export function Navigation({ children }: { children: React.ReactNode }) {
-  const segment = useSelectedLayoutSegment();
-  return segment === null ? <HomeHeader /> : children;
-}
-function HomeHeader() {
+export function Navigation() {
+  const inner = useSelectedLayoutSegment() !== null;
   const [open, setOpen] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const header = useRef<HTMLElement>(null);
@@ -51,7 +48,13 @@ function HomeHeader() {
   return (
     <header
       ref={header}
-      className="roi-nav"
+      className={inner ? "roi-nav interior-nav" : "roi-nav"}
+      onClick={(event) => {
+        if ((event.target as Element).closest("a")) {
+          clearTimeout(timer.current);
+          setOpen("");
+        }
+      }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setOpen("");
       }}

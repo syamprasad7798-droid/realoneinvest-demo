@@ -31,6 +31,7 @@ export default function HowItWorksPage() {
   return (
     <>
       <PageHero
+        image="/media/home/analysis.webp"
         summary={summaries.howItWorks}
         eyebrow="Invest"
         title="Powering Your Property Investments With A Streamlined Ecosystem"

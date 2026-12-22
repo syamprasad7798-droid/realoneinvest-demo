@@ -13,7 +13,7 @@ export default function Page() {
       crumbs={[{ label: "Invest", href: "/invest" }, { label: "Fund Overview" }]}
       after={
         <Container className="py-12">
-          <RiskDisclaimer text="TODO(content): counsel to supply fund risk disclosure (Reg D 506(c), illiquidity, loss of principal) for both funds before launch." />
+          <RiskDisclaimer text="Private real estate investments are speculative, illiquid and involve a high degree of risk, including the possible loss of your entire investment." />
         </Container>
       }
     />

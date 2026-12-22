@@ -54,22 +54,22 @@ export function PostPage({ section, slug }: { section: Post["section"]; slug: st
     <>
       <JsonLd data={ld} />
       <article>
-        <header className="relative isolate overflow-hidden bg-white pt-12 pb-10 text-ink sm:pt-16 sm:pb-12">
+        <header className="story-heading relative isolate overflow-hidden bg-brand-990 pt-12 pb-10 text-white sm:pt-20 sm:pb-20">
           <Crosshairs />
           <Container className="fx-load max-w-4xl">
             <JsonLd data={breadcrumbJsonLd([{ label: SECTION_LABEL[section], href: `/${section}` }, { label: p.title }])} />
             <nav aria-label="Breadcrumb">
-              <ol className="lux-eyebrow flex flex-wrap items-center gap-3 text-muted-ink">
+              <ol className="lux-eyebrow flex flex-wrap items-center gap-3 text-white/80">
                 <li>
-                  <Link href="/" className="hover:text-brand-900">Home</Link>
+                  <Link href="/" className="hover:underline">Home</Link>
                 </li>
                 <li className="flex items-center gap-3">
-                  <span aria-hidden className="h-px w-6 bg-ink/20" />
-                  <Link href={`/${section}`} className="hover:text-brand-900">{SECTION_LABEL[section]}</Link>
+                  <span aria-hidden className="h-px w-6 bg-white/50" />
+                  <Link href={`/${section}`} className="hover:underline">{SECTION_LABEL[section]}</Link>
                 </li>
               </ol>
             </nav>
-            <p className="lux-eyebrow mt-10 flex flex-wrap items-center gap-3 text-orange-ink" data-reveal="">
+            <p className="lux-eyebrow mt-10 flex flex-wrap items-center gap-3 text-orange-soft" data-reveal="">
               <time dateTime={p.date}>{formatDate(p.date)}</time>
               {p.categories[0] && p.categories[0] !== "Uncategorized" && (
                 <>
@@ -78,12 +78,12 @@ export function PostPage({ section, slug }: { section: Post["section"]; slug: st
                 </>
               )}
             </p>
-            <SplitHeading as="h1" text={p.title} className="display-2 mt-5 text-ink" />
+            <SplitHeading as="h1" text={p.title} className="display-2 mt-5 text-white" />
           </Container>
         </header>
         {img && (
-          <Container className="max-w-5xl">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-line bg-paper-2 shadow-[0_30px_60px_-40px_rgb(20_32_30/0.45)]">
+          <Container className="mt-10 max-w-5xl">
+            <div className="relative aspect-[16/9] overflow-hidden bg-paper-2">
               <Image src={img} alt={p.imageAlt ?? ""} fill priority sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
             </div>
           </Container>

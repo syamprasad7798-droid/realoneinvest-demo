@@ -15,11 +15,13 @@ export function cleanWpHtml(html: string) {
       a: ["href", "title"],
       img: ["src", "alt", "width", "height"],
       iframe: ["src", "title", "allow", "allowfullscreen"],
+      table: ["tabindex"],
       th: ["colspan", "rowspan"],
       td: ["colspan", "rowspan"],
     },
     allowedIframeHostnames: ["www.youtube.com", "www.youtube-nocookie.com"],
     transformTags: {
+      table: () => ({ tagName: "table", attribs: { tabindex: "0" } }),
       h1: "h2",
       // WordPress posts skip levels (h2 → h4); keep the outline sequential.
       h4: "h3",

@@ -100,7 +100,7 @@ export function SiteFooter() {
             (AAR) figures, are estimates and are not guaranteed. Past performance is not a guarantee of future results. EB-5 investment does not guarantee a
             U.S. visa or green card. Read the{" "}
             <Link href="/disclosures" className="underline hover:text-white">
-              full disclosures
+              risk disclosures
             </Link>
             .
           </p>

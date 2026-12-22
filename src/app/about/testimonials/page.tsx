@@ -20,7 +20,7 @@ export default function TestimonialsPage() {
   });
   return (
     <>
-      <PageHero eyebrow="About" title="Client Reviews" crumbs={[{ label: "About", href: "/about" }, { label: "Testimonials" }]} />
+      <PageHero image="/media/home/team.webp" eyebrow="About" title="Client Reviews" crumbs={[{ label: "About", href: "/about" }, { label: "Testimonials" }]} />
       {videos.length > 0 && (
         <section className="py-16 sm:py-20">
           <Container>

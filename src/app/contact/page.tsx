@@ -20,17 +20,23 @@ export default function ContactPage() {
   ];
   return (
     <>
-      <PageHero eyebrow="Get in touch" title="Contact Us" lead={intro && "text" in intro ? intro.text : undefined} crumbs={[{ label: "Contact" }]} />
+      <PageHero
+        image="/media/home/office-tower.webp"
+        eyebrow="Get in touch"
+        title="Contact Us"
+        lead={intro && "text" in intro ? intro.text : undefined}
+        crumbs={[{ label: "Contact" }]}
+      />
       <section className="py-16 sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <h2 className="display-3">Talk to our team</h2>
-            <ul className="mt-8 space-y-4">
+            <ul className="mt-8 divide-y divide-line">
               {ways.map(({ label, value, href, Icon }) => (
                 <li key={label}>
                   <a
                     href={href}
-                    className="flex items-start gap-4 rounded-2xl bg-white p-5 ring-1 ring-border transition hover:ring-brand-500"
+                    className="flex items-start gap-4 py-5 transition hover:text-brand-700"
                     {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
                   >
                     <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-900">
@@ -38,7 +44,7 @@ export default function ContactPage() {
                     </span>
                     <span>
                       <span className="block text-sm text-muted-ink">{label}</span>
-                      <span className="mt-0.5 block font-semibold text-ink">{value}</span>
+                      <span className="mt-0.5 block font-medium wrap-anywhere">{value}</span>
                     </span>
                   </a>
                 </li>
@@ -57,7 +63,7 @@ export default function ContactPage() {
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl bg-white p-2 ring-1 ring-border sm:p-4">
+          <div className="bg-paper p-2 sm:p-6">
             <LeadForm src={site.forms.contact} title="Contact form" height={760} />
           </div>
         </Container>

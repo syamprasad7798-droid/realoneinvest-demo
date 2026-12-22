@@ -16,6 +16,7 @@ export default function ForLeasePage() {
   return (
     <>
       <PageHero
+        image="/media/home/leasing.webp"
         eyebrow="Properties"
         title="For Lease"
         lead={seo.description ?? undefined}

@@ -19,9 +19,10 @@ export default function OfferingsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Invest"
-        title="For Investment"
-        lead={seo.description ?? undefined}
+        image="/media/home/development.webp"
+        eyebrow="Real estate offerings"
+        title="Investment Opportunities"
+        lead="Explore available projects and review the details of past RealOne investments."
         crumbs={[{ label: "Invest", href: "/invest" }, { label: "Offerings" }]}
       />
       {open.length > 0 && (

@@ -3,6 +3,19 @@ import redirectMap from "@/lib/redirect-map.json";
 const OLD_HOSTS = ["https://realoneinvest.com", "http://realoneinvest.com", "https://www.realoneinvest.com", "http://www.realoneinvest.com"];
 const redirects = redirectMap.redirects as Record<string, string>;
 
+// Legacy links embedded in article copy that weren't in the WordPress URL inventory.
+const articleLinks: Record<string, string> = {
+  "/property-seller-services": "/services/seller",
+  "/property-buyer-services": "/services/buyer",
+  "/property-investment-advice": "/services/investment-advice",
+  "/property-management-services": "/insights/24-7-access-how-tech-revolutionized-property-management",
+  "/properties-for-sale-dallas-tx": "/properties/for-sale",
+  "/properties-for-investment-dallas-tx": "/invest/offerings",
+  "/success-stories": "/about/testimonials",
+  "/blog/maximize-returns-proven-strategies-for-property-investment": "/insights/maximize-returns-proven-strategies-for-property-investment",
+  "/blog/leasing-vs-buying-commercial-property-little-elm": "/insights/leasing-vs-buying-commercial-property-little-elm",
+};
+
 function norm(path: string) {
   let p = path;
   try {
@@ -31,7 +44,8 @@ export function mapHref(href: string): string {
   if (!p) return hash ? `#${hash}` : "/";
   const [pathname, query] = p.split("?");
   if (pathname.startsWith("/wp-content/uploads/")) return pathname.replace("/wp-content/uploads/", "/media/");
-  const target = redirects[norm(pathname)];
+  const key = norm(pathname);
+  const target = redirects[key] ?? articleLinks[key];
   if (target) return target;
   return (pathname.replace(/\/+$/, "") || "/") + (query ? `?${query}` : "") + (hash ? `#${hash}` : "");
 }

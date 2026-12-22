@@ -47,7 +47,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <PageHero eyebrow="About" title="About RealOne Invest" crumbs={[{ label: "About" }]} image="/media/hero/drone-corner.jpg" summary={homeSummary} />
+      <PageHero image="/media/home/dallas.webp" eyebrow="Our company" title="About RealOne Invest" crumbs={[{ label: "About" }]} summary={homeSummary} />
 
       {/* Mission: statement beside a photograph */}
       <section className="bg-white py-16 sm:py-20">
@@ -70,7 +70,9 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <StatBand className="bg-white pt-4 sm:pt-4" />
+      <div className="roi">
+        <StatBand />
+      </div>
 
       {/* Values: one card per value */}
       <section className="bg-paper py-16 sm:py-20">
@@ -79,11 +81,9 @@ export default function AboutPage() {
           <ol className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {values.map((v, i) => (
               <Reveal as="li" key={v.name} i={i % 3} className="h-full">
-                <div className="card-surface flex h-full flex-col p-7">
-                  <span className="flex size-10 items-center justify-center rounded-full bg-brand-100 font-serif text-sm font-bold text-brand-900">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-5 font-serif text-xl text-ink">{v.name}</h3>
+                <div className="flex h-full flex-col border-t border-line py-7">
+                  <span className="font-serif text-3xl text-brand-700">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-5 font-serif text-3xl text-ink">{v.name}</h3>
                   <ul className="mt-4 space-y-2.5 text-[14.5px] leading-relaxed text-muted-ink">
                     {v.points.map((pt) => (
                       <li key={pt} className="flex gap-3">
@@ -146,7 +146,7 @@ export default function AboutPage() {
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {why.map((w, i) => (
               <Reveal key={w.title} i={i % 3} className="h-full">
-                <div className="card-surface card-hover flex h-full gap-5 p-6">
+                <div className="flex h-full gap-5 border-t border-line py-6">
                   {localImage(w.icon) && (
                     <div className="relative size-14 shrink-0 rounded-md bg-brand-100">
                       <Image src={localImage(w.icon)!} alt="" fill sizes="56px" className="object-contain p-3" />

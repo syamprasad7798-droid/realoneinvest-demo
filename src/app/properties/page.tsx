@@ -16,10 +16,10 @@ export default function Page() {
   return (
     <>
       <PageHero
-        eyebrow="Properties"
+        image="/media/home/custer.webp"
+        eyebrow="Commercial real estate"
         title="Properties for Lease and Sale"
         lead="Commercial properties for lease and for sale from RealOne Invest in Dallas–Fort Worth."
-        image="/media/hero/drone-front.jpg"
         crumbs={[{ label: "Properties" }]}
       />
       <section className="relative py-16 sm:py-20">

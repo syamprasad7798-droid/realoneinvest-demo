@@ -14,11 +14,11 @@ export function listingHref(l: Listing) {
 }
 
 const cardCls =
-  "card-surface group relative flex h-full flex-col overflow-hidden";
+  "portfolio-card group relative flex h-full flex-col overflow-hidden";
 
 function CoverImage({ src, alt }: { src: string | null; alt: string }) {
   return (
-    <div className="relative aspect-[4/3] overflow-hidden bg-paper-2">
+    <div className="relative aspect-[16/10] overflow-hidden bg-paper-2">
       {src ? (
         <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover transition duration-[1200ms] ease-[var(--ease-lux)] group-hover:scale-[1.06]" />
       ) : (
@@ -44,7 +44,7 @@ export function OfferingCard({ o }: { o: Offering }) {
         <CoverImage src={img} alt={o.name} />
         <StatusBadge status={o.status} className="absolute top-4 left-4" />
       </CursorLabel>
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex flex-1 flex-col py-6">
         <h3 className="font-serif text-xl leading-tight text-ink">{o.name}</h3>
         <p className="mt-1.5 flex items-start gap-1.5 text-sm text-muted-ink">
           <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden />
@@ -86,12 +86,12 @@ export function ListingCard({ l }: { l: Listing }) {
     <Link href={listingHref(l)} className={cardCls}>
       <CursorLabel label="View">
         <CoverImage src={img} alt={l.name} />
-        <span className="lux-eyebrow absolute right-4 bottom-4 rounded-full bg-brand-990/75 px-3 py-1.5 !text-[10px] text-white backdrop-blur-md">
+        {l.status?.toLowerCase() !== "for " + l.kind && (<span className="lux-eyebrow absolute right-4 bottom-4 rounded-full bg-brand-990/75 px-3 py-1.5 !text-[10px] text-white backdrop-blur-md">
           {l.kind === "lease" ? "For Lease" : "For Sale"}
-        </span>
+        </span>)}
         <StatusBadge status={l.status} className="absolute top-4 left-4" />
       </CursorLabel>
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex flex-1 flex-col py-6">
         <h3 className="font-serif text-xl leading-tight text-ink">{l.name}</h3>
         <p className="mt-1.5 flex items-start gap-1.5 text-sm text-muted-ink">
           <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden />

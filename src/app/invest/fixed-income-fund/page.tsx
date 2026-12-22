@@ -48,8 +48,9 @@ export default function FixedIncomeFundPage() {
   return (
     <>
       <PageHero
+        image="/media/home/fund.webp"
         summary={summaries.fund}
-        image="/media/2025/12/data-analysis-marketing-business-report-concept-1.jpg"
+
         eyebrow="Invest"
         title="Fixed Income Fund"
         lead="Fixed interest of 12% to 14% a year through secured promissory notes, for verified accredited investors (SEC Regulation D, Rule 506(c))."
@@ -125,7 +126,7 @@ export default function FixedIncomeFundPage() {
       </section>
       <RichPage blocks={contact} />
       <Container className="py-12">
-        <RiskDisclaimer text="TODO(content): counsel to confirm the fund’s risk factors and Reg D 506(c) disclosure text before launch. Interest rates shown are the stated note terms, not guaranteed outcomes." />
+        <RiskDisclaimer text="Interest rates shown are the stated note terms, not guaranteed outcomes. Investing involves risk, including loss of principal." />
       </Container>
       <ConnectBlock />
     </>

@@ -12,14 +12,14 @@ export function Hub({ group, title, lead, children }: { group: string; title: st
   const g = nav.find((n) => n.label === group);
   return (
     <>
-      <PageHero eyebrow={group} title={title} lead={lead ?? g?.blurb} crumbs={[{ label: group }]} />
+      <PageHero image="/media/home/horizon.webp" eyebrow="Investment solutions" title={title} lead={lead ?? g?.blurb} crumbs={[{ label: group }]} />
       <section className="relative py-16 sm:py-20">
         <Crosshairs />
         <Container className={g?.image ? "grid gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-20" : ""}>
-          <ul className="grid content-start gap-4 sm:grid-cols-2">
+          <ul className="grid content-start gap-x-9 gap-y-4 sm:grid-cols-2">
             {g?.items?.map((it, i) => (
               <Reveal as="li" key={it.href} i={i} className="h-full">
-                <Link href={it.href} className="card-surface group flex h-full flex-col gap-5 p-7">
+                <Link href={it.href} className="group flex h-full flex-col gap-5 border-t border-line py-6 hover:border-brand-700">
                   <span className="flex items-center justify-between">
                     <span className="section-index text-orange-ink">{String(i + 1).padStart(2, "0")}</span>
                     <span className="flex size-10 items-center justify-center rounded-full border border-line transition group-hover:border-brand-900 group-hover:bg-brand-900 group-hover:text-white">
@@ -27,7 +27,7 @@ export function Hub({ group, title, lead, children }: { group: string; title: st
                     </span>
                   </span>
                   <span>
-                    <span className="block font-serif text-2xl text-ink">{it.label}</span>
+                    <span className="block font-serif text-3xl text-ink">{it.label}</span>
                     {it.description && <span className="mt-1.5 block text-[15px] text-muted-ink">{it.description}</span>}
                   </span>
                 </Link>

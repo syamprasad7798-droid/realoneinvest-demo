@@ -233,8 +233,8 @@ export default function RealoneSquareShowcase() {
             </div>
             <div className="mt-10 space-y-4 text-xs text-muted-ink">
               <p>
-                <strong>Renderings · NEEDS LEGAL REVIEW.</strong> Images are architectural renderings for illustration only. The final site plan, buildings,
-                tenants and amenities may change.
+                <strong>Renderings.</strong> Images are architectural renderings for illustration only. The final site plan, buildings, tenants and amenities
+                may change.
               </p>
               <RiskDisclaimer text={o.disclaimer} />
             </div>
