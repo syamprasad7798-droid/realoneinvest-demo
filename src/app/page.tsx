@@ -28,8 +28,8 @@ function More({ href, children }: { href: string; children: string }) {
 
 // The leasing record includes the street rendering for the same Custer/Main site.
 const projectCovers: Record<string, string> = {
-  "lexington-phase-1": "/media/hero/plaza/corner-tower.jpg",
-  "lexington-park_medical-office": "/media/hero/plaza/north-front.jpg",
+  "lexington-phase-1": "/media/home/towers.webp",
+  "lexington-park_medical-office": "/media/home/north-aerial.webp",
   "custer-main-park": propertyImages(listings("lease").find((l) => l.slug === "custer-main-business-park")!)[0],
 };
 function selection(items: (Listing | Offering)[], slugs: string[]) {
@@ -49,6 +49,7 @@ function selection(items: (Listing | Offering)[], slugs: string[]) {
         <div className="crop">
           <Image src={src} alt="" fill sizes="(min-width:1050px) 29vw,(min-width:700px) 43vw,88vw" />
           {item.status && <span>{item.status}</span>}
+          {slug.startsWith("lexington") && <small className="render-label">3D illustration</small>}
         </div>
         <h3>{item.name}</h3>
         <p>{fact("Location")}</p>
@@ -129,10 +130,10 @@ export default function Home() {
           <h2>Explore Our Investment Solutions</h2>
           <Stories
             rows={[
-              ["Real Estate Investments", "Review individual North Texas projects, funding status and offering details.", "drone-side", "/invest/offerings"],
+              ["Real Estate Investments", "Review individual North Texas projects, funding status and offering details.", "coit", "/invest/offerings"],
               ["Fixed Income Fund", "Explore how the fund invests through real estate lending.", "towers", "/invest/fixed-income-fund"],
-              ["EB-5 Investment Opportunities", "Learn about qualifying investments and the EB-5 process.", "north-front", "/invest/eb5"],
-              ["Commercial Sales & Leasing", "Find retail, restaurant and office space to buy or lease.", "front-10030", "/properties"],
+              ["EB-5 Investment Opportunities", "Learn about qualifying investments and the EB-5 process.", "court", "/invest/eb5"],
+              ["Commercial Sales & Leasing", "Find retail, restaurant and office space to buy or lease.", "retail", "/properties"],
             ]}
           />
         </div>
@@ -162,11 +163,11 @@ export default function Home() {
           <Stories
             why
             rows={[
-              ["Curated Opportunities", "Compare individual projects by property type, location and investment structure.", "north-courts"],
-              ["Market-Driven Decisions", "Our team considers local market data and surrounding development when evaluating a site.", "north-overview"],
-              ["Transparency", "Review the business plan, capital requirements and risks in each offering’s documents.", "entrance"],
-              ["Long-Term Perspective", "Consider how the project timeline fits your financial goals and liquidity needs.", "north-drive"],
-              ["Professional Guidance", "Speak with our Frisco team about your goals, from investing in land to leasing a storefront.", "storefronts-10030"],
+              ["Curated Opportunities", "Compare individual projects by property type, location and investment structure.", "storefront"],
+              ["Market-Driven Decisions", "Our team considers local market data and surrounding development when evaluating a site.", "north-aerial"],
+              ["Transparency", "Review the business plan, capital requirements and risks in each offering’s documents.", "walkway"],
+              ["Long-Term Perspective", "Consider how the project timeline fits your financial goals and liquidity needs.", "dusk"],
+              ["Professional Guidance", "Speak with our Frisco team about your goals, from investing in land to leasing a storefront.", "north-corner"],
             ]}
           />
         </div>
@@ -235,12 +236,13 @@ export default function Home() {
       </section>
 
       <section className="contact dark">
-        <Image fill sizes="100vw" src="/media/showcase/realone-plaza/drone-front.jpg" alt="" />
+        <Image fill sizes="100vw" src="/media/home/evening.webp" alt="" />
         <div className="frame pad">
+          <small className="render-label">Lexington RealOne Plaza · 3D illustration</small>
           <h2>Let’s Build Your Legacy Together.</h2>
           <p>Connect with our team to explore real estate investment opportunities across Dallas–Fort Worth.</p>
           <div className="actions">
-            <a className="gold-button" href={site.bookCall}>
+            <a className="brand-button" href={site.bookCall}>
               Schedule a Call <ArrowUpRight />
             </a>
             <Link className="line-link" href="/invest/offerings">

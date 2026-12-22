@@ -16,7 +16,7 @@ const progressOf = (el: HTMLElement) => {
 
 /**
  * The plaza's 3D model, flown through by scrolling. The model loads only once the section comes
- * into view; until then, and wherever 3D or motion is unavailable, a photograph stands in.
+ * into view; until then, and wherever 3D or motion is unavailable, a still from the model stands in.
  */
 export function PlazaFlight() {
   const section = useRef<HTMLElement>(null);
@@ -62,7 +62,13 @@ export function PlazaFlight() {
         ]);
         if (signal.aborted || !stage.current) return;
         const noop = () => {};
-        const t = await mountTour(stage.current, lexington, buildRealonePlaza, signal, { route: noop, area: noop, view: noop, free: noop, lost: drop });
+        const t = await mountTour(stage.current, lexington, (assets, signal) => buildRealonePlaza(assets, signal, false), signal, {
+          route: noop,
+          area: noop,
+          view: noop,
+          free: noop,
+          lost: drop,
+        });
         if (signal.aborted) return t.dispose();
         if (t.quality === "High") t.preset("Balanced");
         tour = t;
@@ -115,7 +121,7 @@ export function PlazaFlight() {
     <section ref={section} aria-label="Fly over Lexington RealOne Plaza" data-flight={still ? "still" : ready ? "ready" : "photo"} className="flight dark">
       <div className="stage">
         <Image
-          src={"/media/showcase/realone-plaza/" + ["north-overview", "north-front", "front-9984", "paseo"][active] + ".jpg"}
+          src={"/media/home/" + ["north-aerial", "court", "phase-one", "walkway"][active] + ".webp"}
           alt=""
           fill
           sizes="100vw"
@@ -132,7 +138,7 @@ export function PlazaFlight() {
             <p>{steps[active].text}</p>
           </div>
           <div className="actions">
-            <Link className="gold-button" href={plaza.tourHref}>
+            <Link className="brand-button" href={plaza.tourHref}>
               Explore Full 3D Tour <ArrowUpRight />
             </Link>
             <a className="line-link" href={"https://www.youtube.com/watch?v=" + lexingtonFeature.id}>

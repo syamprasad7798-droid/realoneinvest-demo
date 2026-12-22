@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 import { plaza } from "@/lib/plaza";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 
-const photos = ["drone-corner", "corner-tower", "gateway"];
+const photos = ["north-corner", "phase-one", "evening"];
 export function Hero() {
   const [index, change] = useState(0);
   const [requested, request] = useState(0);
@@ -19,7 +19,7 @@ export function Hero() {
   useEffect(() => {
     if (!matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches) return;
     const controller = new AbortController();
-    document.querySelectorAll<HTMLElement>(".roi .gold-button,.roi-nav .gold-button").forEach((button) => {
+    document.querySelectorAll<HTMLElement>(".roi .brand-button,.roi-nav .brand-button").forEach((button) => {
       button.addEventListener(
         "pointermove",
         (e) => {
@@ -70,7 +70,7 @@ export function Hero() {
           </h1>
           <p className="intro">Explore commercial real estate investment opportunities across Dallas–Fort Worth with RealOne Invest.</p>
           <div className="actions">
-            <Link className="gold-button" href="/invest/offerings">
+            <Link className="brand-button" href="/invest/offerings">
               Explore Investments <ArrowUpRight />
             </Link>
             <a href={site.bookCall} className="line-link">
@@ -84,7 +84,7 @@ export function Hero() {
             Scroll to explore
           </a>
           <Link href={plaza.path}>
-            Lexington RealOne Plaza<small>Frisco, Texas</small>
+            Lexington RealOne Plaza<small>Frisco, Texas · 3D illustration</small>
           </Link>
           <Controls label="project photo" index={requested} set={select} count={photos.length} />
         </div>
@@ -172,14 +172,16 @@ export function Stories({ rows, why = false }: { rows: Row[]; why?: boolean }) {
                   Explore <ArrowRight />
                 </Link>
               )}
-              <Image className="inline-photo" width={800} height={500} src={"/media/hero/plaza/" + file + ".jpg"} alt="" />
+              <Image className="inline-photo" width={800} height={500} src={"/media/home/" + file + ".webp"} alt="" />
+              <small className="render-label mobile-render">Lexington RealOne Plaza · 3D illustration</small>
             </AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>
       <div className="story-photos">
+        <small className="render-label">Lexington RealOne Plaza · 3D illustration</small>
         {rows.map(([title, , file], i) => (
-          <Image fill sizes="43vw" key={title} className={active === String(i) ? "current" : ""} src={"/media/hero/plaza/" + file + ".jpg"} alt="" />
+          <Image fill sizes="43vw" key={title} className={active === String(i) ? "current" : ""} src={"/media/home/" + file + ".webp"} alt="" />
         ))}
       </div>
     </div>

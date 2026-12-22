@@ -17,6 +17,7 @@ export function northGrounds(
   materials: Finish,
   plant: (x: number, z: number, h: number, y?: number, leaf?: number) => void,
   bed: (x: number, z: number, w: number, d: number, y: number) => void,
+  includeVehicles: boolean,
 ) {
   const { slab, soil, matte, metal, paint, joints, access, pavers, shadow, lamps } = materials;
   const { floor, box, pole, random } = m;
@@ -24,7 +25,7 @@ export function northGrounds(
     red = 0xa2493c,
     iron = 0x262628;
   const block = (x: number, z: number, w: number, d: number) => walls.push({ x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2 });
-  const park = parkingFleet(m, walls, shadow);
+  const park = includeVehicles ? parkingFleet(m, walls, shadow) : undefined;
   // Each island follows one footprint. The walkways on the two sides of
   // the central drive have perpendicular parking and independent curbs.
   const islands = walls.slice();
@@ -106,7 +107,7 @@ export function northGrounds(
         floor(paint, 0x2978ac, cx, z + 1.94 * sign, 1.18, 1.18, 0.042);
         floor(access, white, cx, z + 1.94 * sign, 4, 1, 0.048);
       } else if ((i === 2 || (i === count - 3 && count >= 13)) && Math.abs(cx) > 21 && Math.abs(cx) < 102 && z !== -120) {
-        park(cx, z, (reverse ? Math.PI : 0) + (random() - 0.5) * 0.05);
+        park?.(cx, z, (reverse ? Math.PI : 0) + (random() - 0.5) * 0.05);
       }
       if (z === 20 || z === -120) box(slab, 0xf8f2ec, cx, 0.09, z - sign * 2.02, 1.66, 0.18, 0.19);
     }

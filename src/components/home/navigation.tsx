@@ -112,7 +112,7 @@ function HomeHeader() {
         <a className="book" href={site.bookCall}>
           Book a Call
         </a>
-        <Link className="gold-button" href="/invest/offerings">
+        <Link className="brand-button" href="/invest/offerings">
           Invest Now <ArrowUpRight size={17} />
         </Link>
         <button className="hamburger" aria-label="Open navigation" onClick={() => dialog.current?.showModal()}>
@@ -129,7 +129,7 @@ function HomeHeader() {
         <button aria-label="Close navigation" onClick={() => dialog.current?.close()}>
           <X />
         </button>
-        <Link className="gold-button" href="/invest/offerings">
+        <Link className="brand-button" href="/invest/offerings">
           Invest Now <ArrowUpRight size={17} />
         </Link>
         <nav aria-label="Mobile">

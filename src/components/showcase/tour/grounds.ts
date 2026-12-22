@@ -6,7 +6,7 @@ import { Model, surface } from "./geometry";
 import * as tex from "./textures";
 import type { Rect } from "./site-types";
 
-export function grounds(m: Model, lamps: T.MeshStandardMaterial, walls: Rect[], expanded: boolean) {
+export function grounds(m: Model, lamps: T.MeshStandardMaterial, walls: Rect[], expanded: boolean, includeVehicles: boolean) {
   const { floor, box, sheet, pole, random } = m;
   const lights = expanded ? [-92, -49, -23, 30, 55, 94] : [-49, -23, 30, 55];
   const white = 0xffffff,
@@ -76,7 +76,7 @@ export function grounds(m: Model, lamps: T.MeshStandardMaterial, walls: Rect[], 
       }
   }
   if (expanded) {
-    northGrounds(m, walls, { slab, soil, matte, metal, paint, joints, access, pavers, shadow, lamps }, plant, bed);
+    northGrounds(m, walls, { slab, soil, matte, metal, paint, joints, access, pavers, shadow, lamps }, plant, bed, includeVehicles);
   } else {
     for (const z of [-35.5, -77]) floor(pavers, 0xefe2d4, 0, z, 3.2, 25, 0.025);
     floor(pavers, 0xf4e5da, 4.1, 12, 2, 16, 0.024);
@@ -142,7 +142,7 @@ export function grounds(m: Model, lamps: T.MeshStandardMaterial, walls: Rect[], 
     box(metal, dark, 31.5, 1.4, 0, 13, 0.05, 0.05);
     box(metal, dark, 38, 1.4, -6.5, 0.05, 0.05, 13);
     // Parking is laid out by aisle to preserve the drives and crossings.
-    const vehicle = parkingFleet(m, walls, shadow);
+    const vehicle = includeVehicles ? parkingFleet(m, walls, shadow) : undefined;
     for (const z of [7.45, 20, -28.5, -40.5, -67.5, -82.5, -114]) {
       const rear = [20, -28.5, -67.5, -114].includes(z);
       for (const k of [-1, 1]) {
@@ -162,7 +162,7 @@ export function grounds(m: Model, lamps: T.MeshStandardMaterial, walls: Rect[], 
             (z === 7.45 && k < 0 && (i === 0 || i === 1 || i === 3)) ||
             (random() < 0.23 && (z === 20 || z === -114 || (z === 7.45 && Math.abs(cx) > 26) || (z < 0 && Math.abs(cx) > 31)))
           )
-            vehicle(cx, z, ((z === 7.45 ? i % 2 === 1 : rear) ? Math.PI : 0) + (random() - 0.5) * 0.064);
+            vehicle?.(cx, z, ((z === 7.45 ? i % 2 === 1 : rear) ? Math.PI : 0) + (random() - 0.5) * 0.064);
         }
         floor(paint, 0x9b4039, k * (begin + count * 1.39), z + (rear ? -2.86 : 2.86), count * 2.78, 0.106, 0.03);
       }

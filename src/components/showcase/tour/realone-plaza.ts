@@ -61,7 +61,7 @@ function loadPhoto(url: string, signal: AbortSignal) {
   });
 }
 
-export async function buildRealonePlaza(path: string, signal: AbortSignal): Promise<Site> {
+export async function buildRealonePlaza(path: string, signal: AbortSignal, includeVehicles = true): Promise<Site> {
   const [aerial, corner, north, south, gateway, entrance, skylinePhoto] = await Promise.all(
     ["drone-front", "corner-tower", "front-10030", "front-9984", "gateway", "entrance", "north-overview"].map((file) =>
       loadPhoto(path + file + ".jpg", signal),
@@ -418,7 +418,7 @@ export async function buildRealonePlaza(path: string, signal: AbortSignal): Prom
         });
       }
 
-      grounds(model, lamps, local, expanded);
+      grounds(model, lamps, local, expanded, includeVehicles);
     });
     // Each batch has world-space glass vertices and its own culling volume.
     model.finish();
