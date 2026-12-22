@@ -3,7 +3,6 @@
 body:has(.roi-nav) footer {
   --evergreen: #062d2a;
   --teal: #3a9886;
-  --olive: #647331;
   --mint: #87e1c3;
   --highlight: #acebd9;
   --line-color: #ccd2d3;
@@ -110,11 +109,15 @@ body:has(.roi-nav) footer {
   border-radius: 3px;
   padding: 16px 25px;
   color: white;
-  background: var(--olive);
-  box-shadow: inset 0 0 #495525;
+  background: var(--brand-700);
+  box-shadow:
+    inset 0 0 0 1px #ffffff60,
+    inset 0 0 var(--brand-900);
 }
 :is(.roi, .roi-nav) .brand-button:hover {
-  box-shadow: inset 0 -65px #495525;
+  box-shadow:
+    inset 0 0 0 1px #ffffff60,
+    inset 0 -65px var(--brand-900);
   transform: translateY(-2px);
 }
 .roi .line-link {
@@ -917,8 +920,12 @@ body:has(.roi-nav) footer :is(button, .rounded-full) {
 }
 body:has(.roi-nav) footer .bg-orange {
   color: white;
-  background: var(--olive);
-  border-color: var(--olive);
+  background: var(--brand-700);
+  border-color: #ffffff60;
+}
+body:has(.roi-nav) footer .bg-orange:hover {
+  background: var(--brand-900);
+  filter: none;
 }
 body:has(.roi-nav) footer h2 {
   font-family: var(--font-inter);
