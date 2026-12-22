@@ -9,6 +9,10 @@ import { site } from "@/lib/site";
 export const plaza = {
   name: "Lexington RealOne Plaza",
   path: "/properties/realone-plaza",
+  /** Opens the page with the 3D tour already starting (read in site-tour.tsx). */
+  tourHref: "/properties/realone-plaza?tour=3d",
+  /** A frame of the 3D tour itself. */
+  tourPreview: "/media/showcase/realone-plaza/tour-3d-preview.jpg",
   location: "Coit Road · Frisco, Texas",
   /** 1200px hero copy (media/hero) of the RealOne drone photograph. */
   image: "/media/hero/drone-corner.jpg",

@@ -130,10 +130,18 @@ export function SiteTour({ property: p }: { property: Property }) {
     status("idle");
     requestAnimationFrame(() => launch.current?.focus({ preventScroll: true }));
   }
-  // Continue into the tour after reloadForUpdate().
+  // Start at once from a "?tour=3d" link, or continue into the tour after reloadForUpdate().
   const resume = useRef(start);
   useEffect(() => {
     const timer = setTimeout(() => {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get("tour") === "3d") {
+        // Drop the parameter so a refresh or Back does not start it again.
+        url.searchParams.delete("tour");
+        window.history.replaceState(window.history.state, "", url);
+        void resume.current(false);
+        return;
+      }
       try {
         const saved = JSON.parse(sessionStorage.getItem(resumeKey) ?? "null") as { at: number; onFoot: boolean; pending: boolean } | null;
         if (!saved?.pending) return;

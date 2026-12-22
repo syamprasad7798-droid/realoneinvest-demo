@@ -11,6 +11,7 @@ import {
   KeyRound,
   Landmark,
   Quote,
+  Rotate3d,
   Sprout,
   UserRoundCheck,
   Eye,
@@ -122,11 +123,31 @@ export default function Home() {
             </div>
           </div>
         </Container>
-        <div className="relative h-60 sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[54%]">
+        <div className="relative h-80 sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[54%]">
           <span aria-hidden className="absolute inset-0 hidden bg-orange lg:block lg:[clip-path:polygon(22%_0,60%_0,38%_100%,0_100%)]" />
           <div className="absolute inset-0 lg:[clip-path:polygon(25%_0,100%_0,100%_100%,3%_100%)]">
             <Image src={hero.image} alt={hero.imageAlt} fill priority sizes="(min-width: 1024px) 54vw, 100vw" className="object-cover object-[50%_62%]" />
           </div>
+          {/* The 3D tour, one click from the banner */}
+          <Link
+            href={plaza.tourHref}
+            className="group absolute inset-x-4 bottom-4 flex items-stretch overflow-hidden rounded-md bg-white text-ink shadow-[0_18px_40px_-16px_rgb(6_32_29/0.7)] sm:right-6 sm:left-auto sm:w-[380px] lg:right-8 lg:bottom-8"
+          >
+            <span className="relative w-[38%] shrink-0 overflow-hidden bg-paper-2">
+              <Image src={plaza.tourPreview} alt="" fill sizes="150px" className="object-cover transition duration-700 group-hover:scale-[1.08]" />
+              <span className="absolute inset-0 m-auto flex size-11 items-center justify-center rounded-full bg-orange text-ink">
+                <Rotate3d className="size-6" aria-hidden />
+              </span>
+            </span>
+            <span className="flex-1 p-4">
+              <span className="block text-[13px] text-muted-ink">Lexington RealOne Plaza</span>
+              <span className="mt-0.5 block font-serif text-lg leading-snug font-bold">Walk it in 3D</span>
+              <span className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-orange-ink">
+                Start the 3D tour
+                <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+              </span>
+            </span>
+          </Link>
         </div>
       </section>
 
@@ -379,7 +400,7 @@ export default function Home() {
               ))}
             </dl>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Btn href={plaza.path}>
+              <Btn href={plaza.tourHref}>
                 <Box className="size-4" aria-hidden /> Explore in 3D
               </Btn>
               <Btn href="https://www.youtube.com/@RealOneInvest" variant="outline" external>
