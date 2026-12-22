@@ -106,8 +106,8 @@ export default function Home() {
 
       {/* ── Banner: green panel, the plaza photograph cut on the logo's diagonal ── */}
       <section className="on-dark fx-load relative isolate overflow-hidden bg-brand-900 text-white">
-        <Container className="relative z-10 flex items-center py-14 sm:py-20 lg:min-h-[560px]">
-          <div className="lg:max-w-[27rem] xl:max-w-[38rem]">
+        <Container className="pointer-events-none relative z-10 flex items-center py-14 sm:py-20 lg:min-h-[560px]">
+          <div className="pointer-events-auto lg:max-w-[27rem] xl:max-w-[38rem]">
             <p className="lux-eyebrow text-orange-soft">{hero.eyebrow}</p>
             <h1 className="mt-5 font-serif text-[2.15rem] leading-[1.12] font-bold sm:text-5xl lg:text-[2.5rem] xl:text-[3.4rem]">
               {hero.titleLines[0]} <span className="block text-orange">{hero.titleLines[1]}</span>
