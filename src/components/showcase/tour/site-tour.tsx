@@ -35,6 +35,24 @@ const builders: Record<string, () => Promise<(path: string, signal: AbortSignal)
   lexington: async () => (await import("./realone-plaza")).buildRealonePlaza,
 };
 
+// Every deploy replaces the lazy-loaded 3D files, so a page opened before one can
+// no longer fetch them, however often it retries. Reload it once, then resume.
+const resumeKey = "tour-resume";
+async function reloadForUpdate(onFoot: boolean) {
+  try {
+    const last = JSON.parse(sessionStorage.getItem(resumeKey) ?? "null") as { at: number } | null;
+    if (last && Date.now() - last.at < 60000) return false;
+    // Only leave the page if the site can be reached.
+    if (!(await fetch(location.href, { method: "HEAD", cache: "no-store" })).ok) return false;
+    sessionStorage.setItem(resumeKey, JSON.stringify({ at: Date.now(), onFoot, pending: true }));
+    location.reload();
+    return true;
+  } catch {
+    return false;
+  }
+}
+const has3D = () => !!document.createElement("canvas").getContext("webgl2");
+
 const groups = ["Whole site", "Phase 1", "Phase 2", "Phase 3"];
 
 export function SiteTour({ property: p }: { property: Property }) {
@@ -58,6 +76,7 @@ export function SiteTour({ property: p }: { property: Property }) {
   const [route, setRoute] = useState<string | null>(null);
   const [area, setArea] = useState("Phase 1");
   const [group, setGroup] = useState(0);
+  const [unsupported, setUnsupported] = useState(false);
   const destinations = p.views.filter((v) => v.phase).sort((a, b) => a.phase! - b.phase!);
   const wide = p.views.findIndex((v) => v.wide);
   const [slow, setSlow] = useState(false);
@@ -111,6 +130,21 @@ export function SiteTour({ property: p }: { property: Property }) {
     status("idle");
     requestAnimationFrame(() => launch.current?.focus({ preventScroll: true }));
   }
+  // Continue into the tour after reloadForUpdate().
+  const resume = useRef(start);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(resumeKey) ?? "null") as { at: number; onFoot: boolean; pending: boolean } | null;
+        if (!saved?.pending) return;
+        sessionStorage.setItem(resumeKey, JSON.stringify({ ...saved, pending: false }));
+        if (Date.now() - saved.at < 60000) void resume.current(saved.onFoot);
+      } catch {
+        /* Private browsing can disable storage. */
+      }
+    });
+    return () => clearTimeout(timer);
+  }, []);
   function fullscreen() {
     if (document.fullscreenElement === wrap.current) void document.exitFullscreen().catch(() => expand(false));
     else if (full) expand(false);
@@ -167,11 +201,18 @@ export function SiteTour({ property: p }: { property: Property }) {
     const lost = () => {
       if (signal.aborted) return;
       close();
+      setUnsupported(!has3D());
       status("fallback");
     };
-    const timeout = window.setTimeout(lost, 30000);
+    const timeout = window.setTimeout(lost, 60000);
     try {
-      const [engine, build] = await Promise.all([import("./engine"), builders[p.id]()]);
+      const code = await Promise.all([import("./engine"), builders[p.id]()]).catch(() => null);
+      if (signal.aborted) return;
+      if (!code) {
+        if (!(await reloadForUpdate(onFoot))) lost();
+        return;
+      }
+      const [engine, build] = code;
       if (signal.aborted || !stage.current) return;
       const t = await engine.mountTour(stage.current, p, build, signal, {
         lost,
@@ -239,7 +280,9 @@ export function SiteTour({ property: p }: { property: Property }) {
             )}
             {state === "fallback" && (
               <p role="alert" className="mt-4 max-w-md">
-                We couldn’t load the 3D view. Try again or explore the plaza in the{" "}
+                {unsupported
+                  ? "3D graphics are turned off or not supported in this browser. Turn on hardware acceleration, try another browser, or explore the plaza in the "
+                  : "We couldn’t load the 3D view. Try again or explore the plaza in the "}
                 <a href="#photos" className="underline">
                   photo gallery
                 </a>
