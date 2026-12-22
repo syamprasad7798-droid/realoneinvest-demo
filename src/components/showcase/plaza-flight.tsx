@@ -119,7 +119,7 @@ export function PlazaFlight() {
           className="absolute inset-0 bg-[linear-gradient(180deg,rgb(6_32_29/0.35)_0%,rgb(6_32_29/0)_30%,rgb(6_32_29/0.1)_50%,rgb(6_32_29/0.9)_100%)]"
         />
         <Container className="relative flex h-full flex-col justify-end pb-8 sm:pb-12">
-          <div className="grid items-end">
+          <div className="grid items-end max-sm:mb-9">
             {steps.map((s, i) => (
               <div
                 key={s.label}
