@@ -1,3 +1,4 @@
+import { flightAt } from "./flight-path";
 import { followWalk, planWalk } from "./walk-route";
 import { storefrontReflections } from "./reflections";
 import { walkingControls } from "./walking";
@@ -454,6 +455,14 @@ function initialize(el: HTMLElement, property: Property, site: Site, hooks: Hook
     }
     invalidate();
   }
+  /** Scroll-driven camera (home page): progress 0–1 along the flight path. */
+  function fly(progress: number) {
+    flight = null;
+    walk = false;
+    free = true;
+    camera.fov = flightAt(progress, eye, aim, clamp((1.4 - camera.aspect) / 0.85, 0, 1));
+    invalidate();
+  }
   function interrupt() {
     stopWalk();
     if (free) return;
@@ -608,6 +617,7 @@ function initialize(el: HTMLElement, property: Property, site: Site, hooks: Hook
   observer.observe(el);
   return {
     go,
+    fly,
     walkTo,
     redraw: invalidate,
     stopWalk,

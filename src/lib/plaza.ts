@@ -14,6 +14,13 @@ export const plaza = {
   /** A frame of the 3D tour itself. */
   tourPreview: "/media/showcase/realone-plaza/tour-3d-preview.jpg",
   location: "Coit Road · Frisco, Texas",
+  /** Captions of the home page's scroll flight; `at` is where each one starts (0–1). */
+  flight: [
+    { at: 0, label: "Overview", title: "Lexington RealOne Plaza", text: "Coit Road · Frisco, Texas" },
+    { at: 0.2, label: "Phases 2 & 3", title: "Phases 2 & 3", text: "Phase 3 adds 5 acres next to Phase 2." },
+    { at: 0.48, label: "Phase 1", title: "Phase 1", text: "3 acres next to the Lexington Country Community main gate." },
+    { at: 0.8, label: "Walkway", title: "Step inside", text: "A paver walkway runs between the storefronts." },
+  ],
   /** 1200px hero copy (media/hero) of the RealOne drone photograph. */
   image: "/media/hero/drone-corner.jpg",
   imageAlt: "Aerial view of Lexington RealOne Plaza on Coit Road, Frisco, TX",

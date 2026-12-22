@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { offerings, listings, inPageOrder, faqs, testimonials, posts } from "@/lib/content";
 import { site } from "@/lib/site";
-import { plaza } from "@/lib/plaza";
+import { plaza, plazaThumb } from "@/lib/plaza";
 import { hero, pillars, whoWeAre, services, why, founder, reviewExcerpts } from "@/lib/home";
 import { youTubeId } from "@/lib/links";
 import { lexingtonFeature } from "@/lib/project-videos";
@@ -27,6 +27,7 @@ import { SectionHead } from "@/components/site/section-head";
 import { JsonLd } from "@/components/site/jsonld";
 import { OfferingCard, ListingCard } from "@/components/content/cards";
 import { ConnectBlock } from "@/components/content/cta";
+import { PlazaFlight } from "@/components/showcase/plaza-flight";
 import { StatBand } from "@/components/content/stat-band";
 import { VideoFacade } from "@/components/content/video-facade";
 import { MicroDisclaimer } from "@/components/content/disclaimer";
@@ -77,6 +78,18 @@ function MoreLink({ href, children }: { href: string; children: React.ReactNode 
     </Link>
   );
 }
+
+/** Photo mosaic: [file, alt text, grid placement]. */
+const mosaic: Record<string, string> = {
+  "drone-side": "col-span-2 lg:row-span-2",
+  "corner-tower": "",
+  paseo: "",
+  "front-10030": "col-span-2",
+};
+const plazaMosaic = plaza.photos
+  .filter(([f]) => f in mosaic)
+  .map(([f, alt]) => [f, alt, mosaic[f]] as const)
+  .sort((a, b) => Object.keys(mosaic).indexOf(a[0]) - Object.keys(mosaic).indexOf(b[0]));
 
 const serviceIcons = [Building2, Flag, KeyRound, Landmark];
 const whyIcons = [Handshake, ChartNoAxesCombined, Eye, Sprout, UserRoundCheck];
@@ -169,6 +182,9 @@ export default function Home() {
           </ul>
         </Container>
       </section>
+
+      {/* ── Scroll-driven 3D flight over the plaza ── */}
+      <PlazaFlight />
 
       {/* ── Track record ── */}
       <StatBand />
@@ -411,6 +427,21 @@ export default function Home() {
           <Reveal className="overflow-hidden rounded-md">
             <VideoFacade id={lexingtonFeature.id} title={lexingtonFeature.title} />
           </Reveal>
+        </Container>
+        <Container className="mt-10">
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:h-[420px] lg:grid-cols-4 lg:grid-rows-2">
+            {plazaMosaic.map(([file, alt, cls], i) => (
+              <Reveal as="li" key={file} i={i} className={`group relative h-44 overflow-hidden rounded-md sm:h-56 lg:h-auto ${cls}`}>
+                <Image
+                  src={plazaThumb(file)}
+                  alt={alt}
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 50vw"
+                  className="object-cover transition duration-700 group-hover:scale-105"
+                />
+              </Reveal>
+            ))}
+          </ul>
         </Container>
       </section>
 
