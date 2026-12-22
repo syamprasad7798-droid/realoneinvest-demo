@@ -21,7 +21,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Reveal, SplitHeading } from "@/components/fx/reveal";
 import { Marquee } from "@/components/fx/marquee";
 
-const tabCls = "rounded-full px-5 py-2.5 text-muted-ink transition data-[state=active]:bg-brand-900 data-[state=active]:text-white";
+const tabCls =
+  "rounded-full px-2 py-2.5 text-muted-ink max-sm:!tracking-[0.03em] sm:px-5 transition data-[state=active]:bg-brand-900 data-[state=active]:text-white";
 
 /** Solid or outlined rectangular button (RealtyMogul-style). */
 function Btn({
@@ -206,7 +207,7 @@ export default function Home() {
           <SectionHead eyebrow="Our Portfolio" title="Our Investment Properties" />
           <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-muted-ink">{portfolioLead}</p>
           <Tabs defaultValue="investment" className="mt-10">
-            <TabsList className="h-auto gap-1 rounded-md border border-line bg-white p-1">
+            <TabsList className="h-auto w-full gap-1 rounded-md border border-line bg-white p-1 sm:w-fit">
               <TabsTrigger value="investment" className={tabCls}>
                 For Investment
               </TabsTrigger>

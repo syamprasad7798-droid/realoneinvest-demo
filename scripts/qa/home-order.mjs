@@ -23,11 +23,12 @@ try {
     [1440, 390].map(async (width) => {
       const p = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
       await p.goto(url, { waitUntil: "load" });
+      await p.waitForTimeout(1000);
       const tops = await p.evaluate(
         (order) =>
           order.map((t) => {
-            const e = [...document.querySelectorAll("main *")].find(
-              (e) => e.textContent.trim().toLowerCase().startsWith(t.toLowerCase()) && e.children.length < 3 && e.offsetHeight,
+            const e = [...document.querySelectorAll("main h2, main h3, main dt, main .lux-eyebrow, main a .font-serif")].find(
+              (e) => e.offsetHeight && e.textContent.trim().toLowerCase().startsWith(t.toLowerCase()),
             );
             return e ? e.getBoundingClientRect().top + scrollY : null;
           }),
