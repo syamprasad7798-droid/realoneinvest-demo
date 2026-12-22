@@ -3,8 +3,8 @@
 body:has(.roi-nav) footer {
   --evergreen: #062d2a;
   --teal: #3a9886;
-  --coral: #f25b3f;
-  --highlight: #ff936d;
+  --mint: #87e1c3;
+  --highlight: #acebd9;
   --line-color: #ccd2d3;
   --paper: #f5f8f6;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -76,7 +76,7 @@ body:has(.roi-nav) footer {
   content: "";
   height: 1px;
   width: 45px;
-  background: var(--coral);
+  background: var(--teal);
 }
 .roi em {
   color: var(--highlight);
@@ -90,7 +90,7 @@ body:has(.roi-nav) footer {
   scroll-margin-block: 100px;
 }
 :is(.roi, .roi-nav) :focus-visible {
-  outline: 3px solid var(--coral);
+  outline: 3px solid #187762;
   outline-offset: 4px;
   box-shadow: 0 0 0 3px white;
 }
@@ -109,7 +109,7 @@ body:has(.roi-nav) footer {
   border-radius: 3px;
   padding: 16px 25px;
   color: #051c19;
-  background: var(--coral);
+  background: var(--mint);
   box-shadow: inset 0 0 white;
 }
 :is(.roi, .roi-nav) .brand-button:hover {
@@ -218,7 +218,7 @@ body:has(.roi-nav) footer {
   width: 275px;
   max-height: 70vh;
   overflow: auto;
-  border-top: 2px solid var(--coral);
+  border-top: 2px solid var(--mint);
   box-shadow: 0 18px 32px #062d2a21;
   animation: roi-in 0.3s;
 }
@@ -433,7 +433,6 @@ body:has(:is(.roi-nav, .roi) dialog[open]) {
   align-items: center;
 }
 .roi .split > :first-child,
-.roi .stories > :first-child,
 .roi .voices > :first-child,
 .roi .news > a:first-child {
   grid-column: 1/7;
@@ -462,11 +461,8 @@ body:has(:is(.roi-nav, .roi) dialog[open]) {
   margin-top: 52px;
 }
 .roi .story-photos {
-  grid-column: 8/-1;
   height: 100%;
   min-height: 420px;
-}
-.roi .dark .story-photos {
   grid-column: 1/6;
   grid-row: 1;
 }
@@ -510,9 +506,6 @@ body:has(:is(.roi-nav, .roi) dialog[open]) {
 .roi [data-slot="accordion-trigger"][aria-expanded="true"] svg {
   transform: rotate(45deg);
 }
-.roi .stories [data-state="open"] > h3 {
-  color: #206459;
-}
 .roi .dark .stories [data-state="open"] > h3 {
   color: var(--highlight);
 }
@@ -520,11 +513,116 @@ body:has(:is(.roi-nav, .roi) dialog[open]) {
   height: auto;
   padding: 0 4% 24px 40px;
 }
-.roi .stories .line-link {
-  margin-top: 8px;
-  text-decoration: none;
+/* Each service has a single link and a visible description at every width. */
+.roi .service-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.5vw, 28px);
+  margin-top: 48px;
 }
-
+.roi .service-card {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 #062d2a20;
+  transition:
+    box-shadow 0.3s,
+    transform 0.3s;
+}
+.roi .service-card .crop {
+  aspect-ratio: 1.48;
+}
+.roi .service-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(22px, 1.9vw, 34px);
+}
+.roi .service-body small {
+  color: #196958;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+.roi .service-body small:after {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--teal);
+}
+.roi .service-body h3 {
+  font-size: clamp(27px, 2.12vw, 36px);
+  margin: 18px 0 14px;
+  line-height: 1.12;
+  min-height: 2.24em;
+}
+.roi .service-body p:not(.label) {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+.roi .service-body span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-color);
+  color: #136552;
+  font-weight: 600;
+  font-size: 14px;
+}
+.roi .service-body svg {
+  transition: transform 0.3s;
+}
+.roi .service-card:focus-visible {
+  outline-color: #185d50;
+}
+@media (hover: hover) and (pointer: fine) {
+  .roi .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px #062d2a16;
+  }
+  .roi .service-card:hover svg {
+    transform: translate(3px, -3px);
+  }
+}
+@media (max-width: 1149px) {
+  .roi .service-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .roi .service-body h3 {
+    min-height: 0;
+  }
+  .roi .service-card .crop {
+    aspect-ratio: 1.8;
+  }
+}
+@media (max-width: 699px) {
+  .roi .service-cards {
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+  }
+  .roi .service-body p:not(.label) {
+    margin-bottom: 20px;
+  }
+}
+body:has(.roi-nav) footer a[aria-label]:hover {
+  background-color: var(--teal);
+}
+.roi-nav.solid .brand-button,
+.roi-nav:has(.subnav:not([hidden])) .brand-button {
+  background: #116657;
+  color: white;
+}
+.roi .dark .label:before {
+  background: var(--mint);
+}
 /* Plaza flight */
 .roi .flight {
   height: 395vh;
@@ -580,7 +678,7 @@ body:has(:is(.roi-nav, .roi) dialog[open]) {
 .roi .meter span {
   display: block;
   height: 100%;
-  background: var(--coral);
+  background: var(--mint);
   transform-origin: left;
   transition: width 0.4s;
 }
@@ -821,8 +919,8 @@ body:has(.roi-nav) footer :is(button, .rounded-full) {
   border-radius: 3px;
 }
 body:has(.roi-nav) footer .bg-orange {
-  background: var(--coral);
-  border-color: var(--coral);
+  background: var(--mint);
+  border-color: var(--mint);
 }
 body:has(.roi-nav) footer h2 {
   font-family: var(--font-inter);
@@ -1194,23 +1292,8 @@ body:has(.roi-nav) footer .py-14 {
   line-height: 1.5;
   letter-spacing: 0.025em;
 }
-.roi .mobile-render {
-  display: none;
-}
 .roi .hero img {
-  object-position: 60% center;
-}
-/* Keep the street number clear of the headline on the opening view. */
-.roi .scenery img:first-child {
-  object-position: 50% center;
-  transform-origin: left center;
-  scale: 1.16;
-}
-@media (max-aspect-ratio: 1/1) {
-  .roi .scenery img:first-child {
-    scale: 1;
-    object-position: 49% center;
-  }
+  object-position: 58% center;
 }
 .roi .dark .label {
   color: #a4e6d9;
@@ -1219,7 +1302,7 @@ body:has(.roi-nav) footer .py-14 {
   height: 2px;
 }
 .roi .dark .line-link {
-  border-color: var(--coral);
+  border-color: var(--mint);
 }
 .roi .filters button[aria-pressed="true"] {
   box-shadow: inset 0 -2px var(--teal);
@@ -1234,19 +1317,6 @@ body:has(.roi-nav) footer a:hover:not(.bg-orange) {
   color: var(--highlight);
 }
 @media (max-width: 899px) {
-  .roi .mobile-render {
-    display: block;
-    position: static;
-    width: fit-content;
-    color: inherit;
-    background: none;
-    padding: 6px 0;
-  }
-  .roi .contact .render-label {
-    right: auto;
-    left: 6.5%;
-    bottom: 22px;
-  }
   .roi .hero-end > a:nth-child(2) small {
     font-size: 10px;
   }

@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 import { plaza } from "@/lib/plaza";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 
-const photos = ["north-corner", "phase-one", "evening"];
+const photos = ["horizon", "overhead", "twilight"];
 export function Hero() {
   const [index, change] = useState(0);
   const [requested, request] = useState(0);
@@ -142,44 +142,26 @@ export function Count({ value, order }: { value: string; order: number }) {
   );
 }
 
-type Row = [string, string, string, string?];
-export function Stories({ rows, why = false }: { rows: Row[]; why?: boolean }) {
+export function Approach({ rows }: { rows: [string, string, string][] }) {
   const [active, setActive] = useState("0");
   return (
     <div className="stories">
       <Accordion type="single" value={active} onValueChange={setActive}>
-        {rows.map(([title, text, file, href], i) => (
-          <AccordionItem
-            key={title}
-            value={String(i)}
-            onPointerEnter={(e) => {
-              if (!why && e.pointerType === "mouse" && matchMedia("(min-width: 900px) and (hover:hover)").matches) setActive(String(i));
-            }}
-          >
-            <AccordionTrigger
-              onFocus={(e) => {
-                if (!why && e.target.matches(":focus-visible")) setActive(String(i));
-              }}
-            >
+        {rows.map(([title, text, file], i) => (
+          <AccordionItem key={title} value={String(i)}>
+            <AccordionTrigger>
               <small>0{i + 1}</small>
               {title}
-              {why ? <Plus /> : <ArrowUpRight />}
+              <Plus />
             </AccordionTrigger>
             <AccordionContent>
               <p>{text}</p>
-              {href && (
-                <Link className="line-link" href={href} aria-label={"Explore " + title}>
-                  Explore <ArrowRight />
-                </Link>
-              )}
               <Image className="inline-photo" width={800} height={500} src={"/media/home/" + file + ".webp"} alt="" />
-              <small className="render-label mobile-render">Lexington RealOne Plaza · 3D illustration</small>
             </AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>
       <div className="story-photos">
-        <small className="render-label">Lexington RealOne Plaza · 3D illustration</small>
         {rows.map(([title, , file], i) => (
           <Image fill sizes="43vw" key={title} className={active === String(i) ? "current" : ""} src={"/media/home/" + file + ".webp"} alt="" />
         ))}

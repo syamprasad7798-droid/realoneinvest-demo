@@ -11,7 +11,7 @@ import { postHref, formatDate } from "@/components/content/post-card";
 import { JsonLd } from "@/components/site/jsonld";
 import { FaqList, faqJsonLd } from "@/components/content/faq-list";
 import { PlazaFlight } from "@/components/showcase/plaza-flight";
-import { Hero, Count, Stories, Portfolio, Perspectives } from "@/components/home/interactive";
+import { Hero, Count, Approach, Portfolio, Perspectives } from "@/components/home/interactive";
 import "./home.css";
 
 const editorial = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], weight: "400", variable: "--editorial" });
@@ -108,9 +108,9 @@ export default function Home() {
       <section className="frame pad split">
         <figure>
           <div className="crop">
-            <Image src="/media/showcase/realone-plaza/paseo.jpg" alt="Walkway between Lexington storefronts" fill sizes="(min-width:900px) 46vw,90vw" />
+            <Image src="/media/home/custer.webp" alt="Architectural rendering of the Custer/Main storefronts" fill sizes="(min-width:900px) 46vw,90vw" />
           </div>
-          <figcaption>Lexington RealOne Plaza · Frisco, Texas</figcaption>
+          <figcaption>Custer/Main Business Park · Frisco, Texas · Rendering</figcaption>
         </figure>
         <div>
           <p className="label">About RealOne Invest</p>
@@ -126,16 +126,30 @@ export default function Home() {
 
       <section className="ivory">
         <div className="frame pad">
-          <p className="label">What we do</p>
+          <p className="label">Our services</p>
           <h2>Explore Our Investment Solutions</h2>
-          <Stories
-            rows={[
-              ["Real Estate Investments", "Review individual North Texas projects, funding status and offering details.", "coit", "/invest/offerings"],
-              ["Fixed Income Fund", "Explore how the fund invests through real estate lending.", "towers", "/invest/fixed-income-fund"],
-              ["EB-5 Investment Opportunities", "Learn about qualifying investments and the EB-5 process.", "court", "/invest/eb5"],
-              ["Commercial Sales & Leasing", "Find retail, restaurant and office space to buy or lease.", "retail", "/properties"],
-            ]}
-          />
+          <div className="service-cards">
+            {[
+              ["Real Estate Investments", "Compare projects, funding status and offering details across North Texas.", "office-tower", "/invest/offerings"],
+              ["Fixed Income Fund", "See how the fund lends to real estate projects and review its investment terms.", "fund", "/invest/fixed-income-fund"],
+              ["EB-5 Investment Opportunities", "Explore qualifying projects and the steps in the EB-5 process.", "eb5", "/invest/eb5"],
+              ["Commercial Sales & Leasing", "Find restaurant, retail and office space to buy or lease.", "leasing", "/properties"],
+            ].map(([title, description, image, href], i) => (
+              <Link key={href} href={href} className="service-card">
+                <div className="crop">
+                  <Image src={"/media/home/" + image + ".webp"} fill sizes="(min-width:1150px) 22vw,(min-width:700px) 43vw,87vw" alt="" />
+                </div>
+                <div className="service-body">
+                  <small>0{i + 1}</small>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                  <span>
+                    Explore <ArrowUpRight size={19} />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
       <PlazaFlight />
@@ -160,14 +174,13 @@ export default function Home() {
         <div className="frame pad">
           <p className="label">Our approach</p>
           <h2>Why Investors Choose RealOne.</h2>
-          <Stories
-            why
+          <Approach
             rows={[
-              ["Curated Opportunities", "Compare individual projects by property type, location and investment structure.", "storefront"],
-              ["Market-Driven Decisions", "Our team considers local market data and surrounding development when evaluating a site.", "north-aerial"],
-              ["Transparency", "Review the business plan, capital requirements and risks in each offering’s documents.", "walkway"],
-              ["Long-Term Perspective", "Consider how the project timeline fits your financial goals and liquidity needs.", "dusk"],
-              ["Professional Guidance", "Speak with our Frisco team about your goals, from investing in land to leasing a storefront.", "north-corner"],
+              ["Curated Opportunities", "Compare individual projects by property type, location and investment structure.", "team"],
+              ["Market-Driven Decisions", "Our team considers local market data and surrounding development when evaluating a site.", "analysis"],
+              ["Transparency", "Review the business plan, capital requirements and risks in each offering’s documents.", "documents"],
+              ["Long-Term Perspective", "Consider how the project timeline fits your financial goals and liquidity needs.", "development"],
+              ["Professional Guidance", "Speak with our Frisco team about your goals, from investing in land to leasing a storefront.", "advice"],
             ]}
           />
         </div>
@@ -236,9 +249,8 @@ export default function Home() {
       </section>
 
       <section className="contact dark">
-        <Image fill sizes="100vw" src="/media/home/evening.webp" alt="" />
+        <Image fill sizes="100vw" src="/media/home/dallas.webp" alt="" />
         <div className="frame pad">
-          <small className="render-label">Lexington RealOne Plaza · 3D illustration</small>
           <h2>Let’s Build Your Legacy Together.</h2>
           <p>Connect with our team to explore real estate investment opportunities across Dallas–Fort Worth.</p>
           <div className="actions">
