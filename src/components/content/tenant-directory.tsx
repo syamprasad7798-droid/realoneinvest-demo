@@ -5,7 +5,7 @@ import { sitePlanImage, tenantDirectory, type TenantGroup } from "@/lib/lexingto
 
 const tone: Record<TenantGroup["tone"], string> = {
   retail: "border-[#b4232a] text-[#b4232a]",
-  restaurant: "border-[#e08a1e] text-[#b86a0c]",
+  restaurant: "border-[#e08a1e] text-[#995609]",
   education: "border-[#2d6fa8] text-[#2d6fa8]",
   other: "border-[#7b4fa3] text-[#7b4fa3]",
 };

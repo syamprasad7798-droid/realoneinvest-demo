@@ -50,7 +50,15 @@ export function SiteFooter() {
           <Link href="/" className="inline-block rounded-md bg-white px-4 py-3" aria-label="RealOne Invest home">
             <Image src="/brand/realoneinvest-logo.png" alt="" width={132} height={56} className="h-12 w-auto" />
           </Link>
+          <p className="home-only">Commercial real estate investment, sales and leasing across Dallas–Fort Worth.</p>
           <address className="mt-6 text-[15px] not-italic">{site.address}</address>
+          <div className="home-only">
+            <a href={site.phoneHref}>{site.phone}</a>
+            <br />
+            <a href={"mailto:" + site.email}>{site.email}</a>
+            <br />
+            <a href={site.whatsappHref}>WhatsApp {site.whatsappDisplay}</a>
+          </div>
           <div className="mt-6">
             <SocialLinks />
           </div>
@@ -86,11 +94,11 @@ export function SiteFooter() {
         <Container className="py-6 text-xs leading-relaxed text-white/70">
           {/* NEEDS LEGAL REVIEW: placeholder regulatory text. Replace with counsel-approved wording (open-questions §F). */}
           <p>
-            <strong className="text-white/90">Important information (NEEDS LEGAL REVIEW).</strong> Nothing on this website is an offer to sell or a solicitation
-            of an offer to buy any security. Offerings are made only through official offering documents. Private real estate investments are speculative,
-            illiquid and involve a high degree of risk, including the possible loss of your entire investment. Expected, projected or target returns, including
-            any annualized return (AAR) figures, are estimates and are not guaranteed. Past performance is not a guarantee of future results. EB-5 investment
-            does not guarantee a U.S. visa or green card. Read the{" "}
+            <strong className="text-white/90">Important information.</strong> Nothing on this website is an offer to sell or a solicitation of an offer to buy
+            any security. Offerings are made only through official offering documents. Private real estate investments are speculative, illiquid and involve a
+            high degree of risk, including the possible loss of your entire investment. Expected, projected or target returns, including any annualized return
+            (AAR) figures, are estimates and are not guaranteed. Past performance is not a guarantee of future results. EB-5 investment does not guarantee a
+            U.S. visa or green card. Read the{" "}
             <Link href="/disclosures" className="underline hover:text-white">
               full disclosures
             </Link>
@@ -101,6 +109,9 @@ export function SiteFooter() {
 
       <div className="border-t border-white/15">
         <Container className="flex flex-col justify-between gap-3 py-5 text-sm sm:flex-row sm:items-center">
+          <a className="home-only" href="#main">
+            Back to top ↑
+          </a>
           <p>All Rights Reserved © Realoneinvest 2026</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {[

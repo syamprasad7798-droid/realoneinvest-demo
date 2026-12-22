@@ -25,7 +25,7 @@ export function ConnectBlock({
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="lux-eyebrow text-orange">{eyebrow}</p>
+            <p className="lux-eyebrow text-orange-soft">{eyebrow}</p>
             <h2 className="display-2 mt-2 max-w-3xl">{title}</h2>
             {text && <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-white/80">{text}</p>}
           </div>

@@ -6,6 +6,7 @@ import { planWalk, followWalk } from "../../src/components/showcase/tour/walk-ro
 
 registerHooks({
   resolve(name, context, next) {
+    if (name === "@/lib/lexington-tenants") name = new URL("../../src/lib/lexington-tenants.ts", import.meta.url).href;
     if (context.parentURL?.includes("/showcase/tour/") && /^\.\/[-\w]+$/.test(name)) name += ".ts";
     return next(name, context);
   },

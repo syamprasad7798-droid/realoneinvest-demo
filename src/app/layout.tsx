@@ -1,3 +1,4 @@
+import { Navigation } from "@/components/home/navigation";
 import type { Metadata, Viewport } from "next";
 import { Montserrat, Inter } from "next/font/google";
 import { SiteHeader } from "@/components/site/header";
@@ -27,7 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <OrgJsonLd />
-        <SiteHeader />
+        <Navigation>
+          <SiteHeader />
+        </Navigation>
         <main id="main" className="flex-1">
           {children}
         </main>

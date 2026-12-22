@@ -3,10 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { MoveDown, Rotate3d } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { plaza } from "@/lib/plaza";
 import { cn } from "@/lib/utils";
-import { Container } from "@/components/site/container";
+import { lexingtonFeature } from "@/lib/project-videos";
 
 const steps = plaza.flight;
 const progressOf = (el: HTMLElement) => {
@@ -26,6 +26,7 @@ export function PlazaFlight() {
   const [ready, setReady] = useState(false);
   const [still, setStill] = useState(false);
 
+  const [mode, setMode] = useState(0);
   useEffect(() => {
     const el = section.current!;
     const abort = new AbortController();
@@ -34,19 +35,25 @@ export function PlazaFlight() {
     let frame = 0;
     let shown = -1;
     let loading = false;
-    let tries = 0;
+    let failed = false;
+    const compact = matchMedia("(max-width: 899px), (max-height: 590px), (prefers-reduced-motion: reduce)");
 
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    const plain = matchMedia("(prefers-reduced-motion: reduce)").matches || !!connection?.saveData || !("WebGL2RenderingContext" in window);
+    const plain = compact.matches || !!connection?.saveData || !("WebGL2RenderingContext" in window);
 
     const drop = () => {
       tour?.dispose();
       tour = null;
-      if (!signal.aborted) setReady(false);
+      if (!signal.aborted) {
+        failed = true;
+        setReady(false);
+        setStill(true);
+        loading = false;
+      }
     };
     async function load() {
       loading = true;
-      tries++;
+
       try {
         const [{ mountTour }, { buildRealonePlaza }, { lexington }] = await Promise.all([
           import("./tour/engine"),
@@ -61,10 +68,8 @@ export function PlazaFlight() {
         tour = t;
         t.fly(Math.max(0, shown));
         setReady(true);
-      } catch (error) {
-        // The photograph stays in place; scrolling on tries once or twice more.
-        loading = false;
-        if (!signal.aborted) console.warn("Plaza flight unavailable", error);
+      } catch {
+        drop();
       }
     }
     const tick = () => {
@@ -78,16 +83,18 @@ export function PlazaFlight() {
       if (shown !== target) frame = requestAnimationFrame(tick);
     };
     const update = () => {
-      if (plain) return;
+      if (plain || compact.matches || failed) return;
       const r = el.getBoundingClientRect();
-      if (r.top > window.innerHeight * 0.85 || r.bottom < 0) return;
-      if (!loading && tries < 3 && window.scrollY > 0) void load();
+      if (r.top > window.innerHeight * 1.35 || r.bottom < 0) return;
+      if (!loading && window.scrollY > 0) void load();
       if (!frame) frame = requestAnimationFrame(tick);
     };
     const first = requestAnimationFrame(() => {
-      if (plain) setStill(true);
+      setStill(plain);
+      setReady(false);
       update();
     });
+    compact.addEventListener("change", () => setMode((m) => m + 1), { signal });
     window.addEventListener("scroll", update, { passive: true, signal });
     window.addEventListener("resize", update, { signal });
     return () => {
@@ -96,7 +103,7 @@ export function PlazaFlight() {
       cancelAnimationFrame(frame);
       drop();
     };
-  }, []);
+  }, [mode]);
 
   const jump = (at: number) => {
     const el = section.current!;
@@ -105,71 +112,45 @@ export function PlazaFlight() {
   };
 
   return (
-    <section
-      ref={section}
-      aria-label="Fly over Lexington RealOne Plaza"
-      data-flight={still ? "still" : ready ? "ready" : "photo"}
-      className={cn("on-dark relative bg-brand-990 text-white motion-reduce:h-svh", still ? "h-svh" : "h-[460vh]")}
-    >
-      <div className="sticky top-0 h-svh overflow-hidden">
-        <Image src="/media/showcase/realone-plaza/north-overview.jpg" alt="" fill sizes="100vw" className="object-cover" />
-        <div ref={stage} inert aria-hidden className={cn("absolute inset-0 transition-opacity duration-700", ready ? "opacity-100" : "opacity-0")} />
-        <span
-          aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgb(6_32_29/0.35)_0%,rgb(6_32_29/0)_30%,rgb(6_32_29/0.1)_50%,rgb(6_32_29/0.9)_100%)]"
+    <section ref={section} aria-label="Fly over Lexington RealOne Plaza" data-flight={still ? "still" : ready ? "ready" : "photo"} className="flight dark">
+      <div className="stage">
+        <Image
+          src={"/media/showcase/realone-plaza/" + ["north-overview", "north-front", "front-9984", "paseo"][active] + ".jpg"}
+          alt=""
+          fill
+          sizes="100vw"
+          className={ready ? "opacity-0" : "opacity-100"}
         />
-        <Container className="relative flex h-full flex-col justify-end pb-8 sm:pb-12">
-          <div className="grid items-end max-sm:mb-9">
+        <div ref={stage} inert aria-hidden className={cn("absolute inset-0 transition-opacity duration-700", ready ? "opacity-100" : "opacity-0")} />
+        <div className="frame">
+          <div className="flight-top">
+            <Link href={plaza.path}>Lexington RealOne Plaza · Frisco, Texas</Link>
+            <a href="#portfolio">Skip experience ↓</a>
+          </div>
+          <div aria-live="polite" key={active}>
+            <h2>{steps[active].title}</h2>
+            <p>{steps[active].text}</p>
+          </div>
+          <div className="actions">
+            <Link className="gold-button" href={plaza.tourHref}>
+              Explore Full 3D Tour <ArrowUpRight />
+            </Link>
+            <a className="line-link" href={"https://www.youtube.com/watch?v=" + lexingtonFeature.id}>
+              Watch Film <ArrowUpRight />
+            </a>
+          </div>
+          <div className="meter">
+            <span ref={bar} style={still ? { width: (active + 1) * 25 + "%", transform: "none" } : undefined} />
+          </div>
+          <div className="phases">
             {steps.map((s, i) => (
-              <div
-                key={s.label}
-                aria-hidden={i !== active}
-                className={cn(
-                  "col-start-1 row-start-1 transition duration-500",
-                  i === active ? "opacity-100" : i < active ? "-translate-y-6 opacity-0" : "translate-y-6 opacity-0",
-                )}
-              >
-                <h2 className="font-serif text-4xl leading-[1.05] font-bold sm:text-6xl lg:text-7xl">{s.title}</h2>
-                <p className="mt-4 text-base text-white/90 sm:text-xl">{s.text}</p>
-              </div>
+              <button key={s.label} aria-current={active === i ? "step" : undefined} onClick={() => (still ? setActive(i) : jump(s.at))}>
+                {s.label}
+              </button>
             ))}
           </div>
-          {/* On phones the link sits in the sky, clear of the chat greeting. */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-4 max-sm:absolute max-sm:top-24 max-sm:left-5 sm:mt-7">
-            <Link href={plaza.tourHref} className="inline-flex items-center gap-2 rounded-full bg-orange px-7 py-3.5 text-ink transition hover:brightness-105">
-              <Rotate3d className="size-5" aria-hidden /> Open the full 3D tour
-            </Link>
-            {!still && active === 0 && (
-              <span className="flex items-center gap-2 text-sm text-white/90">
-                <MoveDown className="size-4 motion-safe:animate-bounce" aria-hidden /> Scroll to fly in
-              </span>
-            )}
-          </div>
-          {!still && (
-            <div className="mt-7 pr-14 sm:pr-24">
-              <span aria-hidden className="block h-0.5 bg-white/25">
-                <span ref={bar} className="block h-full origin-left scale-x-0 bg-orange" />
-              </span>
-              <div className="mt-2 flex gap-3.5 overflow-x-auto sm:gap-8">
-                {steps.map((s, i) => (
-                  <button
-                    key={s.label}
-                    type="button"
-                    onClick={() => jump(s.at)}
-                    aria-current={i === active ? "step" : undefined}
-                    className={cn(
-                      "min-h-11 text-[13px] whitespace-nowrap transition hover:text-white sm:text-sm",
-                      i === active ? "font-semibold text-white" : "text-white/75",
-                    )}
-                  >
-                    {s.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-          <p className="mt-2 text-xs text-white/75">3D illustration · Approximate layout</p>
-        </Container>
+          <small>3D illustration · Approximate layout</small>
+        </div>
       </div>
     </section>
   );

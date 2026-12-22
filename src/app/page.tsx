@@ -1,484 +1,254 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Box,
-  Building2,
-  CalendarDays,
-  ChartNoAxesCombined,
-  Flag,
-  Handshake,
-  KeyRound,
-  Landmark,
-  Quote,
-  Rotate3d,
-  Sprout,
-  UserRoundCheck,
-  Eye,
-} from "lucide-react";
-import { offerings, listings, inPageOrder, faqs, testimonials, posts } from "@/lib/content";
+import { Newsreader } from "next/font/google";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { offerings, listings, stats, propertyImages, headlineValue, posts, faqs, testimonials, type Listing, type Offering } from "@/lib/content";
 import { site } from "@/lib/site";
-import { plaza, plazaThumb } from "@/lib/plaza";
-import { hero, pillars, whoWeAre, services, why, founder, reviewExcerpts } from "@/lib/home";
-import { youTubeId } from "@/lib/links";
-import { lexingtonFeature } from "@/lib/project-videos";
-import { Container } from "@/components/site/container";
-import { SectionHead } from "@/components/site/section-head";
+import { founder, whoWeAre } from "@/lib/home";
+import { localImage, youTubeId } from "@/lib/links";
+import { offeringHref, listingHref } from "@/components/content/cards";
+import { postHref, formatDate } from "@/components/content/post-card";
 import { JsonLd } from "@/components/site/jsonld";
-import { OfferingCard, ListingCard } from "@/components/content/cards";
-import { ConnectBlock } from "@/components/content/cta";
-import { PlazaFlight } from "@/components/showcase/plaza-flight";
-import { StatBand } from "@/components/content/stat-band";
-import { VideoFacade } from "@/components/content/video-facade";
-import { MicroDisclaimer } from "@/components/content/disclaimer";
 import { FaqList, faqJsonLd } from "@/components/content/faq-list";
-import { PostCard } from "@/components/content/post-card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Reveal } from "@/components/fx/reveal";
-import { Marquee } from "@/components/fx/marquee";
+import { PlazaFlight } from "@/components/showcase/plaza-flight";
+import { Hero, Count, Stories, Portfolio, Perspectives } from "@/components/home/interactive";
+import "./home.css";
 
-const tabCls =
-  "rounded-full px-2 py-2.5 text-muted-ink max-sm:!tracking-[0.03em] sm:px-5 transition data-[state=active]:bg-brand-900 data-[state=active]:text-white";
+const editorial = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], weight: "400", variable: "--editorial" });
+const labels = ["Portfolio Under Management", "Total Projects", "Investor Partners", "Ongoing Projects", "Completed Projects"];
 
-/** Solid or outlined rectangular button (RealtyMogul-style). */
-function Btn({
-  href,
-  children,
-  variant = "solid",
-  external,
-}: {
-  href: string;
-  children: React.ReactNode;
-  variant?: "solid" | "outline" | "orange" | "light";
-  external?: boolean;
-}) {
-  const cls = {
-    solid: "border-brand-900 bg-brand-900 text-white hover:bg-brand-700 hover:border-brand-700",
-    outline: "border-brand-700 text-brand-900 hover:bg-brand-100",
-    orange: "border-orange bg-orange text-ink hover:brightness-105",
-    light: "border-white/70 text-white hover:bg-white/10",
-  }[variant];
-  const c = `inline-flex items-center justify-center gap-2 rounded-full border px-7 py-3.5 transition ${cls}`;
-  return external ? (
-    <a href={href} target="_blank" rel="noopener" className={c}>
-      {children}
-    </a>
-  ) : (
-    <Link href={href} className={c}>
-      {children}
-    </Link>
-  );
-}
-
-function MoreLink({ href, children }: { href: string; children: React.ReactNode }) {
+function More({ href, children }: { href: string; children: string }) {
   return (
-    <Link href={href} className="group lux-eyebrow inline-flex items-center gap-2 text-brand-700 hover:text-brand-900">
+    <Link className="line-link" href={href}>
       {children}
-      <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+      <ArrowUpRight />
     </Link>
   );
 }
 
-/** Photo mosaic: [file, alt text, grid placement]. */
-const mosaic: Record<string, string> = {
-  "drone-side": "col-span-2 lg:row-span-2",
-  "corner-tower": "",
-  paseo: "",
-  "front-10030": "col-span-2",
+// The leasing record includes the street rendering for the same Custer/Main site.
+const projectCovers: Record<string, string> = {
+  "lexington-phase-1": "/media/hero/plaza/corner-tower.jpg",
+  "lexington-park_medical-office": "/media/hero/plaza/north-front.jpg",
+  "custer-main-park": propertyImages(listings("lease").find((l) => l.slug === "custer-main-business-park")!)[0],
 };
-const plazaMosaic = plaza.photos
-  .filter(([f]) => f in mosaic)
-  .map(([f, alt]) => [f, alt, mosaic[f]] as const)
-  .sort((a, b) => Object.keys(mosaic).indexOf(a[0]) - Object.keys(mosaic).indexOf(b[0]));
-
-const serviceIcons = [Building2, Flag, KeyRound, Landmark];
-const whyIcons = [Handshake, ChartNoAxesCombined, Eye, Sprout, UserRoundCheck];
+function selection(items: (Listing | Offering)[], slugs: string[]) {
+  return slugs.map((slug) => {
+    const item = items.find((p) => p.slug === slug)!;
+    const fact = (k: string) => headlineValue(item.headline, k);
+    const src = projectCovers[slug] ?? propertyImages(item)[0];
+    const details = [
+      fact("Property Type"),
+      fact("Total Area"),
+      fact("Price"),
+      fact("Capital Raising") && "Capital raising " + fact("Capital Raising"),
+      fact("Project Duration"),
+    ].filter(Boolean);
+    return (
+      <Link key={slug} href={"kind" in item ? listingHref(item) : offeringHref(item)}>
+        <div className="crop">
+          <Image src={src} alt="" fill sizes="(min-width:1050px) 29vw,(min-width:700px) 43vw,88vw" />
+          {item.status && <span>{item.status}</span>}
+        </div>
+        <h3>{item.name}</h3>
+        <p>{fact("Location")}</p>
+        <p>{details.join(" · ")}</p>
+        <span className="line-link">
+          View Details <ArrowUpRight />
+        </span>
+      </Link>
+    );
+  });
+}
 
 export default function Home() {
-  const inv = inPageOrder("for-investment", offerings()).slice(0, 3);
-  const sale = inPageOrder("for-sale", listings("sale")).slice(0, 6);
-  const lease = inPageOrder("for-lease", listings("lease"));
-  // The old home's "What they’re saying" slider (research/content/home.md).
-  const quotes = testimonials()
-    .filter((t) => t.text && t.sourceUrl.includes("What they"))
-    .map((t) => {
-      const excerpt = reviewExcerpts[t.name];
-      if (!excerpt || !t.text!.includes(excerpt)) throw new Error(`Review excerpt for ${t.name} is not in the original review`);
-      return { name: t.name, excerpt };
-    });
-  const latest = posts("insights").slice(0, 3);
-  const videos = testimonials().flatMap((t) => {
-    const id = t.videoUrl ? youTubeId(t.videoUrl) : null;
-    return id ? [{ id, name: t.name }] : [];
+  const questions = faqs().filter((q) => q.group === "General");
+  const reviews = testimonials();
+  const videos = reviews.flatMap((t) => {
+    const id = t.videoUrl && youTubeId(t.videoUrl);
+    const review = reviews.find((r) => r.name === t.name && r.text)?.text;
+    return id && review
+      ? [
+          {
+            id,
+            name: t.name,
+            quote: review
+              .split(/(?<=\.) /)
+              .slice(0, 2)
+              .join(" "),
+          },
+        ]
+      : [];
   });
-  const generalFaqs = faqs().filter((f) => f.group === "General");
-
   return (
-    <>
-      <JsonLd data={faqJsonLd(generalFaqs)} />
-
-      {/* ── Banner: green panel, the plaza photograph cut on the logo's diagonal ── */}
-      <section className="on-dark fx-load relative isolate overflow-hidden bg-brand-900 text-white">
-        <Container className="pointer-events-none relative z-10 flex items-center py-14 sm:py-20 lg:min-h-[560px]">
-          <div className="pointer-events-auto lg:max-w-[27rem] xl:max-w-[38rem]">
-            <p className="lux-eyebrow text-orange-soft">{hero.eyebrow}</p>
-            <h1 className="mt-5 font-serif text-[2.15rem] leading-[1.12] font-bold sm:text-5xl lg:text-[2.5rem] xl:text-[3.4rem]">
-              {hero.titleLines[0]} <span className="block text-orange">{hero.titleLines[1]}</span>
-            </h1>
-            <p className="mt-5 text-lg text-white/85 lg:text-base xl:text-lg">{hero.lead}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Btn href="/invest/offerings" variant="orange">
-                Invest Now
-              </Btn>
-              <Btn href={site.bookCall} variant="light" external>
-                <CalendarDays className="size-4" aria-hidden /> Book A Call Now
-              </Btn>
-            </div>
-          </div>
-        </Container>
-        <div className="relative h-80 sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[54%]">
-          <span aria-hidden className="absolute inset-0 hidden bg-orange lg:block lg:[clip-path:polygon(22%_0,60%_0,38%_100%,0_100%)]" />
-          <div className="absolute inset-0 lg:[clip-path:polygon(25%_0,100%_0,100%_100%,3%_100%)]">
-            <Image src={hero.image} alt={hero.imageAlt} fill priority sizes="(min-width: 1024px) 54vw, 100vw" className="object-cover object-[50%_62%]" />
-          </div>
-          {/* The 3D tour, one click from the banner */}
-          <Link
-            href={plaza.tourHref}
-            className="group absolute inset-x-4 bottom-4 flex items-stretch overflow-hidden rounded-md bg-white text-ink shadow-[0_18px_40px_-16px_rgb(6_32_29/0.7)] sm:right-6 sm:left-auto sm:w-[380px] lg:top-8 lg:right-8 lg:bottom-auto"
-          >
-            <span className="relative w-[38%] shrink-0 overflow-hidden bg-paper-2">
-              <Image src={plaza.tourPreview} alt="" fill sizes="150px" className="object-cover transition duration-700 group-hover:scale-[1.08]" />
-              <span className="absolute inset-0 m-auto flex size-11 items-center justify-center rounded-full bg-orange text-ink">
-                <Rotate3d className="size-6" aria-hidden />
-              </span>
-            </span>
-            <span className="flex-1 p-4">
-              <span className="block text-[13px] text-muted-ink">Lexington RealOne Plaza</span>
-              <span className="mt-0.5 block font-serif text-lg leading-snug font-bold">Walk it in 3D</span>
-              <span className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-orange-ink">
-                Start the 3D tour
-                <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
-              </span>
-            </span>
-          </Link>
+    <div className={"roi " + editorial.variable}>
+      <JsonLd data={faqJsonLd(questions)} />
+      <Hero />
+      <section id="record" className="dark">
+        <div className="frame pad">
+          <p className="label">Our Track Record</p>
+          <h2>Real Estate. Real Impact.</h2>
+          <dl>
+            {stats().map((s, i) => (
+              <div key={s.label}>
+                <dt>{labels[i]}</dt>
+                <dd>
+                  {!i && "$"}
+                  <Count value={s.value} order={i} />
+                  <em>{s.suffix}</em>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <small>Figures as published by RealOne Invest.</small>
         </div>
       </section>
 
-      {/* ── Hero messages: the current site's three slides, side by side ── */}
-      <section aria-label="Ways to invest" className="border-b border-line bg-white">
-        <Container>
-          <ul className="grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
-            {pillars.map((p, i) => (
-              <Reveal as="li" key={p.tag} i={i} className="md:px-8 md:first:pl-0 md:last:pr-0">
-                <Link href={p.href} className="group flex h-full flex-col py-8">
-                  <span className="lux-eyebrow text-orange-ink">{p.tag}</span>
-                  <span className="mt-2 font-serif text-[17px] leading-snug text-ink">{p.title}</span>
-                  <span className="lux-eyebrow mt-auto flex items-center gap-1.5 pt-5 !text-[11px] text-brand-700">
-                    Discover more <ArrowUpRight className="size-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
-          </ul>
-        </Container>
+      <section className="frame pad split">
+        <figure>
+          <div className="crop">
+            <Image src="/media/showcase/realone-plaza/paseo.jpg" alt="Walkway between Lexington storefronts" fill sizes="(min-width:900px) 46vw,90vw" />
+          </div>
+          <figcaption>Lexington RealOne Plaza · Frisco, Texas</figcaption>
+        </figure>
+        <div>
+          <p className="label">About RealOne Invest</p>
+          <h2>Investing in the Future of Texas.</h2>
+          <p>From our office on Coit Road in Frisco, we bring investors, developers and business owners together across Dallas–Fort Worth.</p>
+          <p>
+            Founded by Srinivasulu Mupparaju, RealOne Invest connects investors with North Texas real estate projects and helps businesses buy and lease
+            commercial space.
+          </p>
+          <More href="/about">Learn More About Us</More>
+        </div>
       </section>
 
-      {/* ── Scroll-driven 3D flight over the plaza ── */}
+      <section className="ivory">
+        <div className="frame pad">
+          <p className="label">What we do</p>
+          <h2>Explore Our Investment Solutions</h2>
+          <Stories
+            rows={[
+              ["Real Estate Investments", "Review individual North Texas projects, funding status and offering details.", "drone-side", "/invest/offerings"],
+              ["Fixed Income Fund", "Explore how the fund invests through real estate lending.", "towers", "/invest/fixed-income-fund"],
+              ["EB-5 Investment Opportunities", "Learn about qualifying investments and the EB-5 process.", "north-front", "/invest/eb5"],
+              ["Commercial Sales & Leasing", "Find retail, restaurant and office space to buy or lease.", "front-10030", "/properties"],
+            ]}
+          />
+        </div>
+      </section>
       <PlazaFlight />
-
-      {/* ── Track record ── */}
-      <StatBand />
-
-      {/* ── Who we are, with the founder's quote ── */}
-      <section className="bg-white py-16 sm:py-20">
-        <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <SectionHead eyebrow="Who We Are" title={whoWeAre.title} />
-            <Reveal as="p" className="mt-7 text-[16px] leading-relaxed text-muted-ink">
-              {whoWeAre.text}
-            </Reveal>
-            <div className="mt-9">
-              <Btn href="/about">
-                Learn More<span className="sr-only"> about RealOne Invest</span>
-              </Btn>
-            </div>
-          </div>
-          <Reveal as="figure" className="card-surface overflow-hidden">
-            <div className="relative aspect-[16/9]">
-              <Image src={whoWeAre.image} alt={whoWeAre.imageAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-            </div>
-            <div className="p-7 sm:p-8">
-              <blockquote className="font-serif text-lg leading-snug text-ink sm:text-xl">“{whoWeAre.quote}”</blockquote>
-              <figcaption className="lux-eyebrow mt-5 text-brand-700">– {whoWeAre.quoteBy}</figcaption>
-            </div>
-          </Reveal>
-        </Container>
+      <section id="portfolio" tabIndex={-1} className="frame pad">
+        <p className="label">Selected properties</p>
+        <h2>Explore Our Portfolio</h2>
+        <Portfolio>
+          {selection(offerings(), ["coit-380", "lexington-phase-1", "custer-main-park", "crooked-cross-tract-1-2", "platinum-ranch", "bryson-ranch"])}
+          {selection(listings("sale"), ["lexington-park_medical-office", "bryson-ranch", "stacy-alma"])}
+          {selection(listings("lease"), ["custer-main-business-park", "realone-square-coit-380", "coit-main"])}
+        </Portfolio>
+        <small>
+          Expected returns are projections, not guarantees. Investing involves risk, including loss of principal.{" "}
+          <Link href="/disclosures" className="underline">
+            Disclosures
+          </Link>
+          .
+        </small>
       </section>
 
-      {/* ── What we do: white cards on grey ── */}
-      <section className="bg-paper py-16 sm:py-20">
-        <Container>
-          <SectionHead eyebrow="Our Services" title="What We Do" />
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((sv, i) => {
-              const Icon = serviceIcons[i];
-              return (
-                <Reveal as="li" key={sv.href} i={i} className="h-full">
-                  <Link href={sv.href} className="card-surface group flex h-full flex-col overflow-hidden">
-                    <span className="relative block aspect-[4/3] overflow-hidden">
-                      <Image
-                        src={sv.img}
-                        alt=""
-                        fill
-                        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover transition duration-700 group-hover:scale-[1.05]"
-                      />
-                    </span>
-                    <span className="flex flex-1 flex-col p-6">
-                      <Icon className="size-7 text-brand-700" aria-hidden />
-                      <span className="mt-4 font-serif text-xl leading-snug font-semibold text-ink">{sv.title}</span>
-                      <span className="mt-1.5 text-[15px] text-muted-ink">{sv.short}</span>
-                      <ArrowUpRight
-                        className="mt-auto size-6 translate-y-1 self-end text-orange-ink transition group-hover:translate-x-1 group-hover:translate-y-0"
-                        aria-hidden
-                      />
-                    </span>
+      <section className="dark">
+        <div className="frame pad">
+          <p className="label">Our approach</p>
+          <h2>Why Investors Choose RealOne.</h2>
+          <Stories
+            why
+            rows={[
+              ["Curated Opportunities", "Compare individual projects by property type, location and investment structure.", "north-courts"],
+              ["Market-Driven Decisions", "Our team considers local market data and surrounding development when evaluating a site.", "north-overview"],
+              ["Transparency", "Review the business plan, capital requirements and risks in each offering’s documents.", "entrance"],
+              ["Long-Term Perspective", "Consider how the project timeline fits your financial goals and liquidity needs.", "north-drive"],
+              ["Professional Guidance", "Speak with our Frisco team about your goals, from investing in land to leasing a storefront.", "storefronts-10030"],
+            ]}
+          />
+        </div>
+      </section>
+
+      <section className="ivory">
+        <div className="frame pad split leader">
+          <div className="crop">
+            <Image src={founder.photo} alt={founder.name} fill sizes="(min-width:900px) 36vw,90vw" />
+          </div>
+          <div>
+            <h2 className="label">Meet the Founder</h2>
+            <blockquote>“{whoWeAre.quote}”</blockquote>
+            <h3>{founder.name}</h3>
+            <p>{founder.role}</p>
+            <p>Srini founded RealOne Invest to bring individual investors and real estate professionals together on commercial projects in North Texas.</p>
+            <More href={founder.storyHref}>Read Our Story</More>
+          </div>
+        </div>
+      </section>
+
+      <section className="frame pad">
+        <p className="label">Testimonials</p>
+        <h2>Perspectives from Our Investors</h2>
+        <Perspectives videos={videos} />
+        <More href="/about/testimonials">All Testimonials</More>
+      </section>
+
+      <section className="ivory">
+        <div className="frame pad">
+          <p className="label">News & insights</p>
+          <h2>Market Insights & Updates</h2>
+          <div className="news">
+            {posts("insights")
+              .slice(0, 3)
+              .map((p, i) => {
+                const src = localImage(p.image);
+                return (
+                  <Link key={p.slug} href={postHref(p)}>
+                    {src && (
+                      <div className="crop">
+                        <Image fill src={src} sizes={i ? "(min-width:900px) 18vw,85vw" : "(min-width:900px) 45vw,85vw"} alt={p.imageAlt ?? ""} />
+                      </div>
+                    )}
+                    <div>
+                      <small>
+                        {p.categories[0]} · <time dateTime={p.date}>{formatDate(p.date)}</time>
+                      </small>
+                      <h3>{p.title}</h3>
+                    </div>
                   </Link>
-                </Reveal>
-              );
-            })}
-          </ul>
-        </Container>
+                );
+              })}
+          </div>
+          <More href="/insights">View All Insights</More>
+        </div>
       </section>
 
-      {/* ── Featured properties ── */}
-      <section className="bg-white py-16 sm:py-20">
-        <Container>
-          <SectionHead eyebrow="Our Portfolio" title="Our Investment Properties" />
-          <Tabs defaultValue="investment" className="mt-10">
-            <TabsList className="h-auto w-full gap-1 rounded-md border border-line bg-white p-1 sm:w-fit">
-              <TabsTrigger value="investment" className={tabCls}>
-                For Investment
-              </TabsTrigger>
-              <TabsTrigger value="sale" className={tabCls}>
-                For Sale
-              </TabsTrigger>
-              <TabsTrigger value="lease" className={tabCls}>
-                For Lease
-              </TabsTrigger>
-            </TabsList>
-            <TabsContent value="investment" forceMount className="mt-8 data-[state=inactive]:hidden">
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {inv.map((o, i) => (
-                  <Reveal key={o.slug} i={i}>
-                    <OfferingCard o={o} />
-                  </Reveal>
-                ))}
-              </div>
-              <MicroDisclaimer className="mt-8" />
-              <div className="mt-8">
-                <Btn href="/invest/offerings" variant="outline">
-                  View Properties
-                </Btn>
-              </div>
-            </TabsContent>
-            <TabsContent value="sale" forceMount className="mt-8 data-[state=inactive]:hidden">
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {sale.map((l, i) => (
-                  <Reveal key={l.slug} i={i % 3}>
-                    <ListingCard l={l} />
-                  </Reveal>
-                ))}
-              </div>
-              <div className="mt-8">
-                <Btn href="/properties/for-sale" variant="outline">
-                  View Properties
-                </Btn>
-              </div>
-            </TabsContent>
-            <TabsContent value="lease" forceMount className="mt-8 data-[state=inactive]:hidden">
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {lease.map((l, i) => (
-                  <Reveal key={l.slug} i={i % 3}>
-                    <ListingCard l={l} />
-                  </Reveal>
-                ))}
-              </div>
-              <div className="mt-8">
-                <Btn href="/properties/for-lease" variant="outline">
-                  View Properties
-                </Btn>
-              </div>
-            </TabsContent>
-          </Tabs>
-        </Container>
+      <section className="frame pad split questions">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Start with the basics of investing with RealOne, or explore questions about taxes and EB-5.</p>
+          <More href="/invest/faqs">View All FAQs</More>
+        </div>
+        <FaqList items={questions} />
       </section>
 
-      {/* ── Why invest: photo tiles on grey ── */}
-      <section className="bg-paper py-16 sm:py-20">
-        <Container>
-          <SectionHead eyebrow={why.eyebrow} title={why.title} />
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
-            {why.items.map((w, i) => {
-              const Icon = whyIcons[i];
-              return (
-                <Reveal
-                  as="li"
-                  key={w.title}
-                  i={i % 3}
-                  className={`relative isolate flex min-h-[250px] flex-col justify-between overflow-hidden rounded-md p-6 text-white ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"} ${i === 4 ? "sm:col-span-2" : ""}`}
-                >
-                  <Image src={w.img} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="-z-20 object-cover" />
-                  <span aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(6_32_29/0.15)_0%,rgb(6_32_29/0.92)_78%)]" />
-                  <span aria-hidden className="flex size-12 items-center justify-center rounded-md bg-orange text-ink">
-                    <Icon className="size-6" />
-                  </span>
-                  <div>
-                    <h3 className="font-serif text-xl font-semibold">{w.title}</h3>
-                    <p className="mt-1 text-[15px] text-white/90">{w.short}</p>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </ul>
-        </Container>
+      <section className="contact dark">
+        <Image fill sizes="100vw" src="/media/showcase/realone-plaza/drone-front.jpg" alt="" />
+        <div className="frame pad">
+          <h2>Let’s Build Your Legacy Together.</h2>
+          <p>Connect with our team to explore real estate investment opportunities across Dallas–Fort Worth.</p>
+          <div className="actions">
+            <a className="gold-button" href={site.bookCall}>
+              Schedule a Call <ArrowUpRight />
+            </a>
+            <Link className="line-link" href="/invest/offerings">
+              Explore Investments <ArrowRight />
+            </Link>
+          </div>
+        </div>
       </section>
-
-      {/* ── Insights ── */}
-      <section className="bg-white py-16 sm:py-20">
-        <Container>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHead eyebrow="Checkout news feed" title="Latest news updates & articles" />
-            <MoreLink href="/insights">All insights</MoreLink>
-          </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {latest.map((p, i) => (
-              <Reveal key={p.slug} i={i}>
-                <PostCard p={p} />
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* ── Testimonials: exact excerpts, full reviews one click away ── */}
-      <section className="overflow-hidden bg-paper py-16 sm:py-20">
-        <Container>
-          <SectionHead eyebrow="Our testimonials" title="What they’re saying" />
-          <div className="mt-12">
-            <Marquee label="Client testimonials" seconds={50}>
-              {quotes.map((t) => (
-                <figure key={t.name} className="card-surface mr-5 mb-6 flex w-[290px] shrink-0 flex-col p-7 sm:w-[360px]">
-                  <Quote className="size-7 text-orange" aria-hidden />
-                  <blockquote className="mt-4 font-serif text-lg leading-snug font-semibold text-ink">“{t.excerpt}”</blockquote>
-                  <figcaption className="mt-auto pt-5 text-sm font-semibold text-brand-700">{t.name}</figcaption>
-                </figure>
-              ))}
-            </Marquee>
-          </div>
-          {videos.length > 0 && (
-            <>
-              <h3 className="display-3 mt-10 text-ink">Video testimonials from our happy clients</h3>
-              <div className="mt-7 grid gap-5 md:grid-cols-3">
-                {videos.map((v, i) => (
-                  <Reveal as="figure" key={v.id} i={i} className="card-surface overflow-hidden">
-                    <VideoFacade id={v.id} title={`${v.name}, video testimonial`} />
-                    <figcaption className="px-5 py-3.5 font-serif font-semibold text-ink">{v.name}</figcaption>
-                  </Reveal>
-                ))}
-              </div>
-            </>
-          )}
-          <div className="mt-10">
-            <Btn href="/about/testimonials" variant="outline">
-              All client reviews
-            </Btn>
-          </div>
-        </Container>
-      </section>
-
-      {/* Sections below are new on this site; everything above follows realoneinvest.com's order. */}
-      {/* ── Lexington RealOne Plaza: 3D tour and film together ── */}
-      <section className="bg-white py-16 sm:py-20">
-        <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
-          <div>
-            <SectionHead eyebrow="Featured project · Frisco, TX" title="Lexington RealOne Plaza" />
-            <dl className="mt-8 grid grid-cols-3 gap-4">
-              {[
-                ["3", "Phases"],
-                ["3 acres", "Phase 1"],
-                ["5 acres", "Phase 3"],
-              ].map(([v, l]) => (
-                <div key={l} className="flex flex-col-reverse border-t border-line pt-3">
-                  <dt className="text-sm text-muted-ink">{l}</dt>
-                  <dd className="font-serif text-xl font-bold whitespace-nowrap text-ink sm:text-2xl">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Btn href={plaza.tourHref}>
-                <Box className="size-4" aria-hidden /> Explore in 3D
-              </Btn>
-              <Btn href="https://www.youtube.com/@RealOneInvest" variant="outline" external>
-                More videos
-              </Btn>
-            </div>
-          </div>
-          <Reveal className="overflow-hidden rounded-md">
-            <VideoFacade id={lexingtonFeature.id} title={lexingtonFeature.title} />
-          </Reveal>
-        </Container>
-        <Container className="mt-10">
-          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:h-[420px] lg:grid-cols-4 lg:grid-rows-2">
-            {plazaMosaic.map(([file, alt, cls], i) => (
-              <Reveal as="li" key={file} i={i} className={`group relative h-44 overflow-hidden rounded-md sm:h-56 lg:h-auto ${cls}`}>
-                <Image
-                  src={plazaThumb(file)}
-                  alt={alt}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 50vw"
-                  className="object-cover transition duration-700 group-hover:scale-105"
-                />
-              </Reveal>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      {/* ── FAQs ── */}
-      <section className="bg-paper py-16 sm:py-20">
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
-          <div>
-            <SectionHead eyebrow="FAQs" title="Questions? Start here." />
-            <div className="mt-8">
-              <Btn href="/invest/faqs" variant="outline">
-                All FAQs
-              </Btn>
-            </div>
-          </div>
-          <FaqList items={generalFaqs} />
-        </Container>
-      </section>
-
-      {/* ── Founder ── */}
-      <section className="bg-white py-10">
-        <Container className="flex flex-col gap-6 sm:flex-row sm:items-center">
-          <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-paper-2">
-            <Image src={founder.photo} alt={`${founder.name}, ${founder.role}`} fill sizes="80px" className="object-cover" />
-          </div>
-          <div className="flex-1">
-            <p className="lux-eyebrow text-orange-ink">Meet the Founder</p>
-            <h2 className="mt-1 font-serif text-xl font-semibold text-ink">{founder.name}</h2>
-            <p className="text-[15px] text-muted-ink">{founder.role}</p>
-          </div>
-          <Btn href={founder.storyHref} variant="outline">
-            Read the story
-            <span className="sr-only">: From Vision to Venture</span>
-          </Btn>
-        </Container>
-      </section>
-
-      <ConnectBlock />
-    </>
+    </div>
   );
 }

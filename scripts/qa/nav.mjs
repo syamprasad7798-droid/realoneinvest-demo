@@ -3,7 +3,40 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
-const url = process.env.URL ?? "http://localhost:3000/";
+const home = process.env.URL ?? "http://localhost:3000/";
+const url = new URL("about", home).href;
+// Shared navigation remains on the inner pages. Exercise the separate homepage controls too.
+async function homeMenu(width) {
+  const p = await browser.newPage({ viewport: { width, height: 844 }, hasTouch: width < 1120 });
+  await p.route("**/*", (r) => (r.request().url().startsWith(new URL(home).origin) ? r.continue() : r.abort()));
+  await p.goto(home);
+  if (width >= 1120) {
+    const nav = p.getByRole("navigation", { name: "Main" });
+    for (const name of ["About Us", "Investments", "Properties"]) {
+      const button = nav.getByRole("button", { name });
+      await button.focus();
+      await p.keyboard.press("Enter");
+      await p.keyboard.press("Tab");
+      assert(await p.evaluate(() => document.activeElement.matches(".subnav a")));
+      await p.keyboard.press("Escape");
+      assert.equal(await button.getAttribute("aria-expanded"), "false");
+    }
+    await nav.getByRole("button", { name: "Properties" }).blur();
+    await nav.getByRole("button", { name: "Properties" }).hover();
+    await nav.getByRole("link", { name: "For Lease" }).waitFor();
+  } else {
+    const opener = p.getByRole("button", { name: "Open navigation" });
+    await opener.tap();
+    const dialog = p.getByRole("dialog");
+    await dialog.getByText("Investments", { exact: true }).tap();
+    await dialog.getByRole("link", { name: "Fixed Income Fund" }).waitFor();
+    await p.keyboard.press("Escape");
+    assert(await opener.evaluate((e) => e === document.activeElement));
+  }
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  await p.close();
+  console.log("ok home", width);
+}
 const out = process.env.OUT ?? "test-results/nav";
 fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ channel: process.env.CHANNEL });
@@ -22,7 +55,7 @@ async function desktop(width) {
   }
   console.log("ok desktop", width);
 }
-async function use() {
+async function checkInteractions() {
   const p = await browser.newPage({ viewport: { width: 1440, height: 800 } });
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
@@ -77,7 +110,8 @@ async function phone(width) {
   console.log("ok phone", width);
 }
 try {
-  await Promise.all([desktop(1440), desktop(1280), desktop(1024), use(), phone(390), phone(768)]);
+  for (const width of [1440, 1024, 390]) await homeMenu(width);
+  await Promise.all([desktop(1440), desktop(1280), desktop(1024), checkInteractions(), phone(390), phone(768)]);
 } finally {
   await browser.close();
 }

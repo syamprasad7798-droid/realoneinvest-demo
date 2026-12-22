@@ -623,3 +623,6 @@ button.rounded-full {
 body:has([data-slot="sheet-content"][data-state="open"]) chat-widget {
   display: none !important;
 }
+.home-only {
+  display: none;
+}

@@ -23,7 +23,7 @@ try {
       await p.screenshot({ path: out + "/" + name + "-" + width + ".jpg", quality: 94 });
     };
     await p.goto(url, { waitUntil: "load" });
-    assert.equal(await p.locator("#photos:visible li").count(), 15);
+    assert.equal(await p.locator("#photos:visible li").count(), 16);
     await p.locator("h1:visible").waitFor();
     await p.evaluate(() => document.fonts.ready);
     assert.equal(await p.locator("canvas").count(), 0);
