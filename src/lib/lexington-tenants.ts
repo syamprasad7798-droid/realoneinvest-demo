@@ -2,7 +2,8 @@
 // "Lexington Site Plan" graphic (supplied by RealOne, Dec 2026).
 // The 3D positions in `tenantTags` follow that graphic building by building.
 // They are approximate: the plan is an illustration, not a survey.
-// TODO(content): confirm each tenant's building with RealOne before launch.
+// Building placement confirmed by RealOne, Dec 2026.
+// TODO(content): Montessori School is listed on the plan but not marked on it.
 
 export const sitePlanImage = "/media/properties/lexington-site-plan.jpg";
 
