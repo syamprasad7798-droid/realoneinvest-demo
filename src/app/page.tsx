@@ -131,7 +131,7 @@ export default function Home() {
           {/* The 3D tour, one click from the banner */}
           <Link
             href={plaza.tourHref}
-            className="group absolute inset-x-4 bottom-4 flex items-stretch overflow-hidden rounded-md bg-white text-ink shadow-[0_18px_40px_-16px_rgb(6_32_29/0.7)] sm:right-6 sm:left-auto sm:w-[380px] lg:right-8 lg:bottom-8"
+            className="group absolute inset-x-4 bottom-4 flex items-stretch overflow-hidden rounded-md bg-white text-ink shadow-[0_18px_40px_-16px_rgb(6_32_29/0.7)] sm:right-6 sm:left-auto sm:w-[380px] lg:top-8 lg:right-8 lg:bottom-auto"
           >
             <span className="relative w-[38%] shrink-0 overflow-hidden bg-paper-2">
               <Image src={plaza.tourPreview} alt="" fill sizes="150px" className="object-cover transition duration-700 group-hover:scale-[1.08]" />
