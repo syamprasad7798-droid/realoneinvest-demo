@@ -18,6 +18,7 @@ try {
       const p = await browser.newPage({ viewport: { width, height: 844 }, hasTouch: width < 500, isMobile: width < 500 });
       const errors = [];
       p.on("pageerror", (e) => errors.push(e.message));
+      p.on("console", (m) => /plaza|webgl/i.test(m.text()) && console.log(width, m.type(), m.text().slice(0, 300)));
       await p.goto(url, { waitUntil: "load" });
       await p.waitForTimeout(1500);
       assert.equal(await p.locator("[data-flight] canvas").count(), 0, "3D must wait for scrolling");

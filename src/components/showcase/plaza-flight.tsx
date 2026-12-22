@@ -34,6 +34,7 @@ export function PlazaFlight() {
     let frame = 0;
     let shown = -1;
     let loading = false;
+    let tries = 0;
 
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     const plain = matchMedia("(prefers-reduced-motion: reduce)").matches || !!connection?.saveData || !("WebGL2RenderingContext" in window);
@@ -45,6 +46,7 @@ export function PlazaFlight() {
     };
     async function load() {
       loading = true;
+      tries++;
       try {
         const [{ mountTour }, { buildRealonePlaza }, { lexington }] = await Promise.all([
           import("./tour/engine"),
@@ -60,7 +62,8 @@ export function PlazaFlight() {
         t.fly(Math.max(0, shown));
         setReady(true);
       } catch (error) {
-        // The photograph stays in place.
+        // The photograph stays in place; scrolling on tries once or twice more.
+        loading = false;
         if (!signal.aborted) console.warn("Plaza flight unavailable", error);
       }
     }
@@ -78,7 +81,7 @@ export function PlazaFlight() {
       if (plain) return;
       const r = el.getBoundingClientRect();
       if (r.top > window.innerHeight * 0.85 || r.bottom < 0) return;
-      if (!loading && window.scrollY > 0) void load();
+      if (!loading && tries < 3 && window.scrollY > 0) void load();
       if (!frame) frame = requestAnimationFrame(tick);
     };
     const first = requestAnimationFrame(() => {
@@ -131,9 +134,10 @@ export function PlazaFlight() {
               </div>
             ))}
           </div>
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+          {/* On phones the link sits in the sky, clear of the chat greeting. */}
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4 max-sm:absolute max-sm:top-24 max-sm:left-5 sm:mt-7">
             <Link href={plaza.tourHref} className="inline-flex items-center gap-2 rounded-full bg-orange px-7 py-3.5 text-ink transition hover:brightness-105">
-              <Rotate3d className="size-5" aria-hidden /> Walk it in 3D
+              <Rotate3d className="size-5" aria-hidden /> Open the full 3D tour
             </Link>
             {!still && active === 0 && (
               <span className="flex items-center gap-2 text-sm text-white/90">
@@ -142,11 +146,11 @@ export function PlazaFlight() {
             )}
           </div>
           {!still && (
-            <div className="mt-7 pr-16 sm:pr-24">
+            <div className="mt-7 pr-14 sm:pr-24">
               <span aria-hidden className="block h-0.5 bg-white/25">
                 <span ref={bar} className="block h-full origin-left scale-x-0 bg-orange" />
               </span>
-              <div className="mt-2 flex gap-5 overflow-x-auto sm:gap-8">
+              <div className="mt-2 flex gap-3.5 overflow-x-auto sm:gap-8">
                 {steps.map((s, i) => (
                   <button
                     key={s.label}
@@ -154,7 +158,7 @@ export function PlazaFlight() {
                     onClick={() => jump(s.at)}
                     aria-current={i === active ? "step" : undefined}
                     className={cn(
-                      "min-h-11 text-sm whitespace-nowrap transition hover:text-white",
+                      "min-h-11 text-[13px] whitespace-nowrap transition hover:text-white sm:text-sm",
                       i === active ? "font-semibold text-white" : "text-white/75",
                     )}
                   >
