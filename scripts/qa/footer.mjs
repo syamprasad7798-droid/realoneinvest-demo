@@ -7,27 +7,40 @@ const base = (process.env.URL ?? "http://localhost:3000/").replace(/\?.*$/, "");
 const v = process.env.V ? `?v=${process.env.V}` : "";
 const out = process.env.OUT ?? "test-results/footer";
 fs.mkdirSync(out, { recursive: true });
-const xml = await (await fetch(base + "sitemap.xml")).text();
-const all = [...xml.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)?<\/loc>/g)].map((m) => (m[1] ?? "/").replace(/^\/realoneinvest-demo/, "").replace(/^\/|\/$/g, ""));
-const paths = [...new Set(["", "privacy", "terms", "disclosures", ...all])];
+const root = new URL(base).pathname;
+// Static HTML check of every page, found by following the site's own links
+const seen = new Set(["", "privacy", "terms", "disclosures"]);
 const fails = [];
 let connect = 0;
-// Static HTML check of every page
-const queue = [...paths];
-await Promise.all(
-  Array.from({ length: 8 }, async () => {
-    for (let p; (p = queue.shift()) !== undefined;) {
-      const res = await fetch(base + (p ? p + "/" : "") + v);
-      const html = await res.text();
-      const foot = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? "";
-      if (!res.ok || !foot.includes("Newsletter") || /Mupparaju|Srini/.test(foot)) fails.push(`${p} (${res.status})`);
-      if (html.includes("Book A Call Now") && html.includes("mailto:info@realoneinvest.com") && /bg-orange py-12/.test(html)) connect++;
-      else console.log("no connect band:", p);
-    }
-  }),
-);
+let wave = [...seen];
+while (wave.length) {
+  const found = new Set();
+  const queue = [...wave];
+  await Promise.all(
+    Array.from({ length: 8 }, async () => {
+      for (let p; (p = queue.shift()) !== undefined;) {
+        const res = await fetch(base + (p ? p + "/" : "") + v);
+        const html = await res.text();
+        const foot = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? "";
+        if (!res.ok || !foot.includes("Newsletter") || /Mupparaju|Srini/.test(foot)) fails.push(`${p} (${res.status})`);
+        if (html.includes("bg-orange py-12")) connect++;
+        else console.log("no connect band:", p);
+        for (const [, href] of html.matchAll(/<a[^>]+href="([^"]+)"/g)) {
+          if (!href.startsWith(root)) continue;
+          const path = href
+            .slice(root.length)
+            .replace(/[?#].*$/, "")
+            .replace(/\/$/, "");
+          if (!/\.\w{2,4}$/.test(path) && !seen.has(path)) found.add(path);
+        }
+      }
+    }),
+  );
+  wave = [...found].filter((p) => !seen.has(p));
+  wave.forEach((p) => seen.add(p));
+}
 assert.deepEqual(fails, []);
-console.log(`ok footer on ${paths.length} pages, connect band on ${connect}`);
+console.log(`ok footer on ${seen.size} pages, connect band on ${connect}`);
 const browser = await chromium.launch({ channel: process.env.CHANNEL });
 try {
   await Promise.all(

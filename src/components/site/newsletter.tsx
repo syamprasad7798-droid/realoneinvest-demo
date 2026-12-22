@@ -19,7 +19,9 @@ export function Newsletter() {
           <SheetTitle className="font-serif text-2xl font-semibold text-ink">Newsletter</SheetTitle>
           <SheetDescription className="text-[15px] text-muted-ink">Subscribe to our newsletter</SheetDescription>
         </SheetHeader>
-        <LeadForm src={site.forms.newsletter} title="Newsletter" height={420} />
+        <div className="px-6">
+          <LeadForm src={site.forms.newsletter} title="Newsletter" height={420} />
+        </div>
       </SheetContent>
     </Sheet>
   );
