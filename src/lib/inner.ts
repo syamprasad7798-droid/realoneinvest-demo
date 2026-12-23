@@ -27,3 +27,10 @@ export function cleanArticle(html: string, title: string, image: string | null) 
     .replace(/Name\s+Email\s+Message\s+Send|Read More »\s*Load More/g, "")
     .trim();
 }
+// NEEDS LEGAL REVIEW. Simple interest, never reinvest the payments.
+export function illustration(amount: number, quarterly: boolean) {
+  if (!Number.isFinite(amount) || amount < 50000) return null;
+  const series = amount >= 400000 ? 3 : amount >= 200000 ? 2 : 1;
+  const annual = (amount * (11 + series)) / 100;
+  return { series, annual, payment: quarterly ? annual / 4 : annual, total: annual * 5 };
+}

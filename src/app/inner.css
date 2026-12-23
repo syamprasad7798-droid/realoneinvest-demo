@@ -8,7 +8,8 @@
   font: 400 clamp(16px, 1.12vw, 19px)/1.65 var(--font-inter);
   overflow-wrap: anywhere;
 }
-.ri :is(h1, h2, h3, h4, .ri-big, .ri-facts dd, .ri-list dt) {
+.ri :is(h1, h2, h3, h4),
+.ri :is(.ri-big, .ri-facts dd, .ri-list dt) {
   font: 400 clamp(25px, 2vw, 36px)/1.12 var(--editorial);
   letter-spacing: -0.04em;
   text-wrap: balance;
@@ -478,5 +479,126 @@
   }
   .ri .ri-actions :is(a, button) {
     padding-inline: 12px;
+  }
+}
+.ri .ri-terms .ri-facts > div,
+.ri .ri-calculator dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+  flex-basis: 100%;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+.ri .ri-terms dd {
+  text-align: right;
+  margin: 0;
+  max-width: 60%;
+}
+.ri .ri-terms dt {
+  color: #acebd9;
+}
+.ri .ri-notes {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 3vw;
+}
+.ri .ri-rates {
+  display: flex;
+  border-top: 1px solid #3a9886;
+  margin-bottom: 24px;
+}
+.ri .ri-rates > div {
+  padding: 26px 12px 16px 0;
+  flex: 1;
+  font-size: 14px;
+}
+.ri .ri-rates .ri-big {
+  font-size: clamp(54px, 5vw, 85px);
+  margin: 24px 0 0;
+  color: #1f6f63;
+}
+.ri .ri-rates p {
+  padding-block: 14px;
+  border-top: 1px solid var(--rule);
+  margin-top: 14px;
+  font-weight: 600;
+}
+.ri .ri-rates small,
+.ri .ri-calculator small {
+  font-size: 14px;
+}
+.ri .ri-calculator label,
+.ri .ri-calculator [aria-live],
+.ri .ri-person {
+  display: block;
+  margin-top: 22px;
+}
+.ri .ri-calculator input,
+.ri .ri-filter :is(input, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background: white;
+  border: 1px solid #718c85;
+  padding: 10px 12px;
+  border-radius: 3px;
+}
+.ri .ri-calculator .ri-actions {
+  gap: 6px;
+  margin-top: 12px;
+}
+.ri .ri-calculator button {
+  flex: auto;
+  padding: 6px;
+  font-size: 13px;
+}
+.ri .ri-calculator dl {
+  font-size: 15px;
+  margin-top: 10px;
+}
+.ri .ri-calculator dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ri :is(#terms, #strategy) .ri-list > div {
+  flex-basis: 100%;
+}
+.ri #risk p {
+  margin-bottom: 24px;
+}
+@media (max-width: 1080px) {
+  .ri .ri-notes {
+    display: block;
+  }
+  .ri .ri-calculator {
+    margin-top: 28px;
+  }
+}
+@media (max-width: 690px) {
+  .ri .ri-rates {
+    display: block;
+  }
+  .ri .ri-rates > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 8px 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ri .ri-rates .ri-big {
+    margin: 0;
+    font-size: 42px;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .ri .ri-rates p {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .ri .ri-rates p:last-child {
+    grid-column: 1/-1;
   }
 }

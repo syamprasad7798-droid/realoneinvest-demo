@@ -13,3 +13,16 @@ for (const dir of ["offerings", "listings/sale", "listings/lease"])
     const p = JSON.parse(fs.readFileSync("content/" + dir + "/" + file));
     for (const post of p.relatedPosts ?? []) assert.match(cleanArticle(post.bodyHtml, post.title, null), /Webinar/);
   }
+import { illustration } from "../../src/lib/inner.ts";
+assert.equal(illustration(49999, true), null);
+for (const [amount, series, rate] of [
+  [50000, 1, 12],
+  [199999, 1, 12],
+  [200000, 2, 13],
+  [399999, 2, 13],
+  [400000, 3, 14],
+]) {
+  const annual = (amount * rate) / 100;
+  for (const quarterly of [true, false])
+    assert.deepEqual(illustration(amount, quarterly), { series, annual, total: annual * 5, payment: quarterly ? annual / 4 : annual });
+}

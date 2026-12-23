@@ -1,12 +1,11 @@
-import type { Block } from "@/lib/content";
+import Link from "next/link";
 import { site } from "@/lib/site";
-import { cmsMetadata, pageBlocks } from "@/components/content/cms-page";
-import { RichPage, sliceBlocks } from "@/components/content/rich-page";
+import { source } from "@/lib/inner-content";
+import { cmsMetadata } from "@/components/content/cms-page";
 import { summaries } from "@/lib/summaries";
-import { PageHero, ConnectBlock } from "@/components/content/cta";
-import { RiskDisclaimer, MicroDisclaimer } from "@/components/content/disclaimer";
-import { Container, Eyebrow } from "@/components/site/container";
-
+import { PageHero, SplitSection, Heading, FactStrip, HairlineList, ProcessSteps, PersonCard, RiskNote } from "@/components/inner/parts";
+import { SectionNav } from "@/components/inner/controls";
+import { Illustration } from "@/components/inner/illustration";
 export const metadata = cmsMetadata("fixed-income-fund", "/invest/fixed-income-fund", "Fixed Income Fund");
 
 // Verbatim from the current Fixed Income Fund page ("Fund Structure & Terms" and "Breakdown of Note Series and Returns").
@@ -34,101 +33,137 @@ const steps = [
 ];
 
 export default function FixedIncomeFundPage() {
-  const all = pageBlocks("fixed-income-fund");
-  const tableCells = new Set(["Note Series", "Investment Range", "Annual Interest Rate", "Example Annual Interest", ...series.flat()]);
-  const keep = (b: Block) => !(b.type === "p" && tableCells.has(b.text)) && !(b.type === "li" && terms.some(([k]) => b.text.startsWith(k + ":")));
-  // Short labels that the old page styled as card titles become headings so each gets its own card.
-  const asTitle = new Set(["Land Acquisitions", "Commercial Development Projects", "Cash Flowing Properties"]);
-  const fix = (b: Block): Block => (b.type === "p" && asTitle.has(b.text) ? { type: "h", level: 3, text: b.text } : b);
-  const beforeTable = sliceBlocks(all, undefined, /^Fund Highlights$/).filter(keep);
-  const afterTable = sliceBlocks(all, /^Interest is calculated on a simple/, /^Simple, Secure Process$/)
-    .filter(keep)
-    .map(fix);
-  const contact = sliceBlocks(all, /^Contact Information$/).filter(keep);
+  const { text: t, heading, pairs } = source("fixed-income-fund");
+  const executive = heading("Executive Summary"),
+    strategy = heading("Investment Strategy & Objectives"),
+    allocation = heading("Target Portfolio Allocation"),
+    fees = heading("Fees & Expenses"),
+    risk = heading("Risk Factors (SEC-Compliant Disclosure)");
+  const fee = t(fees + 1),
+    cut = fee.indexOf("Investor-requested");
+  if (cut < 0) throw Error("Missing fund prepayment terms");
+  const paragraphs = (...ids: number[]) => ids.map((i) => <p key={i}>{t(i)}</p>);
   return (
-    <>
+    <div className="ri">
       <PageHero
-        image="/media/home/fund.webp"
-        summary={summaries.fund}
-
-        eyebrow="Invest"
+        variant="split"
         title="Fixed Income Fund"
-        lead="Fixed interest of 12% to 14% a year through secured promissory notes, for verified accredited investors (SEC Regulation D, Rule 506(c))."
+        eyebrow="Invest"
+        summary={summaries.fund}
         crumbs={[{ label: "Invest", href: "/invest" }, { label: "Fixed Income Fund" }]}
+        lead="Fixed interest of 12% to 14% a year through secured promissory notes, for verified accredited investors (SEC Regulation D, Rule 506(c))."
+        side={
+          <div className="ri-terms">
+            <FactStrip facts={terms.map(([k, v]) => [k, v])} />
+          </div>
+        }
       >
-        <dl className="listing-facts mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-border sm:grid-cols-3 lg:grid-cols-5">
-          {terms.map(([k, v]) => (
-            <div key={k} className="bg-white p-5">
-              <dt className="text-sm text-muted-ink">{k}</dt>
-              <dd className="mt-1 font-serif text-xl font-semibold text-brand-900">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a href={site.portalLogin} className="rounded-full bg-orange px-6 py-3 font-semibold text-ink hover:brightness-105">
-            Invest Now
+        <div className="ri-actions">
+          <a className="ri-btn" href={site.portalLogin}>
+            Invest Now ↗
           </a>
-          <a href={site.bookCall} className="rounded-full border border-brand-700 px-6 py-3 font-semibold text-brand-900 hover:bg-brand-100">
-            Book a Call
-          </a>
+          <a href={site.bookCall}>Book A Call Now</a>
         </div>
       </PageHero>
-      <RichPage blocks={beforeTable} />
-      <section className="bg-paper py-16">
-        <Container>
-          <Eyebrow>Fund Highlights</Eyebrow>
-          <h2 className="display-2 mt-2">Compare Note Series</h2>
-          <div tabIndex={0} role="region" aria-label="Note series and returns" className="mt-8 overflow-x-auto rounded-2xl bg-white ring-1 ring-border">
-            <table className="w-full min-w-[640px] text-left">
-              <thead className="bg-brand-900 text-white">
-                <tr>
-                  {["Note Series", "Investment Range", "Annual Interest Rate", "Example Annual Interest"].map((h) => (
-                    <th key={h} scope="col" className="px-5 py-4 text-sm font-semibold">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {series.map(([s, r, rate, ex]) => (
-                  <tr key={s}>
-                    <th scope="row" className="px-5 py-4 font-semibold">
-                      {s}
-                    </th>
-                    <td className="tabular px-5 py-4">{r}</td>
-                    <td className="tabular px-5 py-4 font-serif text-xl font-semibold text-brand-900">{rate}</td>
-                    <td className="tabular px-5 py-4 text-muted-ink">{ex}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+      <SectionNav
+        items={[
+          ["notes", "Note series"],
+          ["summary", "Summary"],
+          ["strategy", "Strategy"],
+          ["terms", "Terms"],
+          ["risk", "Risks"],
+          ["process", "How to invest"],
+          ["legal", "Disclosures"],
+          ["contacts", "Contacts"],
+        ]}
+      />
+      <section className="ri-frame ri-section" id="notes">
+        <Heading label="Fund Highlights" title="Compare Note Series" />
+        <div className="ri-notes">
+          <div>
+            <div className="ri-rates">
+              {series.map(([name, range, rate, example]) => (
+                <div key={name}>
+                  <h3>{name}</h3>
+                  <div className="ri-big">{rate}</div>Annual interest rate<p>{range}</p>
+                  <small>Example annual interest</small>
+                  <p>{example}</p>
+                </div>
+              ))}
+            </div>
+            <p>{t(39, "Interest is calculated")}</p>
           </div>
-          <MicroDisclaimer className="mt-4" />
-        </Container>
+          <Illustration />
+        </div>
+        <RiskNote>Interest rates shown are the stated note terms, not guaranteed outcomes. Investing involves risk, including loss of principal.</RiskNote>
       </section>
-      <RichPage blocks={afterTable} />
-      <section className="bg-paper py-16">
-        <Container>
-          <Eyebrow>Simple, Secure Process</Eyebrow>
-          <h2 className="display-2 mt-2">Investing with RealOne Invest</h2>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {steps.map(([t, d], i) => (
-              <li key={t} className="relative rounded-2xl bg-white p-6 ring-1 ring-border">
-                <span aria-hidden className="flex size-10 items-center justify-center rounded-full bg-brand-900 font-serif text-lg font-semibold text-white">
-                  {i + 1}
-                </span>
-                <h3 className="mt-4 text-lg font-semibold">{t}</h3>
-                <p className="mt-1 text-muted-ink">{d}</p>
-              </li>
+      <div className="ri-soft">
+        <SplitSection id="summary" title={t(executive)}>
+          {paragraphs(3, 4, 5, 7, 9)}
+        </SplitSection>
+      </div>
+      <SplitSection id="strategy" title={t(strategy)} label={t(allocation)}>
+        {paragraphs(12, 13, 49)}
+        <HairlineList
+          items={[
+            [14, 60, 51, 52],
+            [16, 62, 54, 55],
+            [18, 64, 57, 58],
+          ].map(([a, b, c, d]) => [
+            t(a),
+            <>
+              {t(b)} <strong>{t(c)}</strong> · {t(d)}
+            </>,
+          ])}
+        />
+        {paragraphs(65)}
+      </SplitSection>
+      <SplitSection id="terms" title={t(40, "Structure")}>
+        <HairlineList
+          items={[
+            ["Structure", t(41)],
+            [t(fees), fee.slice(0, cut)],
+            ["Prepayment", fee.slice(cut)],
+          ]}
+        />
+      </SplitSection>
+      <section className="ri-frame ri-section" id="risk">
+        <h2>{t(risk)}</h2>
+        <p>{t(70)}</p>
+        <HairlineList items={pairs(72, 75, 78, 81)} />
+      </section>
+      <section id="process" className="ri-frame ri-section">
+        <Heading label={t(122, "Process")} title="Investing with RealOne Invest" />
+        <ProcessSteps steps={steps.map(([k, v]) => [k, v])} />
+      </section>
+      <div className="ri-soft">
+        <SplitSection title={t(116)} label="One of Our Official Collaborations">
+          {paragraphs(117, 118, 119)}
+          <Link className="ri-btn" href="/invest/self-directed-ira">
+            {t(120)}
+          </Link>
+        </SplitSection>
+      </div>
+      <SplitSection id="legal" title={t(109, "Legal Disclosures")}>
+        {paragraphs(110, 111, 112, 113, 114)}
+      </SplitSection>
+      <section id="contacts" className="ri-dark">
+        <div className="ri-frame ri-section">
+          <h2>{t(208, "Contact")}</h2>
+          <p>{t(209)}</p>
+          <div className="ri-duo">
+            {[210, 213].map((i) => (
+              <PersonCard key={i} name={t(i)} role={t(i + 1)} email={t(i + 2)} />
             ))}
-          </ol>
-        </Container>
+          </div>
+          <div className="ri-actions">
+            <a href={site.bookCall}>Schedule a Call</a>
+            <a href={site.phoneHref}>{site.phone}</a>
+            <a href={site.whatsappHref}>WhatsApp {site.whatsappDisplay}</a>
+            <a href={"mailto:" + site.email}>{site.email}</a>
+          </div>
+        </div>
       </section>
-      <RichPage blocks={contact} />
-      <Container className="py-12">
-        <RiskDisclaimer text="Interest rates shown are the stated note terms, not guaranteed outcomes. Investing involves risk, including loss of principal." />
-      </Container>
-      <ConnectBlock />
-    </>
+    </div>
   );
 }
