@@ -1,3 +1,4 @@
+import { cleanArticle } from "./inner";
 import type { Post } from "./content";
 import { localImage, youTubeId } from "./links";
 
@@ -19,11 +20,8 @@ export function editorialCover(post: Post) {
 }
 export function articleMedia(post: Post) {
   const html = post.bodyHtml;
-  if (!html.includes("elementor-widget-theme-post-title") || !html.includes("Load More")) return { body: html, video: null };
-  const video = youTubeId(html.replaceAll("\\/", "/"));
-  const start = html.indexOf("elementor-widget-text-editor");
-  const stop = html.search(/>(?:Event Gallery|Enquiry Form|Related Videos|Related Blogs)<\/h[1-6]>/i);
-  if (stop < 0) return { body: html, video };
-  const body = start < 0 || start >= stop ? "" : html.slice(html.indexOf(">", start) + 1, html.lastIndexOf("<", stop));
-  return { body, video };
+  return {
+    body: cleanArticle(html, post.title, post.image),
+    video: html.includes("elementor-widget-theme-post-title") ? youTubeId(html.replaceAll("\\/", "/")) : null,
+  };
 }

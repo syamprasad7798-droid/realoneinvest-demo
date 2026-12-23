@@ -42,7 +42,7 @@ export function cleanWpHtml(html: string) {
     ],
     allowedAttributes: {
       a: ["href", "title"],
-      img: ["src", "alt", "width", "height"],
+      img: ["src", "alt", "width", "height", "loading", "decoding"],
       iframe: ["src", "title", "allow", "allowfullscreen"],
       table: ["tabindex"],
       th: ["colspan", "rowspan"],
@@ -70,8 +70,35 @@ export function cleanWpHtml(html: string) {
 export function PostBody({ html }: { html: string }) {
   return (
     <div
-      className="article-copy prose prose-lg mt-6 max-w-none prose-headings:font-serif prose-headings:font-semibold prose-a:text-brand-700 prose-img:rounded-xl"
+      className="article-copy prose prose-lg mt-6 max-w-none prose-headings:font-serif prose-a:text-brand-700 prose-img:rounded-xl"
       dangerouslySetInnerHTML={{ __html: cleanWpHtml(html) }}
     />
+  );
+}
+function outline(html: string) {
+  const headings: string[] = [];
+  let level = 1;
+  const content = cleanWpHtml(html).replace(/<h([2-6])>([\s\S]*?)<\/h\1>/gi, (_, n, text) => {
+    const label = text.replace(/<[^>]*>/g, "").trim();
+    if (!label) return "";
+    level = Math.min(level + 1, Number(n));
+    return `<h${level} id="section-${headings.push(label)}">${text}</h${level}>`;
+  });
+  return { headings, content };
+}
+export function ReadingBody({ html }: { html: string }) {
+  const { headings, content } = outline(html);
+  return (
+    <>
+      {headings.length >= 4 && (
+        <nav className="ri-index" aria-label="On this page">
+          <strong>On this page</strong>
+          {headings.map((label, i) => (
+            <a key={i} href={"#section-" + (i + 1)} dangerouslySetInnerHTML={{ __html: label }} />
+          ))}
+        </nav>
+      )}
+      <div className="article-copy prose" dangerouslySetInnerHTML={{ __html: content }} />
+    </>
   );
 }

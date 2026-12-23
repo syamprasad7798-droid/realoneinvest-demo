@@ -1,12 +1,11 @@
-import { Suspense } from "react";
+import { formatPostDate } from "@/lib/inner";
 import type { Metadata } from "next";
 
 import { posts } from "@/lib/content";
 import { editorialCover } from "@/lib/editorial";
-import { PageHero, ConnectBlock } from "@/components/content/cta";
+import { PageHero, ConnectBand } from "@/components/inner/parts";
 import { InsightsGrid, type PostSummary } from "@/components/content/insights-grid";
-import { formatDate, postHref } from "@/components/content/post-card";
-import { Container } from "@/components/site/container";
+import { postHref } from "@/components/content/post-card";
 
 export const metadata: Metadata = {
   title: "RealOne Insights Hub",
@@ -19,29 +18,26 @@ export default function InsightsPage() {
     href: postHref(p),
     title: p.title,
     date: p.date,
-    dateLabel: formatDate(p.date),
+    dateLabel: formatPostDate(p.date),
     category: p.categories[0],
     image: editorialCover(p),
     imageAlt: p.imageAlt,
   }));
   return (
-    <>
+    <div className="ri">
       <PageHero
+        variant="cover"
         image="/media/home/dallas.webp"
         eyebrow="Market research"
         title="RealOne Insights Hub"
         lead="Explore commercial property research, project news, interviews and investor webinars."
         crumbs={[{ label: "Insights" }]}
       />
-      <section className="bg-paper py-16 sm:py-20">
-        <Container>
-          <h2 className="display-2 mb-8">Latest Insights</h2>
-          <Suspense fallback={<div className="h-96" />}>
-            <InsightsGrid posts={list} />
-          </Suspense>
-        </Container>
+      <section className="ri-frame ri-section">
+        <h2>Latest Insights</h2>
+        <InsightsGrid posts={list} />
       </section>
-      <ConnectBlock />
-    </>
+      <ConnectBand title="Talk with Our Team" />
+    </div>
   );
 }

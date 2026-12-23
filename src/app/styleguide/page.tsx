@@ -31,7 +31,7 @@ const colours = [
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="border-t border-border py-12">
-      <h2 className="text-2xl font-semibold">{title}</h2>
+      <h2 className="text-2xl">{title}</h2>
       <div className="mt-6">{children}</div>
     </section>
   );
@@ -40,10 +40,10 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
 export default function StyleguidePage() {
   const o = offerings();
   return (
-    <>
+    <div className="ri">
       <Container className="py-14">
         <Eyebrow>Design system</Eyebrow>
-        <h1 className="mt-2 text-5xl font-semibold">Style guide</h1>
+        <h1 className="mt-2 text-5xl">Style guide</h1>
         <p className="mt-3 max-w-2xl text-lg text-muted-ink">Newsreader headings, Inter body text, evergreen backgrounds and mint accents.</p>
 
         <Block title="Colour">
@@ -51,7 +51,7 @@ export default function StyleguidePage() {
             {colours.map(([n, hex]) => (
               <li key={n} className="overflow-hidden rounded-xl ring-1 ring-border">
                 <div className="h-16" style={{ background: hex }} />
-                <p className="px-3 pt-2 text-sm font-semibold">{n}</p>
+                <p className="px-3 pt-2 text-sm">{n}</p>
                 <p className="tabular px-3 pb-3 text-xs text-muted-ink">{hex}</p>
               </li>
             ))}
@@ -60,9 +60,9 @@ export default function StyleguidePage() {
 
         <Block title="Type">
           <div className="space-y-4">
-            <p className="font-serif text-5xl font-semibold sm:text-6xl">Heading 1 · Newsreader</p>
-            <p className="font-serif text-4xl font-semibold">Heading 2 · Newsreader</p>
-            <p className="font-serif text-2xl font-semibold">Heading 3 · Newsreader</p>
+            <p className="font-serif text-5xl sm:text-6xl">Heading 1 · Newsreader</p>
+            <p className="font-serif text-4xl">Heading 2 · Newsreader</p>
+            <p className="font-serif text-2xl">Heading 3 · Newsreader</p>
             <p className="max-w-2xl text-lg">Body large · Inter. Commercial real estate investing, EB-5 and a Fixed Income Fund in Dallas–Fort Worth.</p>
             <p className="max-w-2xl">
               Body · Inter. Figures use tabular numerals: <span className="tabular">$3.5M · 25% AAR · 36 Months</span>
@@ -73,13 +73,13 @@ export default function StyleguidePage() {
 
         <Block title="Buttons and links">
           <div className="flex flex-wrap items-center gap-3">
-            <Link href="/invest/offerings" className="rounded bg-brand-700 px-6 py-3 font-semibold text-white hover:bg-brand-900">
+            <Link href="/invest/offerings" className="rounded bg-brand-700 px-6 py-3 text-white hover:bg-brand-900">
               Invest Now
             </Link>
-            <Link href="/invest" className="rounded-full bg-brand-900 px-6 py-3 font-semibold text-white hover:bg-brand-700">
+            <Link href="/invest" className="rounded bg-brand-900 px-6 py-3 text-white hover:bg-brand-700">
               Primary dark
             </Link>
-            <Link href="/properties" className="rounded-full border border-brand-700 px-6 py-3 font-semibold text-brand-900 hover:bg-brand-100">
+            <Link href="/properties" className="rounded border border-brand-700 px-6 py-3 text-brand-900 hover:bg-brand-100">
               Secondary
             </Link>
             <Link href="/contact" className="font-semibold text-brand-700 underline underline-offset-4">
@@ -120,6 +120,6 @@ export default function StyleguidePage() {
         <StatBand />
       </div>
       <ConnectBlock />
-    </>
+    </div>
   );
 }

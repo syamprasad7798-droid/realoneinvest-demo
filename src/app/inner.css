@@ -858,3 +858,134 @@
     order: 0;
   }
 }
+.ri .ri-story {
+  display: block;
+  text-decoration: none;
+}
+.ri .ri-story > span {
+  display: block;
+  position: relative;
+  aspect-ratio: 1.91;
+  background: var(--light);
+}
+.ri .ri-story img {
+  object-fit: contain;
+}
+.ri .ri-story small {
+  display: block;
+  color: var(--body);
+  margin: 16px 0 9px;
+}
+.ri .ri-story:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.ri .ri-latest {
+  display: grid;
+  gap: 24px;
+  margin-bottom: var(--gap);
+}
+.ri .ri-latest :first-child > div h3 {
+  font-size: clamp(32px, 3vw, 54px);
+}
+.ri .ri-latest > a ~ a {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+.ri .ri-latest > a ~ a h3 {
+  font-size: clamp(21px, 1.6vw, 31px);
+}
+.ri .ri-latest > a ~ a small {
+  margin-top: 0;
+}
+@media (min-width: 960px) {
+  .ri .ri-latest {
+    grid-template-columns: 1.2fr 1fr;
+    column-gap: 4vw;
+  }
+  .ri .ri-latest > a:first-child {
+    grid-row: span 3;
+  }
+}
+.ri .ri-lead-art {
+  max-width: 960px;
+  margin: 0 auto 44px;
+}
+.ri .ri-lead-art > img {
+  width: 100%;
+  height: auto;
+  max-height: 65vh;
+  object-fit: contain;
+}
+.ri .ri-reading {
+  font-size: clamp(17px, 1.25vw, 20px);
+  width: min(88%, 68ch);
+  margin-inline: auto;
+}
+.ri .ri-reading .article-copy {
+  max-width: 100%;
+  font: inherit;
+  color: inherit;
+}
+.ri .ri-reading h2 {
+  font-size: clamp(30px, 2.6vw, 46px);
+  margin: 1.3em 0 0.5em;
+}
+.ri .ri-reading p {
+  margin-block: 1em;
+}
+.ri .ri-reading [id] {
+  scroll-margin-top: 120px;
+}
+.ri .ri-index {
+  display: grid;
+  border-block: 1px solid var(--rule);
+  padding: 20px 0;
+  margin-bottom: 32px;
+}
+.ri .ri-index a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ri .article-copy table {
+  display: block;
+  overflow: auto;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.ri .article-copy :is(td, th) {
+  padding: 12px;
+  border: 1px solid var(--rule);
+  min-width: 10ch;
+}
+.ri .article-copy tr:nth-child(odd) {
+  background: var(--light);
+}
+@media print {
+  .ri .ri-index,
+  .ri .ri-head nav,
+  .ri .ri-reading ~ section {
+    display: none;
+  }
+  .ri .ri-head,
+  .ri .ri-head h1,
+  .ri .ri-reading {
+    background: white;
+    color: black;
+    width: 100%;
+    padding: 0;
+  }
+  .ri .ri-reading h2 {
+    break-after: avoid;
+  }
+  .ri .ri-reading p {
+    orphans: 3;
+    widows: 3;
+  }
+}
