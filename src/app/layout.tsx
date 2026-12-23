@@ -8,6 +8,7 @@ import "./globals.css";
 import "./home.css";
 import "./interior.css";
 import "./inner.css";
+import "./architecture.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 const editorial = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], weight: "400", variable: "--editorial" });
@@ -24,7 +25,7 @@ export const viewport: Viewport = { themeColor: "#06201d" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${editorial.variable} h-full antialiased`}>
+    <html lang="en-US" className={`${inter.variable} ${editorial.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-white text-ink">
         <a href="#main" className="sr-only z-50 rounded bg-white p-3 focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
           Skip to content

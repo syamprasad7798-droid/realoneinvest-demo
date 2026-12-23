@@ -11,14 +11,22 @@ export default function Page() {
         variant="split"
         image="/media/home/team.webp"
         title="Investor Benefits"
-        lead={t(3)}
+        lead="Review listing and management fee discounts, property analysis and access to off-market opportunities."
         eyebrow="Invest"
         crumbs={[{ label: "Invest", href: "/invest" }, { label: "Investor Benefits" }]}
       />
       <section className="ri-frame ri-section">
-        <div className="ri-label">{t(2)}</div>
-        <h2>{t(4)}</h2>
-        <HairlineList items={pairs(5, 7, 25, 27)} />
+        <div className="ri-label">For qualifying investors</div>
+        <h2>Fees and property services</h2>
+        <HairlineList
+          expandable
+          items={[
+            ["50% off listing fees", t(6)],
+            ["Home search", t(8)],
+            ["25% off property management fees", t(26)],
+            ["Complimentary analysis", t(28)],
+          ]}
+        />
       </section>
       <div className="ri-soft">
         <SplitSection title={t(qualifies)}>
@@ -26,13 +34,21 @@ export default function Page() {
         </SplitSection>
       </div>
       <SplitSection title="Additional benefits">
-        <HairlineList items={pairs(9, 12, 14, 17, 20, 22, 30, 32)} />
+        <HairlineList
+          expandable
+          items={[
+            ...pairs(9, 17),
+            ["Potential tax benefits", t(21)],
+            ["Investor recognition", t(22) + ". " + t(33)],
+            ["Investor support", "Ask the team about eligibility, availability and how to use a benefit."],
+          ]}
+        />
       </SplitSection>
       <SplitSection title={t(37, "Terms")}>
         <p>{t(38)}</p>
         <p>{t(39)}</p>
       </SplitSection>
-      <ConnectBand title="Talk with Our Team" />
+      <ConnectBand title="Check your eligibility" />
     </div>
   );
 }

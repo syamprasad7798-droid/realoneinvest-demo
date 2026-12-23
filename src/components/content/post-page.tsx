@@ -1,3 +1,4 @@
+import { Share } from "../inner/experience";
 import { formatPostDate, cleanArticle } from "@/lib/inner";
 import { PageHero, ConnectBand } from "../inner/parts";
 import { Lightbox } from "../inner/controls";
@@ -101,7 +102,8 @@ export function PostPage({ section, slug }: { section: Post["section"]; slug: st
   return (
     <div className="ri">
       <JsonLd data={ld} />
-      <article>
+      <article className="ri-article">
+        <div className="ri-progress" aria-hidden />
         <PageHero
           title={p.title}
           eyebrow={p.categories[0] === "Uncategorized" ? "Insights" : p.categories[0]}
@@ -118,6 +120,7 @@ export function PostPage({ section, slug }: { section: Post["section"]; slug: st
             {video ? <VideoFacade id={video} title={p.title} /> : img && <Image src={img} alt={p.imageAlt || p.title} width={1040} height={545} priority />}
           </div>
           <div className="ri-reading">
+            <Share />
             <ReadingBody html={body} />
             <h2>Questions about this article?</h2>
             <details className="inquiry">

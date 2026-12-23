@@ -726,3 +726,52 @@
   isolation: isolate;
   z-index: 0;
 }
+.tour .cover {
+  background: linear-gradient(180deg, #04191f52, #04191f99 45%, #04191fe0);
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: auto;
+}
+.cover .actions,
+.launchPhases {
+  justify-content: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.launchPhases,
+.loadStage {
+  margin-top: 24px;
+}
+.launchPhases button {
+  border: 1px solid #ffffff90;
+  padding: 0 16px;
+  background: #001c2066;
+}
+.loadStage progress {
+  display: block;
+  accent-color: #87e1c3;
+  width: 100%;
+}
+@media (max-height: 590px) {
+  .tour .cover {
+    justify-content: safe center;
+  }
+  .tour .cover h1 {
+    font-size: 36px;
+  }
+  .launchPhases {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 430px) {
+  .launchPhases button {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+  .tour .cover h1 {
+    font-size: clamp(36px, 10vw, 48px);
+  }
+}

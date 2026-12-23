@@ -4,7 +4,33 @@ import { useSelectedLayoutSegments } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  Menu,
+  X,
+  Building2,
+  MessagesSquare,
+  Users,
+  ChartNoAxesCombined,
+  Layers,
+  Landmark,
+  Globe,
+  BookOpen,
+  Route,
+  Award,
+  Wallet,
+  CircleHelp,
+  LogIn,
+  Map,
+  Store,
+  KeyRound,
+  Box,
+  Search,
+  Handshake,
+  Compass,
+} from "lucide-react";
 import { site } from "@/lib/site";
 import { founder } from "@/lib/home";
 
@@ -114,14 +140,41 @@ const direct: Destination[] = [
   ["Insights", "/insights"],
   ["Contact", "/contact"],
 ];
-function NavLink({ link, path }: { link: Destination; path: string }) {
+const previews: Record<string, [typeof Building2, string, string]> = {
+  "/about": [Building2, "dallas", "Our story and leadership"],
+  "/about/testimonials": [MessagesSquare, "team", "Investor stories"],
+  "/community": [Users, "court", "Events and local connections"],
+  "/invest": [ChartNoAxesCombined, "development", "Compare investment paths"],
+  "/invest/offerings": [Layers, "north-aerial", "Browse the project portfolio"],
+  "/invest/fixed-income-fund": [Landmark, "fund", "Terms and eligibility"],
+  "/invest/eb5": [Globe, "eb5", "Projects and program steps"],
+  "/invest/funds": [BookOpen, "documents", "Explore the fund structure"],
+  "/invest/how-it-works": [Route, "analysis", "Follow the six steps"],
+  "/invest/investor-benefits": [Award, "team", "Benefits and qualifications"],
+  "/invest/self-directed-ira": [Wallet, "advice", "Retirement account options"],
+  "/invest/faqs": [CircleHelp, "leasing", "Answers for investors"],
+  [site.portalLogin]: [LogIn, "office-tower", "Access the investor portal"],
+  "/properties": [Map, "north-aerial", "Search all listings"],
+  "/properties/for-lease": [Store, "walkway", "Explore available spaces"],
+  "/properties/for-sale": [KeyRound, "towers", "Browse sale listings"],
+  [plaza]: [Box, "court", "Walk through the development"],
+  "/services/buyer": [Search, "leasing", "From search to closing"],
+  "/services/seller": [Handshake, "office-tower", "Bring a property to market"],
+  "/services/investment-advice": [Compass, "advice", "Buyer and seller guidance"],
+};
+function NavLink({ link, path, item = false }: { link: Destination; path: string; item?: boolean }) {
   const [label, href, detail] = link;
   const external = href.startsWith("https:");
+  const [Icon, , description] = previews[href] ?? [];
   const content = (
-    <span>
-      {label}
-      {detail && <small>{detail}</small>}
-    </span>
+    <>
+      {" "}
+      {item && Icon && <Icon className="destination-icon" size={20} aria-hidden />}
+      <span>
+        {label}
+        {item && <small>{detail || description}</small>}
+      </span>
+    </>
   );
   return external ? (
     <a href={href}>
@@ -140,10 +193,55 @@ function Columns({ menu, path }: { menu: Group; path: string }) {
     <div className="menu-column" key={title}>
       <p>{title}</p>
       {links.map((link) => (
-        <NavLink key={link[1]} link={link} path={path} />
+        <NavLink item key={link[1]} link={link} path={path} />
       ))}
     </div>
   ));
+}
+function DesktopMenu({ menu, path, index, visible }: { menu: Group; path: string; index: number; visible: boolean }) {
+  const [preview, setPreview] = useState<Destination>();
+  const links = menu.columns.flatMap((c) => c.links);
+  function inspect(target: EventTarget) {
+    const a = (target as Element).closest(".menu-column a");
+    setPreview(a ? links.find((l) => a.getAttribute("href")?.replace(/\/$/, "").endsWith(l[1].replace(/\/$/, ""))) : undefined);
+  }
+  const feature = preview
+    ? {
+        title: preview[0],
+        image: "/media/home/" + previews[preview[1]][1] + ".webp",
+        alt: "",
+        kicker: menu.label,
+        description: preview[2] || previews[preview[1]][2],
+        links: menu.feature.links,
+      }
+    : menu.feature;
+  return (
+    <div
+      className={"menu-grid" + (index === 0 ? " compact" : "")}
+      onPointerOver={(e) => {
+        if ((e.target as Element).closest(".menu-column a")) inspect(e.target);
+      }}
+      onFocus={(e) => {
+        if ((e.target as Element).closest(".menu-column a")) inspect(e.target);
+      }}
+    >
+      <Columns menu={menu} path={path} />
+      <div className="menu-feature">
+        <div className="menu-picture">{visible && <Image key={feature.image} src={feature.image} alt={feature.alt} fill sizes="420px" loading="eager" />}</div>
+        <div className="menu-caption">
+          <span>{feature.kicker}</span>
+          <strong>{feature.title}</strong>
+          <p>{feature.description}</p>
+          {preview && <small>{menu.feature.title}</small>}
+          <div>
+            {feature.links.map((link) => (
+              <NavLink key={link[1]} link={link} path={path} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
 export function Navigation() {
   const segments = useSelectedLayoutSegments();
@@ -289,6 +387,7 @@ export function Navigation() {
                 className="subnav"
                 id={"links-" + i}
                 hidden={open !== i}
+                inert={open !== i}
                 onKeyDown={(e) => {
                   if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
                   const links = Array.from(e.currentTarget.querySelectorAll("a"));
@@ -302,24 +401,7 @@ export function Navigation() {
                 onPointerEnter={() => clearTimeout(timer.current)}
                 onFocus={() => clearTimeout(timer.current)}
               >
-                <div className={"menu-grid" + (i === 0 ? " compact" : "")}>
-                  <Columns menu={menu} path={path} />
-                  <div className="menu-feature">
-                    <div className="menu-picture">
-                      {open === i && <Image src={menu.feature.image} alt={menu.feature.alt} fill sizes="390px" loading="eager" />}
-                    </div>
-                    <div className="menu-caption">
-                      <span>{menu.feature.kicker}</span>
-                      <strong>{menu.feature.title}</strong>
-                      <p>{menu.feature.description}</p>
-                      <div>
-                        {menu.feature.links.map((link) => (
-                          <NavLink key={link[1]} link={link} path={path} />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <DesktopMenu key={String(open === i)} menu={menu} path={path} index={i} visible={open === i} />
               </div>
             </div>
           ))}
@@ -343,6 +425,7 @@ export function Navigation() {
         }}
       >
         <div className="mobile-toolbar">
+          <span>RealOne Invest</span>
           {action}
           <button aria-label="Close navigation" onClick={close}>
             <X />

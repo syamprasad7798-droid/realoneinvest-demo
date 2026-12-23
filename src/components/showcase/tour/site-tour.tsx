@@ -76,6 +76,7 @@ export function SiteTour({ property: p }: { property: Property }) {
   const [route, setRoute] = useState<string | null>(null);
   const [area, setArea] = useState("Phase 1");
   const [group, setGroup] = useState(0);
+  const [building, buildScene] = useState(false);
   const [unsupported, setUnsupported] = useState(false);
   const destinations = p.views.filter((v) => v.phase).sort((a, b) => a.phase! - b.phase!);
   const wide = p.views.findIndex((v) => v.wide);
@@ -199,11 +200,12 @@ export function SiteTour({ property: p }: { property: Property }) {
     },
     [],
   );
-  async function start(onFoot = false) {
+  async function start(onFoot = false, destination?: number) {
     if (loading.current || tour.current) return;
     const controller = new AbortController();
     const { signal } = controller;
     loading.current = controller;
+    buildScene(false);
     status("loading");
     wrap.current?.scrollIntoView({ block: "end", behavior: "instant" });
     const lost = () => {
@@ -222,6 +224,7 @@ export function SiteTour({ property: p }: { property: Property }) {
       }
       const [engine, build] = code;
       if (signal.aborted || !stage.current) return;
+      buildScene(true);
       const t = await engine.mountTour(stage.current, p, build, signal, {
         lost,
         area: setArea,
@@ -250,10 +253,11 @@ export function SiteTour({ property: p }: { property: Property }) {
       mood("Afternoon");
       status("ready");
       stage.current?.querySelector("canvas")?.focus({ preventScroll: true });
-      if (onFoot) t.go(entrance, true);
+      if (destination !== undefined) t.go(destination, true);
+      else if (onFoot) t.go(entrance, true);
       try {
         const key = "tour:" + p.id;
-        if (!onFoot && !localStorage.getItem(key) && !matchMedia("(prefers-reduced-motion: reduce)").matches) t.go(0, false, true);
+        if (destination === undefined && !onFoot && !localStorage.getItem(key) && !matchMedia("(prefers-reduced-motion: reduce)").matches) t.go(0, false, true);
         localStorage.setItem(key, "seen");
       } catch {
         /* Private browsing can disable storage. */
@@ -296,6 +300,20 @@ export function SiteTour({ property: p }: { property: Property }) {
                 </a>
                 .
               </p>
+            )}
+            {state === "idle" && destinations.length > 0 && (
+              <div className={styles.launchPhases} role="group" aria-label="Launch a phase">
+                {destinations.map((v) => (
+                  <button key={v.name} onClick={() => start(false, p.views.indexOf(v))}>
+                    Phase {v.phase}
+                  </button>
+                ))}
+              </div>
+            )}
+            {state === "loading" && (
+              <div className={styles.loadStage} role="status">
+                <progress aria-label="Tour loading stages" max={3} value={building ? 2 : 1} /> {building ? "Building the scene" : "Loading tour assets"}
+              </div>
             )}
             <div className={styles.actions}>
               <button ref={launch} onClick={() => start()} disabled={state === "loading"} className={styles.start}>

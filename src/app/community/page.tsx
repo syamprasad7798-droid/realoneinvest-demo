@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { editorialCover } from "@/lib/editorial";
 import { posts } from "@/lib/content";
 import { PageHero, ConnectBand } from "@/components/inner/parts";
 import { PostCard } from "@/components/content/post-card";
@@ -17,10 +18,11 @@ export default function CommunityPage() {
   return (
     <div className="ri">
       <PageHero
-        variant="compact"
+        variant="cover"
+        image={editorialCover(feature) ?? undefined}
         eyebrow="RealOne Hub"
         title="Community Events"
-        lead="Explore photographs and stories from events in the RealOne community."
+        lead="See where the RealOne community gathers, from local school events to professional conferences across Dallas–Fort Worth."
         crumbs={[{ label: "About", href: "/about" }, { label: "Community" }]}
       />
       <section className="py-16 sm:py-20">
@@ -36,7 +38,7 @@ export default function CommunityPage() {
           </div>
         </Container>
       </section>
-      <ConnectBand title="Connect with RealOne" />
+      <ConnectBand title="Ask about community events" />
     </div>
   );
 }

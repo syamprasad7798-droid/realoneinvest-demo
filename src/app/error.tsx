@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function PageError({ retry }: { retry: () => void }) {
   return (
-    <section className="mx-auto max-w-2xl px-6 py-16 text-center sm:py-20">
+    <section className="ri ri-error-page">
       <h1 className="text-4xl font-semibold">We couldn’t load this page</h1>
       <p className="mt-4 text-lg text-muted-ink">Please try again or return to the RealOne Invest home page.</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">

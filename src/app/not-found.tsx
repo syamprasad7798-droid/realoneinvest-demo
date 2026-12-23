@@ -3,7 +3,13 @@ import { PageHero } from "@/components/inner/parts";
 export default function NotFound() {
   return (
     <div className="ri">
-      <PageHero eyebrow="404" title="We couldn’t find that page" lead="It may have moved when we rebuilt the site. Try one of these instead.">
+      <PageHero
+        variant="cover"
+        image="/media/home/court.webp"
+        eyebrow="404"
+        title="We couldn’t find that page"
+        lead="It may have moved when we rebuilt the site. Try one of these instead."
+      >
         <div className="ri-actions">
           {[
             ["/", "Home"],

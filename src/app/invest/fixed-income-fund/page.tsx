@@ -2,7 +2,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { source } from "@/lib/inner-content";
 import { cmsMetadata } from "@/components/content/cms-page";
-import { summaries } from "@/lib/summaries";
+
 import { PageHero, SplitSection, Heading, FactStrip, HairlineList, ProcessSteps, PersonCard, RiskNote } from "@/components/inner/parts";
 import { SectionNav } from "@/components/inner/controls";
 import { Illustration } from "@/components/inner/illustration";
@@ -29,7 +29,7 @@ const steps = [
   ["Verify Accreditation", "Submit documents or third-party letter."],
   ["Fund Transfer", "Wire or ACH into designated fund account"],
   ["Receive Promissory Note", "Formal confirmation of investment"],
-  ["Start Earning", "Interest disbursements begin as per your selection"],
+  ["Interest payments", "Interest disbursements begin as per your selection"],
 ];
 
 export default function FixedIncomeFundPage() {
@@ -44,14 +44,13 @@ export default function FixedIncomeFundPage() {
   if (cut < 0) throw Error("Missing fund prepayment terms");
   const paragraphs = (...ids: number[]) => ids.map((i) => <p key={i}>{t(i)}</p>);
   return (
-    <div className="ri">
+    <div className="ri ri-income">
       <PageHero
         variant="split"
         title="Fixed Income Fund"
         eyebrow="Invest"
-        summary={summaries.fund}
         crumbs={[{ label: "Invest", href: "/invest" }, { label: "Fixed Income Fund" }]}
-        lead="Fixed interest of 12% to 14% a year through secured promissory notes, for verified accredited investors (SEC Regulation D, Rule 506(c))."
+        lead="The fund offers secured promissory notes to verified accredited investors under SEC Regulation D, Rule 506(c). Stated annual rates range from 12% to 14% by series."
         side={
           <div className="ri-terms">
             <FactStrip facts={terms.map(([k, v]) => [k, v])} />
@@ -62,7 +61,7 @@ export default function FixedIncomeFundPage() {
           <a className="ri-btn" href={site.portalLogin}>
             Invest Now ↗
           </a>
-          <a href={site.bookCall}>Book A Call Now</a>
+          <a href={site.bookCall}>Book a call</a>
         </div>
       </PageHero>
       <SectionNav
@@ -99,11 +98,19 @@ export default function FixedIncomeFundPage() {
       </section>
       <div className="ri-soft">
         <SplitSection id="summary" title={t(executive)}>
-          {paragraphs(3, 4, 5, 7, 9)}
+          <p>
+            Sridhana Ventures LLC manages the RealOne Fixed Income Fund under the leadership of Srinivasulu Mupparaju. The fund invests in commercial real
+            estate across Dallas–Fort Worth, including land, development projects and income-producing properties.
+          </p>
+          <p>
+            Investors hold promissory notes. The investment amount determines the note series and stated interest rate. Interest does not depend on changes in a
+            property’s value. Investors can select quarterly or annual payments over the five-year term.
+          </p>
+          <p>Review the note terms, fees and risks below before investing.</p>
         </SplitSection>
       </div>
       <SplitSection id="strategy" title={t(strategy)} label={t(allocation)}>
-        {paragraphs(12, 13, 49)}
+        <p>The team evaluates Dallas–Fort Worth properties through due diligence and actively manages projects across three strategies.</p>
         <HairlineList
           items={[
             [14, 60, 51, 52],
@@ -133,7 +140,7 @@ export default function FixedIncomeFundPage() {
         <HairlineList items={pairs(72, 75, 78, 81)} />
       </section>
       <section id="process" className="ri-frame ri-section">
-        <Heading label={t(122, "Process")} title="Investing with RealOne Invest" />
+        <Heading label="Investment process" title="How to invest in the fund" />
         <ProcessSteps steps={steps.map(([k, v]) => [k, v])} />
       </section>
       <div className="ri-soft">
@@ -144,6 +151,17 @@ export default function FixedIncomeFundPage() {
           </Link>
         </SplitSection>
       </div>
+      <SplitSection title="Fund questions">
+        <HairlineList
+          expandable
+          items={[
+            ["Who is eligible?", terms[3][1]],
+            ["What is the minimum investment?", terms[0][1]],
+            ["How often is interest paid?", terms[2][1]],
+            ["What is the term?", terms[1][1]],
+          ]}
+        />
+      </SplitSection>
       <SplitSection id="legal" title={t(109, "Legal Disclosures")}>
         {paragraphs(110, 111, 112, 113, 114)}
       </SplitSection>

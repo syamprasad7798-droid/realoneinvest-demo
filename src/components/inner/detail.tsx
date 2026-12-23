@@ -11,7 +11,7 @@ import { SectionNav, Lightbox } from "./controls";
 
 function date(value: string) {
   return value.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/, (_, d, m, y) =>
-    new Date(Date.UTC(+y, +m - 1, +d)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }),
+    new Date(Date.UTC(+y, +m - 1, +d)).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }),
   );
 }
 function Definitions({ rows }: { rows: LabelValue[] }) {
@@ -88,7 +88,11 @@ export function Detail({ record: r }: { record: Offering | Listing }) {
         "neighborhood",
         "Neighborhood",
         <div key="map">
-          <Blocks blocks={l.neighbourhood} />
+          <Blocks
+            blocks={l.neighbourhood.map((block) =>
+              "text" in block ? { ...block, text: block.text.replace("Stonebrair Centre", "Stonebriar Centre") } : block,
+            )}
+          />
           {l.mapQuery && (
             <a className="ri-btn" href={"https://www.google.com/maps/search/?api=1&query=" + l.mapQuery}>
               Open in Google Maps ↗
@@ -99,7 +103,7 @@ export function Detail({ record: r }: { record: Offering | Listing }) {
   }
   if (r.relatedPosts?.length) sections.push(["documents", "Brochure", <BrochurePanel key="pdf" posts={r.relatedPosts} />]);
   const items = sections.map(([id, title]) => [id, title]);
-  if (l) items.push(["enquire", "Enquire"]);
+  if (l) items.push(["enquire", "Inquire"]);
   if (videos.length) items.push(["videos", "Videos"]);
   return (
     <>
@@ -111,6 +115,18 @@ export function Detail({ record: r }: { record: Offering | Listing }) {
         crumbs={[l ? { label, href: "/properties/for-" + l.kind } : { label: "Offerings", href: "/invest/offerings" }, { label: r.name }]}
         side={<Lightbox images={propertyImages(r)} name={r.name} />}
       >
+        <div className="ri-actions">
+          {l ? (
+            <>
+              <a className="ri-btn" href={site.bookCall}>
+                Request a tour ↗
+              </a>
+              <a href="#enquire">Contact</a>
+            </>
+          ) : (
+            primary
+          )}
+        </div>
         <FactStrip facts={facts.map((f) => [f.label, f.value])} />
         {o && (
           <div className="ri-risk">
@@ -155,12 +171,12 @@ export function Detail({ record: r }: { record: Offering | Listing }) {
           </aside>
         ) : (
           <aside id="enquire">
-            <h2>Send an enquiry</h2>
+            <h2>Ask about this property</h2>
             <p>Talk to the RealOne team about availability, pricing and tours.</p>
             <p>
-              Mention <strong>{r.name}</strong> in your message so we can respond with the right details.
+              Include <strong>{r.name}</strong> in your message.
             </p>
-            <LeadForm src={site.forms.contact} title={"Enquiry form for " + r.name} />
+            <LeadForm src={site.forms.contact} title={"Inquiry form for " + r.name} />
           </aside>
         )}
       </div>

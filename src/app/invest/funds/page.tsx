@@ -6,8 +6,8 @@ import { site } from "@/lib/site";
 import { cmsMetadata } from "@/components/content/cms-page";
 export const metadata = cmsMetadata("fund-overview", "/invest/funds", "Fund Overview");
 export default function Page() {
-  const { text: t, blocks, pairs, heading } = source("fund-overview");
-  const start = heading("Simple, Secure Process");
+  const { text: t, blocks, pairs } = source("fund-overview");
+
   const paragraphs = (...ids: number[]) => ids.map((i) => <p key={i}>{t(i)}</p>);
   const list = (...ids: number[]) => (
     <ul>
@@ -38,7 +38,12 @@ export default function Page() {
         ]}
       />
       <section className="ri-frame ri-section" id="compare">
-        <h2>{t(23, "Our Real Estate")}</h2>
+        <h2>Compare the funds</h2>
+        <ol aria-label="Fund process" className="ri-capital">
+          {["Pooled capital", "Project selection", "Income distribution"].map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ol>
         <DataTable
           columns={["Comparison", "RealOne Fixed Income Fund", "RealOne Diversified Fund"]}
           rows={[
@@ -60,12 +65,12 @@ export default function Page() {
       </section>
       <div className="ri-soft" id="focus">
         <section className="ri-frame ri-section">
-          <div className="ri-label">{t(2)}</div>
+          <div className="ri-label">Fund structure</div>
           <h2>{t(3)}</h2>
           {paragraphs(4, 5)}
           <div className="ri-duo ri-fund-copy">
             <div className="ri-copy">
-              <h3>{t(24)}</h3>
+              <h3>RealOne Fixed Income Fund</h3>
               {paragraphs(26, 27, 28)}
               <h4>{t(29)}</h4>
               {list(30, 31, 32)}
@@ -73,7 +78,7 @@ export default function Page() {
               {list(34, 35, 36, 37)}
             </div>
             <div className="ri-copy">
-              <h3>{t(38)}</h3>
+              <h3>RealOne Diversified Fund</h3>
               {paragraphs(40)}
               {list(41, 42, 43, 44)}
               {paragraphs(45, 46)}
@@ -83,10 +88,10 @@ export default function Page() {
       </div>
       <SplitSection title={t(6, "Benefits")} id="benefits">
         <p>{t(7)}</p>
-        <HairlineList items={pairs(9, 12, 15, 18, 21)} />
+        <HairlineList expandable items={pairs(9, 12, 15, 18, 21)} />
       </SplitSection>
       <section className="ri-frame ri-section" id="steps">
-        <div className="ri-label">{t(start)}</div>
+        <div className="ri-label">Investment process</div>
         <h2>{t(50)}</h2>
         <ProcessSteps steps={pairs(60, 63, 66, 69, 72, 75)} />
       </section>
@@ -111,7 +116,7 @@ export default function Page() {
       </section>
       <div className="ri-frame ri-actions">
         <Link className="ri-btn" href="/invest/fixed-income-fund">
-          Review the Fixed Income Fund · Explore Note Terms
+          Review fixed income note terms
         </Link>
         <a href={site.bookCall}>Schedule a Call</a>
         <a href={site.phoneHref}>{site.phone}</a>

@@ -3,7 +3,16 @@ import { useQuery } from "../inner/filter";
 import Link from "next/link";
 import Image from "next/image";
 
-export type PostSummary = { href: string; title: string; date: string; dateLabel: string; category?: string; image?: string | null; imageAlt?: string | null };
+export type PostSummary = {
+  href: string;
+  title: string;
+  date: string;
+  dateLabel: string;
+  minutes: number;
+  category?: string;
+  image?: string | null;
+  imageAlt?: string | null;
+};
 
 /** ?type= values (kept from the old hub's links and the redirect map) to the WordPress categories. */
 export const TYPES = [
@@ -40,6 +49,7 @@ export function InsightsGrid({ posts }: { posts: PostSummary[] }) {
         <div>
           <small>
             {p.category === "Uncategorized" ? "Blog" : p.category} · <time dateTime={p.date}>{p.dateLabel}</time>
+            {p.minutes > 0 && " · " + p.minutes + " min read"}
           </small>
           <h3>{p.title}</h3>
         </div>
@@ -48,7 +58,12 @@ export function InsightsGrid({ posts }: { posts: PostSummary[] }) {
   }
   return (
     <>
-      {!searching && <div className="ri-latest">{posts.slice(0, 4).map(story)}</div>}
+      {!searching && (
+        <>
+          <h2>Latest insights</h2>
+          <div className="ri-latest">{posts.slice(0, 4).map(story)}</div>
+        </>
+      )}
       <h2>Article Library</h2>
       <div className="ri-filter">
         <div className="ri-actions">
@@ -64,9 +79,18 @@ export function InsightsGrid({ posts }: { posts: PostSummary[] }) {
           <input type="search" value={q} onChange={(e) => update({ q: e.target.value, page: "" })} />
         </label>
       </div>
-      <p role="status">
+      <p className="ri-count" role="status">
         {Math.min(result.length, limit)} of {result.length} articles
       </p>
+      {!result.length && (
+        <div className="ri-sheet">
+          <h3>No articles found</h3>
+          <p>Try another keyword or search across all categories.</p>
+          <button className="ri-btn" onClick={() => update({ type: "", q: "", page: "" })}>
+            Reset search
+          </button>
+        </div>
+      )}
       <div className="ri-grid">
         {result.map((p, i) => (
           <div key={p.href} hidden={!!params && i >= limit}>

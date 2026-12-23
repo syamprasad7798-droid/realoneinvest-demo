@@ -1,23 +1,34 @@
 import Image from "next/image";
 import type { Block } from "@/lib/content";
-import { page } from "@/lib/content";
+import { Stories } from "@/components/inner/experience";
+import { offerings, page } from "@/lib/content";
 
 import { cmsMetadata } from "@/components/content/cms-page";
 import { PageHero, ConnectBand } from "@/components/inner/parts";
 import { StatBand } from "@/components/content/stat-band";
 import { PlazaTeaser } from "@/components/content/realone-plaza";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Handshake, Eye, GraduationCap, ShieldCheck, Users } from "lucide-react";
 import { Container } from "@/components/site/container";
 import { SectionHead } from "@/components/site/section-head";
 import { Reveal } from "@/components/fx/reveal";
-import { founder, homeSummary } from "@/lib/home";
+import { founder } from "@/lib/home";
 
 export const metadata = cmsMetadata("about", "/about", "About");
 
 const text = (b?: Block) => (b && "text" in b ? b.text : "");
 
+function valueIcon(index: number) {
+  const Icon = [Handshake, Eye, GraduationCap, ShieldCheck, Users][index];
+  return <Icon aria-hidden className="value-icon" />;
+}
 export default function AboutPage() {
+  const dates = offerings()
+    .flatMap((o) =>
+      o.timeline.filter((m) => m.label === "Closing Date").map((m) => ({ name: o.name, slug: o.slug, date: m.date.split("/").reverse().join("-") })),
+    )
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const years = [...new Set(dates.map((d) => d.date.slice(0, 4)))];
   const blocks = page("about").blocks;
   const at = (t: string) => blocks.findIndex((b) => text(b) === t);
   const mission = text(blocks[at("Our Mission") + 1]);
@@ -46,19 +57,43 @@ export default function AboutPage() {
     <div className="ri">
       <PageHero
         variant="cover"
-        image="/media/showcase/realone-plaza/entrance.jpg"
+        image="/media/home/dallas.webp"
+        action={["Our mission", "#mission"]}
         eyebrow="Our company"
         title="About RealOne Invest"
         crumbs={[{ label: "About" }]}
-        summary={homeSummary}
-      >
-        <div className="ri-label">Our Mission</div>
-        <p className="ri-big">{mission}</p>
-      </PageHero>
+      />
+      <section id="mission" className="ri-frame ri-section ri-intro">
+        <h2 className="ri-label">Our Mission</h2>
+        <p className="ri-big">{mission.replace("investors. Through", "investors through")}</p>
+        <p className="speakable">
+          Based in Frisco, Texas, RealOne Invest works with investors, buyers and tenants across Dallas–Fort Worth. Our work spans commercial real estate
+          syndications, the Fixed Income Fund, EB-5 projects and property sales and leasing.
+        </p>
+      </section>
       <div className="roi">
         <StatBand />
       </div>
-      {/* Founder: headshot beside the profile */}
+      <section className="ri-frame ri-section">
+        <h2>Project milestones</h2>
+        <Stories name="Closing dates listed in project timelines" labels={years}>
+          {years.map((year) => (
+            <div className="ri-dates" key={year}>
+              <h3>Closing dates in {year}</h3>
+              {dates
+                .filter((d) => d.date.startsWith(year))
+                .map((d) => (
+                  <Link key={d.slug} href={"/invest/offerings/" + d.slug}>
+                    <time dateTime={d.date}>
+                      {new Date(d.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}
+                    </time>
+                    {d.name} ↗
+                  </Link>
+                ))}
+            </div>
+          ))}
+        </Stories>
+      </section>
       <section aria-label="Founder" className="bg-white py-16 sm:py-20">
         <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,480px)_1fr] lg:gap-16">
           <Reveal className="mx-auto w-full max-w-[480px]">
@@ -76,7 +111,12 @@ export default function AboutPage() {
             <p className="lux-eyebrow text-orange-ink">Meet the Founder</p>
             <h2 className="display-2 mt-3 text-ink">Srinivasulu Mupparaju</h2>
             <Reveal as="p" className="mt-6 max-w-2xl text-[16px] leading-relaxed text-muted-ink">
-              {bio}
+              Srinivasulu “Srini” Mupparaju began his career in information technology, working with data, systems and risk. He brought that experience to real
+              estate, studying how market cycles, underwriting and long-term property performance affect ownership.
+            </Reveal>
+            <Reveal as="p" className="mt-4 max-w-2xl text-base leading-relaxed text-muted-ink">
+              He founded RealOne Invest to give investors a structured path to real estate ownership. Today, he evaluates projects in U.S. markets through due
+              diligence, with a focus on risk and long-term performance.
             </Reveal>
             {quote && (
               <Reveal
@@ -104,7 +144,7 @@ export default function AboutPage() {
           {values.map((v, i) => (
             <li key={v.name} className="ri-walk">
               <h3>
-                0{i + 1} · {v.name}
+                {valueIcon(i)} {v.name}
               </h3>
               <ul>
                 {v.points.map((pt) => (
@@ -117,7 +157,7 @@ export default function AboutPage() {
       </section>{" "}
       <section className="bg-paper py-16 sm:py-20">
         <Container>
-          <SectionHead eyebrow="The RealOne difference" title="Why Choose RealOne Invest" />
+          <SectionHead eyebrow="The RealOne difference" title="How we work with investors" />
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {why.map((w, i) => (
               <Reveal key={w.title} i={i % 3} className="h-full">
@@ -133,7 +173,7 @@ export default function AboutPage() {
         </Container>
       </section>
       <PlazaTeaser />
-      <ConnectBand title="Meet Our Team" />
+      <ConnectBand title="Speak with our Frisco team" />
     </div>
   );
 }

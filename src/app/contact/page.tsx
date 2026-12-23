@@ -18,18 +18,19 @@ export default function ContactPage() {
     { label: "Frisco office", value: site.address, href: site.mapsHref, Icon: MapPin },
   ];
   return (
-    <div className="ri">
+    <div className="ri ri-contact-page">
       <PageHero
-        variant="compact"
-        eyebrow="Get in touch"
+        variant="cover"
+        image="/media/home/leasing.webp"
+        eyebrow="Frisco, Texas"
         title="Contact Us"
-        lead="Connect with our Frisco team about investing, buying, selling or leasing commercial property."
+        lead="Interested in an offering or property? Include its name and what you’d like to discuss so our team can help."
         crumbs={[{ label: "Contact" }]}
       />
       <section className="py-10">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
           <div>
-            <h2 className="display-3">Talk to our team</h2>
+            <h2 className="display-3">Reach our team</h2>
             <ul className="mt-8 divide-y divide-line">
               {ways.map(({ label, value, href, Icon }) => (
                 <li key={label}>
@@ -63,6 +64,7 @@ export default function ContactPage() {
             </ul>
           </div>
           <div className="bg-paper p-2 sm:p-6">
+            <h2 className="ri-form-title">Send a message</h2>
             <Topic />
             <LeadForm src={site.forms.contact} title="Contact form" height={760} />
             <p>

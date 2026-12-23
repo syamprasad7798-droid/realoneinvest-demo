@@ -19,13 +19,38 @@ export function PropertyBrowser({ initial = "" }: { initial?: string }) {
     <Browser
       initial={initial}
       noun="listings"
+      columns={["Property", "City", "Availability", "Type", "Total area"]}
       filters={{ kind: "Availability", city: "City", type: "Property type" }}
       items={all.map((l) => {
         const key = listingHref(l),
           other = all.find((x) => x.kind !== l.kind && field(x, "Location") === field(l, "Location"));
         return {
           key,
-          fields: { kind: l.kind === "sale" ? "For Sale" : "For Lease", city: city(l), type: field(l, "Property Type") },
+          row: (
+            <tr key={key}>
+              <th scope="row">
+                <Link href={key}>{l.name}</Link>
+              </th>
+              {[
+                ["City", city(l)],
+                ["Availability", l.kind === "sale" ? "For Sale" : "For Lease"],
+                ["Type", field(l, "Property Type")],
+                ["Total area", field(l, "Total Area")],
+              ].map(([k, v]) => (
+                <td key={k}>
+                  <span>{k}</span>
+                  <div>{v || "—"}</div>
+                </td>
+              ))}
+            </tr>
+          ),
+          fields: {
+            name: l.name,
+            address: field(l, "Location"),
+            kind: l.kind === "sale" ? "For Sale" : "For Lease",
+            city: city(l),
+            type: field(l, "Property Type"),
+          },
           card: (
             <article key={key}>
               <ListingCard l={l} />
@@ -48,7 +73,7 @@ export function OfferingsBrowser({ all }: { all: Offering[] }) {
       <Browser
         noun="offerings"
         columns={columns}
-        filters={{ status: "Funding status", city: "City" }}
+        filters={{ status: "Funding status", city: "City", type: "Property type" }}
         items={all.map((o) => {
           const key = offeringHref(o);
           const status = o.status === "EB5" ? "EB-5" : o.status === "Close" ? "Closed" : (o.status ?? "");
@@ -59,7 +84,7 @@ export function OfferingsBrowser({ all }: { all: Offering[] }) {
           ];
           return {
             key,
-            fields: { city: city(o), status },
+            fields: { name: o.name, address: field(o, "Location"), city: city(o), status, type: field(o, "Property Type") || "Unspecified" },
             card: <OfferingCard key={key} o={o} />,
             row: (
               <tr key={key}>

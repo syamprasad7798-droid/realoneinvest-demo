@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { withBase } from "@/lib/base-path";
 import { mediaKind, type MediaKind } from "@/lib/media-kind";
-import { ArrowLeft, ArrowRight, X, Expand } from "lucide-react";
+import { ArrowLeft, ArrowRight, X, Expand, ZoomIn, ZoomOut } from "lucide-react";
 export function SectionNav({ items }: { items: string[][] }) {
   const [active, set] = useState(items[0]?.[0]);
   const ref = useRef<HTMLElement>(null);
@@ -51,8 +51,12 @@ export function Lightbox({
 }) {
   const dialog = useRef<HTMLDialogElement>(null),
     [index, set] = useState(0);
+  const [zoom, zoomTo] = useState(false);
   if (!images.length) return null;
-  const move = (step: number) => set((i) => (i + step + images.length) % images.length);
+  const move = (step: number) => {
+    zoomTo(false);
+    set((i) => (i + step + images.length) % images.length);
+  };
   return (
     <div className={wall ? "ri-wall" : "ri-gallery"}>
       {images.map((src, i) => {
@@ -65,6 +69,7 @@ export function Lightbox({
             onClick={(e) => {
               if (e.ctrlKey || e.metaKey || e.shiftKey || !dialog.current?.showModal) return;
               e.preventDefault();
+              zoomTo(false);
               set(i);
               dialog.current.showModal();
             }}
@@ -90,8 +95,16 @@ export function Lightbox({
           if (e.key === "ArrowRight") move(1);
         }}
       >
-        <div className="ri-view">
-          <Image fill src={images[index]} alt={captions?.[index] ?? name} sizes="100vw" />
+        <div
+          className="ri-viewport"
+          key={String(zoom) + index}
+          tabIndex={zoom ? 0 : undefined}
+          aria-label={zoom ? "Zoomed image, scroll to pan" : undefined}
+          role={zoom ? "region" : undefined}
+        >
+          <div className="ri-view" data-zoom={zoom}>
+            <Image fill src={images[index]} alt={captions?.[index] ?? name} sizes={zoom ? "200vw" : "100vw"} />
+          </div>
         </div>
         <div className="ri-actions">
           {images.length > 1 && (
@@ -107,6 +120,9 @@ export function Lightbox({
               <ArrowRight />
             </button>
           )}
+          <button aria-label={zoom ? "Zoom out" : "Zoom in"} onClick={() => zoomTo(!zoom)}>
+            {zoom ? <ZoomOut /> : <ZoomIn />}
+          </button>
           <a href={withBase(images[index])}>Original</a>
           <button aria-label="Close" onClick={() => dialog.current?.close()}>
             <X />

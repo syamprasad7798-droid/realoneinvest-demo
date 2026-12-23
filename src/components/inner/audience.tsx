@@ -24,5 +24,6 @@ export function Audience({ buyers, sellers }: { buyers: ReactNode; sellers: Reac
 export function Topic() {
   const { params } = useQuery();
   const text = params?.get("topic")?.trim();
-  return text ? <p className="ri-topic">About: {text}</p> : null;
+  const services: Record<string, string> = { buyer: "Buying a property", seller: "Selling a property", "investment-advice": "Investment advice" };
+  return text ? <p className="ri-topic">{Object.hasOwn(services, text) ? services[text] : text}</p> : null;
 }

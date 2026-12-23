@@ -33,6 +33,14 @@ export function Illustration() {
             <strong>
               Series {result.series} Notes · {result.series + 11}%
             </strong>
+            <div className="ri-flow" aria-hidden>
+              {[1, 2, 3, 4, 5].map((year) => (
+                <div key={year}>
+                  <i style={{ height: year * 18 + "%" }} />Y{year}
+                </div>
+              ))}
+            </div>
+            <p>Illustrated cumulative interest · {money(result.annual)} per year</p>
             <dl>
               {[
                 ["Annual interest", money(result.annual)],

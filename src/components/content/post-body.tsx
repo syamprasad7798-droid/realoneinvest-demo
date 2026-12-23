@@ -10,6 +10,14 @@ export function cleanWpHtml(html: string) {
     (_m, src: string) => `<p><a href="${src}">Download the brochure (PDF)</a></p>`,
   );
   return sanitizeHtml(withPdfLinks, {
+    // Normalize imported article text without modifying links, image paths or source records.
+    textFilter: (text) =>
+      text
+        .replace(/\bneighbour/gi, (word) => word.replace("ou", "o"))
+        .replace(/\bfavourable\b/g, "favorable")
+        .replace(/\brecognise\b/g, "recognize")
+        .replace(/\bcentres\b/gi, (word) => word[0] + "enters")
+        .replace(/\bfulfil(s?)\b/g, "fulfill$1"),
     allowedTags: [
       "h2",
       "h3",

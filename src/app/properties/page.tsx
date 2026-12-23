@@ -11,20 +11,22 @@ export default function Page() {
   return (
     <div className="ri">
       <PageHero
+        variant="cover"
+        image="/media/showcase/realone-plaza/gateway.jpg"
         eyebrow="Commercial real estate"
         title="Properties for Lease and Sale"
-        lead="Commercial properties for lease and for sale from RealOne Invest in Dallas–Fort Worth."
+        lead="Find land, retail space and commercial buildings across Dallas–Fort Worth. Compare locations, property types and available space."
         crumbs={[{ label: "Properties" }]}
       />
       <section className="ri-frame ri-section">
-        <h2>Browse properties</h2>
+        <h2>Search listings</h2>
         <PropertyBrowser initial="" />
         <div className="ri-actions">
           <Link href="/properties/for-lease">For Lease</Link>
           <Link href="/properties/for-sale">For Sale</Link>
         </div>
       </section>
-      <ConnectBand title="Discuss a property" />
+      <ConnectBand title="Arrange a property tour" />
     </div>
   );
 }

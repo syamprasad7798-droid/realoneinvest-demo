@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { JsonLd, breadcrumbJsonLd, type Crumb } from "@/components/site/jsonld";
 import { type MediaKind, mediaKind } from "@/lib/media-kind";
 import { withBase } from "@/lib/base-path";
@@ -30,6 +30,7 @@ export function PageHero({
   crumbs,
   children,
   side,
+  action,
 }: {
   variant?: "compact" | "cover" | "split" | "property";
   title: string;
@@ -40,11 +41,14 @@ export function PageHero({
   crumbs?: Crumb[];
   children?: Node;
   side?: Node;
+  action?: [string, string];
 }) {
+  const last = title.lastIndexOf(" ");
+  const accent = variant === "cover" && last > 0;
   return (
     <>
-      <header className={"ri-head " + variant}>
-        {image && variant === "cover" && <Image fill preload sizes="100vw" alt="" src={image} />}
+      <header className={"ri-head " + variant + (image && variant === "split" ? " panorama" : "")}>
+        {image && variant === "cover" && <Image fill preload fetchPriority="high" sizes="100vw" alt="" src={image} />}
         <div className="ri-frame">
           <div>
             {crumbs && (
@@ -59,9 +63,24 @@ export function PageHero({
               </>
             )}
             {eyebrow && <div className="ri-label">{eyebrow}</div>}
-            <h1>{title}</h1>
+            <h1>
+              {accent ? (
+                <>
+                  {title.slice(0, last)} <em>{title.slice(last + 1)}</em>
+                </>
+              ) : (
+                title
+              )}
+            </h1>
             {lead && <p>{lead}</p>}
             {children}
+            {action && (
+              <div className="ri-actions">
+                <Link className="ri-btn" href={action[1]}>
+                  {action[0]} {action[1].startsWith("#") ? <ArrowDown size={17} /> : <ArrowUpRight size={17} />}
+                </Link>
+              </div>
+            )}
           </div>
           {side ?? (image && variant !== "cover" && <MediaFrame src={image} eager alt="" />)}
         </div>
@@ -100,7 +119,18 @@ export function SplitSection({ id, title, children, label }: { id?: string; titl
     </section>
   );
 }
-export function HairlineList({ items }: { items: readonly Pair[] }) {
+export function HairlineList({ items, expandable = false }: { items: readonly Pair[]; expandable?: boolean }) {
+  if (expandable)
+    return (
+      <div>
+        {items.map(([title, body], i) => (
+          <details key={i} className="ri-question">
+            <summary>{title}</summary>
+            <p>{body}</p>
+          </details>
+        ))}
+      </div>
+    );
   return (
     <dl className="ri-list">
       {items.map(([title, body], i) => (
@@ -112,7 +142,21 @@ export function HairlineList({ items }: { items: readonly Pair[] }) {
     </dl>
   );
 }
-export function ProcessSteps({ steps }: { steps: readonly Pair[] }) {
+export function ProcessSteps({ steps, expandable = false }: { steps: readonly Pair[]; expandable?: boolean }) {
+  if (expandable)
+    return (
+      <div className="ri-sequence">
+        {steps.map(([title, body], i) => (
+          <details className="ri-question" key={i} open={i === 0}>
+            <summary>
+              <span>0{i + 1}</span>
+              {title}
+            </summary>
+            {body}
+          </details>
+        ))}
+      </div>
+    );
   return (
     <ol className="ri-process">
       {steps.map(([title, body], i) => (

@@ -10,20 +10,22 @@ export default function Page() {
   return (
     <div className="ri">
       <PageHero
+        variant="cover"
+        image="/media/showcase/realone-plaza/north-front.jpg"
         eyebrow="Properties"
         title="For Sale"
         lead="Review commercial properties and land for sale across North Texas."
         crumbs={[{ label: "Properties", href: "/properties" }, { label: "For Sale" }]}
       ></PageHero>
       <section className="ri-frame ri-section">
-        <h2>Browse properties</h2>
+        <h2>Properties for sale</h2>
         <PropertyBrowser initial="For Sale" />
         <div className="ri-actions">
           <Link href="/properties/for-lease">For Lease</Link>
           <Link href="/properties/for-sale">For Sale</Link>
         </div>
       </section>
-      <ConnectBand title="Discuss a property" />
+      <ConnectBand title="Ask about a property" />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/inner/parts";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { faqs, listings, offerings, posts } from "@/lib/content";
@@ -41,12 +42,9 @@ export default function StyleguidePage() {
   const o = offerings();
   return (
     <div className="ri">
+      <PageHero title="Style guide" eyebrow="Design system" lead="Newsreader headings, Inter body text, evergreen backgrounds and mint accents." />
       <Container className="py-14">
-        <Eyebrow>Design system</Eyebrow>
-        <h1 className="mt-2 text-5xl">Style guide</h1>
-        <p className="mt-3 max-w-2xl text-lg text-muted-ink">Newsreader headings, Inter body text, evergreen backgrounds and mint accents.</p>
-
-        <Block title="Colour">
+        <Block title="Color">
           <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
             {colours.map(([n, hex]) => (
               <li key={n} className="overflow-hidden rounded-xl ring-1 ring-border">

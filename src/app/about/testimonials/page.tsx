@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Stories } from "@/components/inner/experience";
 import { testimonials } from "@/lib/content";
 import { youTubeId } from "@/lib/links";
 import { PageHero, ConnectBand } from "@/components/inner/parts";
@@ -25,7 +26,8 @@ export default function TestimonialsPage() {
       <PageHero
         variant="cover"
         image="/media/showcase/realone-plaza/corner-tower.jpg"
-        eyebrow="About"
+        eyebrow="Investor perspectives"
+        lead="Watch interviews and read firsthand accounts from people who have invested with RealOne."
         title="Client Reviews"
         crumbs={[{ label: "About", href: "/about" }, { label: "Testimonials" }]}
       />
@@ -61,7 +63,7 @@ export default function TestimonialsPage() {
       <section className="bg-paper py-16 sm:py-20">
         <Container>
           <h2 className="display-2">In Their Own Words</h2>
-          <div className="mt-10 columns-1 gap-6 md:columns-2 lg:columns-3">
+          <Stories name="Written investor reviews">
             {written
               .filter((w) => w !== quote)
               .map((t) => (
@@ -73,10 +75,10 @@ export default function TestimonialsPage() {
                   </figcaption>
                 </figure>
               ))}
-          </div>
+          </Stories>
         </Container>
       </section>
-      <ConnectBand title="Talk with Our Team" />
+      <ConnectBand title="Discuss your investment questions" />
     </div>
   );
 }

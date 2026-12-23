@@ -2,7 +2,7 @@ import { formatPostDate } from "@/lib/inner";
 import type { Metadata } from "next";
 
 import { posts } from "@/lib/content";
-import { editorialCover } from "@/lib/editorial";
+import { articleMedia, editorialCover } from "@/lib/editorial";
 import { PageHero, ConnectBand } from "@/components/inner/parts";
 import { InsightsGrid, type PostSummary } from "@/components/content/insights-grid";
 import { postHref } from "@/components/content/post-card";
@@ -19,6 +19,16 @@ export default function InsightsPage() {
     title: p.title,
     date: p.date,
     dateLabel: formatPostDate(p.date),
+    minutes: Math.max(
+      0,
+      Math.ceil(
+        articleMedia(p)
+          .body.replace(/<[^>]*>/g, " ")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean).length / 220,
+      ),
+    ),
     category: p.categories[0],
     image: editorialCover(p),
     imageAlt: p.imageAlt,
@@ -27,17 +37,16 @@ export default function InsightsPage() {
     <div className="ri">
       <PageHero
         variant="cover"
-        image="/media/home/dallas.webp"
+        image="/media/home/documents.webp"
         eyebrow="Market research"
         title="RealOne Insights Hub"
         lead="Explore commercial property research, project news, interviews and investor webinars."
         crumbs={[{ label: "Insights" }]}
       />
       <section className="ri-frame ri-section">
-        <h2>Latest Insights</h2>
         <InsightsGrid posts={list} />
       </section>
-      <ConnectBand title="Talk with Our Team" />
+      <ConnectBand title="Discuss a market or project" />
     </div>
   );
 }

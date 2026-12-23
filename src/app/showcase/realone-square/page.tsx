@@ -59,7 +59,7 @@ export default function RealoneSquareShowcase() {
         src={RENDER_A}
         alt="Aerial architectural rendering of RealOne Square: low-rise commercial buildings, a pond, tree-lined drives and parking around a large anchor building."
       >
-        <Container className="pt-16 pb-10 sm:pt-28 sm:pb-14">
+        <Container className="ri-square-title pt-16 pb-10 sm:pt-28 sm:pb-14">
           <p className="flex items-center gap-2 text-sm font-semibold tracking-[0.18em] text-orange-soft uppercase">
             <span className="size-2 rounded-full bg-orange-soft motion-safe:animate-pulse" aria-hidden />
             Upcoming · {o.status}
@@ -74,7 +74,7 @@ export default function RealoneSquareShowcase() {
               href="#enquire"
               className="inline-flex items-center gap-2 rounded-full bg-orange px-6 py-3.5 font-semibold text-ink transition hover:bg-orange-soft"
             >
-              Enquire about space <ArrowRight className="size-4" aria-hidden />
+              Inquire about space <ArrowRight className="size-4" aria-hidden />
             </a>
             <a
               href="#explore-3d"
@@ -168,7 +168,7 @@ export default function RealoneSquareShowcase() {
         <div aria-hidden className="absolute -top-40 -right-40 size-[36rem] rounded-full bg-brand-700/40 blur-3xl" />
         <Container className="relative grid gap-12 lg:grid-cols-2 lg:items-center">
           <div className="rsq-rise">
-            <Eyebrow className="text-orange-soft">The neighbourhood</Eyebrow>
+            <Eyebrow className="text-orange-soft">The neighborhood</Eyebrow>
             <h2 className="mt-3 text-4xl sm:text-5xl">Everyday errands, steps away</h2>
             <p className="mt-4 max-w-md text-white/80">
               <MapPin className="mr-1 inline size-4 align-[-2px]" aria-hidden />
@@ -240,7 +240,7 @@ export default function RealoneSquareShowcase() {
             </div>
           </div>
           <div className="rsq-rise rounded-3xl bg-paper p-3 sm:p-5">
-            <LeadForm src={site.forms.enquiry} title="Enquiry form for RealOne Square" />
+            <LeadForm src={site.forms.enquiry} title="Inquiry form for RealOne Square" />
           </div>
         </Container>
       </section>

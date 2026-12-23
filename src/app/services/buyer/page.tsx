@@ -1,16 +1,43 @@
 import { cmsMetadata } from "@/components/content/cms-page";
 import { PageHero, ConnectBand } from "@/components/inner/parts";
-import { source } from "@/lib/inner-content";
+
 import { HairlineList } from "@/components/inner/parts";
 import { listings } from "@/lib/content";
 import { ListingCard } from "@/components/content/cards";
 export const metadata = cmsMetadata("buyer-services", "/services/buyer", "Buyer Services");
 export default function Page() {
-  const { text: t, heading, pairs } = source("buyer-services");
+  const stages = [
+    {
+      title: "Define your search",
+      text: "Tell us how you plan to use the property, what you want to spend and how much risk you’re comfortable taking.",
+      items: [
+        ["Financial goals", "We compare your budget and investment goals with market conditions."],
+        ["Search criteria", "Together we identify the property types, locations and features that matter most to you."],
+      ],
+    },
+    {
+      title: "Tour the shortlist",
+      text: "Compare the properties that fit your plans. A tour gives you a closer look at the building, its surroundings and access.",
+      items: [
+        ["Virtual tours", "Ask which properties you can view remotely before you visit."],
+        ["In-person visits", "Schedule a walkthrough with a property manager familiar with the area."],
+        ["Property analysis", "Review location, value and investment potential with our team."],
+      ],
+    },
+    {
+      title: "Make an offer",
+      text: "Once you choose a property, we help you evaluate the price and prepare for closing.",
+      items: [
+        ["Offer terms", "Use local market information to prepare a competitive offer."],
+        ["Closing support", "Coordinate the legal, financial and technical steps of your purchase with our team."],
+      ],
+    },
+  ] as const;
   return (
     <div className="ri">
       <PageHero
-        variant="split"
+        variant="cover"
+        action={["Discuss a purchase", "/contact?topic=buyer"]}
         eyebrow="Services"
         title="Buyer Services"
         image="/media/home/leasing.webp"
@@ -18,16 +45,15 @@ export default function Page() {
         crumbs={[{ label: "Services" }, { label: "Buyer Services" }]}
       />
       <section className="ri-frame ri-section">
-        <p>Start with your property requirements, budget and intended use. We’ll help you compare locations and review potential acquisitions.</p>
-        {[3, heading("Property viewings"), heading("Invest with confidence")].map((n, i) => (
-          <div key={n} className="ri-stage ri-duo">
+        <h2>From search to closing</h2>
+        {stages.map(({ title, text, items }, i) => (
+          <div key={title} className="ri-stage ri-duo">
             <div>
               <div className="ri-label">Stage 0{i + 1}</div>
-              <h2>{t(n)}</h2>
-              <p>{t(n + 1)}</p>
-              {i === 1 && <p>{t(17)}</p>}
+              <h3>{title}</h3>
+              <p>{text}</p>
             </div>
-            <HairlineList items={[pairs(5, 7), pairs(19, 22, 25), pairs(29, 32)][i]} />
+            <HairlineList expandable items={items} />
           </div>
         ))}
       </section>

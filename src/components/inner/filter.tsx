@@ -42,10 +42,20 @@ export function Browser({
     const val = params?.get(k) ?? (k === "kind" ? initial : "");
     return options(k).includes(val) ? val : "";
   }
-  const shown = items.filter((i) => Object.keys(filters).every((k) => !current(k) || current(k) === i.fields[k]));
+  const q = params?.get("q") ?? "";
+  const clear = () => update({ q: "", ...Object.fromEntries(Object.keys(filters).map((k) => [k, k === "kind" ? "all" : ""])) });
+  const shown = items.filter(
+    (i) =>
+      Object.values(i.fields).join(" ").toLowerCase().includes(q.trim().toLowerCase()) &&
+      Object.keys(filters).every((k) => !current(k) || current(k) === i.fields[k]),
+  );
   return (
     <>
       <div className="ri-filter">
+        <label>
+          Search {noun}
+          <input type="search" placeholder="Name or address" value={q} onChange={(e) => update({ q: e.target.value })} />
+        </label>
         {Object.entries(filters).map(([key, label]) => (
           <label key={key}>
             {label}
@@ -57,7 +67,7 @@ export function Browser({
             </select>
           </label>
         ))}
-        <button onClick={() => update(Object.fromEntries(Object.keys(filters).map((k) => [k, k === "kind" ? "all" : ""])))}>Clear filters</button>
+        <button onClick={clear}>Clear filters</button>
         {columns && (
           <div className="ri-actions">
             {["Grid", "Table"].map((v) => (
@@ -72,7 +82,15 @@ export function Browser({
         {shown.length} {noun}
         {columns && (table ? " · Table" : " · Grid")}
       </p>
-      {table ? (
+      {!shown.length ? (
+        <div className="ri-sheet">
+          <h3>No matching {noun}</h3>
+          <p>Try a different location or remove a filter.</p>
+          <button className="ri-btn" onClick={clear}>
+            Show all {noun}
+          </button>
+        </div>
+      ) : table ? (
         <table className="ri-table">
           <thead>
             <tr>

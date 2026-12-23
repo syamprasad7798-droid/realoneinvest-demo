@@ -25,8 +25,19 @@ export function Questions({ all }: { all: Faq[] }) {
         <p className="ri-count" role="status">
           {shown.length} questions
         </p>
+        {!shown.length && (
+          <div className="ri-sheet">
+            <h2>No questions found</h2>
+            <p>
+              Try another keyword or <Link href="/contact">ask our team</Link>.
+            </p>
+            <button className="ri-btn" onClick={() => update({ q: "" })}>
+              Clear search
+            </button>
+          </div>
+        )}
         {groups.map(([group, id, title]) => (
-          <section key={group} id={id}>
+          <section key={group} id={id} hidden={!shown.some((x) => x.group === group)}>
             <h2>{title}</h2>
             {shown
               .filter((x) => x.group === group)
@@ -44,12 +55,15 @@ export function Questions({ all }: { all: Faq[] }) {
         ))}
       </div>
       <nav aria-label="FAQ topics" className="ri-sticky ri-sheet">
-        <div className="ri-label">Topics</div>
-        {groups.map(([, id, title]) => (
-          <a key={id} href={"#" + id}>
-            {title} ↓
-          </a>
-        ))}
+        <div className="ri-label">{shown.length ? "Topics" : "Need help?"}</div>
+        {!shown.length && <Link href="/contact">Contact the team</Link>}
+        {groups
+          .filter(([group]) => shown.some((x) => x.group === group))
+          .map(([, id, title]) => (
+            <a key={id} href={"#" + id}>
+              {title} ↓
+            </a>
+          ))}
       </nav>
     </div>
   );
