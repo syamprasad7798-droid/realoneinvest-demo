@@ -2,7 +2,8 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import { site } from "@/lib/site";
 import { cmsMetadata } from "@/components/content/cms-page";
-import { PageHero } from "@/components/content/cta";
+import { PageHero } from "@/components/inner/parts";
+import { Topic } from "@/components/inner/audience";
 import { LeadForm } from "@/components/content/lead-form";
 import { RealOnePlaza } from "@/components/content/realone-plaza";
 import { Container } from "@/components/site/container";
@@ -17,15 +18,15 @@ export default function ContactPage() {
     { label: "Frisco office", value: site.address, href: site.mapsHref, Icon: MapPin },
   ];
   return (
-    <>
+    <div className="ri">
       <PageHero
-        image="/media/showcase/realone-plaza/front-10030.jpg"
+        variant="compact"
         eyebrow="Get in touch"
         title="Contact Us"
         lead="Connect with our Frisco team about investing, buying, selling or leasing commercial property."
         crumbs={[{ label: "Contact" }]}
       />
-      <section className="py-16 sm:py-20">
+      <section className="py-10">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <h2 className="display-3">Talk to our team</h2>
@@ -62,11 +63,15 @@ export default function ContactPage() {
             </ul>
           </div>
           <div className="bg-paper p-2 sm:p-6">
+            <Topic />
             <LeadForm src={site.forms.contact} title="Contact form" height={760} />
+            <p>
+              <a href={site.phoneHref}>{site.phone}</a> · <a href={"mailto:" + site.email}>{site.email}</a>
+            </p>
           </div>
         </Container>
       </section>
       <RealOnePlaza title="Visit us in Frisco" addresses={[site.address]} />
-    </>
+    </div>
   );
 }

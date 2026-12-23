@@ -1,3 +1,6 @@
+import { formatPostDate, cleanArticle } from "@/lib/inner";
+import { PageHero, ConnectBand } from "../inner/parts";
+import { Lightbox } from "../inner/controls";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -59,6 +62,40 @@ export function PostPage({ section, slug }: { section: Post["section"]; slug: st
     description: p.seo.description || p.excerpt || p.title,
     mainEntityOfPage: site.url + postHref(p),
   };
+  if (section === "community")
+    return (
+      <div className="ri">
+        <JsonLd data={ld} />
+        <PageHero
+          variant="split"
+          title={p.title}
+          eyebrow={formatPostDate(p.date)}
+          lead={p.categories[0]}
+          crumbs={[{ label: "Community", href: "/community" }, { label: p.title }]}
+          side={p.image && <Lightbox kind="poster" images={[p.image]} name={p.title} />}
+        />
+        <section className="ri-frame ri-section">
+          <PostBody html={cleanArticle(p.bodyHtml, p.title, p.image)} />
+          {photos.length > 0 && (
+            <>
+              <h2>Event Gallery</h2>
+              <Lightbox wall images={photos} name={p.title} kind="photo" />
+            </>
+          )}
+          <details className="inquiry">
+            <summary>Open inquiry form</summary>
+            <LeadForm src={site.forms.enquiry} title="Contact our team" height={640} />
+          </details>
+          <h2>More from Community</h2>
+          <div className="ri-grid">
+            {more.map((x) => (
+              <PostCard key={x.slug} p={x} />
+            ))}
+          </div>
+        </section>
+        <ConnectBand title="Talk with Our Team" />
+      </div>
+    );
   return (
     <>
       <JsonLd data={ld} />
@@ -114,7 +151,7 @@ export function PostPage({ section, slug }: { section: Post["section"]; slug: st
         <Container className="max-w-3xl py-10">
           {body && <PostBody html={body} />}
           <aside aria-labelledby="enquiry" className="mt-12 border-y border-line py-8">
-            <p className="lux-eyebrow text-orange-ink">{section === "community" ? "Community events" : "Questions about this article?"}</p>
+            <p className="lux-eyebrow text-orange-ink">Questions about this article?</p>
             <h2 id="enquiry" className="display-3 mt-2">
               Contact our team
             </h2>

@@ -825,3 +825,36 @@
     width: auto;
   }
 }
+.ri .ri-stage {
+  padding-block: 44px;
+  border-bottom: 1px solid var(--rule);
+}
+.ri .ri-stage:nth-of-type(even) > div {
+  order: 2;
+}
+.ri .ri-stage .ri-list > div {
+  flex-basis: 100%;
+}
+.ri .ri-section > .ri-process {
+  margin-top: 36px;
+}
+.ri .ri-head h1 + .ri-label,
+.ri .ri-section > .ri-wall + h2,
+.ri details.inquiry {
+  margin-block: 34px;
+}
+.ri .ri-topic {
+  font: 400 30px/1.16 var(--editorial);
+  padding: 18px;
+}
+.ri blockquote.ri-big {
+  margin-bottom: 18px;
+}
+.ri .ri-head .poster {
+  background: white;
+}
+@media (max-width: 800px) {
+  .ri .ri-stage:nth-of-type(even) > div {
+    order: 0;
+  }
+}

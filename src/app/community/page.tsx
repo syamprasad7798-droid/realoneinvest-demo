@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { editorialCover } from "@/lib/editorial";
+
 import { posts } from "@/lib/content";
-import { PageHero, ConnectBlock } from "@/components/content/cta";
+import { PageHero, ConnectBand } from "@/components/inner/parts";
 import { PostCard } from "@/components/content/post-card";
 import { Container } from "@/components/site/container";
 
@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 
 export default function CommunityPage() {
   const list = posts("community");
-  const feature = list.find((p) => p.slug === "it-serv-2k25");
+  const [feature, ...rest] = list;
   return (
-    <>
+    <div className="ri">
       <PageHero
-        image={feature && editorialCover(feature)}
+        variant="compact"
         eyebrow="RealOne Hub"
         title="Community Events"
         lead="Explore photographs and stories from events in the RealOne community."
@@ -26,14 +26,17 @@ export default function CommunityPage() {
       <section className="py-16 sm:py-20">
         <Container>
           <h2 className="sr-only">Events</h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((p) => (
+          <div className="ri-feature">
+            <PostCard p={feature} />
+          </div>
+          <div className="ri-duo">
+            {rest.map((p) => (
               <PostCard key={p.slug} p={p} />
             ))}
           </div>
         </Container>
       </section>
-      <ConnectBlock />
-    </>
+      <ConnectBand title="Connect with RealOne" />
+    </div>
   );
 }

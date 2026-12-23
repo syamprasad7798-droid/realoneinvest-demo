@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Post } from "@/lib/content";
+import { formatPostDate } from "@/lib/inner";
 import { editorialCover } from "@/lib/editorial";
 
 export function postHref(p: Post) {
@@ -17,7 +18,7 @@ export function formatDate(d: string) {
 }
 
 export function PostCard({ p }: { p: Post }) {
-  const img = editorialCover(p);
+  const img = p.section === "community" ? p.image : editorialCover(p);
   return (
     <Link href={postHref(p)} className="portfolio-card group flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[1.91/1] overflow-hidden bg-paper-2">
@@ -34,7 +35,7 @@ export function PostCard({ p }: { p: Post }) {
       <div className="flex flex-1 flex-col py-6">
         <p className="lux-eyebrow !text-[11px] text-muted-ink">
           {p.categories[0] && p.categories[0] !== "Uncategorized" && <span className="text-orange-ink">{p.categories[0]} · </span>}
-          <time dateTime={p.date}>{formatDate(p.date)}</time>
+          <time dateTime={p.date}>{formatPostDate(p.date)}</time>
         </p>
         <h3 className="mt-3 font-serif text-lg leading-snug text-ink">
           <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 group-hover:bg-[length:100%_1px]">

@@ -3,7 +3,7 @@ import type { Block } from "@/lib/content";
 import { page } from "@/lib/content";
 
 import { cmsMetadata } from "@/components/content/cms-page";
-import { PageHero, ConnectBlock } from "@/components/content/cta";
+import { PageHero, ConnectBand } from "@/components/inner/parts";
 import { StatBand } from "@/components/content/stat-band";
 import { PlazaTeaser } from "@/components/content/realone-plaza";
 import Link from "next/link";
@@ -36,78 +36,35 @@ export default function AboutPage() {
   const bio = text(blocks[founderAt + 1]);
   const quote = text(blocks[founderAt + 2]);
 
+  if (!mission || !bio || !quote || values.length !== 5) throw Error("Missing about page profile or values");
   const why = [
     { title: "Investment selection", line: "Review the location, business plan and timelines for each opportunity." },
     { title: "Transparency", line: "Compare project terms and request the underlying investment documents." },
     { title: "Professional guidance", line: "Discuss the buying, leasing or investment process with our Frisco team." },
   ];
   return (
-    <>
+    <div className="ri">
       <PageHero
+        variant="cover"
         image="/media/showcase/realone-plaza/entrance.jpg"
         eyebrow="Our company"
         title="About RealOne Invest"
         crumbs={[{ label: "About" }]}
         summary={homeSummary}
-      />
-
-      {/* Mission: statement beside a photograph */}
-      <section className="bg-white py-16 sm:py-20">
-        <Container className="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
-          <div>
-            <p className="lux-eyebrow text-orange-ink">Our Mission</p>
-            <Reveal as="p" className="mt-5 border-l-4 border-brand-700 pl-6 font-serif text-2xl leading-snug text-ink sm:text-[1.75rem]">
-              {mission}
-            </Reveal>
-          </div>
-          <Reveal className="card-surface relative aspect-[4/3] overflow-hidden">
-            <Image
-              src="/media/hero/drone-front.jpg"
-              alt="Lexington RealOne Plaza on Coit Road, Frisco, TX"
-              fill
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-            />
-          </Reveal>
-        </Container>
-      </section>
-
+      >
+        <div className="ri-label">Our Mission</div>
+        <p className="ri-big">{mission}</p>
+      </PageHero>
       <div className="roi">
         <StatBand />
       </div>
-
-      {/* Values: one card per value */}
-      <section className="bg-paper py-16 sm:py-20">
-        <Container>
-          <SectionHead eyebrow="What guides us" title="Our Values" />
-          <ol className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {values.map((v, i) => (
-              <Reveal as="li" key={v.name} i={i % 3} className="h-full">
-                <div className="flex h-full flex-col border-t border-line py-7">
-                  <span className="font-serif text-3xl text-brand-700">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-5 font-serif text-3xl text-ink">{v.name}</h3>
-                  <ul className="mt-4 space-y-2.5 text-[14.5px] leading-relaxed text-muted-ink">
-                    {v.points.map((pt) => (
-                      <li key={pt} className="flex gap-3">
-                        <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-orange" />
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
-        </Container>
-      </section>
-
       {/* Founder: headshot beside the profile */}
       <section aria-label="Founder" className="bg-white py-16 sm:py-20">
-        <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-16">
-          <Reveal className="mx-auto w-full max-w-[380px]">
+        <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,480px)_1fr] lg:gap-16">
+          <Reveal className="mx-auto w-full max-w-[480px]">
             <div className="card-surface overflow-hidden">
               <div className="relative aspect-square">
-                <Image src={founder.photo} alt="Srinivasulu Mupparaju, Founder & CEO of RealOne Invest" fill sizes="380px" className="object-cover" />
+                <Image src={founder.photo} alt="Srinivasulu Mupparaju, Founder & CEO of RealOne Invest" fill sizes="480px" className="object-cover" />
               </div>
               <div className="p-5">
                 <p className="font-serif text-lg text-ink">Srinivasulu Mupparaju</p>
@@ -140,8 +97,24 @@ export default function AboutPage() {
           </div>
         </Container>
       </section>
-
       {/* Why choose RealOne: icon cards */}
+      <section className="ri-frame ri-section">
+        <SectionHead eyebrow="What guides us" title="Our Values" />
+        <ol>
+          {values.map((v, i) => (
+            <li key={v.name} className="ri-walk">
+              <h3>
+                0{i + 1} · {v.name}
+              </h3>
+              <ul>
+                {v.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </section>{" "}
       <section className="bg-paper py-16 sm:py-20">
         <Container>
           <SectionHead eyebrow="The RealOne difference" title="Why Choose RealOne Invest" />
@@ -159,9 +132,8 @@ export default function AboutPage() {
           </div>
         </Container>
       </section>
-
       <PlazaTeaser />
-      <ConnectBlock />
-    </>
+      <ConnectBand title="Meet Our Team" />
+    </div>
   );
 }
