@@ -13,7 +13,7 @@ type Group = {
   label: string;
   roots: string[];
   columns: { title: string; links: Destination[] }[];
-  feature: { image: string; alt: string; title: string; description: string; links: Destination[] };
+  feature: { kicker: string; image: string; alt: string; title: string; description: string; links: Destination[] };
 };
 const plaza = "/properties/realone-plaza";
 const login: Destination = ["Investor Login", site.portalLogin];
@@ -27,15 +27,16 @@ const menus: Group[] = [
         links: [
           ["About RealOne", "/about", "Our mission, values and leadership"],
           ["Testimonials", "/about/testimonials", "Hear directly from investors"],
-          ["Community / RealOne Hub", "/community", "Events across Dallas–Fort Worth"],
+          ["Community & Events", "/community", "Explore the RealOne Hub"],
         ],
       },
     ],
     feature: {
+      kicker: "Founder & CEO",
       image: founder.photo,
       alt: founder.name,
-      title: "RealOne Invest",
-      description: "Based in Frisco, Texas, we invest in and develop commercial real estate across North Texas.",
+      title: "Srini Mupparaju",
+      description: "Meet the founder of RealOne Invest, based in Frisco, Texas.",
       links: [["Discover Our Story", founder.storyHref]],
     },
   },
@@ -65,10 +66,11 @@ const menus: Group[] = [
       },
     ],
     feature: {
+      kicker: "Featured investment",
       image: "/media/2026/08/view-5-1024x576.jpg",
       alt: "Architectural rendering of RealOne Square",
       title: "RealOne Square",
-      description: "Prosper, Texas · Mixed-use retail at Coit Road and US 380. Architectural rendering.",
+      description: "Prosper, Texas · Architectural rendering",
       links: [["Explore Opportunities", "/invest/offerings/coit-380"]],
     },
   },
@@ -95,6 +97,7 @@ const menus: Group[] = [
       },
     ],
     feature: {
+      kicker: "Featured development",
       image: "/media/showcase/realone-plaza/drone-corner.jpg",
       alt: "Aerial photograph of Lexington RealOne Plaza in Frisco",
       title: "Lexington RealOne Plaza",
@@ -152,13 +155,21 @@ export function Navigation() {
   const dialog = useRef<HTMLDialogElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
+  const hoverOnly = useRef(false);
   function change(index: number) {
+    hoverOnly.current = false;
     clearTimeout(timer.current);
     setOpen(index);
   }
   function delay(index: number) {
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setOpen(index), index < 0 ? 240 : 145);
+    timer.current = setTimeout(
+      () => {
+        hoverOnly.current = index >= 0;
+        setOpen(index);
+      },
+      index < 0 ? 230 : 140,
+    );
   }
   const close = useCallback(() => {
     clearTimeout(timer.current);
@@ -173,6 +184,10 @@ export function Navigation() {
     function dismiss(e: PointerEvent) {
       if (!el.contains(e.target as Node)) close();
     }
+    function escape(e: KeyboardEvent) {
+      if (e.key === "Escape" && !dialog.current?.open) close();
+    }
+    document.addEventListener("keydown", escape);
     const wide = matchMedia("(min-width:1120px)");
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -181,6 +196,7 @@ export function Navigation() {
     wide.addEventListener("change", close);
     return () => {
       clearTimeout(timer.current);
+      document.removeEventListener("keydown", escape);
       window.removeEventListener("scroll", update);
       document.removeEventListener("pointerdown", dismiss);
       window.removeEventListener("popstate", close);
@@ -200,7 +216,7 @@ export function Navigation() {
       aria-current={path === href ? "page" : undefined}
       data-active={path.startsWith(href)}
       onFocus={() => change(-1)}
-      onPointerEnter={() => change(-1)}
+      onPointerEnter={() => delay(-1)}
     >
       {label}
     </Link>
@@ -248,12 +264,17 @@ export function Navigation() {
                 onFocus={() => {
                   if (open !== i) change(-1);
                 }}
-                onClick={() => change(open === i ? -1 : i)}
+                onClick={(e) => change(open === i && !(e.detail > 0 && hoverOnly.current) ? -1 : i)}
                 onKeyDown={(e) => {
-                  if (e.key === "ArrowDown") {
+                  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
                     e.preventDefault();
                     change(i);
-                    requestAnimationFrame(() => document.querySelector<HTMLAnchorElement>("#links-" + i + " a")?.focus());
+                    const panel = e.currentTarget.nextElementSibling;
+                    const first = e.key === "ArrowDown";
+                    requestAnimationFrame(() => {
+                      const links = panel?.querySelectorAll<HTMLAnchorElement>("a");
+                      if (links?.length) links[first ? 0 : links.length - 1].focus();
+                    });
                   }
                   if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
                     e.preventDefault();
@@ -268,6 +289,16 @@ export function Navigation() {
                 className="subnav"
                 id={"links-" + i}
                 hidden={open !== i}
+                onKeyDown={(e) => {
+                  if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+                  const links = Array.from(e.currentTarget.querySelectorAll("a"));
+                  const index = links.indexOf(e.target as HTMLAnchorElement);
+                  if (index < 0) return;
+                  e.preventDefault();
+                  const step = e.key === "ArrowDown" ? 1 : -1;
+                  const next = e.key === "Home" ? 0 : e.key === "End" ? links.length - 1 : (index + step + links.length) % links.length;
+                  links[next].focus();
+                }}
                 onPointerEnter={() => clearTimeout(timer.current)}
                 onFocus={() => clearTimeout(timer.current)}
               >
@@ -277,12 +308,15 @@ export function Navigation() {
                     <div className="menu-picture">
                       {open === i && <Image src={menu.feature.image} alt={menu.feature.alt} fill sizes="390px" loading="eager" />}
                     </div>
-                    <strong>{menu.feature.title}</strong>
-                    <p>{menu.feature.description}</p>
-                    <div>
-                      {menu.feature.links.map((link) => (
-                        <NavLink key={link[1]} link={link} path={path} />
-                      ))}
+                    <div className="menu-caption">
+                      <span>{menu.feature.kicker}</span>
+                      <strong>{menu.feature.title}</strong>
+                      <p>{menu.feature.description}</p>
+                      <div>
+                        {menu.feature.links.map((link) => (
+                          <NavLink key={link[1]} link={link} path={path} />
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -303,14 +337,17 @@ export function Navigation() {
         ref={dialog}
         aria-label="Mobile navigation"
         onClose={() => {
+          dialog.current?.scrollTo(0, 0);
           dialog.current?.querySelectorAll("details").forEach((d) => (d.open = false));
           toggle.current?.focus({ preventScroll: true });
         }}
       >
-        <button aria-label="Close navigation" onClick={close}>
-          <X />
-        </button>
-        {action}
+        <div className="mobile-toolbar">
+          {action}
+          <button aria-label="Close navigation" onClick={close}>
+            <X />
+          </button>
+        </div>
         <nav aria-label="Mobile">
           {menus.map((menu, i) => (
             <div key={menu.label} style={{ animationDelay: i * 50 + "ms" }}>
