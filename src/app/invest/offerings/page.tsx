@@ -1,41 +1,38 @@
 import type { Metadata } from "next";
+import { PageHero, ConnectBand } from "@/components/inner/parts";
 import { seoMeta } from "@/lib/seo";
-import { offerings, inPageOrder, page } from "@/lib/content";
-import { Container } from "@/components/site/container";
-import { OfferingFilter } from "@/components/content/offering-filter";
-import { PageHero, ConnectBlock } from "@/components/content/cta";
+import { page } from "@/lib/content";
+import { offerings, inPageOrder } from "@/lib/content";
+import { OfferingsBrowser } from "@/components/content/property-browser";
 import { OfferingCard } from "@/components/content/cards";
 import { MicroDisclaimer } from "@/components/content/disclaimer";
-
 const seo = page("for-investment").seo;
 export const metadata: Metadata = seoMeta(seo, { fallbackTitle: "For Investment", path: "/invest/offerings" });
 
-export default function OfferingsPage() {
+export default function Page() {
   const all = inPageOrder("for-investment", offerings());
-  const groups = Array.from(new Set(["Open", "EB5", "Fully Funded", "Close", ...all.map((o) => o.status ?? "Other")]))
-    .map((status) => {
-      const projects = all.filter((o) => (o.status ?? "Other") === status);
-      return {
-        label: status === "EB5" ? "EB-5" : status === "Close" ? "Closed" : status,
-        count: projects.length,
-        content: projects.map((o) => <OfferingCard key={o.slug} o={o} />),
-      };
-    })
-    .filter((g) => g.count > 0);
   return (
-    <>
+    <div className="ri">
       <PageHero
-        image="/media/home/development.webp"
         eyebrow="Real estate offerings"
         title="Investment Opportunities"
         lead="Explore available projects and review the details of past RealOne investments."
         crumbs={[{ label: "Invest", href: "/invest" }, { label: "Offerings" }]}
       />
-      <Container className="pb-20">
-        <OfferingFilter groups={groups} />
-        <MicroDisclaimer className="mt-10" />
-      </Container>
-      <ConnectBlock />
-    </>
+      <section className="ri-frame ri-section">
+        <h2>Open offerings</h2>
+        {all
+          .filter((o) => o.status === "Open")
+          .map((o) => (
+            <div className="ri-feature" key={o.slug}>
+              <OfferingCard o={o} />
+            </div>
+          ))}
+        <MicroDisclaimer />
+        <h2 id="portfolio">Investment portfolio</h2>
+        <OfferingsBrowser all={all.filter((o) => o.status !== "Open")} />
+      </section>
+      <ConnectBand title="Discuss an investment" />
+    </div>
   );
 }

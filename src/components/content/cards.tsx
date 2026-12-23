@@ -1,10 +1,10 @@
-import Image from "next/image";
+import { MediaFrame } from "../inner/parts";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { CursorLabel, TiltCard } from "@/components/fx/pointer-fx";
 import type { Listing, Offering } from "@/lib/content";
-import { headlineValue, propertyImages } from "@/lib/content";
-import { isRendering } from "@/lib/media-kind";
+import { headlineValue } from "@/lib/content";
+import { projectCover } from "@/lib/inner-content";
 import { StatusBadge } from "./status-badge";
 
 export function offeringHref(o: Offering) {
@@ -17,26 +17,10 @@ export function listingHref(l: Listing) {
 const cardCls = "portfolio-card group relative flex h-full flex-col overflow-hidden";
 
 function CoverImage({ src, alt, location }: { src: string | null; alt: string; location?: string }) {
-  return (
-    <div className="relative aspect-[16/10] overflow-hidden bg-paper">
-      {src && isRendering(src) && <span className="art-label">Rendering</span>}
-      {src ? (
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-          className="object-contain transition duration-[1200ms] ease-[var(--ease-lux)] group-hover:scale-[1.06]"
-        />
-      ) : (
-        <div className="flex h-full items-center justify-center bg-brand-990 px-8 text-center font-serif text-3xl text-white">{location || alt}</div>
-      )}
-    </div>
-  );
+  return src ? <MediaFrame src={src} alt={alt} /> : <div className="ri-media ri-dark">{location || alt}</div>;
 }
-
 export function OfferingCard({ o }: { o: Offering }) {
-  const img = propertyImages(o)[0] ?? null;
+  const img = projectCover(o) ?? null;
   const rows: [string, string | undefined][] = [
     ["Capital raising", headlineValue(o.headline, "Capital Raising")],
     ["Shares", headlineValue(o.headline, "No Of Shares")],
@@ -82,10 +66,10 @@ export function OfferingCard({ o }: { o: Offering }) {
 }
 
 export function ListingCard({ l }: { l: Listing }) {
-  const img = propertyImages(l)[0] ?? null;
+  const img = projectCover(l) ?? null;
   const rows: [string, string | undefined][] = [
     ["Property type", headlineValue(l.headline, "Property Type")],
-    ["Price", headlineValue(l.headline, "Price")],
+    ["Price", headlineValue(l.headline, "Price") || "Upon Request"],
     ["Total area", headlineValue(l.headline, "Total Area")],
   ];
   return (

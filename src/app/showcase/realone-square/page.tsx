@@ -54,7 +54,7 @@ export default function RealoneSquareShowcase() {
   const nearby = places((lease as unknown as { neighbourhood?: { type: string; text?: string }[] }).neighbourhood);
 
   return (
-    <>
+    <div className="ri ri-square">
       <TimeOfDayHero
         src={RENDER_A}
         alt="Aerial architectural rendering of RealOne Square: low-rise commercial buildings, a pond, tree-lined drives and parking around a large anchor building."
@@ -244,6 +244,6 @@ export default function RealoneSquareShowcase() {
           </div>
         </Container>
       </section>
-    </>
+    </div>
   );
 }

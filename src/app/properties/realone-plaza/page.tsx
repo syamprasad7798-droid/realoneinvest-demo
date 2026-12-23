@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Lightbox } from "@/components/inner/controls";
 import Link from "next/link";
 import { ArrowUpRight, Expand, Footprints, Orbit, Camera } from "lucide-react";
 import { offering } from "@/lib/content";
 import { site } from "@/lib/site";
-import { plaza, plazaFull, plazaThumb } from "@/lib/plaza";
+import { plaza, plazaFull } from "@/lib/plaza";
 import { ids } from "@/lib/schema";
-import { withBase } from "@/lib/base-path";
+
 import { SiteTour } from "@/components/showcase/tour/site-tour";
 import { lexington } from "@/components/showcase/tour/lexington";
 import { Container } from "@/components/site/container";
@@ -39,7 +39,7 @@ const howTo = [
 
 export default function RealOnePlazaPage() {
   const phases = plaza.offerings.map((s) => offering(s)).filter((o) => o !== undefined);
-  const [lead, ...photos] = plaza.photos;
+
   const place = {
     "@context": "https://schema.org",
     "@type": "Place",
@@ -59,7 +59,7 @@ export default function RealOnePlazaPage() {
   };
 
   return (
-    <>
+    <div className="ri ri-plaza">
       <JsonLd data={place} />
       <JsonLd data={breadcrumbJsonLd([{ label: "Properties", href: "/properties" }, { label: plaza.name }])} />
 
@@ -159,16 +159,13 @@ export default function RealOnePlazaPage() {
             <SectionHead index={3} eyebrow={`${plaza.photos.length} photographs`} title="The plaza in photographs" />
             <p className="max-w-sm text-sm text-muted-ink">Select a photograph to open it full size.</p>
           </div>
-          <ul className="mt-12 grid grid-flow-dense auto-rows-[200px] grid-cols-2 gap-3 sm:auto-rows-[260px] lg:grid-cols-4">
-            <Reveal as="li" className="col-span-2 row-span-2">
-              <PhotoTile file={lead[0]} caption={lead[1]} priority />
-            </Reveal>
-            {photos.map(([f, caption], i) => (
-              <Reveal as="li" key={f} i={i % 4} className={i === 6 ? "col-span-2" : ""}>
-                <PhotoTile file={f} caption={caption} />
-              </Reveal>
-            ))}
-          </ul>
+          <Lightbox
+            name={plaza.name}
+            images={plaza.photos.map(([f]) => plazaFull(f))}
+            captions={plaza.photos.map(([, caption]) => caption)}
+            wall
+            kind="photo"
+          />{" "}
           <p className="mt-6 max-w-3xl text-xs leading-relaxed text-muted-ink">{plaza.note}</p>
         </Container>
       </section>
@@ -190,25 +187,6 @@ export default function RealOnePlazaPage() {
       </section>
 
       <ConnectBlock />
-    </>
-  );
-}
-
-function PhotoTile({ file, caption, priority }: { file: string; caption: string; priority?: boolean }) {
-  return (
-    <a href={withBase(plazaFull(file))} className="group relative block size-full overflow-hidden rounded-3xl bg-paper-2">
-      <Image
-        src={plazaThumb(file)}
-        alt={caption}
-        fill
-        priority={priority}
-        sizes={priority ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
-        className="object-cover transition duration-[1200ms] ease-[var(--ease-lux)] group-hover:scale-[1.06]"
-      />
-      <span className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-brand-990/90 to-transparent p-5 pt-14 text-sm leading-snug text-white opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-        {caption}
-      </span>
-      <span className="sr-only">(open full size)</span>
-    </a>
+    </div>
   );
 }

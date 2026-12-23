@@ -36,7 +36,19 @@ export function SectionNav({ items }: { items: string[][] }) {
     </nav>
   );
 }
-export function Lightbox({ images, name, kind, wall = false }: { images: string[]; name: string; kind?: MediaKind; wall?: boolean }) {
+export function Lightbox({
+  images,
+  name,
+  captions,
+  kind,
+  wall = false,
+}: {
+  images: string[];
+  captions?: string[];
+  name: string;
+  kind?: MediaKind;
+  wall?: boolean;
+}) {
   const dialog = useRef<HTMLDialogElement>(null),
     [index, set] = useState(0);
   if (!images.length) return null;
@@ -65,6 +77,7 @@ export function Lightbox({ images, name, kind, wall = false }: { images: string[
               loading={!i && !wall ? "eager" : "lazy"}
             />
             {type === "rendering" && <small>Rendering</small>}
+            {captions && <small>{captions[i]}</small>}
             <Expand size={17} />
           </a>
         );
@@ -78,7 +91,7 @@ export function Lightbox({ images, name, kind, wall = false }: { images: string[
         }}
       >
         <div className="ri-view">
-          <Image fill src={images[index]} alt={name} sizes="100vw" />
+          <Image fill src={images[index]} alt={captions?.[index] ?? name} sizes="100vw" />
         </div>
         <div className="ri-actions">
           {images.length > 1 && (

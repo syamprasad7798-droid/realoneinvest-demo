@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
-import { listings } from "@/lib/content";
-import { PageHero, ConnectBlock } from "@/components/content/cta";
+import { PageHero, ConnectBand } from "@/components/inner/parts";
 import { PropertyBrowser } from "@/components/content/property-browser";
-import { Container } from "@/components/site/container";
-import { Crosshairs } from "@/components/fx/ornaments";
-
 export const metadata: Metadata = {
   title: "Properties",
   description: "Commercial properties for lease and for sale from RealOne Invest in Dallas–Fort Worth.",
@@ -12,23 +8,24 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  const items = [...listings("lease"), ...listings("sale")];
   return (
-    <>
+    <div className="ri">
       <PageHero
-        image="/media/home/custer.webp"
-        eyebrow="Custer/Main · Architectural rendering"
+        eyebrow="Commercial real estate"
         title="Properties for Lease and Sale"
         lead="Commercial properties for lease and for sale from RealOne Invest in Dallas–Fort Worth."
         crumbs={[{ label: "Properties" }]}
       />
-      <section className="relative py-16 sm:py-20">
-        <Crosshairs />
-        <Container>
-          <PropertyBrowser items={items} />
-        </Container>
+      <section className="ri-frame ri-section">
+        <h2>Browse properties</h2>
+        <PropertyBrowser initial="" />
+        <div className="ri-actions">
+          <Link href="/properties/for-lease">For Lease</Link>
+          <Link href="/properties/for-sale">For Sale</Link>
+        </div>
       </section>
-      <ConnectBlock />
-    </>
+      <ConnectBand title="Discuss a property" />
+    </div>
   );
 }
+import Link from "next/link";

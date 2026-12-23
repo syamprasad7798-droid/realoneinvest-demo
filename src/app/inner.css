@@ -602,3 +602,159 @@
     grid-column: 1/-1;
   }
 }
+.ri .ri-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(330px, 1fr);
+  gap: 5vw;
+}
+.ri .ri-detail section {
+  margin-bottom: 40px;
+}
+.ri .ri-def > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+  padding: 11px 0;
+  border-top: 1px solid var(--rule);
+}
+.ri .ri-def dd {
+  text-align: right;
+  color: var(--body);
+}
+.ri .ri-sticky {
+  position: sticky;
+  top: 150px;
+  align-self: start;
+}
+.ri .ri-sticky h2,
+.ri #enquire h2 {
+  font-size: 36px;
+}
+.ri .ri-head .ri-risk :is(a, svg, span) {
+  color: white;
+}
+.ri .ri-head .ri-risk p {
+  margin: 0;
+  font-size: 14px;
+}
+.ri .ri-head.property .ri-facts {
+  margin-top: 24px;
+}
+.ri .ri-head.property .ri-facts > div {
+  flex-basis: 40%;
+}
+.ri .ri-bottom {
+  display: none;
+}
+.ri .ri-filter {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-block: 26px;
+  border-block: 1px solid var(--rule);
+}
+.ri .ri-filter label {
+  font-size: 14px;
+  font-weight: 600;
+  flex: 1 1 190px;
+  min-width: 0;
+}
+.ri .ri-filter select,
+.ri .ri-filter input {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 400;
+}
+.ri .ri-filter .ri-actions {
+  margin: 0;
+}
+.ri .ri-count {
+  padding: 18px 0 30px;
+  font-size: 15px;
+}
+.ri .ri-feature .portfolio-card {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 4vw;
+  align-items: center;
+}
+.ri .ri-feature h3 {
+  font-size: clamp(36px, 3.5vw, 64px);
+}
+.ri .ri-other {
+  display: inline-flex;
+  min-height: 44px;
+  color: #1f6f63;
+  font-weight: 600;
+}
+.ri .ri-grid article {
+  display: flex;
+  flex-direction: column;
+}
+.ri .ri-grid article > div {
+  height: auto;
+  flex: 1;
+}
+.ri .ri-media.ri-dark {
+  background: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.ri .portfolio-card dd {
+  font-weight: 400;
+  letter-spacing: normal;
+  font-family: var(--font-inter);
+}
+.ri #portfolio {
+  margin-top: 52px;
+}
+.ri .ri-wall {
+  margin-top: 30px;
+  gap: 16px;
+}
+.ri .ri-wall .ri-media small {
+  max-width: 80%;
+}
+.ri .ri-wall .ri-media {
+  aspect-ratio: 1.52;
+  flex: 1 1 30%;
+}
+.ri.ri-square > section {
+  padding-block: var(--gap);
+}
+.ri .ri-gallery {
+  align-self: start;
+}
+@media (max-width: 900px) {
+  .ri .ri-feature .portfolio-card,
+  .ri .ri-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ri .ri-sticky {
+    position: static;
+  }
+  .ri .ri-bottom {
+    position: sticky;
+    bottom: 10px;
+    display: block;
+    margin: 0 94px 12px 6.5%;
+    z-index: 8;
+  }
+  .ri .ri-bottom a {
+    width: 100%;
+  }
+  .ri .ri-wall .ri-media {
+    flex-basis: 44%;
+  }
+}
+@media (max-width: 580px) {
+  .ri .ri-wall .ri-media {
+    flex-basis: 100%;
+  }
+  .ri .ri-def > div {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+}
