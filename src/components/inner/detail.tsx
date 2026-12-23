@@ -156,6 +156,7 @@ export function Detail({ record: r }: { record: Offering | Listing }) {
         ) : (
           <aside id="enquire">
             <h2>Send an enquiry</h2>
+            <p>Talk to the RealOne team about availability, pricing and tours.</p>
             <p>
               Mention <strong>{r.name}</strong> in your message so we can respond with the right details.
             </p>

@@ -70,7 +70,7 @@ try {
     }
     await page.goto(base + (mobile ? alias : main));
     await page.evaluate(() => document.fonts.ready);
-    assert.equal(await page.locator("#photos li").count(), 16);
+    assert.equal(await page.locator("#photos .ri-wall > a[href] img").count(), 16);
     await checkAccessibility("Tour cover");
     const texture = "**/media/showcase/realone-plaza/gateway.jpg";
     if (!mobile) {
