@@ -3,8 +3,8 @@ import type { Block } from "@/lib/content";
 import { page } from "@/lib/content";
 import { cmsMetadata } from "@/components/content/cms-page";
 import { summaries } from "@/lib/summaries";
-import { PageHero, ConnectBlock } from "@/components/content/cta";
-import { Container } from "@/components/site/container";
+import { PageHero, ConnectBand } from "@/components/inner/parts";
+import { SectionNav } from "@/components/inner/controls";
 import { site } from "@/lib/site";
 
 export const metadata = cmsMetadata("how-it-works", "/invest/how-it-works", "How It Works");
@@ -28,9 +28,11 @@ export default function HowItWorksPage() {
   const blocks = page("how-it-works").blocks;
   const intro = blocks.find((b) => b.type === "p" && b.text.startsWith("Our simple 6-step process"));
   const list = steps(blocks);
+  if (list.length !== 6) throw Error("Missing investment step");
   return (
-    <>
+    <div className="ri">
       <PageHero
+        variant="split"
         image="/media/home/analysis.webp"
         summary={summaries.howItWorks}
         eyebrow="Invest"
@@ -38,34 +40,28 @@ export default function HowItWorksPage() {
         lead={intro && "text" in intro ? intro.text : undefined}
         crumbs={[{ label: "Invest", href: "/invest" }, { label: "How It Works" }]}
       />
-      <section className="py-16 sm:py-20">
-        <Container>
-          <h2 className="sr-only">How It Works</h2>
-          <ol className="relative grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {list.map((s) => (
-              <li key={s.n} className="flex flex-col border-t border-brand-500 py-7 pr-5">
-                <p className="flex items-center gap-3 text-sm font-semibold tracking-[0.14em] text-brand-700 uppercase">
-                  <span aria-hidden className="font-serif text-4xl text-brand-700">
-                    {s.n}
-                  </span>
-                  {s.label}
-                </p>
-                <h3 className="mt-5 font-serif text-3xl">{s.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted-ink">{s.text}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a href={site.portalLogin} className="rounded-full bg-orange px-6 py-3 font-semibold text-ink hover:brightness-105">
-              Invest Now
-            </a>
-            <Link href="/invest/offerings" className="rounded-full border border-brand-700 px-6 py-3 font-semibold text-brand-900 hover:bg-brand-100">
-              View Offerings
-            </Link>
+      <SectionNav items={list.map((x) => ["step-" + x.n, x.n + " · " + x.label])} />
+      <section className="ri-frame ri-section">
+        <h2>How It Works</h2>
+        {list.map((s) => (
+          <div key={s.n} id={"step-" + s.n} className="ri-walk">
+            <div className="ri-label">
+              {s.n} · {s.label}
+            </div>
+            <div>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
           </div>
-        </Container>
+        ))}
+        <div className="ri-actions">
+          <a className="ri-btn" href={site.portalLogin}>
+            Invest Now
+          </a>
+          <Link href="/invest/offerings">View Offerings</Link>
+        </div>
       </section>
-      <ConnectBlock />
-    </>
+      <ConnectBand title="Ready to Take the Next Step?" />
+    </div>
   );
 }

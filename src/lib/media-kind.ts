@@ -6,8 +6,8 @@ export type MediaKind = "photo" | "rendering" | "plan" | "poster";
 const kinds: Record<string, MediaKind> = {
   "towers.webp": "rendering",
   "north-aerial.webp": "rendering",
-  "Lexington-Phase-1": "photo",
-  "Custer-Main-Park": "photo",
+  "Lexington-Phase-1": "rendering",
+  "Custer-Main-Park": "plan",
   "Custer-Main-park": "photo",
   "phase-1-3": "rendering",
   "custer.webp": "rendering",
