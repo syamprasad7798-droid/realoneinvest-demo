@@ -7,6 +7,7 @@ import { DeferredWidgets } from "@/components/site/deferred-widgets";
 import "./globals.css";
 import "./home.css";
 import "./interior.css";
+import "./inner.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 const editorial = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], weight: "400", variable: "--editorial" });
