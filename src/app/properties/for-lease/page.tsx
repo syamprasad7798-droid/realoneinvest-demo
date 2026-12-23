@@ -16,10 +16,10 @@ export default function ForLeasePage() {
   return (
     <>
       <PageHero
-        image="/media/home/leasing.webp"
+        image="/media/showcase/realone-plaza/front-10050.jpg"
         eyebrow="Properties"
         title="For Lease"
-        lead={seo.description ?? undefined}
+        lead="Find retail and commercial space for your business in Dallas–Fort Worth."
         crumbs={[{ label: "Properties", href: "/properties" }, { label: "For Lease" }]}
       >
         <PropertyTabs active="lease" />

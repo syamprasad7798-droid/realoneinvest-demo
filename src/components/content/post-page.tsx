@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Post } from "@/lib/content";
 import { post, posts } from "@/lib/content";
-import { localImage } from "@/lib/links";
+import { articleMedia, eventPhotos, editorialCover } from "@/lib/editorial";
+import { VideoFacade } from "./video-facade";
+import { Gallery } from "./gallery";
 import { site } from "@/lib/site";
 import { ConnectBlock } from "@/components/content/cta";
 import { LeadForm } from "@/components/content/lead-form";
@@ -22,10 +24,10 @@ const SECTION_LABEL = { insights: "Insights", community: "Community" } as const;
 export function postMetadata(section: Post["section"], slug: string): Metadata {
   const p = post(section, slug);
   if (!p) return {};
-  const img = localImage(p.image);
+  const img = editorialCover(p);
   return {
     title: p.title,
-    description: p.seo.description ?? p.excerpt,
+    description: p.seo.description || p.excerpt || p.title,
     alternates: { canonical: postHref(p) },
     openGraph: { type: "article", title: p.title, publishedTime: p.date, modifiedTime: p.modified, images: img ? [img] : undefined },
   };
@@ -34,8 +36,15 @@ export function postMetadata(section: Post["section"], slug: string): Metadata {
 export function PostPage({ section, slug }: { section: Post["section"]; slug: string }) {
   const p = post(section, slug);
   if (!p) notFound();
-  const img = localImage(p.image);
-  const more = posts(section).filter((x) => x.slug !== p.slug).slice(0, 3);
+  const img = editorialCover(p);
+  const { video, body } = articleMedia(p);
+  const photos = eventPhotos(p).sort((a, b) => Number(b === img) - Number(a === img));
+  const affinity = (other: Post) =>
+    other.tags.filter((tag) => p.tags.includes(tag)).length * 2 + Number(other.categories.some((c) => p.categories.includes(c)));
+  const more = posts(section)
+    .filter((x) => x.slug !== p.slug)
+    .sort((a, b) => affinity(b) - affinity(a))
+    .slice(0, 3);
   const ld = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -47,7 +56,7 @@ export function PostPage({ section, slug }: { section: Post["section"]; slug: st
     publisher: { "@type": "Organization", "@id": ids.org, name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/brand/realoneinvest-logo.png` } },
     articleSection: SECTION_LABEL[section],
     keywords: [...p.categories, ...p.tags].filter((k) => k !== "Uncategorized").join(", ") || undefined,
-    description: p.seo.description ?? p.excerpt,
+    description: p.seo.description || p.excerpt || p.title,
     mainEntityOfPage: site.url + postHref(p),
   };
   return (
@@ -61,11 +70,15 @@ export function PostPage({ section, slug }: { section: Post["section"]; slug: st
             <nav aria-label="Breadcrumb">
               <ol className="lux-eyebrow flex flex-wrap items-center gap-3 text-white/80">
                 <li>
-                  <Link href="/" className="hover:underline">Home</Link>
+                  <Link href="/" className="hover:underline">
+                    Home
+                  </Link>
                 </li>
                 <li className="flex items-center gap-3">
                   <span aria-hidden className="h-px w-6 bg-white/50" />
-                  <Link href={`/${section}`} className="hover:underline">{SECTION_LABEL[section]}</Link>
+                  <Link href={`/${section}`} className="hover:underline">
+                    {SECTION_LABEL[section]}
+                  </Link>
                 </li>
               </ol>
             </nav>
@@ -81,21 +94,34 @@ export function PostPage({ section, slug }: { section: Post["section"]; slug: st
             <SplitHeading as="h1" text={p.title} className="display-2 mt-5 text-white" />
           </Container>
         </header>
-        {img && (
+        {video ? (
           <Container className="mt-10 max-w-5xl">
-            <div className="relative aspect-[16/9] overflow-hidden bg-paper-2">
-              <Image src={img} alt={p.imageAlt ?? ""} fill priority sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
-            </div>
+            <VideoFacade id={video} title={p.title} />
           </Container>
+        ) : photos.length ? (
+          <Container className="mt-10 max-w-5xl">
+            <Gallery event images={photos} name={p.title} />
+          </Container>
+        ) : (
+          img && (
+            <Container className="mt-10 max-w-5xl">
+              <div className="relative aspect-[16/9] overflow-hidden bg-paper-2">
+                <Image src={img} alt={p.imageAlt || p.title} fill priority sizes="(min-width: 1024px) 1024px, 100vw" className="object-contain" />
+              </div>
+            </Container>
+          )
         )}
-        <Container className="max-w-3xl pt-14 pb-20">
-          <PostBody html={p.bodyHtml} />
-          <aside aria-labelledby="enquiry" className="mt-16 rounded-lg border border-line bg-paper p-6 sm:p-10">
-            <p className="lux-eyebrow text-orange-ink">Questions about this article?</p>
-            <h2 id="enquiry" className="display-3 mt-2">Enquiry Form</h2>
-            <div className="mt-4 rounded-xl bg-white p-1.5">
-              <LeadForm src={site.forms.enquiry} title="Enquiry Form" height={640} />
-            </div>
+        <Container className="max-w-3xl py-10">
+          {body && <PostBody html={body} />}
+          <aside aria-labelledby="enquiry" className="mt-12 border-y border-line py-8">
+            <p className="lux-eyebrow text-orange-ink">{section === "community" ? "Community events" : "Questions about this article?"}</p>
+            <h2 id="enquiry" className="display-3 mt-2">
+              Contact our team
+            </h2>
+            <details className="inquiry">
+              <summary>Open inquiry form</summary>
+              <LeadForm src={site.forms.enquiry} title="Contact our team" height={640} />
+            </details>
           </aside>
         </Container>
       </article>
@@ -105,7 +131,9 @@ export function PostPage({ section, slug }: { section: Post["section"]; slug: st
           <Container>
             <SectionHead eyebrow="Keep reading" title={`More from ${SECTION_LABEL[section]}`} />
             <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {more.map((m) => <PostCard key={m.slug} p={m} />)}
+              {more.map((m) => (
+                <PostCard key={m.slug} p={m} />
+              ))}
             </div>
           </Container>
         </section>

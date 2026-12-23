@@ -1,5 +1,5 @@
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { page } from "@/lib/content";
+
 import { site } from "@/lib/site";
 import { cmsMetadata } from "@/components/content/cms-page";
 import { PageHero } from "@/components/content/cta";
@@ -10,21 +10,19 @@ import { Container } from "@/components/site/container";
 export const metadata = cmsMetadata("contact-us", "/contact", "Contact Us");
 
 export default function ContactPage() {
-  const intro = page("contact-us").blocks.find((b) => b.type === "p" && b.text.startsWith("Our success is determined"));
-  // Labels are the current page's own ("Have any question?", "Write email", "Visit now").
   const ways = [
-    { label: "Have any question?", value: site.phone, href: site.phoneHref, Icon: Phone },
+    { label: "Call", value: site.phone, href: site.phoneHref, Icon: Phone },
     { label: "WhatsApp", value: site.whatsappDisplay, href: site.whatsappHref, Icon: MessageCircle },
-    { label: "Write email", value: site.email, href: `mailto:${site.email}`, Icon: Mail },
-    { label: "Visit now", value: site.address, href: site.mapsHref, Icon: MapPin },
+    { label: "Email", value: site.email, href: `mailto:${site.email}`, Icon: Mail },
+    { label: "Frisco office", value: site.address, href: site.mapsHref, Icon: MapPin },
   ];
   return (
     <>
       <PageHero
-        image="/media/home/office-tower.webp"
+        image="/media/showcase/realone-plaza/front-10030.jpg"
         eyebrow="Get in touch"
         title="Contact Us"
-        lead={intro && "text" in intro ? intro.text : undefined}
+        lead="Connect with our Frisco team about investing, buying, selling or leasing commercial property."
         crumbs={[{ label: "Contact" }]}
       />
       <section className="py-16 sm:py-20">
@@ -51,7 +49,7 @@ export default function ContactPage() {
               ))}
             </ul>
             <a href={site.bookCall} className="mt-6 inline-flex rounded-full bg-orange px-6 py-3 font-semibold text-ink hover:brightness-105">
-              Book A Call Now
+              Book a Call
             </a>
             <ul aria-label="Social media" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-brand-700">
               {site.social.map((s) => (
@@ -68,7 +66,7 @@ export default function ContactPage() {
           </div>
         </Container>
       </section>
-      <RealOnePlaza />
+      <RealOnePlaza title="Visit us in Frisco" addresses={[site.address]} />
     </>
   );
 }

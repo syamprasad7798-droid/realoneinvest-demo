@@ -6,9 +6,9 @@ export default function Page() {
   return (
     <CmsPage
       pageKey="collaboration"
-      title="RealOne Invest Announces a Collaboration With Inspira Financial"
-      eyebrow="Invest"
-      crumbs={[{ label: "Invest", href: "/invest" }, { label: "Collaboration" }]}
+      title="Self-Directed IRAs"
+      eyebrow="In collaboration with Inspira Financial"
+      crumbs={[{ label: "Invest", href: "/invest" }, { label: "Self-Directed IRA" }]}
     />
   );
 }

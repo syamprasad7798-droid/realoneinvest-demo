@@ -16,10 +16,10 @@ export default function ForSalePage() {
   return (
     <>
       <PageHero
-        image="/media/home/overhead.webp"
-        eyebrow="Properties"
+        image="/media/2026/08/view-1-1-scaled.jpg"
+        eyebrow="RealOne Square · Architectural rendering"
         title="For Sale"
-        lead={seo.description ?? undefined}
+        lead="Review commercial properties and land for sale across North Texas."
         crumbs={[{ label: "Properties", href: "/properties" }, { label: "For Sale" }]}
       >
         <PropertyTabs active="sale" />

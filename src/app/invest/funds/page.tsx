@@ -8,8 +8,8 @@ export default function Page() {
   return (
     <CmsPage
       pageKey="fund-overview"
-      title="Fund Overview"
-      eyebrow="Invest"
+      title="Real Estate Funds"
+      eyebrow="Fund overview"
       crumbs={[{ label: "Invest", href: "/invest" }, { label: "Fund Overview" }]}
       after={
         <Container className="py-12">

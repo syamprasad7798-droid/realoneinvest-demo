@@ -101,10 +101,19 @@ export type PageContent = { sourceUrl: string; newPath: string | null; seo: Seo;
 /** Status vocabulary is still to be confirmed (research/open-questions.md §C); shown as published. */
 export const OPEN_STATUSES = new Set(["Open", "For Lease", "For Sale"]);
 
-export const offerings = () => readDir<Offering>("offerings");
+function displayName<T extends { name: string }>(record: T): T {
+  return {
+    ...record,
+    name: record.name
+      .replace("Realone Square", "RealOne Square")
+      .replace("Lexington Park_Retail", "Lexington Park Retail")
+      .replace("Phase 2&3", "Phases 2 & 3"),
+  };
+}
+export const offerings = () => readDir<Offering>("offerings").map(displayName);
 export const offering = (slug: string) => offerings().find((o) => o.slug === slug);
 export const listings = (kind?: "lease" | "sale") =>
-  [...readDir<Listing>("listings/lease"), ...readDir<Listing>("listings/sale")].filter((l) => !kind || l.kind === kind);
+  [...readDir<Listing>("listings/lease"), ...readDir<Listing>("listings/sale")].filter((l) => !kind || l.kind === kind).map(displayName);
 export const listing = (kind: "lease" | "sale", slug: string) => listings(kind).find((l) => l.slug === slug);
 export const posts = (section?: Post["section"]) =>
   readDir<Post>("posts")
@@ -136,10 +145,21 @@ function sharedImages() {
 }
 
 /** Photos that belong to this property, local files only, in page order. */
-export function propertyImages(r: { images: string[]; gallery: string[]; financialImages?: string[] }) {
+export function propertyImages(r: { slug: string; images: string[]; gallery: string[]; financialImages?: string[] }) {
+  // Grove’s only supplied view is labeled Lexington Phase 1, a different site.
+  if (r.slug === "grove-phase-2") return [];
   const shared = sharedImages();
   const fin = new Set(r.financialImages ?? []);
-  return Array.from(new Set([...r.images, ...r.gallery])).filter((i) => i.startsWith("/media/") && !shared.has(i) && !fin.has(i));
+  const photos: Record<string, string[]> = {
+    "lexington-phase-1": ["towers", "front-9984"],
+    "lexington-phase-2": ["north-courts", "north-overview"],
+    "lexington-phase-3": ["north-drive", "north-crossings"],
+    "lexington-park_medical-office": ["north-front"],
+    "lexington-park_retail": ["paseo"],
+    "lexington-park_restaurant": ["entrance"],
+  };
+  const views = (photos[r.slug] ?? []).map((file) => "/media/showcase/realone-plaza/" + file + ".jpg");
+  return Array.from(new Set([...views, ...r.images, ...r.gallery])).filter((i) => i.startsWith("/media/") && !shared.has(i) && !fin.has(i));
 }
 
 /** Order records the way the old index page listed them (its "View Details"/"Invest Now" links). */

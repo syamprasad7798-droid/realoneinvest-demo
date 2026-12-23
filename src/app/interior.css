@@ -185,3 +185,292 @@ main :is(.rounded-xl, .rounded-2xl, .rounded-3xl):not(.roi *) {
 main > .page-intro:has(.intro-details) + .grid {
   padding-top: clamp(20px, 3vw, 48px);
 }
+
+/* Galleries keep plan legends, lot lines and portrait event photos in frame. */
+.media-gallery {
+  min-width: 0;
+  isolation: isolate;
+}
+.gallery-view,
+.gallery-large {
+  position: relative;
+  background: #eef2ef;
+  height: clamp(310px, 47vw, 665px);
+}
+.gallery-view {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.media-gallery button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: white;
+  background: var(--brand-990);
+  width: 46px;
+  height: 46px;
+}
+.media-gallery button:hover {
+  background: var(--brand-700);
+}
+.media-gallery .gallery-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+.gallery-view > button:not(.gallery-open) {
+  position: relative;
+  margin-inline: 12px;
+  border: 1px solid #ffffff80;
+}
+.gallery-open span,
+.art-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  bottom: 14px;
+  left: 14px;
+  background: #062d2ae6;
+  color: white;
+  padding: 9px 14px;
+  font: 500 13px var(--font-inter);
+  z-index: 1;
+}
+.art-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  bottom: 8px;
+  left: 8px;
+  padding: 6px 8px;
+}
+.gallery-bar,
+.gallery-rail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gallery-bar {
+  justify-content: space-between;
+  min-height: 58px;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.gallery-bar a,
+.form-help a,
+.development-link {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.gallery-rail {
+  overflow-x: auto;
+  padding: 5px;
+  scroll-snap-type: x proximity;
+}
+.media-gallery .gallery-rail button {
+  position: relative;
+  width: clamp(90px, 11vw, 150px);
+  height: clamp(68px, 7vw, 99px);
+  flex: none;
+  background: var(--paper);
+  scroll-snap-align: center;
+}
+.gallery-rail [aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--brand-700);
+}
+.media-gallery dialog {
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  background: #031b19;
+  color: white;
+  padding: 12px;
+}
+.media-gallery dialog > button {
+  margin-left: auto;
+}
+.gallery-large {
+  height: calc(100dvh - 140px);
+  background: transparent;
+}
+body:has(.media-gallery dialog[open]) {
+  overflow: hidden;
+}
+.media-gallery dialog .gallery-bar {
+  max-width: 680px;
+  margin: auto;
+}
+.development-link {
+  display: inline-flex;
+  padding-block: 18px;
+  color: var(--brand-700);
+  font-weight: 600;
+}
+.listing-facts {
+  border-block: 1px solid var(--line);
+  background: var(--paper);
+}
+.listing-facts > div {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  padding: clamp(12px, 1.65vw, 30px);
+  overflow-wrap: anywhere;
+}
+.listing-facts dd {
+  font-size: clamp(20px, 1.65vw, 30px);
+  line-height: 1.2;
+}
+.listing-facts dt {
+  font: 600 11px/1.55 var(--font-inter);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #425b57;
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  border-bottom: 1px solid var(--line);
+  margin-block: 40px;
+}
+.filter-row button {
+  padding-block: 14px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  font-weight: 500;
+}
+.filter-row button:is(:hover, [aria-pressed="true"]) {
+  color: var(--brand-700);
+  border-bottom-color: currentColor;
+}
+.filter-row span {
+  font-size: 0.75em;
+  margin-left: 4px;
+}
+.offering-filter section {
+  padding-bottom: 42px;
+}
+.offering-filter section + section {
+  padding-top: 42px;
+  border-top: 1px solid var(--line);
+}
+.offering-filter section:has(.portfolio-card:only-child) {
+  min-width: 0;
+}
+.article-copy,
+.editorial-section {
+  line-height: 1.78;
+}
+.article-copy :is(h2, h3),
+.editorial-item h3 {
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+}
+.article-copy :is(iframe, img) {
+  max-width: 100%;
+}
+.article-copy iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  height: auto;
+}
+.inquiry summary {
+  display: inline-block;
+  padding: 14px 22px;
+  color: white;
+  background: var(--brand-700);
+  cursor: pointer;
+  font-weight: 600;
+  margin-block: 16px;
+}
+.inquiry summary::after {
+  content: "＋";
+  margin-left: 20px;
+}
+.inquiry[open] summary::after {
+  content: "−";
+}
+.form-help {
+  font-size: 14px;
+  line-height: 1.8;
+  padding: 16px;
+  color: var(--brand-900);
+}
+main .editorial-section {
+  padding-block: clamp(52px, 5.5vw, 102px);
+}
+main .editorial-section:has(.editorial-item) .editorial-item {
+  box-shadow: none;
+}
+main .editorial-section:has(.editorial-item) .editorial-item:hover {
+  transform: none;
+}
+.roi .stories [data-slot="accordion-trigger"] {
+  padding-right: 8px;
+}
+.roi .news .crop img {
+  object-fit: contain;
+}
+.roi .news .crop {
+  background: var(--paper);
+}
+.roi .hero:before {
+  background: linear-gradient(90deg, #031e1de3, #031e1d63 55%, #031e1d1a), linear-gradient(0deg, #031e1dc9, transparent 38%, #031e1d24 75%, #031e1dba);
+}
+.roi .properties .crop img {
+  object-fit: contain;
+}
+.roi .properties .crop {
+  background: var(--paper);
+}
+main .connect-band {
+  background: #0f4c45;
+  border-bottom: 1px solid #ffffff33;
+}
+main .connect-band::before {
+  display: none;
+}
+main .connect-band h2 {
+  max-width: 920px;
+}
+@media (max-width: 700px) {
+  .gallery-view {
+    height: clamp(230px, 68vw, 355px);
+  }
+  .gallery-view > button:not(.gallery-open) {
+    margin-inline: 0;
+    align-self: end;
+    transform: translateY(54px);
+  }
+  .gallery-view:has(> button:nth-child(2)) + .gallery-bar {
+    padding-inline: 54px;
+  }
+  .gallery-bar {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .gallery-bar a {
+    text-align: right;
+  }
+  .gallery-open span {
+    padding: 6px 9px;
+    font-size: 11px;
+    bottom: 5px;
+    left: 6px;
+  }
+  .filter-row {
+    gap: 4px 14px;
+    font-size: 14px;
+  }
+  .roi .hero:before {
+    background: linear-gradient(5deg, #031e1ddd, #031e1d99 70%, #031e1d77);
+  }
+}

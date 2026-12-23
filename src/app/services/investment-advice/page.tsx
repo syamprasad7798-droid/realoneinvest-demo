@@ -9,11 +9,11 @@ export default function Page() {
       title="Investment Advice"
       eyebrow="Services"
       crumbs={[{ label: "Services" }, { label: "Investment Advice" }]}
-      // Verbatim from the old page's closing block.
+
       connect={{
-        title: "Take the next step toward structured, strategic real estate investing.",
-        text: "Explore curated, data-driven opportunities designed to build lasting financial freedom and long-term wealth.",
-        primary: { label: "Invest now", href: "/contact" },
+        title: "Review Your Investment Strategy",
+        text: "Discuss your portfolio, property goals and investment questions with RealOne Invest.",
+        primary: { label: "Discuss My Portfolio", href: "/contact" },
       }}
     />
   );

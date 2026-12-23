@@ -12,7 +12,13 @@ export function Hub({ group, title, lead, children }: { group: string; title: st
   const g = nav.find((n) => n.label === group);
   return (
     <>
-      <PageHero image="/media/home/horizon.webp" eyebrow="Investment solutions" title={title} lead={lead ?? g?.blurb} crumbs={[{ label: group }]} />
+      <PageHero
+        image="/media/showcase/realone-plaza/drone-side.jpg"
+        eyebrow="Investment solutions"
+        title={title}
+        lead={lead ?? g?.blurb}
+        crumbs={[{ label: group }]}
+      />
       <section className="relative py-16 sm:py-20">
         <Crosshairs />
         <Container className={g?.image ? "grid gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-20" : ""}>
@@ -35,9 +41,9 @@ export function Hub({ group, title, lead, children }: { group: string; title: st
             ))}
           </ul>
           {g?.image && (
-            <Reveal className="relative hidden aspect-[4/3] overflow-hidden rounded-lg bg-paper-2 lg:sticky lg:top-28 lg:block lg:self-start">
+            <Reveal className="relative hidden aspect-[4/3] overflow-hidden bg-paper-2 lg:sticky lg:top-28 lg:block lg:self-start">
               <Image src={g.image} alt="" fill sizes="40vw" className="object-cover" />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-990/60 to-transparent" />
+              <span className="absolute bottom-0 left-0 bg-brand-990 px-4 py-2 text-xs text-white">RealOne Square · Architectural rendering</span>
             </Reveal>
           )}
         </Container>

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: { default: "RealOne Invest | Commercial Real Estate Investing in Frisco, TX", template: "%s | RealOne Invest" },
   description:
     "RealOne Invest: commercial real estate investment, EB-5, a Fixed Income Fund, and commercial properties for lease and sale in Dallas–Fort Worth.",
-  openGraph: { siteName: "RealOne Invest", type: "website", locale: "en_US" },
+  openGraph: { siteName: "RealOne Invest", type: "website", locale: "en_US", images: ["/media/showcase/realone-plaza/drone-front.jpg"] },
 };
 
 export const viewport: Viewport = { themeColor: "#06201d" };

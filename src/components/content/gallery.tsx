@@ -1,53 +1,110 @@
+"use client";
+
 import Image from "next/image";
-import { Expand } from "lucide-react";
+import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { isRendering } from "@/lib/media-kind";
 import { withBase } from "@/lib/base-path";
-import { localImage } from "@/lib/links";
-import { CursorLabel } from "@/components/fx/pointer-fx";
 
-function unique(images: string[]) {
-  return Array.from(new Set(images.map(localImage).filter(Boolean))) as string[];
-}
-
-/** Property gallery: one lead image plus up to two side tiles; every tile opens the full-size image. */
-export function Gallery({ images, name, tone = "light" }: { images: string[]; name: string; tone?: "light" | "dark" }) {
-  const list = unique(images);
+type Props = { images: string[]; name: string; event?: boolean };
+export function Gallery({ images, name, event = false }: Props) {
+  const [index, setIndex] = useState(0);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const list = Array.from(new Set(images.filter((src) => src.startsWith("/media/"))));
   if (!list.length) return null;
-  const [first, ...rest] = list;
-  const side = rest.slice(0, 2);
-  const more = rest.length - side.length;
-  const tile = tone === "dark" ? "bg-white/[0.04] ring-1 ring-white/10" : "bg-paper-2 ring-1 ring-line";
+  function move(step: number) {
+    setIndex((i) => (i + step + list.length) % list.length);
+  }
+  const alt = (i: number) =>
+    isRendering(list[i])
+      ? name + " architectural rendering " + (i + 1)
+      : event
+        ? `${name} · event photograph ${i + 1}`
+        : `${name} · project image ${i + 1} of ${list.length}`;
   return (
-    <div className={`grid gap-3 ${side.length ? "sm:grid-cols-4 sm:grid-rows-2" : ""}`}>
-      <CursorLabel label="Open" className={`${side.length ? "sm:col-span-3 sm:row-span-2" : ""}`}>
-        <a href={withBase(first)} className={`group relative block aspect-[16/10] overflow-hidden rounded-sm sm:aspect-auto sm:h-full sm:min-h-[440px] ${tile}`}>
-          <Image src={first} alt={name} fill priority sizes="(min-width: 1024px) 900px, 100vw" className="object-contain p-2 transition duration-700 group-hover:scale-[1.02]" />
-          <span className="sr-only">Open full-size image</span>
+    <div className="media-gallery" aria-label={name} role="group">
+      <div className="gallery-view">
+        <button type="button" className="gallery-open" onClick={() => dialog.current?.showModal()} aria-label={"Expand " + alt(index)}>
+          <Image
+            key={list[index]}
+            src={list[index]}
+            alt={alt(index)}
+            fill
+            loading={index === 0 ? "eager" : "lazy"}
+            sizes="(min-width:1500px) 1350px,87vw"
+            className="object-contain"
+          />
+          <span>
+            <Expand size={16} />
+            Full screen
+          </span>
+        </button>
+        {list.length > 1 && (
+          <>
+            <button type="button" aria-label="Previous image" onClick={() => move(-1)}>
+              <ArrowLeft />
+            </button>
+            <button type="button" aria-label="Next image" onClick={() => move(1)}>
+              <ArrowRight />
+            </button>
+          </>
+        )}
+      </div>
+      <div className="gallery-bar">
+        <span aria-live="polite">
+          {index + 1} / {list.length}
+          {isRendering(list[index]) ? " · Rendering" : ""}
+        </span>
+        <a href={withBase(list[index])} target="_blank" rel="noopener">
+          Open original ↗
         </a>
-      </CursorLabel>
-      {side.map((src, i) => (
-        <a key={src} href={withBase(src)} className={`group relative hidden overflow-hidden rounded-sm sm:block ${tile}`}>
-          <Image src={src} alt={`${name}, image ${i + 2}`} fill sizes="300px" className="object-contain p-2 transition duration-700 group-hover:scale-[1.04]" />
-          {i === side.length - 1 && more > 0 && (
-            <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-brand-990/80 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
-              <Expand className="size-3.5" aria-hidden /> +{more}
-            </span>
+      </div>
+      {list.length > 1 && (
+        <div className="gallery-rail">
+          {list.map((src, i) => (
+            <button type="button" key={src} onClick={() => setIndex(i)} aria-pressed={i === index} aria-label={"Show " + alt(i)}>
+              <Image src={src} alt="" fill sizes="136px" className="object-contain" />
+            </button>
+          ))}
+        </div>
+      )}
+      <dialog
+        ref={dialog}
+        aria-label={name}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") move(-1);
+          if (e.key === "ArrowRight") move(1);
+        }}
+      >
+        <button aria-label="Close gallery" onClick={() => dialog.current?.close()}>
+          <X />
+        </button>
+        <div className="gallery-large">
+          <Image src={list[index]} alt={alt(index)} fill sizes="100vw" className="object-contain" />
+        </div>
+        <div className="gallery-bar">
+          {list.length > 1 && (
+            <button aria-label="Previous image" onClick={() => move(-1)}>
+              <ArrowLeft />
+            </button>
           )}
-        </a>
-      ))}
+          <span aria-live="polite">
+            {index + 1} / {list.length}
+            {isRendering(list[index]) ? " · Rendering" : ""}
+          </span>
+          <a href={withBase(list[index])} target="_blank" rel="noopener">
+            Open original ↗
+          </a>
+          {list.length > 1 && (
+            <button aria-label="Next image" onClick={() => move(1)}>
+              <ArrowRight />
+            </button>
+          )}
+        </div>
+      </dialog>
     </div>
   );
 }
-
-export function ImageStrip({ images, name }: { images: string[]; name: string }) {
-  const list = unique(images);
-  if (!list.length) return null;
-  return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      {list.map((src, i) => (
-        <a key={src} href={withBase(src)} className="group relative block aspect-[4/3] overflow-hidden rounded-sm bg-paper-2 ring-1 ring-line">
-          <Image src={src} alt={`${name}, image ${i + 1}`} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-contain p-2 transition duration-700 group-hover:scale-[1.03]" />
-        </a>
-      ))}
-    </div>
-  );
+export function ImageStrip(props: Props) {
+  return <Gallery {...props} />;
 }

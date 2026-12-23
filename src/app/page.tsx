@@ -1,3 +1,4 @@
+import { isRendering } from "@/lib/media-kind";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -43,9 +44,10 @@ function selection(items: (Listing | Offering)[], slugs: string[]) {
     return (
       <Link key={slug} href={"kind" in item ? listingHref(item) : offeringHref(item)}>
         <div className="crop">
-          <Image src={src} alt="" fill sizes="(min-width:1050px) 29vw,(min-width:700px) 43vw,88vw" />
+          <Image src={src} alt={item.name} fill sizes="(min-width:1050px) 29vw,(min-width:700px) 43vw,88vw" />
           {item.status && <span>{item.status}</span>}
           {slug.startsWith("lexington") && <small className="render-label">3D illustration</small>}
+          {!slug.startsWith("lexington") && isRendering(src) && <small className="render-label">Rendering</small>}
         </div>
         <h3>{item.name}</h3>
         <p>{fact("Location")}</p>
@@ -205,7 +207,7 @@ export default function Home() {
                   <Link key={p.slug} href={postHref(p)}>
                     {src && (
                       <div className="crop">
-                        <Image fill src={src} sizes={i ? "(min-width:900px) 18vw,85vw" : "(min-width:900px) 45vw,85vw"} alt={p.imageAlt ?? ""} />
+                        <Image fill src={src} sizes={i ? "(min-width:900px) 18vw,85vw" : "(min-width:900px) 45vw,85vw"} alt={p.imageAlt || p.title} />
                       </div>
                     )}
                     <div>

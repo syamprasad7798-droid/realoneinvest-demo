@@ -28,12 +28,19 @@ export function cleanDescription(d: string | null | undefined, key?: string, blo
 }
 
 export function seoMeta(seo: Seo, o: { fallbackTitle: string; path: string; key?: string; blocks?: Block[]; image?: string | null }): Metadata {
-  const title = cleanTitle(seo.title, o.fallbackTitle);
-  const description = cleanDescription(seo.description, o.key, o.blocks);
+  const category = o.path.startsWith("/invest/offerings/")
+    ? "Investment"
+    : o.path.startsWith("/properties/for-sale/")
+      ? "For Sale"
+      : o.path.startsWith("/properties/for-lease/")
+        ? "For Lease"
+        : "";
+  const title = category ? o.fallbackTitle + " · " + category : cleanTitle(seo.title, o.fallbackTitle);
+  const description = cleanDescription(seo.description, o.key, o.blocks) || title + " from RealOne Invest in North Texas.";
   return {
     title,
     description,
     alternates: { canonical: o.path },
-    openGraph: { title, description, url: o.path, images: o.image ? [o.image] : undefined },
+    openGraph: { title, description, url: o.path, images: [o.image || "/media/showcase/realone-plaza/drone-front.jpg"] },
   };
 }

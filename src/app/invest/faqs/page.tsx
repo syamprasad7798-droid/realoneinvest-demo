@@ -10,7 +10,7 @@ export const metadata = cmsMetadata("faqs", "/invest/faqs", "FAQs");
 // Group names as the old FAQ page's tabs show them; EB-5 questions come from the EB-5 page.
 const groups = [
   { key: "General", title: "General" },
-  { key: "Tax Related", title: "Tax Related" },
+  { key: "Tax Related", title: "Tax Questions" },
   { key: "eb5", title: "EB-5", more: { href: "/invest/eb5", label: "More about EB-5" } },
 ];
 
@@ -30,9 +30,9 @@ export default function FaqsPage() {
             <a
               key={g.key}
               href={`#${g.key.replace(/\s+/g, "-").toLowerCase()}`}
-              className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-900 ring-1 ring-border hover:bg-brand-100"
+              className="inline-flex min-h-12 items-center gap-3 border-b border-brand-700 px-3 text-sm font-semibold text-brand-900 hover:bg-brand-100"
             >
-              {g.title}
+              {g.title} ↓
             </a>
           ))}
         </nav>

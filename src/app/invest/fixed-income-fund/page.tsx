@@ -56,7 +56,7 @@ export default function FixedIncomeFundPage() {
         lead="Fixed interest of 12% to 14% a year through secured promissory notes, for verified accredited investors (SEC Regulation D, Rule 506(c))."
         crumbs={[{ label: "Invest", href: "/invest" }, { label: "Fixed Income Fund" }]}
       >
-        <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-border sm:grid-cols-3 lg:grid-cols-5">
+        <dl className="listing-facts mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-border sm:grid-cols-3 lg:grid-cols-5">
           {terms.map(([k, v]) => (
             <div key={k} className="bg-white p-5">
               <dt className="text-sm text-muted-ink">{k}</dt>
@@ -69,7 +69,7 @@ export default function FixedIncomeFundPage() {
             Invest Now
           </a>
           <a href={site.bookCall} className="rounded-full border border-brand-700 px-6 py-3 font-semibold text-brand-900 hover:bg-brand-100">
-            Book A Call Now
+            Book a Call
           </a>
         </div>
       </PageHero>
@@ -77,7 +77,7 @@ export default function FixedIncomeFundPage() {
       <section className="bg-paper py-16">
         <Container>
           <Eyebrow>Fund Highlights</Eyebrow>
-          <h2 className="display-2 mt-2">Breakdown of Note Series and Returns:</h2>
+          <h2 className="display-2 mt-2">Compare Note Series</h2>
           <div tabIndex={0} role="region" aria-label="Note series and returns" className="mt-8 overflow-x-auto rounded-2xl bg-white ring-1 ring-border">
             <table className="w-full min-w-[640px] text-left">
               <thead className="bg-brand-900 text-white">
@@ -110,7 +110,7 @@ export default function FixedIncomeFundPage() {
       <section className="bg-paper py-16">
         <Container>
           <Eyebrow>Simple, Secure Process</Eyebrow>
-          <h2 className="display-2 mt-2">Investing with RealOneInvest</h2>
+          <h2 className="display-2 mt-2">Investing with RealOne Invest</h2>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {steps.map(([t, d], i) => (
               <li key={t} className="relative rounded-2xl bg-white p-6 ring-1 ring-border">

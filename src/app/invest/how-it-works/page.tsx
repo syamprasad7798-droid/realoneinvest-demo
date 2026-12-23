@@ -34,7 +34,7 @@ export default function HowItWorksPage() {
         image="/media/home/analysis.webp"
         summary={summaries.howItWorks}
         eyebrow="Invest"
-        title="Powering Your Property Investments With A Streamlined Ecosystem"
+        title="How Investing Works"
         lead={intro && "text" in intro ? intro.text : undefined}
         crumbs={[{ label: "Invest", href: "/invest" }, { label: "How It Works" }]}
       />
@@ -43,14 +43,14 @@ export default function HowItWorksPage() {
           <h2 className="sr-only">How It Works</h2>
           <ol className="relative grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {list.map((s) => (
-              <li key={s.n} className="flex flex-col rounded-2xl bg-white p-7 ring-1 ring-border">
+              <li key={s.n} className="flex flex-col border-t border-brand-500 py-7 pr-5">
                 <p className="flex items-center gap-3 text-sm font-semibold tracking-[0.14em] text-brand-700 uppercase">
-                  <span aria-hidden className="flex size-10 items-center justify-center rounded-full bg-orange font-serif text-lg text-ink">
+                  <span aria-hidden className="font-serif text-4xl text-brand-700">
                     {s.n}
                   </span>
-                  Step {s.n}: {s.label}
+                  {s.label}
                 </p>
-                <h3 className="mt-5 font-serif text-2xl">{s.title}</h3>
+                <h3 className="mt-5 font-serif text-3xl">{s.title}</h3>
                 <p className="mt-3 leading-relaxed text-muted-ink">{s.text}</p>
               </li>
             ))}
@@ -60,7 +60,7 @@ export default function HowItWorksPage() {
               Invest Now
             </a>
             <Link href="/invest/offerings" className="rounded-full border border-brand-700 px-6 py-3 font-semibold text-brand-900 hover:bg-brand-100">
-              See offerings
+              View Offerings
             </Link>
           </div>
         </Container>

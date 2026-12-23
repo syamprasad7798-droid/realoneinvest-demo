@@ -27,7 +27,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/invest/offerings/[slug]">): Promise<Metadata> {
   const o = offering((await params).slug);
   if (!o) return {};
-  return seoMeta(o.seo, { fallbackTitle: o.name, path: `/invest/offerings/${o.slug}`, blocks: o.overview, image: o.gallery?.[0] });
+  return seoMeta(o.seo, { fallbackTitle: o.name, path: `/invest/offerings/${o.slug}`, blocks: o.overview, image: propertyImages(o)[0] });
 }
 
 const SECTIONS = [
@@ -46,11 +46,13 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
   const others = offerings()
     .filter((x) => x.slug !== o.slug)
     .slice(0, 3);
+  // The repeated 318px bar icon contains no financial data.
+  const financialImages = o.financialImages.filter((src) => !src.endsWith("/phase-1-Financial.png"));
   const has = {
     overview: o.overview.length > 0,
     "business-plan": o.businessPlan.length > 0,
     "entity-structure": o.entityStructure.length > 0,
-    "financial-highlights": o.financialHighlights.length > 0 || o.financialImages.length > 0,
+    "financial-highlights": o.financialHighlights.length > 0 || financialImages.length > 0,
     timeline: o.timeline.length > 0,
   } as Record<string, boolean>;
 
@@ -64,12 +66,22 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
         location={location}
         crumbs={[{ label: "Offerings", href: "/invest/offerings" }, { label: o.name }]}
       >
-        <Gallery images={propertyImages(o)} name={o.name} />
+        {propertyImages(o).length > 0 && <Gallery images={propertyImages(o)} name={o.name} />}
+        {o.slug === "coit-380" && (
+          <Link className="development-link" href="/showcase/realone-square">
+            Explore RealOne Square in 3D ↗
+          </Link>
+        )}
+        {o.slug.startsWith("lexington-phase") && (
+          <Link className="development-link" href="/properties/realone-plaza">
+            Explore Lexington RealOne Plaza in 3D ↗
+          </Link>
+        )}
       </PageHero>
 
       <Container className="grid gap-14 py-16 lg:grid-cols-[1fr_380px] lg:py-20">
         <div className="min-w-0">
-          <nav aria-label="On this page" className="sticky top-[76px] z-10 -mx-5 mb-10 overflow-x-auto border-b border-line bg-white/90 px-5 backdrop-blur-md">
+          <nav aria-label="On this page" className="sticky top-[88px] z-10 -mx-5 mb-10 overflow-x-auto border-b border-line bg-white/90 px-5 backdrop-blur-md">
             <ul className="flex gap-7 whitespace-nowrap">
               {SECTIONS.filter(([id]) => has[id]).map(([id, label]) => (
                 <li key={id}>
@@ -114,9 +126,9 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
                 ))}
               </dl>
               <MicroDisclaimer className="mt-3" />
-              {o.financialImages.length > 0 && (
+              {financialImages.length > 0 && (
                 <div className="mt-6">
-                  <ImageStrip images={o.financialImages} name={`${o.name} financials`} />
+                  <ImageStrip images={financialImages} name={`${o.name} financials`} />
                 </div>
               )}
             </section>
@@ -172,7 +184,7 @@ export default async function OfferingPage({ params }: PageProps<"/invest/offeri
                 href={o.investUrl ?? site.portalLogin}
                 className="sheen rounded-full bg-orange px-5 py-3.5 text-center font-semibold text-ink hover:brightness-105"
               >
-                Invest Now
+                {o.status === "Open" ? "Invest Now" : "Investor Portal"}
               </a>
               <Link
                 href={`/contact?topic=${encodeURIComponent(o.name)}`}

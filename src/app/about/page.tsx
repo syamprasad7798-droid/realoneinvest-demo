@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Block } from "@/lib/content";
 import { page } from "@/lib/content";
-import { localImage } from "@/lib/links";
+
 import { cmsMetadata } from "@/components/content/cms-page";
 import { PageHero, ConnectBlock } from "@/components/content/cta";
 import { StatBand } from "@/components/content/stat-band";
@@ -36,18 +36,20 @@ export default function AboutPage() {
   const bio = text(blocks[founderAt + 1]);
   const quote = text(blocks[founderAt + 2]);
 
-  // Why Choose RealOne Invest: icon, heading, line.
-  const why: { icon?: string; title: string; line: string }[] = [];
-  const whyEnd = at("Let’s Connect");
-  for (let i = at("Why Choose RealOne Invest") + 1; i < whyEnd; i++) {
-    const b = blocks[i];
-    if (b.type === "h")
-      why.push({ icon: blocks[i - 1]?.type === "img" ? (blocks[i - 1] as { src: string }).src : undefined, title: b.text, line: text(blocks[i + 1]) });
-  }
-
+  const why = [
+    { title: "Investment selection", line: "Review the location, business plan and timelines for each opportunity." },
+    { title: "Transparency", line: "Compare project terms and request the underlying investment documents." },
+    { title: "Professional guidance", line: "Discuss the buying, leasing or investment process with our Frisco team." },
+  ];
   return (
     <>
-      <PageHero image="/media/home/dallas.webp" eyebrow="Our company" title="About RealOne Invest" crumbs={[{ label: "About" }]} summary={homeSummary} />
+      <PageHero
+        image="/media/showcase/realone-plaza/entrance.jpg"
+        eyebrow="Our company"
+        title="About RealOne Invest"
+        crumbs={[{ label: "About" }]}
+        summary={homeSummary}
+      />
 
       {/* Mission: statement beside a photograph */}
       <section className="bg-white py-16 sm:py-20">
@@ -132,7 +134,7 @@ export default function AboutPage() {
                 href={founder.storyHref}
                 className="inline-flex items-center gap-2 rounded-full border border-brand-700 px-7 py-3.5 text-brand-900 transition hover:bg-brand-100"
               >
-                Read the story: From Vision to Venture <ArrowUpRight className="size-4" aria-hidden />
+                Read the Founder’s Story <ArrowUpRight className="size-4" aria-hidden />
               </Link>
             </div>
           </div>
@@ -147,14 +149,8 @@ export default function AboutPage() {
             {why.map((w, i) => (
               <Reveal key={w.title} i={i % 3} className="h-full">
                 <div className="flex h-full gap-5 border-t border-line py-6">
-                  {localImage(w.icon) && (
-                    <div className="relative size-14 shrink-0 rounded-md bg-brand-100">
-                      <Image src={localImage(w.icon)!} alt="" fill sizes="56px" className="object-contain p-3" />
-                    </div>
-                  )}
                   <div>
-                    <h3 className="font-serif text-lg text-ink">{w.title}</h3>
-                    {/* Lines are cut short on the current site too (e.g. "We handpick high-quality investment"); research/open-questions.md */}
+                    <h3 className="font-serif text-3xl text-ink">{w.title}</h3>
                     <p className="mt-2 text-[14.5px] leading-relaxed text-muted-ink">{w.line}</p>
                   </div>
                 </div>

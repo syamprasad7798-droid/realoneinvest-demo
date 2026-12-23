@@ -7,7 +7,7 @@ import { SplitHeading } from "@/components/fx/reveal";
 import { JsonLd, breadcrumbJsonLd, type Crumb } from "@/components/site/jsonld";
 
 const contactCards = [
-  { icon: CalendarDays, label: "Schedule", value: "Book A Call Now", href: site.bookCall },
+  { icon: CalendarDays, label: "Schedule", value: "Book a Call", href: site.bookCall },
   { icon: Phone, label: "Call", value: site.phone, href: site.phoneHref },
   { icon: MessageCircle, label: "WhatsApp", value: site.whatsappDisplay, href: site.whatsappHref },
   { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
@@ -15,7 +15,7 @@ const contactCards = [
 
 export function ConnectBlock({
   eyebrow = "Let’s Connect",
-  title = "Ready to Take the Next Step?",
+  title = "Talk with Our Team",
   text,
   primary,
 }: {
@@ -27,7 +27,6 @@ export function ConnectBlock({
   const contacts = contactCards.filter((c) => c.href !== (primary?.href ?? site.bookCall));
   return (
     <section data-connect="" className="connect-band relative isolate bg-brand-990 text-white">
-      <Image src="/media/home/twilight.webp" alt="" fill sizes="100vw" className="-z-20 object-cover" />
       <Container>
         <p className="section-kicker">{eyebrow}</p>
         <h2 className="display-2 mt-6 max-w-3xl">{title}</h2>

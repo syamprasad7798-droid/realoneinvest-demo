@@ -17,7 +17,7 @@ export default function Page() {
     <>
       <PageHero
         image="/media/home/custer.webp"
-        eyebrow="Commercial real estate"
+        eyebrow="Custer/Main · Architectural rendering"
         title="Properties for Lease and Sale"
         lead="Commercial properties for lease and for sale from RealOne Invest in Dallas–Fort Worth."
         crumbs={[{ label: "Properties" }]}

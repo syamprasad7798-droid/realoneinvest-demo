@@ -20,16 +20,21 @@ export default function TestimonialsPage() {
   });
   return (
     <>
-      <PageHero image="/media/home/team.webp" eyebrow="About" title="Client Reviews" crumbs={[{ label: "About", href: "/about" }, { label: "Testimonials" }]} />
+      <PageHero
+        image="/media/showcase/realone-plaza/corner-tower.jpg"
+        eyebrow="About"
+        title="Client Reviews"
+        crumbs={[{ label: "About", href: "/about" }, { label: "Testimonials" }]}
+      />
       {videos.length > 0 && (
         <section className="py-16 sm:py-20">
           <Container>
-            <h2 className="display-2">Video testimonials from our happy clients</h2>
+            <h2 className="display-2">Investor Interviews</h2>
             <div className="mt-10 grid gap-6 md:grid-cols-3">
               {videos.map((v) => (
                 <figure key={v.id} className="min-w-0 wrap-anywhere">
                   <VideoFacade id={v.id} title={`${v.name}, video testimonial`} />
-                  <figcaption className="mt-3 font-semibold">{v.name}</figcaption>
+                  <figcaption className="mt-3 font-serif text-2xl">{v.name}</figcaption>
                 </figure>
               ))}
             </div>
@@ -38,10 +43,10 @@ export default function TestimonialsPage() {
       )}
       <section className="bg-paper py-16 sm:py-20">
         <Container>
-          <h2 className="display-2">What they’re saying</h2>
+          <h2 className="display-2">In Their Own Words</h2>
           <div className="mt-10 columns-1 gap-6 md:columns-2 lg:columns-3">
             {written.map((t) => (
-              <figure key={t.name + t.text!.slice(0, 20)} className="mb-6 break-inside-avoid rounded-2xl bg-white p-7 wrap-anywhere ring-1 ring-border">
+              <figure key={t.name + t.text!.slice(0, 20)} className="mb-6 break-inside-avoid border-t border-brand-500 py-6 wrap-anywhere">
                 <blockquote className="leading-relaxed text-ink/85">“{t.text}”</blockquote>
                 <figcaption className="mt-5">
                   <span className="font-serif text-lg font-semibold">{t.name}</span>

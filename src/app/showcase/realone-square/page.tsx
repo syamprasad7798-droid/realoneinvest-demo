@@ -13,10 +13,10 @@ import { LeadForm } from "@/components/content/lead-form";
 import { RiskDisclaimer } from "@/components/content/disclaimer";
 
 // Design concept for Srini (2026-12-15): an immersive "see it finished" page for an upcoming development.
-// Every fact below is read from the existing Realone Square offering and lease listing; nothing is new.
+// Every fact below is read from the existing RealOne Square offering and lease listing; nothing is new.
 export const metadata: Metadata = {
-  title: "Realone Square: see it finished",
-  description: "Explore Realone Square, an upcoming 45-acre mixed-use commercial development at Coit Rd & US 380 in Prosper, TX.",
+  title: "RealOne Square: see it finished",
+  description: "Explore RealOne Square, an upcoming 45-acre mixed-use commercial development at Coit Rd & US 380 in Prosper, TX.",
   robots: { index: false, follow: false },
 };
 
@@ -57,7 +57,7 @@ export default function RealoneSquareShowcase() {
     <>
       <TimeOfDayHero
         src={RENDER_A}
-        alt="Aerial architectural rendering of Realone Square: low-rise commercial buildings, a pond, tree-lined drives and parking around a large anchor building."
+        alt="Aerial architectural rendering of RealOne Square: low-rise commercial buildings, a pond, tree-lined drives and parking around a large anchor building."
       >
         <Container className="pt-16 pb-10 sm:pt-28 sm:pb-14">
           <p className="flex items-center gap-2 text-sm font-semibold tracking-[0.18em] text-orange-soft uppercase">
@@ -65,7 +65,7 @@ export default function RealoneSquareShowcase() {
             Upcoming · {o.status}
           </p>
           <h1 className="mt-5 max-w-4xl text-5xl leading-[0.95] font-medium sm:text-7xl lg:text-8xl">
-            Realone Square
+            RealOne Square
             <span className="mt-3 block text-3xl text-white/85 italic sm:text-5xl lg:text-6xl">see it finished, before it&rsquo;s built.</span>
           </h1>
           <p className="mt-7 max-w-2xl text-lg text-white/85 sm:text-xl">{description}</p>
@@ -139,7 +139,7 @@ export default function RealoneSquareShowcase() {
             <BlueprintSlider
               plan={PLAN_A}
               built={RENDER_A}
-              alt="Finished rendering of Realone Square seen from above, with the site plan overlaid on the left."
+              alt="Finished rendering of RealOne Square seen from above, with the site plan overlaid on the left."
             />
           </div>
         </Container>
@@ -156,7 +156,7 @@ export default function RealoneSquareShowcase() {
           <div className="rsq-rise mt-10">
             <SiteHotspots
               src={RENDER_B}
-              alt="Second aerial rendering of Realone Square from the opposite side, showing the pond, the mid-rise building and rows of smaller buildings."
+              alt="Second aerial rendering of RealOne Square from the opposite side, showing the pond, the mid-rise building and rows of smaller buildings."
               spots={spots}
             />
           </div>
@@ -185,7 +185,7 @@ export default function RealoneSquareShowcase() {
             <p className="mt-4 text-xs text-white/60">Distances as published on the current property listing.</p>
           </div>
           <div className="rsq-rise">
-            <ProximityRings center="Realone Square" places={nearby} />
+            <ProximityRings center="RealOne Square" places={nearby} />
           </div>
         </Container>
       </section>
@@ -195,7 +195,7 @@ export default function RealoneSquareShowcase() {
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
           <div className="rsq-rise">
             <Eyebrow>Lease or invest</Eyebrow>
-            <h2 className="mt-3 text-4xl sm:text-5xl">Claim your corner of Realone Square</h2>
+            <h2 className="mt-3 text-4xl sm:text-5xl">Claim your corner of RealOne Square</h2>
             <dl className="mt-8 divide-y divide-border rounded-2xl border border-border">
               {[
                 ["Property type", type],
@@ -240,7 +240,7 @@ export default function RealoneSquareShowcase() {
             </div>
           </div>
           <div className="rsq-rise rounded-3xl bg-paper p-3 sm:p-5">
-            <LeadForm src={site.forms.enquiry} title="Enquiry form for Realone Square" />
+            <LeadForm src={site.forms.enquiry} title="Enquiry form for RealOne Square" />
           </div>
         </Container>
       </section>

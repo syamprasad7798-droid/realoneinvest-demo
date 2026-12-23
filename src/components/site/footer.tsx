@@ -112,7 +112,7 @@ export function SiteFooter() {
           <a className="home-only" href="#main">
             Back to top ↑
           </a>
-          <p>All Rights Reserved © Realoneinvest 2026</p>
+          <p>All Rights Reserved © RealOne Invest 2026</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {[
               ["Privacy Policy", "/privacy"],

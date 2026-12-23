@@ -181,7 +181,7 @@ export const nav: NavGroup[] = [
       {
         label: "Fixed Income Fund",
         href: "/invest/fixed-income-fund",
-        description: "Steady income from real estate lending",
+        description: "Promissory note terms and eligibility",
         icon: "fund",
         image: stock.fund,
         section: "Opportunities",
@@ -189,7 +189,7 @@ export const nav: NavGroup[] = [
       {
         label: "EB-5",
         href: "/invest/eb5",
-        description: "U.S. residency through investment",
+        description: "Investment and immigration considerations",
         icon: "eb5",
         image: stock.eb5,
         section: "Opportunities",

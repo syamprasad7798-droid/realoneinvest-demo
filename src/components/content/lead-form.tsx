@@ -1,10 +1,11 @@
 "use client";
 
+import { site } from "@/lib/site";
 import { useEffect, useRef, useState } from "react";
 
 /**
  * LeadConnector form (kept from the old site), loaded only when it scrolls near the viewport.
- * `context` is shown above the form so staff know which page the lead came from.
+ * Keep the direct form link accessible even if an embed is blocked.
  */
 export function LeadForm({ src, title, height = 720 }: { src: string; title: string; height?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -25,14 +26,23 @@ export function LeadForm({ src, title, height = 720 }: { src: string; title: str
     return () => io.disconnect();
   }, []);
   return (
-    <div ref={ref} style={{ minHeight: height }} className="overflow-hidden rounded-2xl bg-white">
-      {show ? (
-        <iframe src={src} title={title} loading="lazy" className="h-full w-full border-0" style={{ height }} />
-      ) : (
-        <div className="flex h-full items-center justify-center p-10 text-sm text-muted-ink" style={{ height }}>
-          Loading form…
-        </div>
-      )}
-    </div>
+    <>
+      <div ref={ref} style={{ minHeight: height }} className="overflow-hidden rounded-2xl bg-white">
+        {show ? (
+          <iframe src={src} title={title} loading="lazy" className="h-full w-full border-0" style={{ height }} />
+        ) : (
+          <div className="flex h-full items-center justify-center p-10 text-sm text-muted-ink" style={{ height }}>
+            Loading form…
+          </div>
+        )}
+      </div>
+      <p className="form-help">
+        Trouble loading the form?{" "}
+        <a href={src} target="_blank" rel="noopener">
+          Open it separately
+        </a>{" "}
+        or <a href={"mailto:" + site.email}>email our team</a>.
+      </p>
+    </>
   );
 }

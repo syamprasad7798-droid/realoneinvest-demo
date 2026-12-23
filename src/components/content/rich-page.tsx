@@ -51,7 +51,9 @@ export function cleanBlocks(blocks: Block[], opts: { stopAt?: RegExp; skipHeadin
     // headings and long text appear once; images once
     if (seen.has(key) && (b.type === "img" || b.type === "h" || b.type === "li" || b.type === "link" || text.length > 30)) continue;
     seen.add(key);
-    if (b.type === "img" && !localImage(b.src)) continue;
+    if (b.type === "img" && (!localImage(b.src) || /(?:icon|copy|crowdfunding|statistics|balance)\S*\.(png|webp)$/i.test(b.src))) continue;
+    if ("text" in b)
+      b = { ...b, text: b.text.replace(/\bRealOneInvest\b(?!\.)/gi, "RealOne Invest").replace(/Frequently Ask Questions/g, "Frequently Asked Questions") };
     out.push(b);
   }
   return out;
@@ -103,7 +105,15 @@ function group(blocks: Block[]): Group[] {
       // an h3 right before an h2 is an eyebrow
       continue;
     }
-    if (b.type === "h" && b.level >= 3 && !(blocks[i - 1]?.type === "h" && (blocks[i - 1] as { level: number }).level >= 3) && i + 1 < blocks.length && blocks[i + 1]?.type === "h" && (blocks[i + 1] as { level: number }).level <= 2 && b.text.length <= 60) {
+    if (
+      b.type === "h" &&
+      b.level >= 3 &&
+      !(blocks[i - 1]?.type === "h" && (blocks[i - 1] as { level: number }).level >= 3) &&
+      i + 1 < blocks.length &&
+      blocks[i + 1]?.type === "h" &&
+      (blocks[i + 1] as { level: number }).level <= 2 &&
+      b.text.length <= 60
+    ) {
       push();
       cur = { kind: "section", eyebrow: b.text, title: (blocks[i + 1] as { text: string }).text, items: [] };
       i++;
@@ -118,9 +128,14 @@ function group(blocks: Block[]): Group[] {
 /** Runs of 3+ tiny sections (a heading and a sentence or two) read better as one card grid. */
 function mergeSmall(groups: Group[]): Group[] {
   const small = (g: Group) =>
-    g.kind === "section" && !g.eyebrow && g.title && g.items.length > 0 && g.items.length <= 3 && g.items.every((b) => b.type === "p" || (b.type === "img" && g.items.length <= 3));
+    g.kind === "section" &&
+    !g.eyebrow &&
+    g.title &&
+    g.items.length > 0 &&
+    g.items.length <= 3 &&
+    g.items.every((b) => b.type === "p" || (b.type === "img" && g.items.length <= 3));
   const out: Group[] = [];
-  for (let i = 0; i < groups.length; ) {
+  for (let i = 0; i < groups.length;) {
     let j = i;
     while (j < groups.length && small(groups[j])) j++;
     if (j - i >= 3) {
@@ -172,8 +187,7 @@ function toCards(items: Block[]) {
         if (n.type === "link") {
           card.href = n.href;
           card.hrefText = n.text;
-        }
-        else card.text.push((n as { text: string }).text);
+        } else card.text.push((n as { text: string }).text);
       }
       // A bare title with nothing under it is a list item, not a card.
       if (!card.text.length && !card.img && !card.href) rest.push({ type: "li", text: card.title });
@@ -202,7 +216,7 @@ export function RichPage({ blocks, startTone = 0 }: { blocks: Block[]; startTone
         const text = rest.filter((b) => b.type !== "img");
         const sideImage = imgs.length === 1 && text.length > 0 ? localImage(imgs[0].src) : null;
         return (
-          <section key={gi} className={cn("relative py-16 sm:py-20", tone)}>
+          <section key={gi} className={cn("editorial-section relative py-16 sm:py-20", tone)}>
             <Crosshairs />
             <Container>
               <div className={cn(sideImage && "grid items-start gap-10 lg:grid-cols-[1.25fr_1fr]")}>
@@ -231,8 +245,10 @@ export function RichPage({ blocks, startTone = 0 }: { blocks: Block[]; startTone
               {g.steps && (
                 <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {g.steps.map((st) => (
-                    <li key={st.n} data-reveal="" className="card-surface p-8">
-                      <span aria-hidden className="section-index text-orange-ink">{String(st.n).padStart(2, "0")}</span>
+                    <li key={st.n} data-reveal="" className="border-t border-line py-7">
+                      <span aria-hidden className="section-index text-orange-ink">
+                        {String(st.n).padStart(2, "0")}
+                      </span>
                       <h3 className="mt-4 font-serif text-2xl">{st.title}</h3>
                       {st.text && <p className="mt-1 text-muted-ink">{st.text}</p>}
                     </li>
@@ -240,27 +256,48 @@ export function RichPage({ blocks, startTone = 0 }: { blocks: Block[]; startTone
                 </ol>
               )}
               {cards.length > 0 && (
-                <div className={cn("mt-14 grid gap-5 sm:grid-cols-2", cards.length % 3 === 0 || cards.length > 4 ? "lg:grid-cols-3" : cards.length === 4 ? "xl:grid-cols-4" : "lg:grid-cols-2")}>
+                <div
+                  className={cn(
+                    "mt-14 grid gap-5 sm:grid-cols-2",
+                    cards.length % 3 === 0 || cards.length > 4 ? "lg:grid-cols-3" : cards.length === 4 ? "xl:grid-cols-4" : "lg:grid-cols-2",
+                  )}
+                >
                   {cards.map((c, ci) => {
                     const img = localImage(c.img);
                     const inner = (
                       <>
                         {img && (
-                          <div className={cn("relative overflow-hidden", img.endsWith(".png") ? "mb-4 size-14" : "-mx-7 -mt-7 mb-6 aspect-[16/10]")}>
-                            <Image src={img} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className={img.endsWith(".png") ? "object-contain" : "object-cover transition duration-700 group-hover:scale-[1.04]"} />
+                          <div className={cn("relative overflow-hidden", img.endsWith(".png") ? "mb-4 size-14" : "mb-6 aspect-[16/10]")}>
+                            <Image
+                              src={img}
+                              alt=""
+                              fill
+                              sizes="(min-width: 1024px) 33vw, 100vw"
+                              className={img.endsWith(".png") ? "object-contain" : "object-cover transition duration-700 group-hover:scale-[1.04]"}
+                            />
                           </div>
                         )}
                         <h3 className="font-serif text-2xl leading-snug">{c.title}</h3>
                         {c.text.map((t, ti) => (
-                          <p key={ti} className="mt-3 text-[15.5px] leading-relaxed text-muted-ink">{t}</p>
+                          <p key={ti} className="mt-3 text-[15.5px] leading-relaxed text-muted-ink">
+                            {t}
+                          </p>
                         ))}
                       </>
                     );
-                    const cls = "card-surface card-hover group flex h-full flex-col overflow-hidden p-7";
+                    const cls = "editorial-item group flex h-full flex-col overflow-hidden border-t border-line py-7";
                     return c.href ? (
-                      <Link key={ci} href={mapHref(c.href)} data-reveal="" className={cn(cls, "hover:-translate-y-1")}>{inner}<span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-brand-700">{c.hrefText?.replace(/\s*→$/, "") || "Read more"} <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden /></span></Link>
+                      <Link key={ci} href={mapHref(c.href)} data-reveal="" className={cn(cls, "hover:-translate-y-1")}>
+                        {inner}
+                        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-brand-700">
+                          {c.hrefText?.replace(/\s*→$/, "") || "Read more"}{" "}
+                          <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                        </span>
+                      </Link>
                     ) : (
-                      <article key={ci} data-reveal="" className={cls}>{inner}</article>
+                      <article key={ci} data-reveal="" className={cls}>
+                        {inner}
+                      </article>
                     );
                   })}
                 </div>
@@ -284,7 +321,14 @@ function TextBlocks({ blocks }: { blocks: Block[] }) {
           const m = t.match(/^([^:]{2,40}?)\s?:\s([\s\S]+)$/);
           return (
             <li key={i} className="rounded-2xl border border-line bg-paper/60 p-5">
-              {m ? (<><span className="block text-sm text-muted-ink">{m[1]}</span><span className="mt-0.5 block font-semibold text-ink">{m[2]}</span></>) : <span className="font-medium">{t}</span>}
+              {m ? (
+                <>
+                  <span className="block text-sm text-muted-ink">{m[1]}</span>
+                  <span className="mt-0.5 block font-semibold text-ink">{m[2]}</span>
+                </>
+              ) : (
+                <span className="font-medium">{t}</span>
+              )}
             </li>
           );
         })}
@@ -295,12 +339,27 @@ function TextBlocks({ blocks }: { blocks: Block[] }) {
   blocks.forEach((b, i) => {
     if (b.type === "li") return void list.push(b.text);
     flush(i);
-    if (b.type === "p") out.push(<p key={i} className="mt-5 text-lg leading-relaxed text-muted-ink">{b.text}</p>);
-    else if (b.type === "h") out.push(<h3 key={i} className="mt-10 font-serif text-2xl">{b.text}</h3>);
+    if (b.type === "p")
+      out.push(
+        <p key={i} className="mt-5 text-lg leading-relaxed text-muted-ink">
+          {b.text}
+        </p>,
+      );
+    else if (b.type === "h")
+      out.push(
+        <h3 key={i} className="mt-10 font-serif text-2xl">
+          {b.text}
+        </h3>,
+      );
     else if (b.type === "link")
       out.push(
         <p key={i} className="mt-5">
-          <Link href={mapHref(b.href)} className="sheen inline-flex rounded-full bg-brand-990 px-7 py-3.5 font-semibold text-white transition hover:bg-brand-900">{b.text}</Link>
+          <Link
+            href={mapHref(b.href)}
+            className="sheen inline-flex rounded-full bg-brand-990 px-7 py-3.5 font-semibold text-white transition hover:bg-brand-900"
+          >
+            {b.text}
+          </Link>
         </p>,
       );
   });

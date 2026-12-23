@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { faqs, listings, offerings, posts } from "@/lib/content";
 import { Container, Eyebrow } from "@/components/site/container";
@@ -59,7 +60,7 @@ export default function StyleguidePage() {
 
         <Block title="Type">
           <div className="space-y-4">
-            <p className="font-serif text-6xl font-semibold">Heading 1 · Newsreader</p>
+            <p className="font-serif text-5xl font-semibold sm:text-6xl">Heading 1 · Newsreader</p>
             <p className="font-serif text-4xl font-semibold">Heading 2 · Newsreader</p>
             <p className="font-serif text-2xl font-semibold">Heading 3 · Newsreader</p>
             <p className="max-w-2xl text-lg">Body large · Inter. Commercial real estate investing, EB-5 and a Fixed Income Fund in Dallas–Fort Worth.</p>
@@ -72,18 +73,18 @@ export default function StyleguidePage() {
 
         <Block title="Buttons and links">
           <div className="flex flex-wrap items-center gap-3">
-            <a href="#" className="rounded-full bg-orange px-6 py-3 font-semibold text-ink hover:brightness-105">
+            <Link href="/invest/offerings" className="rounded bg-brand-700 px-6 py-3 font-semibold text-white hover:bg-brand-900">
               Invest Now
-            </a>
-            <a href="#" className="rounded-full bg-brand-900 px-6 py-3 font-semibold text-white hover:bg-brand-700">
+            </Link>
+            <Link href="/invest" className="rounded-full bg-brand-900 px-6 py-3 font-semibold text-white hover:bg-brand-700">
               Primary dark
-            </a>
-            <a href="#" className="rounded-full border border-brand-700 px-6 py-3 font-semibold text-brand-900 hover:bg-brand-100">
+            </Link>
+            <Link href="/properties" className="rounded-full border border-brand-700 px-6 py-3 font-semibold text-brand-900 hover:bg-brand-100">
               Secondary
-            </a>
-            <a href="#" className="font-semibold text-brand-700 underline underline-offset-4">
+            </Link>
+            <Link href="/contact" className="font-semibold text-brand-700 underline underline-offset-4">
               Text link
-            </a>
+            </Link>
           </div>
           <p className="mt-3 text-sm text-muted-ink">Tab through these to see the teal focus ring.</p>
         </Block>
@@ -97,7 +98,7 @@ export default function StyleguidePage() {
         </Block>
 
         <Block title="Cards">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {o[0] && <OfferingCard o={o[0]} />}
             {listings("lease")[0] && <ListingCard l={listings("lease")[0]} />}
             {posts("insights")[0] && <PostCard p={posts("insights")[0]} />}

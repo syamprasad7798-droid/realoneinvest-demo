@@ -13,8 +13,8 @@ export const metadata = cmsMetadata("eb5", "/invest/eb5", "EB-5");
 
 export default function Eb5Page() {
   const all = pageBlocks("eb5");
-  const intro = sliceBlocks(all, undefined, /^EB-5 Properties$/);
-  const body = sliceBlocks(all, /^EB-5 Visa Process Timelines$/, /^Frequently Ask Questions$/);
+  const intro = sliceBlocks(all, /^What is the EB-5 visa Program/i, /^EB-5 Properties$/);
+  const body = sliceBlocks(all, /^EB-5 Visa Process Timelines$/, /^Frequently Asked Questions$/);
   const eb5 = offerings().filter((o) => o.status === "EB5");
   const qs = faqs().filter((f) => f.group === "eb5");
   return (
@@ -25,8 +25,8 @@ export default function Eb5Page() {
         summary={summaries.eb5}
 
         eyebrow="Invest"
-        title="EB-5"
-        lead="Explore a Prosperous Future in the USA with the EB-5 Investment Program by RealOne Invest"
+        title="EB-5 Investments"
+        lead="Explore the projects, application process and risks associated with the EB-5 program."
         crumbs={[{ label: "Invest", href: "/invest" }, { label: "EB-5" }]}
       />
       <RichPage blocks={intro} />
@@ -45,8 +45,8 @@ export default function Eb5Page() {
       <section className="bg-paper py-16">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <p className="text-sm font-semibold tracking-[0.14em] text-brand-700 uppercase">Frequently Ask Questions</p>
-            <h2 className="display-3 mt-3">Unlocking the Secrets of the American Dream: Comprehensive Answers to Your EB-5 FAQs</h2>
+            <p className="text-sm font-semibold tracking-[0.14em] text-brand-700 uppercase">Frequently Asked Questions</p>
+            <h2 className="display-3 mt-3">Understanding the EB-5 Process</h2>
           </div>
           <FaqList items={qs} />
         </Container>
@@ -54,11 +54,7 @@ export default function Eb5Page() {
       <Container className="py-12">
         <RiskDisclaimer text="Capital is at risk. An EB-5 investment does not guarantee a visa or green card." />
       </Container>
-      <ConnectBlock
-        eyebrow="Embark on Your American Odyssey"
-        title="Contact Us and Start Your EB-5 Adventure Today!"
-        text="Don’t wait, take the first step towards your prosperous future in the USA with RealOneInvest’s EB-5 Visa Program."
-      />
+      <ConnectBlock eyebrow="EB-5 inquiries" title="Discuss EB-5 with Our Team" text="Ask about project information, documentation and next steps." />
     </>
   );
 }
